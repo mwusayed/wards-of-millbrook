@@ -123,15 +123,15 @@ const T = {
     await p.close();
     return { pass: r0.ok && r1.ok && out.switch?.after === 'the ledger shift' && out.switch.waited <= 3 && !out.shiftOpen && out.crowns > 0, detail: { reached: r0, shift0, ...out }, errors: errs };
   },
-  // each unbuilt mode says so, stays home, presses no story button, keeps paying instalments (never the whole debt)
+  // an unbuilt mode (the first one this build still has) says so, stays home, presses no story button, keeps paying instalments (never the whole debt)
   // and still looks after the body; a built mode shows its own goal instead (which modes are built comes from the build)
   async placeholders(b) {
     const { p, errs } = await detPage(b, 24); await virtualStart(p); const out = {};
-    await p.evaluate(() => { const g = window.__game, s = g.s; s.crowns = 400; s.minutes = (s.nextDueDay - 1) * 1440 + 9 * 60; window.__autoplay.mode = 'fortune'; window.__autoplay.start(); });
+    await p.evaluate(() => { const g = window.__game, s = g.s; s.crowns = 400; s.minutes = (s.nextDueDay - 1) * 1440 + 9 * 60; window.__autoplay.mode = window.__autoplay.modes.find(m => !m.built)?.id ?? 'side'; window.__autoplay.start(); });
     out.paid = await drive(p, '(g, A) => g.s.paidThisCycle >= 60', 6000);
     out.atHome = await drive(p, "(g, A) => /not built yet/.test(A.diag.task?.label ?? '') && Math.hypot(g.player.pos.x - g.world.places.home.x, g.player.pos.z - g.world.places.home.z) < 4", 3000);
     await ticks(p, 1200);
-    out.fortune = await p.evaluate(() => { const g = window.__game, s = g.s, A = window.__autoplay; return { mode: A.mode, debt: s.debt, paid: s.paidThisCycle, said: A.log.some(l => /Fortune is not built yet/.test(l)), storyClicks: A.log.filter(l => / → .*(◆|Give the)/.test(l)).length, dungeon: g.world.dungeon }; });
+    out.fortune = await p.evaluate(() => { const g = window.__game, s = g.s, A = window.__autoplay; return { mode: A.mode, debt: s.debt, paid: s.paidThisCycle, said: A.log.some(l => /is not built yet/.test(l)), storyClicks: A.log.filter(l => / → .*(◆|Give the)/.test(l)).length, dungeon: g.world.dungeon }; });
     await p.evaluate(() => { window.__game.s.needs.hydration = 450; });
     out.drink = await drive(p, '(g, A) => g.s.needs.hydration > 1500', 3000);
     out.built = await p.evaluate(() => Object.fromEntries(window.__autoplay.modes.map(m => [m.id, m.built])));

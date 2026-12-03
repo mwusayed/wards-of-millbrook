@@ -62,6 +62,59 @@ const T = {
     await p.close();
     return { pass: once.th?.hydration === 2000 && once.lessons.length === 1 && once.shared === 0 && capped.hydration === 2600, detail: { once, capped }, errors: errs };
   },
+  // seven game days of Fortune from a fresh game (target out of reach so it keeps earning): net wallet growth, rewards
+  // and costs by activity, instalments paid, no collapse outside the fights it was paid for
+  async fortune7(b) {
+    const seed = 55, { p, errs } = await detPage(b, seed); await virtualStart(p);
+    const start = await p.evaluate(() => { const A = window.__autoplay, s = window.__game.s; A.fortuneTarget = 100000; A.mode = 'fortune'; A.start(); window.__col = []; return { crowns: s.crowns, debt: s.debt }; });
+    // watch collapses: which activity was under way
+    let r, d0 = await p.evaluate(() => window.__game.GS.day(window.__game.s));
+    do {
+      r = await watchRun(p, d0 + 7);
+      await p.evaluate(() => { const s = window.__game.s, A = window.__autoplay; window.__lastCol ??= 0; if (s.stats.collapses > window.__lastCol) { window.__lastCol = s.stats.collapses; window.__col.push({ day: window.__game.GS.day(s), active: s.active?.kind ?? null, task: A.diag.history.slice(-1)[0]?.label ?? '' }); } });
+    } while (!r.done);
+    const sum = await summary(p), rep = await p.evaluate(() => window.__autoplay.fortune()), col = await p.evaluate(() => window.__col);
+    await p.close();
+    const paid = start.debt - sum.debt, growth = sum.crowns - start.crowns, byAct = {};
+    for (const x of rep.log) { const a = (byAct[x.act] ??= { runs: 0, net: 0, hours: 0 }); a.runs++; a.net += x.net; a.hours = +(a.hours + x.hours).toFixed(1); }
+    const avoidable = col.filter(c => c.active !== 'sweep');
+    return { pass: growth >= 300 && !sum.missed && paid >= 60 && !avoidable.length && sum.gameover !== 'debt', detail: { seed, start, end: { crowns: sum.crowns, debt: sum.debt, day: sum.day }, growth, instalmentsPaid: paid, growthPlusInstalments: growth + paid, byActivity: byAct, rates: Object.fromEntries(Object.entries(rep.rates).map(([k, v]) => [k, { perHour: +v.perHour.toFixed(1), n: v.n }])), collapses: sum.collapses, collapseContext: col, red: r.w.red, mode: sum.mode }, errors: errs };
+  },
+  // fixture: a low savings target. Fortune earns to it, says so and hands over to Self-care
+  async fortuneTarget(b) {
+    const { p, errs } = await detPage(b, 56); await virtualStart(p);
+    await p.evaluate(() => { const A = window.__autoplay; A.fortuneTarget = 40; A.mode = 'fortune'; A.start(); });
+    const r = await drive(p, "(g, A) => A.mode === 'selfcare'", 60000);
+    const out = await p.evaluate(() => { const A = window.__autoplay, s = window.__game.s; return { mode: A.mode, crowns: s.crowns, owed: Math.max(0, 60 - s.paidThisCycle), said: A.log.filter(l => /target/.test(l)), target: A.fortuneTarget }; });
+    await p.close();
+    return { pass: r.ok && out.mode === 'selfcare' && out.crowns - (s => s)(out.owed) >= 40 && out.said.length > 0, detail: { r, ...out }, errors: errs };
+  },
+  // fixture: no coin, no rounds, no bandages. Work that needs nothing comes first; a fight notice only once equipped
+  // (18+ rounds, a bandage, 70+ health); nothing is bought with the instalment's coin (except bread when starving: the
+  // safety layer's rule)
+  async fortuneNoCapital(b) {
+    const { p, errs } = await detPage(b, 57); await virtualStart(p);
+    await p.evaluate(() => { const s = window.__game.s; s.crowns = 0; s.ammo.mag = 0; s.ammo.reserve = 0; s.inventory.ammo = 0; s.inventory.bandage = 0; const A = window.__autoplay; A.fortuneTarget = 100000; A.mode = 'fortune'; A.start(); window.__buys = []; window.__takes = []; window.__lastActive = null; });
+    const d0 = await p.evaluate(() => window.__game.GS.day(window.__game.s));
+    let r; do { r = await p.evaluate(d0 => { const g = window.__game, A = window.__autoplay, RT = window.__vclock.RT, end = RT.now() + 15000;
+      while (g.GS.day(g.s) < d0 + 2 && RT.now() < end) { const before = g.s.crowns, owed = Math.max(0, 60 - g.s.paidThisCycle); window.__one(); const t = document.querySelector('.modal-wrap:last-child h2')?.textContent ?? '';
+        if (g.s.crowns < before && /Market/.test(t)) window.__buys.push({ before, after: g.s.crowns, owed, label: A.diag.pending?.label ?? A.diag.task?.label ?? '' });
+        const id = g.s.active?.id ?? null; if (id && id !== window.__lastActive) { const s = g.s; window.__takes.push({ kind: s.active.elite ? 'bounty' : s.active.kind, rounds: s.ammo.mag + s.ammo.reserve + 6 * ((s.inventory.ammo ?? 0) + (s.inventory.silverammo ?? 0)), bandage: s.inventory.bandage ?? 0, hp: Math.round(s.hp), crowns: s.crowns }); } window.__lastActive = id; }
+      return { done: g.GS.day(g.s) >= d0 + 2 }; }, d0); } while (!r.done);
+    const out = await p.evaluate(() => { const A = window.__autoplay; return { buys: window.__buys, takes: window.__takes, fortune: A.fortune().log, crowns: window.__game.s.crowns }; });
+    await p.close();
+    const badBuys = out.buys.filter(x => x.after < x.owed && !/Starving/.test(x.label)), unequipped = out.takes.filter(x => x.kind !== 'courier' && (x.rounds < 18 || x.bandage < 1 || x.hp < 70));
+    return { pass: !badBuys.length && !unequipped.length && out.takes.length > 0 && out.takes[0].kind === 'courier', detail: { takes: out.takes, purchases: out.buys.length, badBuys, unequipped, fortune: out.fortune, crowns: out.crowns }, errors: errs };
+  },
+  // forget('fortune') clears only Fortune's samples and target; shared lessons and other modes stay
+  async fortuneForget(b) {
+    const { p, errs } = await detPage(b, 58); await virtualStart(p);
+    const out = await p.evaluate(() => { const A = window.__autoplay, m = A.memory; A.fortuneTarget = 123; m.modes.fortune.data.samples = { ledger: { n: 4, sum: 200, sum2: 10000, hours: 19 } }; m.lessons.push('shared'); m.modes.explore.data.visited = { well: 1 };
+      const before = { target: A.fortuneTarget, ledgerN: A.fortune().rates.ledger.n }; A.forget('fortune');
+      return { before, after: { target: A.fortuneTarget, ledgerN: A.fortune().rates.ledger.n, shared: A.memory.lessons.length, explore: Object.keys(A.memory.modes.explore.data.visited ?? {}).length } }; });
+    await p.close();
+    return { pass: out.before.target === 123 && out.before.ledgerN === 4 && out.after.target === 300 && out.after.ledgerN === 0 && out.after.shared === 1 && out.after.explore === 1, detail: out, errors: errs };
+  },
   // mode and bot memory live in the browser, not in the game save: saving, reloading the page and loading an older
   // save leave both as they were
   async saveReload(b) {

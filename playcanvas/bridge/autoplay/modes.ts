@@ -1,5 +1,5 @@
-// The planner for each mode. Story is the original bot's plan (story.ts); Self-care and Explore arrive in P05. The
-// others (Side Stories P07, Fortune P06) are safe placeholders until then: they say so in the banner and keep the
+// The planner for each mode. Story is the original bot's plan (story.ts); Self-care and Explore came in P05, Fortune
+// in P06. Side Stories (P07) is a safe placeholder until then: they say so in the banner and keep the
 // player at home under the shared safety layer, out of dungeons, away from every story choice, and still earn the
 // week's instalment when it would be short. A placeholder never claims a mode's objectives are done.
 import { modeInfo, type ModeId } from './modeinfo';
@@ -9,6 +9,7 @@ import type { Planner } from './planner';
 import { story } from './story';
 import { selfcare } from './selfcare';
 import { explore } from './explore';
+import { fortune } from './fortune';
 
 function placeholder(id: ModeId): Planner {
   const m = modeInfo(id);
@@ -25,5 +26,5 @@ function placeholder(id: ModeId): Planner {
   };
 }
 export const PLANNERS: Record<ModeId, Planner> = {
-  story, side: placeholder('side'), fortune: placeholder('fortune'), selfcare, explore,
+  story, side: placeholder('side'), fortune, selfcare, explore,
 };
