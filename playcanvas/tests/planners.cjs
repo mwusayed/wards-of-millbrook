@@ -115,6 +115,20 @@ const T = {
     await p.close();
     return { pass: out.before.target === 123 && out.before.ledgerN === 4 && out.after.target === 300 && out.after.ledgerN === 0 && out.after.shared === 1 && out.after.explore === 1, detail: out, errors: errs };
   },
+  // ten game days of Side Stories from a fresh game: at least three of the eight Millbrook/Vale side quests done; no
+  // dungeon, no ward-stone, no audit decision, no main-quest button, no kept lure (the proposed policy returns it)
+  async side10(b) {
+    const seed = 59, { p, errs } = await detPage(b, seed); await virtualStart(p);
+    await p.evaluate(() => { window.__autoplay.mode = 'side'; window.__autoplay.start(); });
+    const r = await runDays(p, 10); const sum = await summary(p);
+    const out = await p.evaluate(() => { const g = window.__game, s = g.s, A = window.__autoplay;
+      return { report: A.side(), stones: [s.story.ember, s.story.censer], audit: g.S.flag(s, 'audit'), lureKept: g.S.flag(s, 'lureKept'), lureGiven: g.S.flag(s, 'lureGiven'),
+        mainButtons: A.log.filter(l => / → /.test(l) && /Tower|Chapel|ward-stone|Master Voss|Hold the South Gate/.test(l)).length,
+        main: ['mq0', 'mq1', 'mq2', 'mq3', 'mq4'].map(id => s.quests[id] ? `${id}:${s.quests[id].state}:${s.quests[id].stage}` : id + ':-').join(' '), lessons: A.lessons('side') }; });
+    await p.close();
+    const ok = out.report.done.length >= 3 && !r.w.dungeon && !sum.millEntered && !sum.chapelEntered && !out.stones[0] && !out.stones[1] && !out.audit && !out.lureKept && !out.mainButtons && sum.gameover !== 'debt' && !sum.missed;
+    return { pass: ok, detail: { seed, done: out.report.done, active: out.report.active, why: out.report.why, stalls: out.report.stalls, day: sum.day, collapses: sum.collapses, crowns: sum.crowns, debt: sum.debt, lureGiven: out.lureGiven, main: out.main, lessons: out.lessons, red: r.w.red }, errors: errs };
+  },
   // mode and bot memory live in the browser, not in the game save: saving, reloading the page and loading an older
   // save leave both as they were
   async saveReload(b) {

@@ -24,6 +24,7 @@ import { handleMenu } from './menus';
 import { PLANNERS } from './modes';
 import { coverage } from './explore';
 import { fortuneReport, setTarget, target } from './fortune';
+import { sideReport } from './sidestories';
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 
 /** The plan the bot follows: the active mode's. */
@@ -235,6 +236,7 @@ W.__autoplay = {
   /** Explore's view of the defined list: seen, missing, unreachable, villagers talked to */
   exploreCoverage: () => coverage(W.__game),
   /** Fortune's measured rates, samples and savings target; the target can be set (proposed default 300, D06) */
+  side: () => sideReport(W.__game),
   fortune: () => fortuneReport(), get fortuneTarget() { return target(); }, set fortuneTarget(v: number) { setTarget(Number(v)); },
   lessons: (m?: string) => lessonsFor(isMode(m) ? m : bot.mode),
   /** forget() everything the bot learned; forget('shared') what all modes share; forget('<mode>') one mode's own */

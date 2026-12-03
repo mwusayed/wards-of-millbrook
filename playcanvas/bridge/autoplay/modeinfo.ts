@@ -9,7 +9,7 @@ export interface ModeInfo {
 }
 export const MODES: ModeInfo[] = [
   { id: 'story', name: 'Story', color: '#e8be6e', blurb: 'following the quest chain to the ending', built: true, phase: 'P03' },
-  { id: 'side', name: 'Side Stories', color: '#8ecbff', blurb: 'finishing side quests in the Vale and Millbrook', built: false, phase: 'P07' },
+  { id: 'side', name: 'Side Stories', color: '#8ecbff', blurb: 'finishing side quests in the Vale and Millbrook', built: true, phase: 'P07' },
   { id: 'fortune', name: 'Fortune', color: '#7fdc8c', blurb: 'earning coin and stocking up', built: true, phase: 'P06' },
   { id: 'selfcare', name: 'Self-care', color: '#ff9fb6', blurb: 'keeping well: food, water, rest and wounds', built: true, phase: 'P05' },
   { id: 'explore', name: 'Explore', color: '#c7a6ff', blurb: 'seeing the Vale and the town', built: true, phase: 'P05' },

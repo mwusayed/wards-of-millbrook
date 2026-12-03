@@ -84,6 +84,53 @@ const T = {
     await p.close();
     return { pass: r1.ok && r2.ok && clean({ ...r, crownsSame: true, invSame: true }) && r3.ok && !out.dungeon, detail: { entered: r1, retreat: r2, before, after: r, climbedOut: r3, out }, errors: errs };
   },
+  // combined emergencies (P07). Near death under attack, with a healing draught and some mana: it heals or gets out
+  async nearDeathUnderAttack(b) {
+    const { p, errs } = await detPage(b, 61); await virtualStart(p);
+    await p.evaluate(() => { const g = window.__game, s = g.s; s.minutes = Math.floor(s.minutes / 1440) * 1440 + 11 * 60; g.teleport(10, 60); s.ammo.reserve = 24; s.hp = 25; s.mana = 40; s.inventory.draught = 1;
+      for (const [dx, dz] of [[2, 2], [-2, 2], [2, -2]]) { const e = g.enemies.spawn('raider', new g.THREE_V(10 + dx, 0, 60 + dz), null); e.state = 'chase'; } window.__autoplay.start(); });
+    const r = await drive(p, "(g, A) => A.log.some(l => /Drinking a healing draught|Casting Mend/.test(l)) || A.diag.backing || A.diag.fleeing", 40);
+    const after = await drive(p, '(g, A) => false', 300);
+    const out = await p.evaluate(() => { const s = window.__game.s, A = window.__autoplay; return { hp: Math.round(s.hp), draught: s.inventory.draught, collapses: s.stats.collapses, log: A.log.slice(-5) }; });
+    await p.evaluate(() => window.__autoplay.stop()); const st = await afterStop(p); await p.close();
+    return { pass: r.ok && r.ticks <= 30 && clean({ ...st, crownsSame: true, invSame: true }), detail: { reactedAfterTicks: r.ticks, ...out }, errors: errs };
+  },
+  // dehydrated deep in the Old Mill: it climbs out and drinks
+  async dehydratedInDungeon(b) {
+    const { p, errs } = await detPage(b, 62); await virtualStart(p);
+    await p.evaluate(() => { const g = window.__game, s = g.s; s.quests.mq0 = { stage: 9, state: 'done', startDay: 1, doneDay: 1 }; g.S.startQuest(s, 'mq1'); g.S.setFlag(s, 'q:mq1:0'); g.S.updateQuests(s);
+      s.crowns = 160; Object.assign(s.inventory, { bandage: 3, bread: 4, ammo: 8 }); s.minutes = 2 * 1440 + 8 * 60; window.__autoplay.start(); });
+    const inMill = await drive(p, "(g, A) => g.world.dungeon === 'mill' && g.world.interactables.some(i => i.id === 'mill_exit' && Math.hypot(i.pos.x - g.player.pos.x, i.pos.z - g.player.pos.z) > 15)", 40000);
+    await p.evaluate(() => { window.__game.s.needs.hydration = 1000; });
+    const retreat = await drive(p, "(g, A) => A.diag.retreating === 'parched'", 60);
+    const out = await drive(p, '(g, A) => !g.world.dungeon', 6000);
+    const drank = await drive(p, '(g, A) => g.s.needs.hydration > 1500', 6000);
+    await p.close();
+    return { pass: inMill.ok && retreat.ok && out.ok && drank.ok, detail: { inMill, retreat, out, drank }, errors: errs };
+  },
+  // the instalment falls due while it is in the Old Mill with the coin: it climbs out and pays on time
+  async instalmentDueInDungeon(b) {
+    const { p, errs } = await detPage(b, 63); await virtualStart(p);
+    await p.evaluate(() => { const g = window.__game, s = g.s; s.quests.mq0 = { stage: 9, state: 'done', startDay: 1, doneDay: 1 }; g.S.startQuest(s, 'mq1'); g.S.setFlag(s, 'q:mq1:0'); g.S.updateQuests(s);
+      s.crowns = 160; Object.assign(s.inventory, { bandage: 3, bread: 4, ammo: 8 }); s.minutes = 2 * 1440 + 8 * 60; window.__autoplay.start(); });
+    const inMill = await drive(p, "(g, A) => g.world.dungeon === 'mill'", 40000);
+    // fixture: this week's instalment unpaid and due tomorrow, with the coin in hand
+    const due = await p.evaluate(() => { const g = window.__game, s = g.s; s.paidThisCycle = 0; s.nextDueDay = g.GS.day(s) + 1; s.crowns = Math.max(s.crowns, 90); return { day: g.GS.day(s), due: s.nextDueDay, paid: s.paidThisCycle }; });
+    const retreat = await drive(p, "(g, A) => A.diag.retreating === 'debt' || !g.world.dungeon", 200);
+    const paid = await drive(p, '(g, A) => g.s.paidThisCycle >= 60', 12000);
+    const out = await p.evaluate(() => { const g = window.__game, s = g.s; return { day: g.GS.day(s), missed: s.missed, paid: s.paidThisCycle, log: window.__autoplay.log.filter(l => /Instalment due|Paid/.test(l)).slice(-3) }; });
+    await p.close();
+    return { pass: inMill.ok && retreat.ok && paid.ok && !out.missed && out.day <= due.due, detail: { due, retreat, paid, ...out }, errors: errs };
+  },
+  // no rounds and no mana, a hound on top of it: it strikes with the staff or runs, it does not stand there
+  async emptyGunNoMana(b) {
+    const { p, errs } = await detPage(b, 64); await virtualStart(p);
+    const hp0 = await p.evaluate(() => { const g = window.__game, s = g.s; s.minutes = Math.floor(s.minutes / 1440) * 1440 + 11 * 60; g.teleport(10, 60); s.ammo.mag = 0; s.ammo.reserve = 0; s.inventory.ammo = 0; s.mana = 0;
+      const e = g.enemies.spawn('hound', new g.THREE_V(11.5, 0, 61), null); e.state = 'chase'; window.__hound = e; window.__autoplay.start(); return e.hp; });
+    const r = await drive(p, '(g, A) => A.diag.fleeing || window.__hound.hp < ' + hp0, 60);
+    await p.close();
+    return { pass: r.ok, detail: r, errors: errs };
+  },
   // paying the instalment, menu open, when thirst turns into an emergency: the payment is made once, then safety
   // takes over (and the payment is not repeated afterwards)
   async emergencyMidPayment(b) {
