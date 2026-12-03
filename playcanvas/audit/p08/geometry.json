@@ -1,0 +1,862 @@
+{
+ "grid": {
+  "CS": 0.25,
+  "R": 0.3,
+  "bounds": [
+   -42,
+   42,
+   -26,
+   32
+  ]
+ },
+ "floors": [
+  {
+   "name": "Your house",
+   "roofY": 3.2,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Counting House",
+   "roofY": 3.6,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Bram's bakery",
+   "roofY": 3,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Widow Cael's house",
+   "roofY": 3,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Sera's store",
+   "roofY": 3,
+   "area": "Millbrook"
+  },
+  {
+   "name": "The Gilded Tankard",
+   "roofY": 3.4,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Chapel of the Quiet Flame",
+   "roofY": 4.2,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Dorran's smithy",
+   "roofY": 3.2,
+   "area": "Millbrook"
+  },
+  {
+   "name": "Varley farmhouse",
+   "roofY": 3.6,
+   "area": "East road"
+  },
+  {
+   "name": "Varley barn",
+   "roofY": 4.6,
+   "area": "East road"
+  },
+  {
+   "name": "Woodcutters' hut",
+   "roofY": 3,
+   "area": "East road"
+  },
+  {
+   "name": "Mother Ilse's apothecary",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Tamsin Reed's curios",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Reeve's Hall",
+   "roofY": 5.2,
+   "area": "Ashford"
+  },
+  {
+   "name": "Hale & Daughter, gunsmiths",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "The Drowned Lantern",
+   "roofY": 4,
+   "area": "Ashford"
+  },
+  {
+   "name": "Shrine of the Quiet Flame",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "The Wardens' Lodge",
+   "roofY": 4.2,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford bathhouse",
+   "roofY": 3.8,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Ashford house",
+   "roofY": 3.6,
+   "area": "Ashford"
+  },
+  {
+   "name": "Winding house",
+   "roofY": 3.4,
+   "area": "Copper Hollow"
+  },
+  {
+   "name": "The Heron and Reed",
+   "roofY": 3.8,
+   "area": "West"
+  },
+  {
+   "name": "The longhouse",
+   "roofY": 3.6,
+   "area": "West"
+  },
+  {
+   "name": "Crake's smithy",
+   "roofY": 3.4,
+   "area": "West"
+  },
+  {
+   "name": "The smokehouse",
+   "roofY": 3.2,
+   "area": "West"
+  },
+  {
+   "name": "The warden's hut",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "Gammer Thrush's cottage",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "A cottage",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "A cottage",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "A cottage",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "A cottage",
+   "roofY": 3,
+   "area": "West"
+  },
+  {
+   "name": "Harbour office",
+   "roofY": 3.2,
+   "area": "Coast"
+  },
+  {
+   "name": "The Anchor and Gull",
+   "roofY": 3.8,
+   "area": "Coast"
+  },
+  {
+   "name": "Customs House",
+   "roofY": 4.2,
+   "area": "Coast"
+  },
+  {
+   "name": "Chandlery",
+   "roofY": 3.2,
+   "area": "Coast"
+  },
+  {
+   "name": "Net lofts",
+   "roofY": 3.6,
+   "area": "Coast"
+  },
+  {
+   "name": "Sea chapel",
+   "roofY": 4.6,
+   "area": "Coast"
+  },
+  {
+   "name": "Cottage",
+   "roofY": 3,
+   "area": "Coast"
+  },
+  {
+   "name": "Cottage",
+   "roofY": 3,
+   "area": "Coast"
+  },
+  {
+   "name": "Cottage",
+   "roofY": 3,
+   "area": "Coast"
+  },
+  {
+   "name": "Cottage",
+   "roofY": 3,
+   "area": "Coast"
+  },
+  {
+   "name": "Cottage",
+   "roofY": 3,
+   "area": "Coast"
+  },
+  {
+   "name": "Keeper's cottage",
+   "roofY": 3,
+   "area": "Coast"
+  }
+ ],
+ "routes": [
+  {
+   "from": "houseDoor",
+   "to": "well",
+   "ok": true,
+   "length": 21.3,
+   "minClearance": 0.5,
+   "pinch": [
+    -0.88,
+    1.38
+   ]
+  },
+  {
+   "from": "houseDoor",
+   "to": "countingDoor",
+   "ok": true,
+   "length": 35.3,
+   "minClearance": 0.5,
+   "pinch": [
+    8.13,
+    -4.38
+   ]
+  },
+  {
+   "from": "houseDoor",
+   "to": "tankardDoor",
+   "ok": true,
+   "length": 14,
+   "minClearance": 0.9,
+   "pinch": [
+    -15.88,
+    7.38
+   ]
+  },
+  {
+   "from": "houseDoor",
+   "to": "chapelDoor",
+   "ok": true,
+   "length": 9,
+   "minClearance": 1,
+   "pinch": [
+    -20.88,
+    -7.38
+   ]
+  },
+  {
+   "from": "houseDoor",
+   "to": "southGateIn",
+   "ok": true,
+   "length": 37.3,
+   "minClearance": 0.5,
+   "pinch": [
+    -11.38,
+    8.13
+   ]
+  },
+  {
+   "from": "houseDoor",
+   "to": "westGateIn",
+   "ok": true,
+   "length": 23.3,
+   "minClearance": 0.5,
+   "pinch": [
+    -21.38,
+    -4.13
+   ]
+  },
+  {
+   "from": "well",
+   "to": "eastGateIn",
+   "ok": true,
+   "length": 40.8,
+   "minClearance": 0.75,
+   "pinch": [
+    0.13,
+    1.63
+   ]
+  },
+  {
+   "from": "well",
+   "to": "southGateIn",
+   "ok": true,
+   "length": 29.3,
+   "minClearance": 0.75,
+   "pinch": [
+    0.13,
+    1.63
+   ]
+  },
+  {
+   "from": "well",
+   "to": "smithy",
+   "ok": true,
+   "length": 23,
+   "minClearance": 0.5,
+   "pinch": [
+    12.13,
+    13.63
+   ]
+  },
+  {
+   "from": "well",
+   "to": "spireDoor",
+   "ok": true,
+   "length": 34.8,
+   "minClearance": 0.5,
+   "pinch": [
+    -12.13,
+    15.63
+   ]
+  },
+  {
+   "from": "well",
+   "to": "chapelDoor",
+   "ok": true,
+   "length": 18.3,
+   "minClearance": 0.5,
+   "pinch": [
+    -1.38,
+    0.88
+   ]
+  },
+  {
+   "from": "well",
+   "to": "tankardDoor",
+   "ok": true,
+   "length": 16.3,
+   "minClearance": 0.75,
+   "pinch": [
+    0.13,
+    1.63
+   ]
+  },
+  {
+   "from": "countingDoor",
+   "to": "clerk",
+   "ok": true,
+   "length": 6.3,
+   "minClearance": 0.5,
+   "pinch": [
+    13.63,
+    -4.88
+   ]
+  },
+  {
+   "from": "market",
+   "to": "bakeryWest",
+   "ok": true,
+   "length": 18.3,
+   "minClearance": 0.5,
+   "pinch": [
+    8.38,
+    8.38
+   ]
+  },
+  {
+   "from": "well",
+   "to": "caelWest",
+   "ok": true,
+   "length": 23.3,
+   "minClearance": 0.75,
+   "pinch": [
+    0.13,
+    1.63
+   ]
+  },
+  {
+   "from": "tankardDoor",
+   "to": "seraEast",
+   "ok": true,
+   "length": 13,
+   "minClearance": 0.5,
+   "pinch": [
+    -16.88,
+    7.38
+   ]
+  },
+  {
+   "from": "southGateIn",
+   "to": "smithy",
+   "ok": true,
+   "length": 21.8,
+   "minClearance": 0.71,
+   "pinch": [
+    3.13,
+    28.63
+   ]
+  },
+  {
+   "from": "southGateIn",
+   "to": "spireDoor",
+   "ok": true,
+   "length": 32.5,
+   "minClearance": 1,
+   "pinch": [
+    -32.13,
+    22.13
+   ]
+  }
+ ],
+ "sites": [
+  {
+   "anchor": [
+    36,
+    16
+   ],
+   "id": "dorran_cottage",
+   "who": "dorran",
+   "what": "Cottage behind smithy",
+   "w": 6,
+   "d": 5,
+   "within": 12,
+   "candidates": 3202,
+   "best": [
+    {
+     "minX": 33,
+     "maxX": 39,
+     "minZ": 13.5,
+     "maxZ": 18.5,
+     "dist": 0
+    },
+    {
+     "minX": 33.5,
+     "maxX": 38.5,
+     "minZ": 13,
+     "maxZ": 19,
+     "dist": 0
+    },
+    {
+     "minX": 33,
+     "maxX": 39,
+     "minZ": 13.25,
+     "maxZ": 18.25,
+     "dist": 0.3
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -6,
+    -10
+   ],
+   "id": "petch_cottage",
+   "who": "petch",
+   "what": "Cottage near square",
+   "w": 6,
+   "d": 5,
+   "within": 16,
+   "candidates": 3749,
+   "best": [
+    {
+     "minX": -7,
+     "maxX": -1,
+     "minZ": -14.75,
+     "maxZ": -9.75,
+     "dist": 3
+    },
+    {
+     "minX": -6.75,
+     "maxX": -0.75,
+     "minZ": -14.5,
+     "maxZ": -9.5,
+     "dist": 3
+    },
+    {
+     "minX": -6.5,
+     "maxX": -1.5,
+     "minZ": -15.25,
+     "maxZ": -9.25,
+     "dist": 3
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -38,
+    -20
+   ],
+   "id": "fenn_cottage",
+   "who": "fenn",
+   "what": "Cottage by west wall",
+   "w": 6,
+   "d": 5,
+   "within": 30,
+   "candidates": 2856,
+   "best": [
+    {
+     "minX": -40.5,
+     "maxX": -35.5,
+     "minZ": -23,
+     "maxZ": -17,
+     "dist": 0
+    },
+    {
+     "minX": -40.5,
+     "maxX": -35.5,
+     "minZ": -23.25,
+     "maxZ": -17.25,
+     "dist": 0.3
+    },
+    {
+     "minX": -40.25,
+     "maxX": -35.25,
+     "minZ": -23,
+     "maxZ": -17,
+     "dist": 0.3
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -6,
+    -20
+   ],
+   "id": "yara_cottage",
+   "who": "yara",
+   "what": "Herb cottage by chapel garden",
+   "w": 6,
+   "d": 5,
+   "within": 12,
+   "candidates": 3590,
+   "best": [
+    {
+     "minX": -9,
+     "maxX": -3,
+     "minZ": -22.5,
+     "maxZ": -17.5,
+     "dist": 0
+    },
+    {
+     "minX": -8.5,
+     "maxX": -3.5,
+     "minZ": -23,
+     "maxZ": -17,
+     "dist": 0
+    },
+    {
+     "minX": -9,
+     "maxX": -3,
+     "minZ": -22.75,
+     "maxZ": -17.75,
+     "dist": 0.3
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -14.5,
+    -19
+   ],
+   "id": "maren_cell",
+   "who": "maren",
+   "what": "Cell beside chapel (annex sharing a chapel wall)",
+   "w": 3,
+   "d": 3.5,
+   "within": 9,
+   "attach": "Chapel of the Quiet Flame",
+   "candidates": 206,
+   "best": [
+    {
+     "minX": -20.75,
+     "maxX": -17.75,
+     "minZ": -21.5,
+     "maxZ": -18,
+     "dist": 4.8
+    },
+    {
+     "minX": -11.25,
+     "maxX": -8.25,
+     "minZ": -21.5,
+     "maxZ": -18,
+     "dist": 4.8
+    },
+    {
+     "minX": -20.75,
+     "maxX": -17.75,
+     "minZ": -21.25,
+     "maxZ": -17.75,
+     "dist": 4.8
+    }
+   ]
+  },
+  {
+   "anchor": [
+    0,
+    26
+   ],
+   "id": "watch_barracks",
+   "who": "renn,vole",
+   "what": "South Gate Watch barracks",
+   "w": 8,
+   "d": 5,
+   "within": 18,
+   "candidates": 395,
+   "best": [
+    {
+     "minX": 1.75,
+     "maxX": 6.75,
+     "minZ": 15.5,
+     "maxZ": 23.5,
+     "dist": 7.8
+    },
+    {
+     "minX": 1.75,
+     "maxX": 6.75,
+     "minZ": 15.25,
+     "maxZ": 23.25,
+     "dist": 8
+    },
+    {
+     "minX": 1.75,
+     "maxX": 9.75,
+     "minZ": 17.75,
+     "maxZ": 22.75,
+     "dist": 8.1
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -16,
+    11.5
+   ],
+   "id": "tankard_annex",
+   "who": "tomlin,tolan",
+   "what": "Ground-floor alternative to the Tankard upstairs (rear annex)",
+   "w": 4,
+   "d": 4,
+   "within": 9,
+   "attach": "The Gilded Tankard",
+   "candidates": 0,
+   "best": []
+  },
+  {
+   "anchor": [
+    14,
+    -9.5
+   ],
+   "id": "counting_annex",
+   "who": "brannic",
+   "what": "Ground-floor alternative to the Counting House loft (rear annex)",
+   "w": 4,
+   "d": 4,
+   "within": 10,
+   "attach": "Counting House",
+   "candidates": 498,
+   "best": [
+    {
+     "minX": 11,
+     "maxX": 15,
+     "minZ": -17.75,
+     "maxZ": -13.75,
+     "dist": 6.3
+    },
+    {
+     "minX": 11.25,
+     "maxX": 15.25,
+     "minZ": -17.75,
+     "maxZ": -13.75,
+     "dist": 6.3
+    },
+    {
+     "minX": 11.5,
+     "maxX": 15.5,
+     "minZ": -17.75,
+     "maxZ": -13.75,
+     "dist": 6.3
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -9,
+    13
+   ],
+   "id": "inn_stable",
+   "who": "noname",
+   "what": "Inn stable with a ground-level hay loft",
+   "w": 5,
+   "d": 4,
+   "within": 10,
+   "candidates": 250,
+   "best": [
+    {
+     "minX": -8,
+     "maxX": -3,
+     "minZ": 14,
+     "maxZ": 18,
+     "dist": 4.6
+    },
+    {
+     "minX": -8.25,
+     "maxX": -3.25,
+     "minZ": 14.25,
+     "maxZ": 18.25,
+     "dist": 4.6
+    },
+    {
+     "minX": -8.5,
+     "maxX": -3.5,
+     "minZ": 14.5,
+     "maxZ": 18.5,
+     "dist": 4.6
+    }
+   ]
+  },
+  {
+   "anchor": [
+    -16,
+    11.5
+   ],
+   "id": "tankard_annex_small",
+   "who": "tomlin,tolan",
+   "what": "Smaller attached annex to the Tankard (3 x 3 m)",
+   "w": 3,
+   "d": 3,
+   "within": 9,
+   "attach": "The Gilded Tankard",
+   "candidates": 0,
+   "best": []
+  },
+  {
+   "anchor": [
+    -16,
+    18
+   ],
+   "id": "tankard_rooms_detached",
+   "who": "tomlin,tolan",
+   "what": "Detached inn rooms beside the Tankard (4 x 4 m)",
+   "w": 4,
+   "d": 4,
+   "within": 8,
+   "candidates": 132,
+   "best": [
+    {
+     "minX": -17.25,
+     "maxX": -13.25,
+     "minZ": 17.25,
+     "maxZ": 21.25,
+     "dist": 1.5
+    },
+    {
+     "minX": -17.25,
+     "maxX": -13.25,
+     "minZ": 17.25,
+     "maxZ": 21.25,
+     "dist": 1.5
+    },
+    {
+     "minX": -17,
+     "maxX": -13,
+     "minZ": 17.25,
+     "maxZ": 21.25,
+     "dist": 1.6
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "bakery",
+   "b": "Bram's bakery",
+   "side": "w",
+   "bounds": [
+    12,
+    20,
+    6,
+    13
+   ],
+   "roofY": 3,
+   "frontBlockedSamples": 5,
+   "frontSamples": 25,
+   "interiorColliders": 0,
+   "interiorArea": 51.6
+  },
+  {
+   "id": "cael",
+   "b": "Widow Cael's house",
+   "side": "w",
+   "bounds": [
+    24,
+    31,
+    -6,
+    2
+   ],
+   "roofY": 3,
+   "frontBlockedSamples": 5,
+   "frontSamples": 25,
+   "interiorColliders": 0,
+   "interiorArea": 51.6
+  },
+  {
+   "id": "store",
+   "b": "Sera's store",
+   "side": "e",
+   "bounds": [
+    -30,
+    -22,
+    12,
+    19
+   ],
+   "roofY": 3,
+   "frontBlockedSamples": 7,
+   "frontSamples": 25,
+   "interiorColliders": 0,
+   "interiorArea": 51.6
+  }
+ ]
+}

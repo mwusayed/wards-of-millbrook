@@ -1,0 +1,5954 @@
+{
+ "meta": {
+  "phase": "P08",
+  "status": "PROPOSED - nothing here is approved or implemented",
+  "generated": "2026-12-03",
+  "sources": [
+   "src/render/npcs*.ts (runtime dump)",
+   "src/sim/story.ts QUESTS",
+   "src/main.ts openTalk/presentNow/interactables",
+   "src/render/world.ts geometry"
+  ],
+  "proposedFiles": {
+   "residentData": "src/sim/residents.ts (proposed)",
+   "planner": "src/sim/routine.ts (proposed, pure TS)",
+   "tunables": "src/sim/balance.ts (existing)",
+   "presentation": "src/render/life.ts (proposed)",
+   "homeKit": "src/render/homes.ts (proposed)"
+  }
+ },
+ "conventions": {
+  "time": "HH:MM game time; a window whose end is earlier than its start crosses midnight; \"all day\" = 24 h",
+  "protect": {
+   "spot": "within 1 m of the source stop for the whole window",
+   "place": "inside the named building for the whole window",
+   "available": "present, reachable and talkable (in bed counts); private acts allowed only here",
+   "routine": "no protection required"
+  },
+  "jitter": "wake, meals and bed move by at most 30 game minutes, from a per-resident per-day stream (mulberry32 of seed, day and id), never from combat randomness",
+  "privy": "seeded 2-4 opportunities per day, all outside spot/place windows",
+  "saves": "no new save fields: the day plan and checkpoints derive from seed, day and clock"
+ },
+ "owner": [
+  {
+   "id": "O1",
+   "decision": "Pip household (guide D16)",
+   "blocks": "Pip only (P10); nothing in P09",
+   "default": "keep the source schedule"
+  },
+  {
+   "id": "O2",
+   "decision": "Upper floors: Tankard rooms (Tomlin, Tolan), Counting House rooms (Brannic), stable loft (no-name man), Spire rooms (Aldric, Lira)",
+   "blocks": "those five homes (P10); nothing in P09",
+   "default": "no building in Millbrook has headroom for a second storey (eaves 3.0-4.2 m) and there are no stairs or floor ids; use the ground-floor sites listed, or approve roof raises plus floor ids"
+  },
+  {
+   "id": "O3",
+   "decision": "Garth (WEST_NPCS, stands at Millbrook's West Gate) household",
+   "blocks": "Garth only",
+   "default": "third bunk in the Watch barracks"
+  }
+ ],
+ "confirmDefaults": [
+  {
+   "id": "D10",
+   "item": "Watch shift pattern",
+   "default": "Renn day captain (gate/square as source, barracks 23:00-05:00, gate 20:00-04:00 on mq4 nights); Vole night sergeant (gate 17:30-10:00, bunk by day)"
+  },
+  {
+   "id": "D17",
+   "item": "Shop hours and sleepy trading",
+   "default": "unchanged: every counter trades at any hour; residents stay talkable in bed; no closing hours until chosen"
+  },
+  {
+   "id": "D09",
+   "item": "Private acts and breaks",
+   "default": "only outside spot/place windows; short (privy 3-5 game minutes) and hidden behind a closed door"
+  },
+  {
+   "id": "weather",
+   "item": "Cold-night washing",
+   "default": "no temperature or season data exists (days.ts has daily weather only); wash in the morning; rain/storm sends optional moments indoors"
+  }
+ ],
+ "pins": [
+  {
+   "npc": "tolan",
+   "quest": "mq0",
+   "stage": 2,
+   "excerpt": "at the Counting House",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "petch",
+   "quest": "mq1",
+   "stage": 0,
+   "excerpt": "in the square",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "lira",
+   "quest": "mq2",
+   "stage": 0,
+   "excerpt": "at the foot of Aldric's Spire",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "renn",
+   "quest": "mq4",
+   "stage": 0,
+   "excerpt": "at the South Gate",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "renn",
+   "quest": "mq4",
+   "stage": 1,
+   "excerpt": "After 20:00, tell Renn",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "renn",
+   "quest": "mq4",
+   "stage": 2,
+   "excerpt": "After 20:00",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "aldric",
+   "quest": "mq4",
+   "stage": 3,
+   "excerpt": "come down from the Spire",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "renn",
+   "quest": "wq1",
+   "stage": 0,
+   "excerpt": "the South Gate by day, the square at midday",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "tomlin",
+   "quest": "bakers",
+   "stage": 0,
+   "excerpt": "at the Gilded Tankard",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "fenn",
+   "quest": "lure",
+   "stage": 1,
+   "excerpt": "at the Tankard",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "dorran",
+   "quest": "sq1",
+   "stage": 0,
+   "excerpt": "at the smithy",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "garrow",
+   "quest": "eq1",
+   "stage": 1,
+   "excerpt": "in the Reeve's Hall, on the square",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "ilse",
+   "quest": "eq2",
+   "stage": 0,
+   "excerpt": "the apothecary on the main street",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "tam",
+   "quest": "eq2",
+   "stage": 1,
+   "excerpt": "by the dock warehouses",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "sela",
+   "quest": "eq3",
+   "stage": 0,
+   "excerpt": "the market square by day, her house by night",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "nell",
+   "quest": "eq5",
+   "stage": 1,
+   "excerpt": "at Brookfield",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "hesk",
+   "quest": "wq1",
+   "stage": 3,
+   "excerpt": "the longhouse on the green",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "cadoc",
+   "quest": "wq2",
+   "stage": 0,
+   "excerpt": "the Ring of Nine at dusk",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "vane",
+   "quest": "wq2",
+   "stage": 1,
+   "excerpt": "at his dig on the Downs",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "osric",
+   "quest": "wq4",
+   "stage": 1,
+   "excerpt": "on the jetty",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "liss",
+   "quest": "wq5",
+   "stage": 1,
+   "excerpt": "the Heron and Reed",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "bree",
+   "quest": "sq1",
+   "stage": 3,
+   "excerpt": "the harbour office on the quay",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "trewin",
+   "quest": "sq2",
+   "stage": 0,
+   "excerpt": "the lighthouse on the headland",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "marrow",
+   "quest": "sq2",
+   "stage": 6,
+   "excerpt": "the customs house",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  },
+  {
+   "npc": "elowen",
+   "quest": "sq4",
+   "stage": 1,
+   "excerpt": "at the sea chapel",
+   "rule": "while this stage is active the resident keeps the exact source schedule (no home or private time)"
+  }
+ ],
+ "households": [
+  {
+   "id": "hh_bakery",
+   "building": "Bram's bakery",
+   "kind": "existing closed shell",
+   "work": "open a west doorway (z 8.9..10.1, where the closed door is drawn) and furnish",
+   "members": [
+    "bram"
+   ],
+   "status": "PILOT (P09)",
+   "shell": {
+    "name": "Bram's bakery",
+    "minX": 12,
+    "maxX": 20,
+    "minZ": 6,
+    "maxZ": 13,
+    "roofY": 3
+   },
+   "site": null
+  },
+  {
+   "id": "hh_store",
+   "building": "Sera's store",
+   "kind": "existing closed shell",
+   "work": "doorway on the east wall north of z 15.6 (the Tankard alley is 1.7 m wide for z 12..15); furnish back room",
+   "members": [
+    "sera"
+   ],
+   "status": "P10",
+   "shell": {
+    "name": "Sera's store",
+    "minX": -30,
+    "maxX": -22,
+    "minZ": 12,
+    "maxZ": 19,
+    "roofY": 3
+   },
+   "site": null
+  },
+  {
+   "id": "hh_cael",
+   "building": "Widow Cael's house",
+   "kind": "existing closed shell",
+   "work": "doorway on the west wall near z -2 (her stops stand there); furnish",
+   "members": [
+    "cael"
+   ],
+   "status": "P10",
+   "shell": {
+    "name": "Widow Cael's house",
+    "minX": 24,
+    "maxX": 31,
+    "minZ": -6,
+    "maxZ": 2,
+    "roofY": 3
+   },
+   "site": null
+  },
+  {
+   "id": "hh_tankard",
+   "building": "The Gilded Tankard",
+   "kind": "existing enterable inn",
+   "work": "U2 upstairs needs a roof raise (eaves 3.4 m) and floor ids; ground-floor alternative: detached rooms",
+   "site": {
+    "id": "tankard_rooms_detached",
+    "minX": -17.25,
+    "maxX": -13.25,
+    "minZ": 17.25,
+    "maxZ": 21.25,
+    "candidates": 132,
+    "attach": null
+   },
+   "members": [
+    "tomlin",
+    "tolan"
+   ],
+   "status": "P10, owner choice O2",
+   "shell": {
+    "name": "The Gilded Tankard",
+    "minX": -20,
+    "maxX": -12,
+    "minZ": 8,
+    "maxZ": 15,
+    "roofY": 3.4
+   }
+  },
+  {
+   "id": "hh_tankard_stable",
+   "building": "(new) inn stable",
+   "kind": "new building",
+   "work": "U2 says stable loft; a loft needs floor ids; ground-level hay loft alternative",
+   "site": {
+    "id": "inn_stable",
+    "minX": -8,
+    "maxX": -3,
+    "minZ": 14,
+    "maxZ": 18,
+    "candidates": 250,
+    "attach": null
+   },
+   "members": [
+    "noname"
+   ],
+   "status": "P10, owner choice O2",
+   "shell": null
+  },
+  {
+   "id": "hh_chapel_cell",
+   "building": "(new) cell on the chapel west wall",
+   "kind": "new annex",
+   "work": "annex sharing the chapel west wall; the east-wall option overlaps the herb cottage site",
+   "site": {
+    "id": "maren_cell",
+    "minX": -20.75,
+    "maxX": -17.75,
+    "minZ": -21.5,
+    "maxZ": -18,
+    "candidates": 206,
+    "attach": "Chapel of the Quiet Flame"
+   },
+   "members": [
+    "maren"
+   ],
+   "status": "P10",
+   "shell": null
+  },
+  {
+   "id": "hh_counting",
+   "building": "Counting House",
+   "kind": "existing enterable office",
+   "work": "U2 rooms above need a roof raise (eaves 3.6 m) and floor ids; ground-floor alternative: annex on the north wall",
+   "site": {
+    "id": "counting_annex",
+    "minX": 11,
+    "maxX": 15,
+    "minZ": -17.75,
+    "maxZ": -13.75,
+    "candidates": 498,
+    "attach": "Counting House"
+   },
+   "members": [
+    "brannic"
+   ],
+   "status": "P10, owner choice O2",
+   "shell": {
+    "name": "Counting House",
+    "minX": 8,
+    "maxX": 20,
+    "minZ": -14,
+    "maxZ": -5,
+    "roofY": 3.6
+   }
+  },
+  {
+   "id": "hh_smith_cottage",
+   "building": "(new) cottage behind the smithy",
+   "kind": "new cottage",
+   "work": "free ground between the smithy east wall and the palisade",
+   "site": {
+    "id": "dorran_cottage",
+    "minX": 33,
+    "maxX": 39,
+    "minZ": 13.5,
+    "maxZ": 18.5,
+    "candidates": 3202,
+    "attach": null
+   },
+   "members": [
+    "dorran"
+   ],
+   "status": "P10",
+   "shell": null
+  },
+  {
+   "id": "hh_spire",
+   "building": "Aldric's Spire",
+   "kind": "existing solid tower (6 x 6 m collider, 12 m)",
+   "work": "needs a hollow ground floor; separate rooms need floor ids or a ground-floor partition",
+   "members": [
+    "aldric",
+    "lira"
+   ],
+   "status": "P10, owner choice O2",
+   "shell": {
+    "name": "Aldric's Spire (solid cylinder, no interior)",
+    "minX": -39,
+    "maxX": -33,
+    "minZ": 19,
+    "maxZ": 25,
+    "height": 12
+   },
+   "site": null
+  },
+  {
+   "id": "hh_watch_barracks",
+   "building": "(new) South Gate Watch barracks",
+   "kind": "new building",
+   "work": "two bunks (three if Garth joins), mess table, shared privy and trough",
+   "site": {
+    "id": "watch_barracks",
+    "minX": 1.75,
+    "maxX": 6.75,
+    "minZ": 15.5,
+    "maxZ": 23.5,
+    "candidates": 395,
+    "attach": null
+   },
+   "members": [
+    "renn",
+    "vole"
+   ],
+   "status": "P10, shift default D10",
+   "shell": null
+  },
+  {
+   "id": "hh_petch_cottage",
+   "building": "(new) cottage near the square",
+   "kind": "new cottage",
+   "site": {
+    "id": "petch_cottage",
+    "minX": -7,
+    "maxX": -1,
+    "minZ": -14.75,
+    "maxZ": -9.75,
+    "candidates": 3749,
+    "attach": null
+   },
+   "members": [
+    "petch"
+   ],
+   "status": "P10",
+   "shell": null
+  },
+  {
+   "id": "hh_fenn_cottage",
+   "building": "(new) cottage by the west wall",
+   "kind": "new cottage",
+   "work": "pelts on a rack outside, clear of the route to the west gate",
+   "site": {
+    "id": "fenn_cottage",
+    "minX": -40.5,
+    "maxX": -35.5,
+    "minZ": -23,
+    "maxZ": -17,
+    "candidates": 2856,
+    "attach": null
+   },
+   "members": [
+    "fenn"
+   ],
+   "status": "P10",
+   "shell": null
+  },
+  {
+   "id": "hh_herb_cottage",
+   "building": "(new) herb cottage by the chapel garden",
+   "kind": "new cottage",
+   "site": {
+    "id": "yara_cottage",
+    "minX": -9,
+    "maxX": -3,
+    "minZ": -22.5,
+    "maxZ": -17.5,
+    "candidates": 3590,
+    "attach": null
+   },
+   "members": [
+    "yara"
+   ],
+   "status": "P10",
+   "shell": null
+  }
+ ],
+ "residents": [
+  {
+   "id": "bram",
+   "name": "Bram Thatch, baker",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Market stall [market] (3.0 m)"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "outside Bram's bakery (s side, 0.8 m)"
+    }
+   ],
+   "at0200": "outside Bram's bakery (s side, 0.8 m)",
+   "quests": [
+    "bakers"
+   ],
+   "offers": [
+    "bakers"
+   ],
+   "services": "buy & sell",
+   "counters": [
+    "market"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_bakery",
+   "template": "baker",
+   "bed": "hh_bakery.bed.bram",
+   "seat": "hh_bakery.seat.bram",
+   "privy": "hh_bakery.privy",
+   "wash": "hh_bakery.wash",
+   "routine": {
+    "wake": "04:30",
+    "bed": "21:30",
+    "meals": [
+     [
+      "05:00",
+      "home table"
+     ],
+     [
+      "12:00",
+      "stall snack in place"
+     ],
+     [
+      "20:20",
+      "home table"
+     ]
+    ],
+    "privy": [
+     2,
+     3,
+     "home"
+    ],
+    "wash": [
+     "04:45",
+     "home basin"
+    ],
+    "moments": [
+     "sweep the doorstep (dry days)",
+     "sit at the table (wet days)"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "spot",
+     "why": "market stall stop; leaves home by 05:40 (walk about 19 m, 12-15 game minutes)"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source night stop is outside the bakery; at home inside it, reachable through the new doorway"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "sera",
+   "name": "Sera Vint, store owner",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Market stall [market] (1.3 m)"
+    },
+    {
+     "from": "11:00",
+     "to": "13:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "by Drink from the well [well] (2.4 m)"
+    },
+    {
+     "from": "13:00",
+     "to": "19:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "by Market stall [market] (2.2 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "outside Sera's store (n side, 1.0 m)"
+    }
+   ],
+   "at0200": "outside Sera's store (n side, 1.0 m)",
+   "quests": [
+    "cart",
+    "sq1"
+   ],
+   "offers": [
+    "cart",
+    "sq1"
+   ],
+   "services": "buy & sell",
+   "counters": [
+    "market"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_store",
+   "template": "shopkeeper",
+   "bed": "hh_store.bed.sera",
+   "seat": "hh_store.seat.sera",
+   "privy": "hh_store.privy",
+   "wash": "hh_store.wash",
+   "routine": {
+    "wake": "05:00",
+    "bed": "22:30",
+    "meals": [
+     [
+      "05:15",
+      "home"
+     ],
+     [
+      "12:00",
+      "by the well, in place"
+     ],
+     [
+      "19:30",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "05:25",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "market and well stops kept as routine (no quest names her place); cart and sq1 need her talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "home in the store"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "brannic",
+   "name": "Brannic, keeper of the town ledger",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "stop": 0,
+     "clip": "write",
+     "at": "in Counting House"
+    },
+    {
+     "from": "17:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near board (7.5 m), Millbrook"
+    }
+   ],
+   "at0200": "near board (7.5 m), Millbrook",
+   "quests": [
+    "redink",
+    "eq6"
+   ],
+   "offers": [
+    "redink"
+   ],
+   "services": null,
+   "counters": [
+    "ledger_desk (shift starts 08:00-15:00 only)"
+   ],
+   "simCoupling": "src/sim/state.ts:589 canStartShift: shifts start 08:00-15:00 at his desk",
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_counting",
+   "template": "clerk",
+   "bed": "hh_counting.bed.brannic",
+   "seat": "hh_counting.seat.brannic",
+   "privy": "hh_counting.privy",
+   "wash": "hh_counting.wash",
+   "routine": {
+    "wake": "05:00",
+    "bed": "22:00",
+    "meals": [
+     [
+      "05:15",
+      "home"
+     ],
+     [
+      "12:30",
+      "desk, in place"
+     ],
+     [
+      "18:00",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "05:30",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "class": "spot",
+     "why": "desk (declared 08-17; 06-08 is the first-stop fallback, kept); ledger shifts start 08:00-15:00"
+    },
+    {
+     "from": "17:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source night stop stands in the square"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "tolan",
+   "name": "Tolan, Aldric's clerk",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "until tolanGone (redink outcome)",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Counting House"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in Counting House"
+    }
+   ],
+   "at0200": "in Counting House",
+   "quests": [
+    "mq0",
+    "mq1",
+    "mq3",
+    "redink"
+   ],
+   "offers": [],
+   "services": "debt book & Trust",
+   "counters": [
+    "clerk"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "mq0:2"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_tankard",
+   "template": "clerk (renter)",
+   "bed": "hh_tankard.bed.tolan",
+   "seat": "hh_tankard.seat.tolan",
+   "privy": "hh_tankard.privy",
+   "wash": "hh_tankard.wash",
+   "routine": {
+    "wake": "05:15",
+    "bed": "23:00",
+    "meals": [
+     [
+      "05:30",
+      "Tankard"
+     ],
+     [
+      "13:00",
+      "counter, in place"
+     ],
+     [
+      "19:30",
+      "Tankard"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "Tankard"
+    ],
+    "wash": [
+     "05:40",
+     "Tankard"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "spot",
+     "why": "clerk counter; mq0 \"Ask Tolan at the Counting House\""
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source keeps him at the counter all night; proposed: rented room at the Tankard"
+    }
+   ],
+   "open": null,
+   "note": "absent after tolanGone"
+  },
+  {
+   "id": "vole",
+   "name": "Sergeant Vole, South Gate",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near gate (3.1 m), Millbrook"
+    }
+   ],
+   "at0200": "near gate (3.1 m), Millbrook",
+   "quests": [
+    "eq1"
+   ],
+   "offers": [
+    "eq1"
+   ],
+   "services": "raider-tag bounty (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_watch_barracks",
+   "template": "watch (night sergeant)",
+   "bed": "hh_watch_barracks.bed.vole",
+   "seat": "hh_watch_barracks.seat.vole",
+   "privy": "hh_watch_barracks.privy",
+   "wash": "hh_watch_barracks.wash",
+   "routine": {
+    "wake": "17:00",
+    "bed": "10:30",
+    "meals": [
+     [
+      "17:15",
+      "barracks"
+     ],
+     [
+      "00:30",
+      "gate, in place"
+     ],
+     [
+      "07:30",
+      "barracks"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "barracks"
+    ],
+    "wash": [
+     "17:30",
+     "barracks"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "Watch night shift: on the gate overnight",
+   "protect": [
+    {
+     "from": "17:30",
+     "to": "10:00",
+     "class": "spot",
+     "why": "South Gate"
+    },
+    {
+     "from": "10:00",
+     "to": "17:30",
+     "class": "available",
+     "why": "asleep in the barracks bunk; eq1 offer still reachable (proposed shift, default D10)"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "petch",
+   "name": "Old Petch",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "sit",
+     "at": "near well (7.1 m), Millbrook"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "outside The Gilded Tankard (n side, 1.0 m)"
+    }
+   ],
+   "at0200": "outside The Gilded Tankard (n side, 1.0 m)",
+   "quests": [
+    "mq1",
+    "well",
+    "wq1"
+   ],
+   "offers": [
+    "well",
+    "wq1"
+   ],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "mq1:0"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_petch_cottage",
+   "template": "retired",
+   "bed": "hh_petch_cottage.bed.petch",
+   "seat": "hh_petch_cottage.seat.petch",
+   "privy": "hh_petch_cottage.privy",
+   "wash": "hh_petch_cottage.wash",
+   "routine": {
+    "wake": "05:00",
+    "bed": "21:00",
+    "meals": [
+     [
+      "05:30",
+      "home"
+     ],
+     [
+      "12:30",
+      "bench, in place"
+     ],
+     [
+      "18:30",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "05:40",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "spot",
+     "why": "bench in the square (declared 08-18; 06-08 fallback kept); mq1 \"in the square\""
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source evening stop at the Tankard north door"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "maren",
+   "name": "Maren Soloway, priestess of the Quiet Flame",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Chapel of the Quiet Flame"
+    }
+   ],
+   "at0200": "in Chapel of the Quiet Flame",
+   "quests": [
+    "mq1",
+    "mq3",
+    "herbs",
+    "well"
+   ],
+   "offers": [
+    "herbs"
+   ],
+   "services": "healing, blessing, draughts (talk menu only)",
+   "counters": [
+    "flame (blessing only)"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_chapel_cell",
+   "template": "priestess",
+   "bed": "hh_chapel_cell.bed.maren",
+   "seat": "hh_chapel_cell.seat.maren",
+   "privy": "hh_chapel_cell.privy",
+   "wash": "hh_chapel_cell.wash",
+   "routine": {
+    "wake": "05:30",
+    "bed": "22:00",
+    "meals": [
+     [
+      "05:45",
+      "cell"
+     ],
+     [
+      "12:30",
+      "cell"
+     ],
+     [
+      "19:00",
+      "cell"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "cell"
+    ],
+    "wash": [
+     "05:50",
+     "cell"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "class": "place",
+     "why": "Chapel of the Quiet Flame; healing is talk-menu only"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "cell opens off the chapel; she stays reachable for healing"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "dorran",
+   "name": "Dorran Kade, blacksmith",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "hammer",
+     "at": "in Dorran's smithy"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in Dorran's smithy"
+    }
+   ],
+   "at0200": "in Dorran's smithy",
+   "quests": [
+    "coat",
+    "sq1"
+   ],
+   "offers": [
+    "coat"
+   ],
+   "services": "gear & repairs; blasting charge (sq1)",
+   "counters": [
+    "anvil"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "sq1:0"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_smith_cottage",
+   "template": "smith",
+   "bed": "hh_smith_cottage.bed.dorran",
+   "seat": "hh_smith_cottage.seat.dorran",
+   "privy": "hh_smith_cottage.privy",
+   "wash": "hh_smith_cottage.wash",
+   "routine": {
+    "wake": "05:15",
+    "bed": "22:00",
+    "meals": [
+     [
+      "05:30",
+      "home"
+     ],
+     [
+      "12:30",
+      "forge, in place"
+     ],
+     [
+      "18:30",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "18:15",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "spot",
+     "why": "anvil (declared 07-18; 06-07 fallback kept); sq1 \"at the smithy\""
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source night stop is inside the smithy; cottage is behind it"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "tomlin",
+   "name": "Tomlin Wren, innkeeper of the Gilded Tankard",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Gilded Tankard"
+    }
+   ],
+   "at0200": "in The Gilded Tankard",
+   "quests": [
+    "bakers"
+   ],
+   "offers": [],
+   "services": "food & drink; dice",
+   "counters": [
+    "bar",
+    "dice"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "bakers:0"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_tankard",
+   "template": "innkeeper",
+   "bed": "hh_tankard.bed.tomlin",
+   "seat": "hh_tankard.seat.tomlin",
+   "privy": "hh_tankard.privy",
+   "wash": "hh_tankard.wash",
+   "routine": {
+    "wake": "07:00",
+    "bed": "01:00",
+    "meals": [
+     [
+      "07:15",
+      "Tankard"
+     ],
+     [
+      "15:00",
+      "Tankard"
+     ],
+     [
+      "23:00",
+      "Tankard"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "Tankard"
+    ],
+    "wash": [
+     "07:20",
+     "Tankard"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "late closing",
+   "protect": [
+    {
+     "from": "07:30",
+     "to": "01:00",
+     "class": "place",
+     "why": "The Gilded Tankard; bakers \"at the Gilded Tankard\""
+    },
+    {
+     "from": "01:00",
+     "to": "07:30",
+     "class": "available",
+     "why": "rooms at the Tankard"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "fenn",
+   "name": "Fenn Marlow, hunter",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "sit",
+     "at": "in The Gilded Tankard"
+    }
+   ],
+   "at0200": "in The Gilded Tankard",
+   "quests": [
+    "lure"
+   ],
+   "offers": [
+    "lure"
+   ],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "lure:1"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_fenn_cottage",
+   "template": "hunter (regular)",
+   "bed": "hh_fenn_cottage.bed.fenn",
+   "seat": "hh_fenn_cottage.seat.fenn",
+   "privy": "hh_fenn_cottage.privy",
+   "wash": "hh_fenn_cottage.wash",
+   "routine": {
+    "wake": "08:00",
+    "bed": "23:30",
+    "meals": [
+     [
+      "08:15",
+      "home"
+     ],
+     [
+      "13:00",
+      "Tankard"
+     ],
+     [
+      "20:00",
+      "Tankard"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "08:20",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "09:00",
+     "to": "23:00",
+     "class": "place",
+     "why": "his Tankard table; lure \"at the Tankard\" (pinned to the full source day while lure:1 is active)"
+    },
+    {
+     "from": "23:00",
+     "to": "09:00",
+     "class": "available",
+     "why": "home"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "noname",
+   "name": "A man with no name",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "16:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "Millbrook (-40.2, 30.2)"
+    },
+    {
+     "from": "16:00",
+     "to": "06:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Gilded Tankard"
+    }
+   ],
+   "at0200": "in The Gilded Tankard",
+   "quests": [],
+   "offers": [],
+   "services": "fence: trade quietly (talk menu only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_tankard_stable",
+   "template": "fence",
+   "bed": "hh_tankard_stable.bed.noname",
+   "seat": "hh_tankard_stable.seat.noname",
+   "privy": "hh_tankard_stable.privy",
+   "wash": "hh_tankard_stable.wash",
+   "routine": {
+    "wake": "05:30",
+    "bed": "00:30",
+    "meals": [
+     [
+      "05:45",
+      "stable"
+     ],
+     [
+      "13:00",
+      "corner, in place"
+     ],
+     [
+      "19:00",
+      "Tankard"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "Tankard or stable"
+    ],
+    "wash": [
+     "05:50",
+     "stable"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "trades quietly in the Tankard until late",
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "16:00",
+     "class": "available",
+     "why": "day corner by the palisade (U2: existing role exception by day)"
+    },
+    {
+     "from": "16:00",
+     "to": "00:30",
+     "class": "available",
+     "why": "Tankard; fence is talk-menu only"
+    },
+    {
+     "from": "00:30",
+     "to": "06:00",
+     "class": "available",
+     "why": "stable loft (proposed)"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "renn",
+   "name": "Captain Ilsa Renn of the Watch",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near gate (4.0 m), Millbrook"
+    },
+    {
+     "from": "10:00",
+     "to": "14:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "by Contract board [board] (1.9 m)"
+    },
+    {
+     "from": "14:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near gate (4.0 m), Millbrook"
+    }
+   ],
+   "at0200": "near gate (4.0 m), Millbrook",
+   "quests": [
+    "mq4",
+    "redink",
+    "wq1"
+   ],
+   "offers": [],
+   "services": "raider-tag bounty (talk only)",
+   "counters": null,
+   "simCoupling": "src/sim/story.ts:27 nightNow (20:00-04:00) gates mq4 stages 1-2 (\"After 20:00, tell Renn you are ready\")",
+   "pins": [
+    "mq4:0",
+    "mq4:1",
+    "mq4:2",
+    "wq1:0"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_watch_barracks",
+   "template": "watch (captain, day)",
+   "bed": "hh_watch_barracks.bed.renn",
+   "seat": "hh_watch_barracks.seat.renn",
+   "privy": "hh_watch_barracks.privy",
+   "wash": "hh_watch_barracks.wash",
+   "routine": {
+    "wake": "05:00",
+    "bed": "23:00",
+    "meals": [
+     [
+      "05:15",
+      "barracks"
+     ],
+     [
+      "12:00",
+      "square, in place"
+     ],
+     [
+      "19:00",
+      "gate, in place"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "barracks"
+    ],
+    "wash": [
+     "05:30",
+     "barracks"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "gate nights and mq4: on the gate 20:00-04:00",
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "class": "spot",
+     "why": "South Gate"
+    },
+    {
+     "from": "10:00",
+     "to": "14:00",
+     "class": "spot",
+     "why": "square by the board (wq1 \"the square at midday\")"
+    },
+    {
+     "from": "14:00",
+     "to": "23:00",
+     "class": "spot",
+     "why": "South Gate (wq1 \"by day\")"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "barracks; pinned to the gate 20:00-04:00 while mq4 stage 1 or 2 is active"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "lira",
+   "name": "Lira Voss, scholar of the Spire",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Knock at Aldric's Spire [spire_door] (0.6 m)"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "by Knock at Aldric's Spire [spire_door] (1.2 m)"
+    }
+   ],
+   "at0200": "by Knock at Aldric's Spire [spire_door] (1.2 m)",
+   "quests": [
+    "mq2",
+    "redink"
+   ],
+   "offers": [],
+   "services": "debt book & Trust after audit=3",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "mq2:0"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_spire",
+   "template": "scholar",
+   "bed": "hh_spire.bed.lira",
+   "seat": "hh_spire.seat.lira",
+   "privy": "hh_spire.privy",
+   "wash": "hh_spire.wash",
+   "routine": {
+    "wake": "05:45",
+    "bed": "22:30",
+    "meals": [
+     [
+      "06:00",
+      "Spire"
+     ],
+     [
+      "13:00",
+      "Spire foot, in place"
+     ],
+     [
+      "20:15",
+      "Spire"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "Spire"
+    ],
+    "wash": [
+     "06:00",
+     "Spire"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "stays at the Spire foot until the Spire has a usable ground floor",
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "spot",
+     "why": "foot of the Spire (declared 07-20; 06-07 fallback kept); mq2 \"at the foot of Aldric's Spire\""
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "source night stop beside the Spire door"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "aldric",
+   "name": "Aldric Voss, Town Mage",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "only after gateHeld (mq4)",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Knock at Aldric's Spire [spire_door] (2.7 m)"
+    }
+   ],
+   "at0200": "by Knock at Aldric's Spire [spire_door] (2.7 m)",
+   "quests": [
+    "mq4"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "mq4:3"
+   ],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_spire",
+   "template": "mage",
+   "bed": "hh_spire.bed.aldric",
+   "seat": "hh_spire.seat.aldric",
+   "privy": "hh_spire.privy",
+   "wash": "hh_spire.wash",
+   "routine": {
+    "wake": "06:00",
+    "bed": "23:30",
+    "meals": [
+     [
+      "06:30",
+      "Spire"
+     ],
+     [
+      "13:00",
+      "Spire"
+     ],
+     [
+      "19:30",
+      "Spire"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "Spire"
+    ],
+    "wash": [
+     "06:15",
+     "Spire"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": "stays at the Spire foot until the Spire has a usable ground floor",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "place",
+     "why": "foot of the Spire, only after gateHeld; mq4:3"
+    }
+   ],
+   "open": null,
+   "note": "present only after gateHeld"
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near well (4.5 m), Millbrook"
+    },
+    {
+     "from": "11:00",
+     "to": "15:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near well (6.4 m), Millbrook"
+    },
+    {
+     "from": "15:00",
+     "to": "20:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near well (9.8 m), Millbrook"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "outside The Gilded Tankard (e side, 1.6 m)"
+    }
+   ],
+   "at0200": "outside The Gilded Tankard (e side, 1.6 m)",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": null,
+   "template": "child",
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "no quest depends on Pip; source schedule unchanged"
+    }
+   ],
+   "open": "D16: household not decided; keep the source schedule (night stop outside the Tankard) until the owner chooses",
+   "note": null
+  },
+  {
+   "id": "yara",
+   "name": "Yara Fen, herbalist",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)"
+    },
+    {
+     "from": "12:00",
+     "to": "18:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "by Market stall [market] (2.2 m)"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)"
+    }
+   ],
+   "at0200": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_herb_cottage",
+   "template": "herbalist",
+   "bed": "hh_herb_cottage.bed.yara",
+   "seat": "hh_herb_cottage.seat.yara",
+   "privy": "hh_herb_cottage.privy",
+   "wash": "hh_herb_cottage.wash",
+   "routine": {
+    "wake": "05:30",
+    "bed": "21:30",
+    "meals": [
+     [
+      "05:45",
+      "home"
+     ],
+     [
+      "12:15",
+      "market, in place"
+     ],
+     [
+      "18:30",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "05:50",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "no quest depends on Yara; chapel-side and market stops kept as routine"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "cael",
+   "name": "Widow Cael",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "outside Widow Cael's house (w side, 1.6 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "outside Widow Cael's house (w side, 0.8 m)"
+    }
+   ],
+   "at0200": "outside Widow Cael's house (w side, 0.8 m)",
+   "quests": [
+    "ring"
+   ],
+   "offers": [
+    "ring"
+   ],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_cael",
+   "template": "widow",
+   "bed": "hh_cael.bed.cael",
+   "seat": "hh_cael.seat.cael",
+   "privy": "hh_cael.privy",
+   "wash": "hh_cael.wash",
+   "routine": {
+    "wake": "06:00",
+    "bed": "21:00",
+    "meals": [
+     [
+      "06:30",
+      "home"
+     ],
+     [
+      "12:30",
+      "home"
+     ],
+     [
+      "19:15",
+      "home"
+     ]
+    ],
+    "privy": [
+     2,
+     4,
+     "home"
+    ],
+    "wash": [
+     "06:45",
+     "home"
+    ],
+    "moments": [
+     "sit outside",
+     "chat with a free neighbour",
+     "tea at the Tankard"
+    ]
+   },
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "ring needs her talkable; vigil by her door kept as routine (declared 08-19)"
+    }
+   ],
+   "open": null,
+   "note": null
+  },
+  {
+   "id": "garrow",
+   "name": "Reeve Hollis Garrow",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "stop": 0,
+     "clip": "write",
+     "at": "in Reeve's Hall"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near ashford (6.3 m), Ashford"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "outside Ashford house (s side, 1.5 m)"
+    }
+   ],
+   "at0200": "outside Ashford house (s side, 1.5 m)",
+   "quests": [
+    "eq1",
+    "eq2",
+    "eq6"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "eq1:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "official (Reeve)",
+   "candidateHome": "Ashford house (stands 1.5 m outside it at 02:00)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "outside Ashford house (s side, 1.5 m)",
+    "building": "Ashford house",
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "wenna",
+   "name": "Wenna Brightwater, keeper of the Drowned Lantern",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": "food, drink, bed",
+   "counters": [
+    "inn_bar",
+    "inn_bed"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "innkeeper",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": "awake at 02:00 in the source (idle, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "jory",
+   "name": "Jory, a regular",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "02:00",
+     "stop": 0,
+     "clip": "drinkMug",
+     "at": "in The Drowned Lantern"
+    },
+    {
+     "from": "02:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "sitGround",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "02:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "02:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "inn regular",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "merrin",
+   "name": "Merrin Vale, a travelling bard",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "lute",
+     "at": "near shrine (6.5 m), Ashford"
+    },
+    {
+     "from": "18:00",
+     "to": "01:00",
+     "stop": 1,
+     "clip": "lute",
+     "at": "in The Drowned Lantern"
+    },
+    {
+     "from": "01:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": "song (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "01:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "01:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "travelling bard",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "dace",
+   "name": "Lodge-master Dace Morrow",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Wardens' Lodge"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in The Wardens' Lodge"
+    }
+   ],
+   "at0200": "in The Wardens' Lodge",
+   "quests": [
+    "eq6"
+   ],
+   "offers": [
+    "eq6"
+   ],
+   "services": "Lodge notices; Lodge stores",
+   "counters": [
+    "lodge_board",
+    "lodge_stores"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "official (Lodge)",
+   "candidateHome": "The Wardens' Lodge",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Wardens' Lodge",
+    "building": "The Wardens' Lodge",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "ilse",
+   "name": "Mother Ilse, apothecary",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Mother Ilse's apothecary"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in Ashford house"
+    }
+   ],
+   "at0200": "in Ashford house",
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "services": "apothecary (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "eq2:0"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "shopkeeper (apothecary)",
+   "candidateHome": "Ashford house",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Ashford house",
+    "building": "Ashford house",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "corwin",
+   "name": "Corwin Hale, gunsmith",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "hammer",
+     "at": "in Hale & Daughter, gunsmiths"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "Ashford (291, 9.6)"
+    }
+   ],
+   "at0200": "Ashford (291, 9.6)",
+   "quests": [],
+   "offers": [],
+   "services": "gunsmith shop (talk only)",
+   "counters": [
+    "gun_bench (cleaning)"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "craft (gunsmith)",
+   "candidateHome": "Ashford house (stands 2.6 m outside it at 02:00)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "Ashford (291, 9.6)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin Reed, curios and charms",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Tamsin Reed's curios"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near ashford (5.3 m), Ashford"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near curio (6.3 m), Ashford"
+    }
+   ],
+   "at0200": "near curio (6.3 m), Ashford",
+   "quests": [],
+   "offers": [],
+   "services": "curios (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "shopkeeper (curios)",
+   "candidateHome": "Tamsin Reed's curios (stands 2.0 m outside it at 02:00)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near curio (6.3 m), Ashford",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "oskar",
+   "name": "Oskar Penn, fish and tackle",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "14:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near docks (4.5 m), Ashford"
+    },
+    {
+     "from": "14:00",
+     "to": "19:00",
+     "stop": 1,
+     "clip": "fish",
+     "at": "by Fish from the pier end [fish_dock] (1.2 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    },
+    {
+     "from": "23:00",
+     "to": "05:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "near docks (5.8 m), Ashford"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near docks (4.5 m), Ashford"
+    }
+   ],
+   "at0200": "near docks (5.8 m), Ashford",
+   "quests": [],
+   "offers": [],
+   "services": "fishmonger (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "14:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "14:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "23:00",
+     "to": "05:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "fisher and fishmonger",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near docks (5.8 m), Ashford",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "aldous",
+   "name": "Brother Aldous, keeper of the shrine",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Shrine of the Quiet Flame"
+    }
+   ],
+   "at0200": "in Shrine of the Quiet Flame",
+   "quests": [],
+   "offers": [],
+   "services": "healing & blessing (talk menu)",
+   "counters": [
+    "shrine"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "cleric (shrine)",
+   "candidateHome": "Shrine of the Quiet Flame",
+   "nightException": "awake at 02:00 in the source (idle, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Shrine of the Quiet Flame",
+    "building": "Shrine of the Quiet Flame",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "greta",
+   "name": "Greta Holm, bathhouse keeper",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "stop": 0,
+     "clip": "sweep",
+     "at": "in Ashford bathhouse"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "Ashford (290, 10.5)"
+    }
+   ],
+   "at0200": "Ashford (290, 10.5)",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "bath"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "keeper (bathhouse)",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "Ashford (290, 10.5)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "joss",
+   "name": "Joss, coachman",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Take the coach to Millbrook [coach_ash] (1.4 m)"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": "coach to Millbrook",
+   "counters": [
+    "coach_ash",
+    "coach_mb"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "coachman",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "tam",
+   "name": "Tam Ferrow, miner",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "sitGround",
+     "at": "Ashford (224.6, 45.2)"
+    }
+   ],
+   "at0200": "Ashford (224.6, 45.2)",
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "eq2:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "miner (idle)",
+   "candidateHome": "none identified",
+   "nightException": "awake at 02:00 in the source (sitGround, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "Ashford (224.6, 45.2)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "sela",
+   "name": "Sela Brask",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near ashford (8.9 m), Ashford"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "outside Ashford house (n side, 1.4 m)"
+    }
+   ],
+   "at0200": "outside Ashford house (n side, 1.4 m)",
+   "quests": [
+    "eq3"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "eq3:0"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "townsperson",
+   "candidateHome": "Ashford house (stands 1.4 m outside it at 02:00)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "outside Ashford house (n side, 1.4 m)",
+    "building": "Ashford house",
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "harl",
+   "name": "Old Harl, retired miner",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "sit",
+     "at": "by Drink from the fountain [fountain] (1.1 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "retired miner",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "kit",
+   "name": "Kit",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near curio (7.8 m), Ashford"
+    },
+    {
+     "from": "11:00",
+     "to": "14:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near docks (2.8 m), Ashford"
+    },
+    {
+     "from": "14:00",
+     "to": "18:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near ashford (8.4 m), Ashford"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "outside The Drowned Lantern (e side, 1.0 m)"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "stop": 4,
+     "clip": "idle",
+     "at": "in Ashford house"
+    }
+   ],
+   "at0200": "in Ashford house",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "11:00",
+     "to": "14:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "14:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "child",
+   "candidateHome": "Ashford house",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Ashford house",
+    "building": "Ashford house",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "edda",
+   "name": "Corporal Edda Strand, bridge watch",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "guard",
+     "at": "near coach_ash (9.8 m), Ashford"
+    }
+   ],
+   "at0200": "near coach_ash (9.8 m), Ashford",
+   "quests": [],
+   "offers": [],
+   "services": "Ash Road tag bounty (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "watch (bridge)",
+   "candidateHome": "none identified",
+   "nightException": "awake at 02:00 in the source (guard, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near coach_ash (9.8 m), Ashford",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "pell",
+   "name": "Watchman Pell, West Gate",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "guard",
+     "at": "outside Mother Ilse's apothecary (w side, 0.6 m)"
+    }
+   ],
+   "at0200": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+   "quests": [],
+   "offers": [],
+   "services": "Ash Road tag bounty (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "watch (Ashford gate)",
+   "candidateHome": "Mother Ilse's apothecary (stands 0.6 m outside it at 02:00)",
+   "nightException": "awake at 02:00 in the source (guard, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+    "building": "Mother Ilse's apothecary",
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "hobb",
+   "name": "Hobb Varley, farmer",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "stop": 0,
+     "clip": "shoveling",
+     "at": "East road (100, 15.5)"
+    },
+    {
+     "from": "12:00",
+     "to": "14:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in Varley farmhouse"
+    },
+    {
+     "from": "14:00",
+     "to": "19:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "East road (112, 1.5)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "in Varley farmhouse"
+    }
+   ],
+   "at0200": "in Varley farmhouse",
+   "quests": [
+    "eq4"
+   ],
+   "offers": [
+    "eq4"
+   ],
+   "services": "farm shop (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "12:00",
+     "to": "14:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "14:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "farmer",
+   "candidateHome": "Varley farmhouse",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Varley farmhouse",
+    "building": "Varley farmhouse",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "nell",
+   "name": "Nell Varley",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "stop": 0,
+     "clip": "sweep",
+     "at": "by Drink from the farm well [farm_well] (3.0 m)"
+    },
+    {
+     "from": "10:00",
+     "to": "16:00",
+     "stop": 1,
+     "clip": "pick",
+     "at": "by Pick windfall apples [orchard] (2.5 m)"
+    },
+    {
+     "from": "16:00",
+     "to": "19:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "East road (116, -2)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "in Varley farmhouse"
+    }
+   ],
+   "at0200": "in Varley farmhouse",
+   "quests": [
+    "eq5"
+   ],
+   "offers": [
+    "eq5"
+   ],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "eq5:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "10:00",
+     "to": "16:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "16:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "farm worker",
+   "candidateHome": "Varley farmhouse",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Varley farmhouse",
+    "building": "Varley farmhouse",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "ulric",
+   "name": "Ulric Ashdown, woodcutter",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "stop": 0,
+     "clip": "chop",
+     "at": "near thornwood_camp (4.3 m), East road"
+    },
+    {
+     "from": "17:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "sitGround",
+     "at": "near thornwood_camp (1.5 m), East road"
+    }
+   ],
+   "at0200": "near thornwood_camp (1.5 m), East road",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "17:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "woodcutter",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near thornwood_camp (1.5 m), East road",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "mags",
+   "name": "Mags the pedlar",
+   "group": "East",
+   "fileRegion": "east",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near east_gate (2.4 m), East road"
+    },
+    {
+     "from": "10:00",
+     "to": "13:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "East road (103, 8.2)"
+    },
+    {
+     "from": "13:00",
+     "to": "18:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near shrine (5.6 m), Ashford"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "idle",
+     "at": "in The Drowned Lantern"
+    }
+   ],
+   "at0200": "in The Drowned Lantern",
+   "quests": [],
+   "offers": [],
+   "services": "pedlar (talk only)",
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "10:00",
+     "to": "13:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "13:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "pedlar",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Drowned Lantern",
+    "building": "The Drowned Lantern",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "hesk",
+   "name": "Orla Hesk, headwoman of Fernhollow",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "16:00",
+     "stop": 0,
+     "clip": "write",
+     "at": "in The longhouse"
+    },
+    {
+     "from": "16:00",
+     "to": "21:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near fernhollow (6.3 m), West"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in The longhouse"
+    }
+   ],
+   "at0200": "in The longhouse",
+   "quests": [
+    "wq1",
+    "wq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "wq1:3"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "16:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "16:00",
+     "to": "21:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "official (headwoman)",
+   "candidateHome": "The longhouse",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The longhouse",
+    "building": "The longhouse",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "teague",
+   "name": "Davin Teague, keeper of the Heron and Reed",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Heron and Reed"
+    }
+   ],
+   "at0200": "in The Heron and Reed",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "inn_bar_w",
+    "inn_bed_w"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "innkeeper",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": "awake at 02:00 in the source (idle, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Heron and Reed",
+    "building": "The Heron and Reed",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "liss",
+   "name": "Liss Teague",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Heron and Reed"
+    },
+    {
+     "from": "18:00",
+     "to": "00:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "in The Heron and Reed"
+    },
+    {
+     "from": "00:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in The Heron and Reed"
+    }
+   ],
+   "at0200": "in The Heron and Reed",
+   "quests": [
+    "wq5"
+   ],
+   "offers": [
+    "wq5"
+   ],
+   "services": null,
+   "counters": [
+    "inn_bed_w"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "wq5:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "00:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "00:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "inn worker",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Heron and Reed",
+    "building": "The Heron and Reed",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "cadoc",
+   "name": "Cadoc Lowen, barrow-warden",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "15:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near cadoc_hut (0.9 m), West"
+    },
+    {
+     "from": "15:00",
+     "to": "20:00",
+     "stop": 1,
+     "clip": "kneel",
+     "at": "near ring (3.2 m), West"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near cadoc_hut (7.4 m), West"
+    }
+   ],
+   "at0200": "near cadoc_hut (7.4 m), West",
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": "quest text wq2:0 \"the Ring of Nine at dusk\"; his 15:00-20:00 stop kneels at the Ring",
+   "pins": [
+    "wq2:0"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "15:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "15:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "warden (barrows)",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near cadoc_hut (7.4 m), West",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "thrush",
+   "name": "Gammer Thrush, wise woman",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "stop": 0,
+     "clip": "stir",
+     "at": "in Gammer Thrush's cottage"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "stop": 1,
+     "clip": "pick",
+     "at": "near thrush_cottage (5.1 m), West"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Gammer Thrush's cottage"
+    }
+   ],
+   "at0200": "in Gammer Thrush's cottage",
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "thrush"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "17:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "wise woman",
+   "candidateHome": "Gammer Thrush's cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Gammer Thrush's cottage",
+    "building": "Gammer Thrush's cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "marra",
+   "name": "Marra Quill, boatwright",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "hammer",
+     "at": "by Marra Quill's slipway [slipway] (1.7 m)"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near fernhollow (5.7 m), West"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in A cottage"
+    }
+   ],
+   "at0200": "in A cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "slipway"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "craft (boatwright)",
+   "candidateHome": "A cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in A cottage",
+    "building": "A cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "osric",
+   "name": "Old Osric, pike fisher",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "fish",
+     "at": "near jetty (5.5 m), West"
+    },
+    {
+     "from": "20:00",
+     "to": "05:00",
+     "stop": 1,
+     "clip": "sit",
+     "at": "in The Heron and Reed"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "stop": 0,
+     "clip": "fish",
+     "at": "near jetty (5.5 m), West"
+    }
+   ],
+   "at0200": "in The Heron and Reed",
+   "quests": [
+    "wq4"
+   ],
+   "offers": [
+    "wq4"
+   ],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "wq4:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "05:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "fisher",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Heron and Reed",
+    "building": "The Heron and Reed",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba Rook, smokehouse",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "stir",
+     "at": "outside The smokehouse (e side, 1.4 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "near fernhollow (5.6 m), West"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in A cottage"
+    }
+   ],
+   "at0200": "in A cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "smokehouse"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "craft (smokehouse)",
+   "candidateHome": "A cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in A cottage",
+    "building": "A cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "tobin",
+   "name": "Tobin Crake, smith",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "hammer",
+     "at": "in Crake's smithy"
+    },
+    {
+     "from": "18:00",
+     "to": "23:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Heron and Reed"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "in A cottage"
+    }
+   ],
+   "at0200": "in A cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "smithy_west",
+    "smithy_bench"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "23:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "craft (smith)",
+   "candidateHome": "A cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in A cottage",
+    "building": "A cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "wynn",
+   "name": "Wynn Calder, shepherd",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near wynn_fold (6.9 m), West"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "sitGround",
+     "at": "West (-141.6, 41.4)"
+    }
+   ],
+   "at0200": "West (-141.6, 41.4)",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "shepherd",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "West (-141.6, 41.4)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "vane",
+   "name": "Master Edwin Vane, antiquarian",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "while crownFate !== 2",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "write",
+     "at": "by Look over Vane's finds [vane_finds] (1.9 m)"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "idle",
+     "at": "by Look over Vane's finds [vane_finds] (3.4 m)"
+    }
+   ],
+   "at0200": "by Look over Vane's finds [vane_finds] (3.4 m)",
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [
+    "wq2:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "scholar (dig)",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "by Look over Vane's finds [vane_finds] (3.4 m)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "sully",
+   "name": "Sully, Vane's digger",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "while crownFate !== 2",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "shoveling",
+     "at": "West (-159.4, -34.2)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "sitGround",
+     "at": "near vane_dig (5.2 m), West"
+    }
+   ],
+   "at0200": "near vane_dig (5.2 m), West",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "digger",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near vane_dig (5.2 m), West",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "nettle",
+   "name": "Nettle Smeath, charcoal burner",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "sit",
+     "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)"
+    }
+   ],
+   "at0200": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+   "quests": [
+    "wq3"
+   ],
+   "offers": [
+    "wq3"
+   ],
+   "services": null,
+   "counters": [
+    "burner_trade"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "charcoal burner",
+   "candidateHome": "none identified",
+   "nightException": "awake at 02:00 in the source (sit, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "gorse",
+   "name": "Gorse Smeath, charcoal burner",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "only after gorseFreed (wq3)",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "stop": 0,
+     "clip": "sweep",
+     "at": "near smeath (6.6 m), West"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "sit",
+     "at": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)"
+    }
+   ],
+   "at0200": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "20:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "20:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "charcoal burner",
+   "candidateHome": "none identified",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "gorse_lost",
+   "name": "Gorse Smeath, staring at nothing",
+   "group": "West",
+   "fileRegion": "march",
+   "presence": "until gorseFreed (wq3)",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "sitGround",
+     "at": "near ring (0.3 m), West"
+    }
+   ],
+   "at0200": "near ring (0.3 m), West",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "charcoal burner (entry used before wq3: \"staring at nothing\")",
+   "candidateHome": "none identified",
+   "nightException": "awake at 02:00 in the source (sitGround, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "near ring (0.3 m), West",
+    "building": null,
+    "inside": false
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "garth",
+   "name": "Watchman Odo Garth, West Gate",
+   "group": "West",
+   "fileRegion": "west",
+   "presence": "only after westGateOpen",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "guard",
+     "at": "near west_gate (5.2 m), Millbrook"
+    }
+   ],
+   "at0200": "near west_gate (5.2 m), Millbrook",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "Stage B (Millbrook)",
+   "household": "hh_watch_barracks?",
+   "template": "watch (gate guard)",
+   "bed": "hh_watch_barracks.bed.garth",
+   "seat": "hh_watch_barracks.seat.garth",
+   "privy": "hh_watch_barracks.privy",
+   "wash": "hh_watch_barracks.wash",
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "present only after westGateOpen; guard stop unchanged until O3"
+    }
+   ],
+   "open": "O3: U2 does not list him among Millbrook homes; default proposal is a third barracks bunk",
+   "note": null
+  },
+  {
+   "id": "bree",
+   "name": "Bree Calloway, harbourmaster",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "near harbour_office (4.4 m), Coast"
+    },
+    {
+     "from": "11:00",
+     "to": "17:00",
+     "stop": 1,
+     "clip": "write",
+     "at": "in Harbour office"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "stop": 2,
+     "clip": "point",
+     "at": "near notice_coast (6.0 m), Coast"
+    },
+    {
+     "from": "20:00",
+     "to": "23:00",
+     "stop": 3,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 4,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [
+    "sq1",
+    "sq2"
+   ],
+   "offers": [],
+   "services": "harbour notices after saltGapOpen",
+   "counters": [
+    "notice_coast",
+    "tide_table"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "sq1:3"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "11:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "11:00",
+     "to": "17:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "20:00",
+     "to": "23:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "official (harbourmaster)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "jowan",
+   "name": "Jowan Penhale, keeper of the Anchor and Gull",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "all day",
+     "to": "",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in The Anchor and Gull"
+    }
+   ],
+   "at0200": "in The Anchor and Gull",
+   "quests": [
+    "sq3"
+   ],
+   "offers": [
+    "sq3"
+   ],
+   "services": "food & drink",
+   "counters": [
+    "inn_bar_s",
+    "inn_bed_s"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": "all-day stop in the source",
+   "protect": [
+    {
+     "from": "all day",
+     "to": "",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "innkeeper",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": "awake at 02:00 in the source (idle, all-day stop)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Anchor and Gull",
+    "building": "The Anchor and Gull",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  },
+  {
+   "id": "trewin",
+   "name": "Amos Trewin, lighthouse keeper",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "stop": 0,
+     "clip": "lookAround",
+     "at": "near lighthouse (2.7 m), Coast"
+    },
+    {
+     "from": "12:00",
+     "to": "18:00",
+     "stop": 1,
+     "clip": "hammer",
+     "at": "near lighthouse (2.6 m), Coast"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 2,
+     "clip": "idle",
+     "at": "near lighthouse (4.0 m), Coast"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "sit",
+     "at": "in Keeper's cottage"
+    }
+   ],
+   "at0200": "in Keeper's cottage",
+   "quests": [
+    "sq2",
+    "sq5"
+   ],
+   "offers": [
+    "sq5"
+   ],
+   "services": null,
+   "counters": [
+    "keeper_log"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "sq2:0"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "12:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "keeper (lighthouse)",
+   "candidateHome": "Keeper's cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Keeper's cottage",
+    "building": "Keeper's cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "marrow",
+   "name": "Collector Silas Marrow, customs",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "while collectorFate !== 1",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "write",
+     "at": "in Customs House"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [
+    "sq2"
+   ],
+   "offers": [],
+   "services": null,
+   "counters": [
+    "customs_desk (src/sim/south.ts:111 marrowAtDesk = 07:00-19:00 decides the sq2 outcome)"
+   ],
+   "simCoupling": "src/sim/south.ts:111 marrowAtDesk() is true 07:00-19:00; the customs desk text says \"come back when he has gone home (after 19:00)\"",
+   "pins": [
+    "sq2:6"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "spot",
+     "why": "sim marrowAtDesk 07:00-19:00"
+    },
+    {
+     "from": "19:00",
+     "to": "23:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "official (customs)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "morwenna",
+   "name": "Morwenna Kitto, fish auction",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "13:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)"
+    },
+    {
+     "from": "13:00",
+     "to": "18:00",
+     "stop": 1,
+     "clip": "stir",
+     "at": "near auction (6.1 m), Coast"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 2,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "22:00",
+     "to": "05:00",
+     "stop": 3,
+     "clip": "sit",
+     "at": "in Cottage"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": "fish auction",
+   "counters": [
+    "auction"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "13:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "13:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "22:00",
+     "to": "05:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "05:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "trader (fish auction)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "nan",
+   "name": "Nan Polgreen, net-mender",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "mendNet",
+     "at": "near chandlery (5.6 m), Coast"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "stop": 1,
+     "clip": "sit",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "21:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "21:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "craft (nets)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "tegen",
+   "name": "Tegen Rowse, shipwright",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "hammer",
+     "at": "by Tegen Rowse's slipway [shipwright] (3.1 m)"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": "sea boots & tackle",
+   "counters": [
+    "shipwright"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "craft (shipwright)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "elowen",
+   "name": "Sister Elowen of the sea chapel",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Sea chapel"
+    },
+    {
+     "from": "12:00",
+     "to": "16:00",
+     "stop": 1,
+     "clip": "sweep",
+     "at": "near sea_chapel (4.5 m), Coast"
+    },
+    {
+     "from": "16:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "kneel",
+     "at": "in Sea chapel"
+    }
+   ],
+   "at0200": "in Sea chapel",
+   "quests": [
+    "sq4"
+   ],
+   "offers": [
+    "sq4"
+   ],
+   "services": "fishermen's blessing",
+   "counters": [
+    "sea_chapel"
+   ],
+   "simCoupling": null,
+   "pins": [
+    "sq4:1"
+   ],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "12:00",
+     "to": "16:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "16:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "cleric (sea chapel)",
+   "candidateHome": "Sea chapel",
+   "nightException": "awake at 02:00 in the source (kneel)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Sea chapel",
+    "building": "Sea chapel",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "jago",
+   "name": "Captain Jago Vosper (retired)",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "stop": 0,
+     "clip": "sit",
+     "at": "Coast (81, 364.6)"
+    },
+    {
+     "from": "18:00",
+     "to": "23:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "23:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "23:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "retired captain",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "pasco",
+   "name": "Pasco Hendy, chandler",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "idle",
+     "at": "in Chandlery"
+    },
+    {
+     "from": "19:00",
+     "to": "22:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 2,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": "chandlery",
+   "counters": [
+    "chandlery"
+   ],
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "19:00",
+     "to": "22:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "available",
+     "why": "quest or talk-only service: keep present, reachable and talkable"
+    }
+   ],
+   "roleSuggestion": "shopkeeper (chandlery)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "lowdy",
+   "name": "Lowdy Pengelly, mussel-picker",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "when the tidal flats are exposed, or 10-18, or 22-06 (hidden 06-10 and 18-22 otherwise)",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "stop": 0,
+     "clip": "pick",
+     "at": "near flats (5.6 m), Coast"
+    },
+    {
+     "from": "10:00",
+     "to": "18:00",
+     "stop": 1,
+     "clip": "scrub",
+     "at": "near notice_coast (6.4 m), Coast"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "stop": 2,
+     "clip": "pick",
+     "at": "near flats (6.9 m), Coast"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "stop": 3,
+     "clip": "sit",
+     "at": "in Cottage"
+    }
+   ],
+   "at0200": "in Cottage",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": "src/sim/south.ts:49 lowdyOnFlats = flatsExposed (low water 08:00 and 20:00, about two hours either side); presence rule in src/main.ts:2257",
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "10:00",
+     "to": "18:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "22:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "forager (mussels)",
+   "candidateHome": "Cottage",
+   "nightException": null,
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in Cottage",
+    "building": "Cottage",
+    "inside": true
+   },
+   "rentalBedNearby": null
+  },
+  {
+   "id": "treloar",
+   "name": "Old Treloar, salt carter",
+   "group": "South",
+   "fileRegion": "coast",
+   "presence": "always",
+   "sourceWindows": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "stop": 0,
+     "clip": "sitGround",
+     "at": "by Old Treloar's shrine [shrine_s] (2.3 m)"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "stop": 1,
+     "clip": "drinkMug",
+     "at": "in The Anchor and Gull"
+    }
+   ],
+   "at0200": "in The Anchor and Gull",
+   "quests": [],
+   "offers": [],
+   "services": null,
+   "counters": null,
+   "simCoupling": null,
+   "pins": [],
+   "scope": "registry only (household outside Stage B Millbrook scope)",
+   "household": null,
+   "template": null,
+   "bed": null,
+   "seat": null,
+   "privy": null,
+   "wash": null,
+   "routine": null,
+   "nightRole": null,
+   "protect": [
+    {
+     "from": "06:00",
+     "to": "19:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    },
+    {
+     "from": "19:00",
+     "to": "06:00",
+     "class": "routine",
+     "why": "no quest or talk service"
+    }
+   ],
+   "roleSuggestion": "retired carter",
+   "candidateHome": "none: spends 02:00 in an inn (no home building identified in the source)",
+   "nightException": "awake at 02:00 in the source (drinkMug)",
+   "householdNote": "U2 gives no regional home table; no household is proposed here (inventing one is out of scope). Bed, seat, privy and wash are assigned with the household in a later stage.",
+   "nightAnchor": {
+    "at": "in The Anchor and Gull",
+    "building": "The Anchor and Gull",
+    "inside": true
+   },
+   "rentalBedNearby": "night anchor shares a building with a player rental bed; keep resident beds distinct"
+  }
+ ],
+ "pilot": {
+  "household": "hh_bakery",
+  "resident": "bram",
+  "shell": {
+   "name": "Bram's bakery",
+   "minX": 12,
+   "maxX": 20,
+   "minZ": 6,
+   "maxZ": 13,
+   "roofY": 3
+  },
+  "interior": {
+   "minX": 12.15,
+   "maxX": 19.85,
+   "minZ": 6.15,
+   "maxZ": 12.85
+  },
+  "door": {
+   "wall": "w",
+   "gap": {
+    "z0": 8.9,
+    "z1": 10.1
+   },
+   "outside": {
+    "x": 11.2,
+    "z": 9.5
+   },
+   "threshold": {
+    "x": 12,
+    "z": 9.5
+   },
+   "inside": {
+    "x": 12.9,
+    "z": 9.5
+   }
+  },
+  "furniture": [
+   {
+    "id": "oven",
+    "minX": 12.3,
+    "maxX": 14,
+    "minZ": 6.3,
+    "maxZ": 7.4,
+    "h": 1.3,
+    "decor": true
+   },
+   {
+    "id": "dough_table",
+    "minX": 15,
+    "maxX": 16.6,
+    "minZ": 6.4,
+    "maxZ": 7.2,
+    "h": 0.85
+   },
+   {
+    "id": "bed",
+    "minX": 18.85,
+    "maxX": 19.75,
+    "minZ": 6.3,
+    "maxZ": 8.3,
+    "h": 0.45
+   },
+   {
+    "id": "chest",
+    "minX": 18.85,
+    "maxX": 19.75,
+    "minZ": 8.45,
+    "maxZ": 8.95,
+    "h": 0.5,
+    "decor": true
+   },
+   {
+    "id": "basin",
+    "minX": 19.45,
+    "maxX": 19.85,
+    "minZ": 9.4,
+    "maxZ": 10.2,
+    "h": 0.85
+   },
+   {
+    "id": "table",
+    "minX": 16.4,
+    "maxX": 17.2,
+    "minZ": 11.7,
+    "maxZ": 12.6,
+    "h": 0.75
+   },
+   {
+    "id": "privy_wall_n_a",
+    "minX": 18.3,
+    "maxX": 18.75,
+    "minZ": 11.05,
+    "maxZ": 11.2,
+    "h": 2.1,
+    "privy": true
+   },
+   {
+    "id": "privy_wall_n_b",
+    "minX": 19.55,
+    "maxX": 19.85,
+    "minZ": 11.05,
+    "maxZ": 11.2,
+    "h": 2.1,
+    "privy": true
+   },
+   {
+    "id": "privy_wall_w",
+    "minX": 18.3,
+    "maxX": 18.45,
+    "minZ": 11.05,
+    "maxZ": 12.85,
+    "h": 2.1,
+    "privy": true
+   },
+   {
+    "id": "privy_seat",
+    "minX": 18.85,
+    "maxX": 19.45,
+    "minZ": 12.35,
+    "maxZ": 12.85,
+    "h": 0.45,
+    "privy": true
+   }
+  ],
+  "privyDoor": {
+   "x0": 18.75,
+   "x1": 19.55,
+   "z": 11.12,
+   "note": "door leaf closed and latched while occupied; resident hidden inside for the private phase"
+  },
+  "anchors": [
+   {
+    "id": "hh_bakery.bed.bram",
+    "kind": "bed",
+    "x": 19.3,
+    "z": 7.3,
+    "yaw": 3.141592653589793,
+    "approach": {
+     "x": 18.35,
+     "z": 7.3
+    },
+    "clip": "sleep",
+    "onFurniture": "bed"
+   },
+   {
+    "id": "hh_bakery.seat.bram",
+    "kind": "seat",
+    "x": 16.8,
+    "z": 11.25,
+    "yaw": 3.141592653589793,
+    "approach": {
+     "x": 16.8,
+     "z": 10.6
+    },
+    "clip": "sit",
+    "faces": "table"
+   },
+   {
+    "id": "hh_bakery.privy",
+    "kind": "privy",
+    "x": 19.15,
+    "z": 12.1,
+    "yaw": 0,
+    "approach": {
+     "x": 19.15,
+     "z": 10.55
+    },
+    "clip": "hidden",
+    "inside": "privy"
+   },
+   {
+    "id": "hh_bakery.wash",
+    "kind": "wash",
+    "x": 19,
+    "z": 9.8,
+    "yaw": -1.5707963267948966,
+    "approach": {
+     "x": 18.4,
+     "z": 9.8
+    },
+    "clip": "wash",
+    "faces": "basin"
+   },
+   {
+    "id": "hh_bakery.work.dough",
+    "kind": "work",
+    "x": 15.8,
+    "z": 7.75,
+    "yaw": 0,
+    "approach": {
+     "x": 15.8,
+     "z": 8.4
+    },
+    "clip": "stir",
+    "faces": "dough_table"
+   },
+   {
+    "id": "hh_bakery.moment.doorstep",
+    "kind": "moment",
+    "x": 11,
+    "z": 9.5,
+    "yaw": -1.5707963267948966,
+    "outdoors": true,
+    "clip": "sweep",
+    "dryOnly": true
+   }
+  ],
+  "stall": {
+   "x": -7,
+   "z": 6.4,
+   "radius": 1,
+   "window": [
+    "06:00",
+    "20:00"
+   ],
+   "source": "NPCS bram stop 0 (after alignStops)"
+  }
+ }
+}

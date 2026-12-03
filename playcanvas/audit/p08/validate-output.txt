@@ -1,0 +1,149 @@
+PASS registry entries: 67 (documented 67)
+PASS Millbrook: 17 entries (documented 17)
+PASS East: 22 entries (documented 22)
+PASS West: 16 entries (documented 16)
+PASS South: 12 entries (documented 12)
+PASS every NPC id is unique
+PASS every registry entry has a plan row
+PASS distinct people: 66 (gorse and gorse_lost are one person in two states)
+PASS bram: household hh_bakery
+PASS sera: household hh_store
+PASS brannic: household hh_counting
+PASS tolan: household hh_tankard
+PASS vole: household hh_watch_barracks
+PASS petch: household hh_petch_cottage
+PASS maren: household hh_chapel_cell
+PASS dorran: household hh_smith_cottage
+PASS tomlin: household hh_tankard
+PASS fenn: household hh_fenn_cottage
+PASS noname: household hh_tankard_stable
+PASS renn: household hh_watch_barracks
+PASS lira: household hh_spire
+PASS aldric: household hh_spire
+PASS pip: OPEN D16: household not decided; keep the source schedule (night stop outside the Tankard) until the owner chooses
+PASS yara: household hh_herb_cottage
+PASS cael: household hh_cael
+PASS all 17 residents named in the U2 home table have rows
+PASS hh_bakery: existing Bram's bakery
+PASS hh_bakery: member bram points back to it
+PASS hh_store: existing Sera's store
+PASS hh_store: member sera points back to it
+PASS hh_cael: existing Widow Cael's house
+PASS hh_cael: member cael points back to it
+PASS hh_tankard: existing The Gilded Tankard
+PASS hh_tankard: member tomlin points back to it
+PASS hh_tankard: member tolan points back to it
+PASS hh_tankard_stable: site inn_stable x -8..-3 z 14..18
+PASS hh_tankard_stable: member noname points back to it
+PASS hh_chapel_cell: site maren_cell x -20.75..-17.75 z -21.5..-18
+PASS hh_chapel_cell: member maren points back to it
+PASS hh_counting: existing Counting House
+PASS hh_counting: member brannic points back to it
+PASS hh_smith_cottage: site dorran_cottage x 33..39 z 13.5..18.5
+PASS hh_smith_cottage: member dorran points back to it
+PASS hh_spire: existing Aldric's Spire (solid cylinder, no interior)
+PASS hh_spire: member aldric points back to it
+PASS hh_spire: member lira points back to it
+PASS hh_watch_barracks: site watch_barracks x 1.75..6.75 z 15.5..23.5
+PASS hh_watch_barracks: member renn points back to it
+PASS hh_watch_barracks: member vole points back to it
+PASS hh_petch_cottage: site petch_cottage x -7..-1 z -14.75..-9.75
+PASS hh_petch_cottage: member petch points back to it
+PASS hh_fenn_cottage: site fenn_cottage x -40.5..-35.5 z -23..-17
+PASS hh_fenn_cottage: member fenn points back to it
+PASS hh_herb_cottage: site yara_cottage x -9..-3 z -22.5..-17.5
+PASS hh_herb_cottage: member yara points back to it
+PASS beds are unique per resident (16 beds)
+PASS pin tolan mq0:2 "at the Counting House"
+PASS pin petch mq1:0 "in the square"
+PASS pin lira mq2:0 "at the foot of Aldric's Spire"
+PASS pin renn mq4:0 "at the South Gate"
+PASS pin renn mq4:1 "After 20:00, tell Renn"
+PASS pin renn mq4:2 "After 20:00"
+PASS pin aldric mq4:3 "come down from the Spire"
+PASS pin renn wq1:0 "the South Gate by day, the square at midday"
+PASS pin tomlin bakers:0 "at the Gilded Tankard"
+PASS pin fenn lure:1 "at the Tankard"
+PASS pin dorran sq1:0 "at the smithy"
+PASS pin garrow eq1:1 "in the Reeve's Hall, on the square"
+PASS pin ilse eq2:0 "the apothecary on the main street"
+PASS pin tam eq2:1 "by the dock warehouses"
+PASS pin sela eq3:0 "the market square by day, her house by night"
+PASS pin nell eq5:1 "at Brookfield"
+PASS pin hesk wq1:3 "the longhouse on the green"
+PASS pin cadoc wq2:0 "the Ring of Nine at dusk"
+PASS pin vane wq2:1 "at his dig on the Downs"
+PASS pin osric wq4:1 "on the jetty"
+PASS pin liss wq5:1 "the Heron and Reed"
+PASS pin bree sq1:3 "the harbour office on the quay"
+PASS pin trewin sq2:0 "the lighthouse on the headland"
+PASS pin marrow sq2:6 "the customs house"
+PASS pin elowen sq4:1 "at the sea chapel"
+PASS protect windows of all 67 rows cover 24 h with no overlap (failures listed above if any)
+PASS bram: spot 06:00-20:00 uses one source position (-7,6.4)
+PASS brannic: spot 06:00-17:00 uses one source position (9.4,-11)
+PASS tolan: spot 06:00-19:00 uses one source position (18.6,-10)
+WARN tolan: 660 source minutes at a protected stop become "available" (source keeps him at the counter all night; proposed: rented room at the Tankard)
+PASS vole: spot 17:30-10:00 uses one source position (-1.8,30.5)
+WARN vole: 450 source minutes at a protected stop become "available" (asleep in the barracks bunk; eq1 offer still reachable (proposed shift, default D10))
+PASS petch: spot 06:00-18:00 uses one source position (-3,8.06)
+WARN maren: 480 source minutes at a protected stop become "available" (cell opens off the chapel; she stays reachable for healing)
+PASS dorran: spot 06:00-18:00 uses one source position (26.2,17.6)
+WARN tomlin: 390 source minutes at a protected stop become "available" (rooms at the Tankard)
+WARN fenn: 600 source minutes at a protected stop become "available" (home)
+PASS renn: spot 06:00-10:00 uses one source position (2.2,29.6)
+PASS renn: spot 10:00-14:00 uses one source position (6,-1)
+PASS renn: spot 14:00-23:00 uses one source position (2.2,29.6)
+WARN renn: 420 source minutes at a protected stop become "available" (barracks; pinned to the gate 20:00-04:00 while mq4 stage 1 or 2 is active)
+PASS lira: spot 06:00-20:00 uses one source position (-31.6,22)
+PASS petch: named working location protected (06:00-18:00 spot)
+PASS tolan: named working location protected (06:00-19:00 spot)
+PASS renn: named working location protected (06:00-10:00 spot, 10:00-14:00 spot, 14:00-23:00 spot)
+PASS lira: named working location protected (06:00-20:00 spot)
+PASS aldric: named working location protected (all day place)
+PASS maren: named working location protected (06:00-22:00 place)
+PASS renn: mq4 stages 1-2 (nightNow 20:00-04:00) are pinned to the source schedule
+PASS pilot furniture oven inside the interior
+PASS pilot furniture dough_table inside the interior
+PASS pilot furniture bed inside the interior
+PASS pilot furniture chest inside the interior
+PASS pilot furniture basin inside the interior
+PASS pilot furniture table inside the interior
+PASS pilot furniture privy_wall_n_a inside the interior
+PASS pilot furniture privy_wall_n_b inside the interior
+PASS pilot furniture privy_wall_w inside the interior
+PASS pilot furniture privy_seat inside the interior
+PASS pilot doorway 1.20 m wide (>= 1.0)
+PASS pilot privy door 0.80 m wide (>= 0.7; the player's bathroom door is 0.93)
+PASS pilot anchor hh_bakery.bed.bram inside the interior
+PASS pilot anchor hh_bakery.bed.bram clear of other furniture
+PASS pilot approach for hh_bakery.bed.bram reachable from the doorway (6.4 m)
+PASS pilot anchor hh_bakery.seat.bram inside the interior
+PASS pilot anchor hh_bakery.seat.bram clear of other furniture
+PASS pilot approach for hh_bakery.seat.bram reachable from the doorway (4.4 m)
+PASS pilot anchor hh_bakery.privy inside the interior
+PASS pilot anchor hh_bakery.privy clear of other furniture
+PASS pilot approach for hh_bakery.privy reachable from the doorway (6.7 m)
+PASS pilot anchor hh_bakery.wash inside the interior
+PASS pilot anchor hh_bakery.wash clear of other furniture
+PASS pilot approach for hh_bakery.wash reachable from the doorway (5.6 m)
+PASS pilot anchor hh_bakery.work.dough inside the interior
+PASS pilot anchor hh_bakery.work.dough clear of other furniture
+PASS pilot approach for hh_bakery.work.dough reachable from the doorway (3.4 m)
+PASS pilot privy: approach outside, seat inside, in line with the door
+PASS pilot: bakery west wall collider found (11.85,12.15,6,13)
+PASS pilot: walk from inside the bakery to the stall 20.9 m (13.1 game minutes at 1.6 m/s, 1 game minute per real second)
+PASS pilot: bed to outside the doorway 8.2 m on the world grid
+PASS pilot morning: latest wake 5:00 + 44 min (privy 4, wash 6, breakfast 15, walk, margin 5) fits before 06:00; dough work fills what is left
+PASS pilot evening: home 20:14, privy and supper fit before the earliest bed time
+PASS hh_tankard: site tankard_rooms_detached x -17.25..-13.25 z 17.25..21.25 inside the palisade, over no collider (132 candidates)
+PASS hh_tankard_stable: site inn_stable x -8..-3 z 14..18 inside the palisade, over no collider (250 candidates)
+PASS hh_chapel_cell: site maren_cell x -20.75..-17.75 z -21.5..-18 inside the palisade, over no collider, sharing a wall of Chapel of the Quiet Flame (206 candidates)
+PASS hh_counting: site counting_annex x 11..15 z -17.75..-13.75 inside the palisade, over no collider, sharing a wall of Counting House (498 candidates)
+PASS hh_smith_cottage: site dorran_cottage x 33..39 z 13.5..18.5 inside the palisade, over no collider (3202 candidates)
+PASS hh_watch_barracks: site watch_barracks x 1.75..6.75 z 15.5..23.5 inside the palisade, over no collider (395 candidates)
+PASS hh_petch_cottage: site petch_cottage x -7..-1 z -14.75..-9.75 inside the palisade, over no collider (3749 candidates)
+PASS hh_fenn_cottage: site fenn_cottage x -40.5..-35.5 z -23..-17 inside the palisade, over no collider (2856 candidates)
+PASS hh_herb_cottage: site yara_cottage x -9..-3 z -22.5..-17.5 inside the palisade, over no collider (3590 candidates)
+
+0 FAIL, 6 WARN

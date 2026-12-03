@@ -19,7 +19,7 @@ three.js scene into PlayCanvas each frame. `bridge/autoplay/` is the auto-play b
 | `local/index.html` | Local page: pinned npm PlayCanvas 2.24.3 + `dist/game.js` |
 | `serve.sh` | Serves the repo root on :5301 (and the original `dist/` on :5302) for manual play; the tests do not need it |
 | `tests/` | Browser harness (pages served from the repo by Playwright request routing, `serve-route.cjs`): `run-suites.cjs` (the game's 7 smoke suites), `fixtures.cjs` (P02 scenarios), `trace.cjs` (deterministic matched-seed traces to the ending, and `--compare`), `det.cjs` (seeded page on a virtual clock), `control.cjs` (stop/release and emergency fixtures), `modes.cjs` (keys, banner, 50 switches, memory v2), `planners.cjs` (Self-care, Explore, Fortune, Side Stories acceptance runs), `legal-audit.cjs` (no game-state writes by the bot), `story-runs.cjs` (sped-up runs, not deterministic), `sweep.cjs` (26 comparison scenes) |
-| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline, Stage A P03–P07) |
+| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline, Stage A P03–P07, Stage B P08 resident and home audit in `audit/P08_AUDIT.md` with data in `audit/p08/`) |
 
 ## Commands (from the repo root)
 

@@ -1,0 +1,3193 @@
+{
+ "generatedFrom": "src/sim/story.ts QUESTS",
+ "questCount": 29,
+ "byNpc": {
+  "tolan": {
+   "quests": [
+    "mq0",
+    "mq1",
+    "mq3",
+    "redink"
+   ],
+   "offers": [],
+   "talks": 4,
+   "wheres": 1,
+   "timed": []
+  },
+  "petch": {
+   "quests": [
+    "mq1",
+    "well",
+    "wq1"
+   ],
+   "offers": [
+    "well",
+    "wq1"
+   ],
+   "talks": 2,
+   "wheres": 2,
+   "timed": []
+  },
+  "maren": {
+   "quests": [
+    "mq1",
+    "mq3",
+    "herbs",
+    "well"
+   ],
+   "offers": [
+    "herbs"
+   ],
+   "talks": 4,
+   "wheres": 4,
+   "timed": []
+  },
+  "lira": {
+   "quests": [
+    "mq2",
+    "redink"
+   ],
+   "offers": [],
+   "talks": 3,
+   "wheres": 2,
+   "timed": []
+  },
+  "renn": {
+   "quests": [
+    "mq4",
+    "redink",
+    "wq1"
+   ],
+   "offers": [],
+   "talks": 6,
+   "wheres": 5,
+   "timed": [
+    "mq4:1:nightNow: hour >= 20 || hour < 4",
+    "mq4:2:nightNow: hour >= 20 || hour < 4"
+   ]
+  },
+  "aldric": {
+   "quests": [
+    "mq4"
+   ],
+   "offers": [],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "brannic": {
+   "quests": [
+    "redink",
+    "eq6"
+   ],
+   "offers": [
+    "redink"
+   ],
+   "talks": 2,
+   "wheres": 1,
+   "timed": []
+  },
+  "bram": {
+   "quests": [
+    "bakers"
+   ],
+   "offers": [
+    "bakers"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "tomlin": {
+   "quests": [
+    "bakers"
+   ],
+   "offers": [],
+   "talks": 2,
+   "wheres": 1,
+   "timed": []
+  },
+  "sera": {
+   "quests": [
+    "cart",
+    "sq1"
+   ],
+   "offers": [
+    "cart",
+    "sq1"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "fenn": {
+   "quests": [
+    "lure"
+   ],
+   "offers": [
+    "lure"
+   ],
+   "talks": 2,
+   "wheres": 1,
+   "timed": []
+  },
+  "cael": {
+   "quests": [
+    "ring"
+   ],
+   "offers": [
+    "ring"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "dorran": {
+   "quests": [
+    "coat",
+    "sq1"
+   ],
+   "offers": [
+    "coat"
+   ],
+   "talks": 2,
+   "wheres": 2,
+   "timed": []
+  },
+  "vole": {
+   "quests": [
+    "eq1"
+   ],
+   "offers": [
+    "eq1"
+   ],
+   "talks": 0,
+   "wheres": 0,
+   "timed": []
+  },
+  "garrow": {
+   "quests": [
+    "eq1",
+    "eq2",
+    "eq6"
+   ],
+   "offers": [],
+   "talks": 3,
+   "wheres": 3,
+   "timed": []
+  },
+  "ilse": {
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "tam": {
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "talks": 2,
+   "wheres": 1,
+   "timed": []
+  },
+  "sela": {
+   "quests": [
+    "eq3"
+   ],
+   "offers": [],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "hobb": {
+   "quests": [
+    "eq4"
+   ],
+   "offers": [
+    "eq4"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "nell": {
+   "quests": [
+    "eq5"
+   ],
+   "offers": [
+    "eq5"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "dace": {
+   "quests": [
+    "eq6"
+   ],
+   "offers": [
+    "eq6"
+   ],
+   "talks": 0,
+   "wheres": 0,
+   "timed": []
+  },
+  "hesk": {
+   "quests": [
+    "wq1",
+    "wq2"
+   ],
+   "offers": [],
+   "talks": 2,
+   "wheres": 2,
+   "timed": []
+  },
+  "cadoc": {
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "vane": {
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "talks": 3,
+   "wheres": 1,
+   "timed": []
+  },
+  "thrush": {
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "nettle": {
+   "quests": [
+    "wq3"
+   ],
+   "offers": [
+    "wq3"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "osric": {
+   "quests": [
+    "wq4"
+   ],
+   "offers": [
+    "wq4"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "liss": {
+   "quests": [
+    "wq5"
+   ],
+   "offers": [
+    "wq5"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "bree": {
+   "quests": [
+    "sq1",
+    "sq2"
+   ],
+   "offers": [],
+   "talks": 2,
+   "wheres": 2,
+   "timed": []
+  },
+  "trewin": {
+   "quests": [
+    "sq2",
+    "sq5"
+   ],
+   "offers": [
+    "sq5"
+   ],
+   "talks": 2,
+   "wheres": 2,
+   "timed": []
+  },
+  "marrow": {
+   "quests": [
+    "sq2"
+   ],
+   "offers": [],
+   "talks": 3,
+   "wheres": 1,
+   "timed": []
+  },
+  "jowan": {
+   "quests": [
+    "sq3"
+   ],
+   "offers": [
+    "sq3"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  },
+  "elowen": {
+   "quests": [
+    "sq4"
+   ],
+   "offers": [
+    "sq4"
+   ],
+   "talks": 1,
+   "wheres": 1,
+   "timed": []
+  }
+ },
+ "deps": [
+  {
+   "quest": "mq0",
+   "name": "A Roof and a Debt",
+   "kind": "main",
+   "stage": 2,
+   "role": "where",
+   "npc": "tolan",
+   "time": [],
+   "stageText": "Ask Tolan at the Counting House about the debt"
+  },
+  {
+   "quest": "mq0",
+   "name": "A Roof and a Debt",
+   "kind": "main",
+   "stage": 2,
+   "role": "talk",
+   "npc": "tolan",
+   "label": "About my aunt's debt…",
+   "time": [],
+   "stageText": "Ask Tolan at the Counting House about the debt"
+  },
+  {
+   "quest": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "petch",
+   "time": [],
+   "stageText": "Speak with Old Petch in the square"
+  },
+  {
+   "quest": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "petch",
+   "label": "You asked for me?",
+   "time": [],
+   "stageText": "Speak with Old Petch in the square"
+  },
+  {
+   "quest": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "stage": 4,
+   "role": "where",
+   "npc": "maren",
+   "time": [],
+   "stageText": "Decide who gets the Ember: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "stage": 4,
+   "role": "talk",
+   "npc": "tolan",
+   "label": "Give the Ember to the Tower (50 off the debt)",
+   "time": [],
+   "stageText": "Decide who gets the Ember: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "stage": 4,
+   "role": "talk",
+   "npc": "maren",
+   "label": "Give the Ember to the Chapel (relight the mill ward)",
+   "time": [],
+   "stageText": "Decide who gets the Ember: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "lira",
+   "time": [],
+   "stageText": "Speak with Lira Voss at the foot of Aldric's Spire"
+  },
+  {
+   "quest": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "lira",
+   "label": "You wrote about an echo.",
+   "time": [],
+   "stageText": "Speak with Lira Voss at the foot of Aldric's Spire"
+  },
+  {
+   "quest": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "stage": 2,
+   "role": "where",
+   "npc": "lira",
+   "time": [],
+   "stageText": "Bring what the cairns showed you back to Lira"
+  },
+  {
+   "quest": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "stage": 2,
+   "role": "talk",
+   "npc": "lira",
+   "label": "All three pulled north-east.",
+   "time": [],
+   "stageText": "Bring what the cairns showed you back to Lira"
+  },
+  {
+   "quest": "mq3",
+   "name": "The Sunken Chapel",
+   "kind": "main",
+   "stage": 4,
+   "role": "where",
+   "npc": "maren",
+   "time": [],
+   "stageText": "Decide who gets the Censer: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq3",
+   "name": "The Sunken Chapel",
+   "kind": "main",
+   "stage": 4,
+   "role": "talk",
+   "npc": "tolan",
+   "label": "Give the Censer to the Tower (60 off the debt)",
+   "time": [],
+   "stageText": "Decide who gets the Censer: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq3",
+   "name": "The Sunken Chapel",
+   "kind": "main",
+   "stage": 4,
+   "role": "talk",
+   "npc": "maren",
+   "label": "Give the Censer to the Chapel (relight the pilgrim road ward)",
+   "time": [],
+   "stageText": "Decide who gets the Censer: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "renn",
+   "time": [],
+   "stageText": "Speak with Captain Renn at the South Gate"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "renn",
+   "label": "What do you need?",
+   "time": [],
+   "stageText": "Speak with Captain Renn at the South Gate"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 1,
+   "role": "where",
+   "npc": "renn",
+   "time": [],
+   "stageText": "After 20:00, tell Renn you are ready (bring water, food and bandages)"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "renn",
+   "label": "I'm ready. Close the gate behind me.",
+   "time": [
+    "nightNow: hour >= 20 || hour < 4"
+   ],
+   "stageText": "After 20:00, tell Renn you are ready (bring water, food and bandages)"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "renn",
+   "label": "When do you need me?",
+   "time": [
+    "nightNow: hour >= 20 || hour < 4"
+   ],
+   "stageText": "After 20:00, tell Renn you are ready (bring water, food and bandages)"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 2,
+   "role": "where",
+   "npc": "renn",
+   "time": [],
+   "stageText": "s=>F(s,\"gateStarted\")?`Hold the South Gate (wave ${Math.min(3,F(s,\"gateWave\")||1)} of 3)`:\"The gate held without you last night. After 20:00, tell Renn you are "
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 2,
+   "role": "talk",
+   "npc": "renn",
+   "label": "I'm ready to try again.",
+   "time": [
+    "nightNow: hour >= 20 || hour < 4"
+   ],
+   "stageText": "s=>F(s,\"gateStarted\")?`Hold the South Gate (wave ${Math.min(3,F(s,\"gateWave\")||1)} of 3)`:\"The gate held without you last night. After 20:00, tell Renn you are "
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 3,
+   "role": "where",
+   "npc": "aldric",
+   "time": [],
+   "stageText": "Aldric Voss has come down from the Spire. Speak with him"
+  },
+  {
+   "quest": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "stage": 3,
+   "role": "talk",
+   "npc": "aldric",
+   "label": "Master Voss.",
+   "time": [],
+   "stageText": "Aldric Voss has come down from the Spire. Speak with him"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "brannic",
+   "label": "You wanted to say something about the Voss book?",
+   "time": []
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "brannic",
+   "time": [],
+   "stageText": "Ask Brannic for the Voss debt book"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "brannic",
+   "label": "Three clean files. Show me the book.",
+   "time": [],
+   "stageText": "Ask Brannic for the Voss debt book"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 3,
+   "role": "where",
+   "npc": "renn",
+   "time": [],
+   "stageText": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 3,
+   "role": "talk",
+   "npc": "tolan",
+   "label": "I've read your book, Tolan. All of it.",
+   "time": [],
+   "stageText": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 3,
+   "role": "talk",
+   "npc": "renn",
+   "label": "Captain, you should see these working papers.",
+   "time": [],
+   "stageText": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss"
+  },
+  {
+   "quest": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "stage": 3,
+   "role": "talk",
+   "npc": "lira",
+   "label": "Your uncle's clerk has been keeping two sets of truth.",
+   "time": [],
+   "stageText": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss"
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "bram",
+   "label": "Need a hand with anything?",
+   "time": []
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "tomlin",
+   "time": [],
+   "stageText": "Carry the five loaves to Tomlin at the Gilded Tankard (don't eat them)"
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "tomlin",
+   "label": "Bram's bread, as ordered.",
+   "time": [],
+   "stageText": "Carry the five loaves to Tomlin at the Gilded Tankard (don't eat them)"
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "tomlin",
+   "label": "About Bram's loaves…",
+   "time": [],
+   "stageText": "Carry the five loaves to Tomlin at the Gilded Tankard (don't eat them)"
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "bram",
+   "time": [],
+   "stageText": "Tell Bram it's done"
+  },
+  {
+   "quest": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "bram",
+   "label": "Delivered. Tomlin says you're a saint.",
+   "time": [],
+   "stageText": "Tell Bram it's done"
+  },
+  {
+   "quest": "herbs",
+   "name": "Maren's Herbs",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "maren",
+   "label": "Can I help the Chapel?",
+   "time": []
+  },
+  {
+   "quest": "herbs",
+   "name": "Maren's Herbs",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "maren",
+   "time": [],
+   "stageText": "Bring the moonpetals to Maren"
+  },
+  {
+   "quest": "herbs",
+   "name": "Maren's Herbs",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "maren",
+   "label": "Three moonpetals.",
+   "time": [],
+   "stageText": "Bring the moonpetals to Maren"
+  },
+  {
+   "quest": "cart",
+   "name": "The Missing Cart",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "sera",
+   "label": "You look like you're counting something that isn't there.",
+   "time": []
+  },
+  {
+   "quest": "cart",
+   "name": "The Missing Cart",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "sera",
+   "time": [],
+   "stageText": "Carry Sera's strongbox back to her (you cannot run with it)"
+  },
+  {
+   "quest": "cart",
+   "name": "The Missing Cart",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "sera",
+   "label": "Your strongbox.",
+   "time": [],
+   "stageText": "Carry Sera's strongbox back to her (you cannot run with it)"
+  },
+  {
+   "quest": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "fenn",
+   "label": "You're Fenn Marlow? The hunter?",
+   "time": []
+  },
+  {
+   "quest": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "fenn",
+   "time": [],
+   "stageText": "Return the lure to Fenn at the Tankard, or keep it (it is said to be lucky)"
+  },
+  {
+   "quest": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "fenn",
+   "label": "Found it. Here.",
+   "time": [],
+   "stageText": "Return the lure to Fenn at the Tankard, or keep it (it is said to be lucky)"
+  },
+  {
+   "quest": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "fenn",
+   "label": "I looked. Nothing there. (Keep the lure)",
+   "time": [],
+   "stageText": "Return the lure to Fenn at the Tankard, or keep it (it is said to be lucky)"
+  },
+  {
+   "quest": "ring",
+   "name": "Widow Cael's Ring",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "cael",
+   "label": "Good day, Mistress Cael.",
+   "time": []
+  },
+  {
+   "quest": "ring",
+   "name": "Widow Cael's Ring",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "cael",
+   "time": [],
+   "stageText": "Bring the ring to Widow Cael"
+  },
+  {
+   "quest": "ring",
+   "name": "Widow Cael's Ring",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "cael",
+   "label": "Is this it?",
+   "time": [],
+   "stageText": "Bring the ring to Widow Cael"
+  },
+  {
+   "quest": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "petch",
+   "label": "What's wrong with the well?",
+   "time": []
+  },
+  {
+   "quest": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "maren",
+   "time": [],
+   "stageText": "Ask Maren for blessed salt"
+  },
+  {
+   "quest": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "maren",
+   "label": "Petch says you have salt for the well.",
+   "time": [],
+   "stageText": "Ask Maren for blessed salt"
+  },
+  {
+   "quest": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "stage": 2,
+   "role": "where",
+   "npc": "petch",
+   "time": [],
+   "stageText": "Tell Old Petch the well is clean"
+  },
+  {
+   "quest": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "stage": 2,
+   "role": "talk",
+   "npc": "petch",
+   "label": "The well is clean.",
+   "time": [],
+   "stageText": "Tell Old Petch the well is clean"
+  },
+  {
+   "quest": "coat",
+   "name": "Three Pelts",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "dorran",
+   "label": "Do you buy hound pelts?",
+   "time": []
+  },
+  {
+   "quest": "coat",
+   "name": "Three Pelts",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "dorran",
+   "time": [],
+   "stageText": "s=>`Bring Dorran 3 hound pelts (${Math.min(3,s.inventory.pelt)}/3 in your pack)`"
+  },
+  {
+   "quest": "coat",
+   "name": "Three Pelts",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "dorran",
+   "label": "Three pelts.",
+   "time": [],
+   "stageText": "s=>`Bring Dorran 3 hound pelts (${Math.min(3,s.inventory.pelt)}/3 in your pack)`"
+  },
+  {
+   "quest": "eq1",
+   "name": "The Road East",
+   "kind": "main",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "vole",
+   "label": "Anything that needs carrying east?",
+   "time": []
+  },
+  {
+   "quest": "eq1",
+   "name": "The Road East",
+   "kind": "main",
+   "stage": 1,
+   "role": "where",
+   "npc": "garrow",
+   "time": [],
+   "stageText": "Give Vole's dispatch to Reeve Garrow in the Reeve's Hall, on the square"
+  },
+  {
+   "quest": "eq1",
+   "name": "The Road East",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "garrow",
+   "label": "A dispatch from Millbrook's Watch.",
+   "time": [],
+   "stageText": "Give Vole's dispatch to Reeve Garrow in the Reeve's Hall, on the square"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "ilse",
+   "time": [],
+   "stageText": "Ask Mother Ilse about the miners who came back (the apothecary on the main street)"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "ilse",
+   "label": "The Reeve says the miners who came back were sick.",
+   "time": [],
+   "stageText": "Ask Mother Ilse about the miners who came back (the apothecary on the main street)"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 1,
+   "role": "where",
+   "npc": "tam",
+   "time": [],
+   "stageText": "s=>s.inventory.eelpie>0?\"Find Tam Ferrow by the dock warehouses and give him the eel pie\":\"Find Tam Ferrow by the dock warehouses (take him something hot: an ee"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "tam",
+   "label": "Here. Eel pie, still hot. Tell me about the Hollow.",
+   "time": [],
+   "stageText": "s=>s.inventory.eelpie>0?\"Find Tam Ferrow by the dock warehouses and give him the eel pie\":\"Find Tam Ferrow by the dock warehouses (take him something hot: an ee"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "tam",
+   "label": "Tam. I'm going down there. Tell me what happened.",
+   "time": [],
+   "stageText": "s=>s.inventory.eelpie>0?\"Find Tam Ferrow by the dock warehouses and give him the eel pie\":\"Find Tam Ferrow by the dock warehouses (take him something hot: an ee"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 6,
+   "role": "where",
+   "npc": "garrow",
+   "time": [],
+   "stageText": "Report to Reeve Garrow in Ashford"
+  },
+  {
+   "quest": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "stage": 6,
+   "role": "talk",
+   "npc": "garrow",
+   "label": "The Hollow is quiet. Here is what I found.",
+   "time": [],
+   "stageText": "Report to Reeve Garrow in Ashford"
+  },
+  {
+   "quest": "eq3",
+   "name": "Brask's Last Page",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "sela",
+   "time": [],
+   "stageText": "Bring Brask's journal to Sela Brask (the market square by day, her house by night)"
+  },
+  {
+   "quest": "eq3",
+   "name": "Brask's Last Page",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "sela",
+   "label": "I found his journal. I'm sorry.",
+   "time": [],
+   "stageText": "Bring Brask's journal to Sela Brask (the market square by day, her house by night)"
+  },
+  {
+   "quest": "eq4",
+   "name": "Wolves at the Fold",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "hobb",
+   "label": "You look like a man who isn't sleeping.",
+   "time": []
+  },
+  {
+   "quest": "eq4",
+   "name": "Wolves at the Fold",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "hobb",
+   "time": [],
+   "stageText": "Tell Hobb Varley the pen is safe"
+  },
+  {
+   "quest": "eq4",
+   "name": "Wolves at the Fold",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "hobb",
+   "label": "Your sheep can sleep. So can you.",
+   "time": [],
+   "stageText": "Tell Hobb Varley the pen is safe"
+  },
+  {
+   "quest": "eq5",
+   "name": "Bluebell",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "nell",
+   "label": "Bluebell? Your sheep?",
+   "time": []
+  },
+  {
+   "quest": "eq5",
+   "name": "Bluebell",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "nell",
+   "time": [],
+   "stageText": "Lead Bluebell back to Nell at Brookfield (she will not be hurried)"
+  },
+  {
+   "quest": "eq5",
+   "name": "Bluebell",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "nell",
+   "label": "Someone wants to see you.",
+   "time": [],
+   "stageText": "Lead Bluebell back to Nell at Brookfield (she will not be hurried)"
+  },
+  {
+   "quest": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "dace",
+   "label": "The toll on the East Road. Is that the Lodge's business?",
+   "time": []
+  },
+  {
+   "quest": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "stage": 2,
+   "role": "where",
+   "npc": "garrow",
+   "time": [],
+   "stageText": "Show the coded ledger page to Reeve Garrow, or to Brannic in Millbrook"
+  },
+  {
+   "quest": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "stage": 2,
+   "role": "talk",
+   "npc": "garrow",
+   "label": "The toll gang's ledger. It's in code.",
+   "time": [],
+   "stageText": "Show the coded ledger page to Reeve Garrow, or to Brannic in Millbrook"
+  },
+  {
+   "quest": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "stage": 2,
+   "role": "talk",
+   "npc": "brannic",
+   "label": "Can you read this? It's Ash Road.",
+   "time": [],
+   "stageText": "Show the coded ledger page to Reeve Garrow, or to Brannic in Millbrook"
+  },
+  {
+   "quest": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "petch",
+   "label": "Petch. What is behind the West Gate?",
+   "time": []
+  },
+  {
+   "quest": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "renn",
+   "time": [],
+   "stageText": "Ask Captain Renn for the West Gate key (the South Gate by day, the square at midday)"
+  },
+  {
+   "quest": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "renn",
+   "label": "I need the key to the West Gate.",
+   "time": [],
+   "stageText": "Ask Captain Renn for the West Gate key (the South Gate by day, the square at midday)"
+  },
+  {
+   "quest": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "stage": 3,
+   "role": "where",
+   "npc": "hesk",
+   "time": [],
+   "stageText": "Speak to Fernhollow's headwoman, Orla Hesk (the longhouse on the green)"
+  },
+  {
+   "quest": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "stage": 3,
+   "role": "talk",
+   "npc": "hesk",
+   "label": "Millbrook sends its regards. And asks why the post stopped.",
+   "time": [],
+   "stageText": "Speak to Fernhollow's headwoman, Orla Hesk (the longhouse on the green)"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "cadoc",
+   "time": [],
+   "stageText": "Find Cadoc Lowen, the barrow-warden (his hut on the east edge of Fernhollow; the Ring of Nine at dusk)"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "cadoc",
+   "label": "Orla Hesk sent me. What is waking?",
+   "time": [],
+   "stageText": "Find Cadoc Lowen, the barrow-warden (his hut on the east edge of Fernhollow; the Ring of Nine at dusk)"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 1,
+   "role": "where",
+   "npc": "vane",
+   "time": [],
+   "stageText": "Get the bronze barrow-key back from Master Vane at his dig on the Downs"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "vane",
+   "label": "Buy the key back (60 crowns).",
+   "time": [],
+   "stageText": "Get the bronze barrow-key back from Master Vane at his dig on the Downs"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "vane",
+   "label": "Imagine the letter Millbrook would read: \"Spire scholar robs graves.\"",
+   "time": [],
+   "stageText": "Get the bronze barrow-key back from Master Vane at his dig on the Downs"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 1,
+   "role": "talk",
+   "npc": "vane",
+   "label": "Give me the key, Vane. Now.",
+   "time": [],
+   "stageText": "Get the bronze barrow-key back from Master Vane at his dig on the Downs"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 2,
+   "role": "where",
+   "npc": "thrush",
+   "time": [],
+   "stageText": "s=>`Bring Gammer Thrush ${B.WARD_HEATHER} sprigs of heather from the heath for a rowan ward (you have ${s.inventory.heather})`"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 2,
+   "role": "talk",
+   "npc": "thrush",
+   "label": "Cadoc says you can make a ward for Orm's door.",
+   "time": [],
+   "stageText": "s=>`Bring Gammer Thrush ${B.WARD_HEATHER} sprigs of heather from the heath for a rowan ward (you have ${s.inventory.heather})`"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 7,
+   "role": "where",
+   "npc": "hesk",
+   "time": [],
+   "stageText": "Tell Orla Hesk it is done"
+  },
+  {
+   "quest": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "stage": 7,
+   "role": "talk",
+   "npc": "hesk",
+   "label": "The king under the hill is down.",
+   "time": [],
+   "stageText": "Tell Orla Hesk it is done"
+  },
+  {
+   "quest": "wq3",
+   "name": "Smoke on the Heath",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "nettle",
+   "label": "Your clamp has gone cold. Where is your husband?",
+   "time": []
+  },
+  {
+   "quest": "wq3",
+   "name": "Smoke on the Heath",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "nettle",
+   "time": [],
+   "stageText": "Tell Nettle Smeath her husband is coming home"
+  },
+  {
+   "quest": "wq3",
+   "name": "Smoke on the Heath",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "nettle",
+   "label": "Gorse is on his way home. Slowly.",
+   "time": [],
+   "stageText": "Tell Nettle Smeath her husband is coming home"
+  },
+  {
+   "quest": "wq4",
+   "name": "Old Grandmother",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "osric",
+   "label": "Any fish left in the lake?",
+   "time": []
+  },
+  {
+   "quest": "wq4",
+   "name": "Old Grandmother",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "osric",
+   "time": [],
+   "stageText": "Show the pike to Old Osric on the jetty"
+  },
+  {
+   "quest": "wq4",
+   "name": "Old Grandmother",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "osric",
+   "label": "Is this one of hers?",
+   "time": [],
+   "stageText": "Show the pike to Old Osric on the jetty"
+  },
+  {
+   "quest": "wq5",
+   "name": "The Drowned Road",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "liss",
+   "label": "Davin says you were to be married.",
+   "time": []
+  },
+  {
+   "quest": "wq5",
+   "name": "The Drowned Road",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "liss",
+   "time": [],
+   "stageText": "Bring Liss Teague what you found (the Heron and Reed)"
+  },
+  {
+   "quest": "wq5",
+   "name": "The Drowned Road",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "liss",
+   "label": "He got as far as the post. He left you this.",
+   "time": [],
+   "stageText": "Bring Liss Teague what you found (the Heron and Reed)"
+  },
+  {
+   "quest": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "sera",
+   "label": "Your salt barrel is empty, Sera.",
+   "time": []
+  },
+  {
+   "quest": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "dorran",
+   "time": [],
+   "stageText": "Buy a blasting charge from Dorran at the smithy (25 crowns)"
+  },
+  {
+   "quest": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "dorran",
+   "label": "I need a blasting charge for the Salt Gap (25 crowns).",
+   "time": [],
+   "stageText": "Buy a blasting charge from Dorran at the smithy (25 crowns)"
+  },
+  {
+   "quest": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "stage": 3,
+   "role": "where",
+   "npc": "bree",
+   "time": [],
+   "stageText": "Find the harbourmaster, Bree Calloway (the harbour office on the quay)"
+  },
+  {
+   "quest": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "stage": 3,
+   "role": "talk",
+   "npc": "bree",
+   "label": "The Salt Gap is open. Millbrook would like its salt.",
+   "time": [],
+   "stageText": "Find the harbourmaster, Bree Calloway (the harbour office on the quay)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 0,
+   "role": "where",
+   "npc": "trewin",
+   "time": [],
+   "stageText": "Hear Keeper Trewin's side (the lighthouse on the headland, east of the harbour)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 0,
+   "role": "talk",
+   "npc": "trewin",
+   "label": "Bree says you swear the light was lit.",
+   "time": [],
+   "stageText": "Hear Keeper Trewin's side (the lighthouse on the headland, east of the harbour)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 6,
+   "role": "where",
+   "npc": "marrow",
+   "time": [],
+   "stageText": "Decide what becomes of Collector Marrow (the customs house)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 6,
+   "role": "talk",
+   "npc": "marrow",
+   "label": "Come with me to Bree Calloway. You can explain the ledger to the whole quay.",
+   "time": [],
+   "stageText": "Decide what becomes of Collector Marrow (the customs house)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 6,
+   "role": "talk",
+   "npc": "marrow",
+   "label": "This book is worth something to you. 150 crowns, say.",
+   "time": [],
+   "stageText": "Decide what becomes of Collector Marrow (the customs house)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 6,
+   "role": "talk",
+   "npc": "marrow",
+   "label": "Keep your book. The thing in the cave is dead. That ends it.",
+   "time": [],
+   "stageText": "Decide what becomes of Collector Marrow (the customs house)"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 7,
+   "role": "where",
+   "npc": "bree",
+   "time": [],
+   "stageText": "Tell Bree Calloway it is done"
+  },
+  {
+   "quest": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "stage": 7,
+   "role": "talk",
+   "npc": "bree",
+   "label": "No more false lights on this coast.",
+   "time": [],
+   "stageText": "Tell Bree Calloway it is done"
+  },
+  {
+   "quest": "sq3",
+   "name": "Mussels and Samphire",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "jowan",
+   "label": "What's good tonight?",
+   "time": []
+  },
+  {
+   "quest": "sq3",
+   "name": "Mussels and Samphire",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "jowan",
+   "time": [],
+   "stageText": "s=>`Bring Jowan ${B.MUSSELS_FOR_JOWAN} mussels and ${B.SAMPHIRE_FOR_JOWAN} samphire from the tidal flats (you have ${s.inventory.mussels} and ${s.inventory.samp"
+  },
+  {
+   "quest": "sq3",
+   "name": "Mussels and Samphire",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "jowan",
+   "label": "Mussels and samphire, as ordered.",
+   "time": [],
+   "stageText": "s=>`Bring Jowan ${B.MUSSELS_FOR_JOWAN} mussels and ${B.SAMPHIRE_FOR_JOWAN} samphire from the tidal flats (you have ${s.inventory.mussels} and ${s.inventory.samp"
+  },
+  {
+   "quest": "sq4",
+   "name": "The Merry Wren's Bell",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "elowen",
+   "label": "Why is there an empty hook by the chapel door?",
+   "time": []
+  },
+  {
+   "quest": "sq4",
+   "name": "The Merry Wren's Bell",
+   "kind": "side",
+   "stage": 1,
+   "role": "where",
+   "npc": "elowen",
+   "time": [],
+   "stageText": "Carry the bell to Sister Elowen at the sea chapel (it is heavy: you can only walk)"
+  },
+  {
+   "quest": "sq4",
+   "name": "The Merry Wren's Bell",
+   "kind": "side",
+   "stage": 1,
+   "role": "talk",
+   "npc": "elowen",
+   "label": "The Merry Wren's bell.",
+   "time": [],
+   "stageText": "Carry the bell to Sister Elowen at the sea chapel (it is heavy: you can only walk)"
+  },
+  {
+   "quest": "sq5",
+   "name": "The Keeper's Oil",
+   "kind": "side",
+   "stage": "offer",
+   "role": "offer",
+   "npc": "trewin",
+   "label": "You look worried, keeper.",
+   "time": []
+  },
+  {
+   "quest": "sq5",
+   "name": "The Keeper's Oil",
+   "kind": "side",
+   "stage": 0,
+   "role": "where",
+   "npc": "trewin",
+   "time": [],
+   "stageText": "s=>`Bring Keeper Trewin ${B.OIL_FOR_KEEPER} flasks of lamp oil (the chandlery on the quay; you have ${s.inventory.oil})`"
+  },
+  {
+   "quest": "sq5",
+   "name": "The Keeper's Oil",
+   "kind": "side",
+   "stage": 0,
+   "role": "talk",
+   "npc": "trewin",
+   "label": "Two flasks of lamp oil.",
+   "time": [],
+   "stageText": "s=>`Bring Keeper Trewin ${B.OIL_FOR_KEEPER} flasks of lamp oil (the chandlery on the quay; you have ${s.inventory.oil})`"
+  }
+ ],
+ "quests": [
+  {
+   "id": "mq0",
+   "name": "A Roof and a Debt",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "()=>true",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Eat something and drink at home (hearth, cistern)",
+     "where": "hearth",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Wash at the basin or take a shower",
+     "where": "basin",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Ask Tolan at the Counting House about the debt",
+     "where": "npc:tolan",
+     "whereNpcs": [
+      "tolan"
+     ],
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "About my aunt's debt…",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Earn some coin: work for Brannic at the ledger desk, or take a notice from the board",
+     "where": "board",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "s=>`Pay Tolan this week's instalment (${Math.min(B.INSTALMENT,G.tally(s,\"debtPaid\"))}/${B.INSTALMENT} crowns)`",
+     "where": "clerk",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>(s.quests.mq0?.stage??0)>=3||G.day(s)>=3||s.flags.millEntered",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Old Petch in the square",
+     "where": "npc:petch",
+     "whereNpcs": [
+      "petch"
+     ],
+     "talks": [
+      {
+       "npc": "petch",
+       "label": "You asked for me?",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Find the cellar hatch by the ruined mill, south-west in the Vale",
+     "where": "mill_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Go down through the mill. Light the waystone when you find it",
+     "where": "mill_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Defeat the Shade Patriarch",
+     "where": "mill_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "Decide who gets the Ember: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)",
+     "where": "s=>\"npc:maren\"",
+     "whereNpcs": [
+      "maren"
+     ],
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "Give the Ember to the Tower (50 off the debt)",
+       "cond": "s=>s.inventory.ember>0"
+      },
+      {
+       "npc": "maren",
+       "label": "Give the Ember to the Chapel (relight the mill ward)",
+       "cond": "s=>s.inventory.ember>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"mq1\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Lira Voss at the foot of Aldric's Spire",
+     "where": "npc:lira",
+     "whereNpcs": [
+      "lira"
+     ],
+     "talks": [
+      {
+       "npc": "lira",
+       "label": "You wrote about an echo.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "s=>`Attune at the three waystone cairns in the Vale (${attuned(s)}/3)`",
+     "where": "s=>\"cairn_\"+(ATTUNE.find(k=>!F(s,\"attune:\"+k))??\"whisper_stones\")",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Bring what the cairns showed you back to Lira",
+     "where": "npc:lira",
+     "whereNpcs": [
+      "lira"
+     ],
+     "talks": [
+      {
+       "npc": "lira",
+       "label": "All three pulled north-east.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "mq3",
+   "name": "The Sunken Chapel",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"mq2\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find the Sunken Chapel, north-east of the Whisper Stones",
+     "where": "chapel_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "s=>`Open both sluice valves to drain the nave (${F(s,\"valveA\")+F(s,\"valveB\")}/2)`",
+     "where": "chapel_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Light the chapel waystone before the sanctum",
+     "where": "chapel_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Defeat the Cinder Wraith. It learns: do not hit it the same way three times running",
+     "where": "chapel_door",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "Decide who gets the Censer: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)",
+     "where": "npc:maren",
+     "whereNpcs": [
+      "maren"
+     ],
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "Give the Censer to the Tower (60 off the debt)",
+       "cond": "s=>s.inventory.censer>0"
+      },
+      {
+       "npc": "maren",
+       "label": "Give the Censer to the Chapel (relight the pilgrim road ward)",
+       "cond": "s=>s.inventory.censer>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"mq3\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Captain Renn at the South Gate",
+     "where": "npc:renn",
+     "whereNpcs": [
+      "renn"
+     ],
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "What do you need?",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "After 20:00, tell Renn you are ready (bring water, food and bandages)",
+     "where": "npc:renn",
+     "whereNpcs": [
+      "renn"
+     ],
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I'm ready. Close the gate behind me.",
+       "cond": "s=>nightNow(s)"
+      },
+      {
+       "npc": "renn",
+       "label": "When do you need me?",
+       "cond": "s=>!nightNow(s)"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "s=>F(s,\"gateStarted\")?`Hold the South Gate (wave ${Math.min(3,F(s,\"gateWave\")||1)} of 3)`:\"The gate held without you last night. After 20:00, tell Renn you are ready to try again\"",
+     "where": "s=>F(s,\"gateStarted\")?\"gate\":\"npc:renn\"",
+     "whereNpcs": [
+      "renn"
+     ],
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I'm ready to try again.",
+       "cond": "s=>nightNow(s)&&!F(s,\"gateStarted\")"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Aldric Voss has come down from the Spire. Speak with him",
+     "where": "npc:aldric",
+     "whereNpcs": [
+      "aldric"
+     ],
+     "talks": [
+      {
+       "npc": "aldric",
+       "label": "Master Voss.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "brannic",
+    "label": "You wanted to say something about the Voss book?"
+   },
+   "available": "s=>s.ledgerCases>=1",
+   "stages": [
+    {
+     "i": 0,
+     "text": "s=>`Close 3 case files with no mistakes (${Math.min(3,G.tally(s,\"perfectCases\"))}/3)`",
+     "where": "ledger_desk",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Ask Brannic for the Voss debt book",
+     "where": "npc:brannic",
+     "whereNpcs": [
+      "brannic"
+     ],
+     "talks": [
+      {
+       "npc": "brannic",
+       "label": "Three clean files. Show me the book.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Work through the Voss audit at Brannic's desk (any error and you must start again tomorrow)",
+     "where": "ledger_desk",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss",
+     "where": "npc:renn",
+     "whereNpcs": [
+      "renn"
+     ],
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "I've read your book, Tolan. All of it.",
+       "cond": "s=>s.inventory.auditfile>0"
+      },
+      {
+       "npc": "renn",
+       "label": "Captain, you should see these working papers.",
+       "cond": "s=>s.inventory.auditfile>0"
+      },
+      {
+       "npc": "lira",
+       "label": "Your uncle's clerk has been keeping two sets of truth.",
+       "cond": "s=>s.inventory.auditfile>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "bram",
+    "label": "Need a hand with anything?"
+   },
+   "available": "s=>G.day(s)>=2",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Carry the five loaves to Tomlin at the Gilded Tankard (don't eat them)",
+     "where": "npc:tomlin",
+     "whereNpcs": [
+      "tomlin"
+     ],
+     "talks": [
+      {
+       "npc": "tomlin",
+       "label": "Bram's bread, as ordered.",
+       "cond": "s=>s.inventory.bread>=5"
+      },
+      {
+       "npc": "tomlin",
+       "label": "About Bram's loaves…",
+       "cond": "s=>s.inventory.bread<5"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Tell Bram it's done",
+     "where": "npc:bram",
+     "whereNpcs": [
+      "bram"
+     ],
+     "talks": [
+      {
+       "npc": "bram",
+       "label": "Delivered. Tomlin says you're a saint.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Maren's Herbs",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "maren",
+    "label": "Can I help the Chapel?"
+   },
+   "available": "s=>G.day(s)>=2",
+   "stages": [
+    {
+     "i": 0,
+     "text": "s=>`Gather 3 moonpetals in the Vale at night (${Math.min(3,s.inventory.moonpetal)}/3)`",
+     "where": "cairn_whisper_stones",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Bring the moonpetals to Maren",
+     "where": "npc:maren",
+     "whereNpcs": [
+      "maren"
+     ],
+     "talks": [
+      {
+       "npc": "maren",
+       "label": "Three moonpetals.",
+       "cond": "s=>s.inventory.moonpetal>=3"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "The Missing Cart",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "sera",
+    "label": "You look like you're counting something that isn't there."
+   },
+   "available": "s=>s.contractsDone>=1",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find the wrecked cart on the road east of the raider camp",
+     "where": "cart",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Carry Sera's strongbox back to her (you cannot run with it)",
+     "where": "npc:sera",
+     "whereNpcs": [
+      "sera"
+     ],
+     "talks": [
+      {
+       "npc": "sera",
+       "label": "Your strongbox.",
+       "cond": "s=>F(s,\"cartFound\")>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "fenn",
+    "label": "You're Fenn Marlow? The hunter?"
+   },
+   "available": "s=>s.stats.kills>=3",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the reed pond west of the Mill Road for a brass lure",
+     "where": "pond",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Return the lure to Fenn at the Tankard, or keep it (it is said to be lucky)",
+     "where": "npc:fenn",
+     "whereNpcs": [
+      "fenn"
+     ],
+     "talks": [
+      {
+       "npc": "fenn",
+       "label": "Found it. Here.",
+       "cond": "s=>s.inventory.lure>0"
+      },
+      {
+       "npc": "fenn",
+       "label": "I looked. Nothing there. (Keep the lure)",
+       "cond": "s=>s.inventory.lure>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "name": "Widow Cael's Ring",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "cael",
+    "label": "Good day, Mistress Cael."
+   },
+   "available": "s=>G.day(s)>=3",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the tallest of the Whisper Stones for a ring",
+     "where": "cairn_whisper_stones",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Bring the ring to Widow Cael",
+     "where": "npc:cael",
+     "whereNpcs": [
+      "cael"
+     ],
+     "talks": [
+      {
+       "npc": "cael",
+       "label": "Is this it?",
+       "cond": "s=>s.inventory.ring>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "petch",
+    "label": "What's wrong with the well?"
+   },
+   "available": "s=>qDone(s,\"mq1\")||G.day(s)>=6",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Maren for blessed salt",
+     "where": "npc:maren",
+     "whereNpcs": [
+      "maren"
+     ],
+     "talks": [
+      {
+       "npc": "maren",
+       "label": "Petch says you have salt for the well.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "After dark, pour the salt into the well in the square and deal with what comes out",
+     "where": "well",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Tell Old Petch the well is clean",
+     "where": "npc:petch",
+     "whereNpcs": [
+      "petch"
+     ],
+     "talks": [
+      {
+       "npc": "petch",
+       "label": "The well is clean.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "coat",
+   "name": "Three Pelts",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "dorran",
+    "label": "Do you buy hound pelts?"
+   },
+   "available": "s=>s.inventory.pelt+s.storage.pelt>0||G.tally(s,\"kills:hound\")>=2",
+   "stages": [
+    {
+     "i": 0,
+     "text": "s=>`Bring Dorran 3 hound pelts (${Math.min(3,s.inventory.pelt)}/3 in your pack)`",
+     "where": "npc:dorran",
+     "whereNpcs": [
+      "dorran"
+     ],
+     "talks": [
+      {
+       "npc": "dorran",
+       "label": "Three pelts.",
+       "cond": "s=>s.inventory.pelt>=3"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq1",
+   "name": "The Road East",
+   "kind": "main",
+   "auto": false,
+   "offer": {
+    "npc": "vole",
+    "label": "Anything that needs carrying east?"
+   },
+   "available": "s=>qDone(s,\"mq1\")||G.day(s)>=4",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Follow the East Road out of the East Gate, over the River Wend to Ashford",
+     "where": "ashford",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Give Vole's dispatch to Reeve Garrow in the Reeve's Hall, on the square",
+     "where": "npc:garrow",
+     "whereNpcs": [
+      "garrow"
+     ],
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "A dispatch from Millbrook's Watch.",
+       "cond": "s=>s.inventory.dispatch>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"eq1\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Mother Ilse about the miners who came back (the apothecary on the main street)",
+     "where": "npc:ilse",
+     "whereNpcs": [
+      "ilse"
+     ],
+     "talks": [
+      {
+       "npc": "ilse",
+       "label": "The Reeve says the miners who came back were sick.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "s=>s.inventory.eelpie>0?\"Find Tam Ferrow by the dock warehouses and give him the eel pie\":\"Find Tam Ferrow by the dock warehouses (take him something hot: an eel pie from Wenna at the Drowned Lantern)\"",
+     "where": "npc:tam",
+     "whereNpcs": [
+      "tam"
+     ],
+     "talks": [
+      {
+       "npc": "tam",
+       "label": "Here. Eel pie, still hot. Tell me about the Hollow.",
+       "cond": "s=>s.inventory.eelpie>0"
+      },
+      {
+       "npc": "tam",
+       "label": "Tam. I'm going down there. Tell me what happened.",
+       "cond": "s=>s.inventory.eelpie<=0"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Take the hill road north from Ashford's North Gate to Copper Hollow, and go in",
+     "where": "copper_hollow",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Ride the lift cage down to the deep gallery and find out what happened to Brask",
+     "where": "s=>F(s,\"mineEntered\")?\"mine_lift\":\"copper_hollow\"",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "Face what waits in the Wardwrights' Vault, past the deep gallery",
+     "where": "vault",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 5,
+     "text": "Decide what becomes of the ward-copper seam (at the seam, in the Vault)",
+     "where": "vault",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 6,
+     "text": "Report to Reeve Garrow in Ashford",
+     "where": "npc:garrow",
+     "whereNpcs": [
+      "garrow"
+     ],
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "The Hollow is quiet. Here is what I found.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq3",
+   "name": "Brask's Last Page",
+   "kind": "side",
+   "auto": true,
+   "offer": null,
+   "available": "s=>s.inventory.journal>0&&!qDone(s,\"eq3\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Bring Brask's journal to Sela Brask (the market square by day, her house by night)",
+     "where": "npc:sela",
+     "whereNpcs": [
+      "sela"
+     ],
+     "talks": [
+      {
+       "npc": "sela",
+       "label": "I found his journal. I'm sorry.",
+       "cond": "s=>s.inventory.journal>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq4",
+   "name": "Wolves at the Fold",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "hobb",
+    "label": "You look like a man who isn't sleeping."
+   },
+   "available": "s=>s.discovered.includes(\"place:brookfield\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Wait by the Brookfield sheep pen after dark (from 20:00) and drive off the wolves",
+     "where": "brookfield",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Tell Hobb Varley the pen is safe",
+     "where": "npc:hobb",
+     "whereNpcs": [
+      "hobb"
+     ],
+     "talks": [
+      {
+       "npc": "hobb",
+       "label": "Your sheep can sleep. So can you.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq5",
+   "name": "Bluebell",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "nell",
+    "label": "Bluebell? Your sheep?"
+   },
+   "available": "s=>s.discovered.includes(\"place:brookfield\")&&G.day(s)>=3",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the Thornwood trail, past the woodcutters' clearing, for Bluebell",
+     "where": "ewe",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Lead Bluebell back to Nell at Brookfield (she will not be hurried)",
+     "where": "npc:nell",
+     "whereNpcs": [
+      "nell"
+     ],
+     "talks": [
+      {
+       "npc": "nell",
+       "label": "Someone wants to see you.",
+       "cond": "s=>F(s,\"eweFound\")>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "dace",
+    "label": "The toll on the East Road. Is that the Lodge's business?"
+   },
+   "available": "s=>s.discovered.includes(\"place:ashford\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Break the Ash Road toll at the old tower (crossbowmen: use cover, side-step when they aim)",
+     "where": "toll",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Search the bandits' chest at the toll tower",
+     "where": "toll_chest",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Show the coded ledger page to Reeve Garrow, or to Brannic in Millbrook",
+     "where": "npc:garrow",
+     "whereNpcs": [
+      "garrow"
+     ],
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "The toll gang's ledger. It's in code.",
+       "cond": "s=>s.inventory.ledgerpage>0"
+      },
+      {
+       "npc": "brannic",
+       "label": "Can you read this? It's Ash Road.",
+       "cond": "s=>s.inventory.ledgerpage>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "auto": false,
+   "offer": {
+    "npc": "petch",
+    "label": "Petch. What is behind the West Gate?"
+   },
+   "available": "s=>qDone(s,\"mq1\")||G.day(s)>=5",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Captain Renn for the West Gate key (the South Gate by day, the square at midday)",
+     "where": "npc:renn",
+     "whereNpcs": [
+      "renn"
+     ],
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I need the key to the West Gate.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Unbar the West Gate, in the west wall of Millbrook, past your house",
+     "where": "west_gate",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Follow the West Road over the heath to Fernhollow, on Lake Hallow",
+     "where": "fernhollow",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Speak to Fernhollow's headwoman, Orla Hesk (the longhouse on the green)",
+     "where": "npc:hesk",
+     "whereNpcs": [
+      "hesk"
+     ],
+     "talks": [
+      {
+       "npc": "hesk",
+       "label": "Millbrook sends its regards. And asks why the post stopped.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"wq1\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find Cadoc Lowen, the barrow-warden (his hut on the east edge of Fernhollow; the Ring of Nine at dusk)",
+     "where": "npc:cadoc",
+     "whereNpcs": [
+      "cadoc"
+     ],
+     "talks": [
+      {
+       "npc": "cadoc",
+       "label": "Orla Hesk sent me. What is waking?",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Get the bronze barrow-key back from Master Vane at his dig on the Downs",
+     "where": "npc:vane",
+     "whereNpcs": [
+      "vane"
+     ],
+     "talks": [
+      {
+       "npc": "vane",
+       "label": "Buy the key back (60 crowns).",
+       "cond": "s=>s.crowns>=B.VANE_KEY_PRICE"
+      },
+      {
+       "npc": "vane",
+       "label": "Imagine the letter Millbrook would read: \"Spire scholar robs graves.\"",
+       "cond": "s=>W.vaneCanPersuade(s)"
+      },
+      {
+       "npc": "vane",
+       "label": "Give me the key, Vane. Now.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "s=>`Bring Gammer Thrush ${B.WARD_HEATHER} sprigs of heather from the heath for a rowan ward (you have ${s.inventory.heather})`",
+     "where": "npc:thrush",
+     "whereNpcs": [
+      "thrush"
+     ],
+     "talks": [
+      {
+       "npc": "thrush",
+       "label": "Cadoc says you can make a ward for Orm's door.",
+       "cond": "s=>s.inventory.heather>=B.WARD_HEATHER"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Enter the Barrow of King Orm (the great mound at the north end of the Downs)",
+     "where": "orm_mound",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "s=>`Light the three braziers in the Hall of Kings to open the inner door (${W.hallLitCount(s)}/3: your lantern, or a Firebolt)`",
+     "where": "hall",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 5,
+     "text": "Face King Orm in the burial chamber. When the lights go out, light them again",
+     "where": "bier",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 6,
+     "text": "Decide what becomes of the Crown of Orm (at the bier)",
+     "where": "bier",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 7,
+     "text": "Tell Orla Hesk it is done",
+     "where": "npc:hesk",
+     "whereNpcs": [
+      "hesk"
+     ],
+     "talks": [
+      {
+       "npc": "hesk",
+       "label": "The king under the hill is down.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "wq3",
+   "name": "Smoke on the Heath",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "nettle",
+    "label": "Your clamp has gone cold. Where is your husband?"
+   },
+   "available": "s=>s.discovered.includes(\"place:smeath\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Go to Gorse at the Ring of Nine after dark (20:00 to 04:00) and put out the grave-lights around him",
+     "where": "ring",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Tell Nettle Smeath her husband is coming home",
+     "where": "npc:nettle",
+     "whereNpcs": [
+      "nettle"
+     ],
+     "talks": [
+      {
+       "npc": "nettle",
+       "label": "Gorse is on his way home. Slowly.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "wq4",
+   "name": "Old Grandmother",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "osric",
+    "label": "Any fish left in the lake?"
+   },
+   "available": "s=>s.discovered.includes(\"place:fernhollow\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Catch a Hallow pike from the end of the Fernhollow jetty (pike bite best at dawn and dusk)",
+     "where": "jetty",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Show the pike to Old Osric on the jetty",
+     "where": "npc:osric",
+     "whereNpcs": [
+      "osric"
+     ],
+     "talks": [
+      {
+       "npc": "osric",
+       "label": "Is this one of hers?",
+       "cond": "s=>s.inventory.pike>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "wq5",
+   "name": "The Drowned Road",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "liss",
+    "label": "Davin says you were to be married."
+   },
+   "available": "s=>s.discovered.includes(\"place:fernhollow\")&&G.day(s)>=2",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the old causeway post in the reed marsh, south of Fernhollow",
+     "where": "marsh_post",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Bring Liss Teague what you found (the Heron and Reed)",
+     "where": "npc:liss",
+     "whereNpcs": [
+      "liss"
+     ],
+     "talks": [
+      {
+       "npc": "liss",
+       "label": "He got as far as the post. He left you this.",
+       "cond": "s=>s.inventory.reedring>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "auto": false,
+   "offer": {
+    "npc": "sera",
+    "label": "Your salt barrel is empty, Sera."
+   },
+   "available": "s=>B.FEATURES.coast&&(qDone(s,\"mq1\")||G.day(s)>=4)",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Buy a blasting charge from Dorran at the smithy (25 crowns)",
+     "where": "npc:dorran",
+     "whereNpcs": [
+      "dorran"
+     ],
+     "talks": [
+      {
+       "npc": "dorran",
+       "label": "I need a blasting charge for the Salt Gap (25 crowns).",
+       "cond": "s=>SO.canBuyCharge(s)&&s.crowns>=B.CHARGE_PRICE"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Set the charge at the rockfall in the Salt Gap, south of the Whisper Stones, and get well clear (more than 12 m)",
+     "where": "salt_gap",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Follow the Saltway down to the sea, to Gullhaven",
+     "where": "gullhaven",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Find the harbourmaster, Bree Calloway (the harbour office on the quay)",
+     "where": "npc:bree",
+     "whereNpcs": [
+      "bree"
+     ],
+     "talks": [
+      {
+       "npc": "bree",
+       "label": "The Salt Gap is open. Millbrook would like its salt.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "auto": true,
+   "offer": null,
+   "available": "s=>qDone(s,\"sq1\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Hear Keeper Trewin's side (the lighthouse on the headland, east of the harbour)",
+     "where": "npc:trewin",
+     "whereNpcs": [
+      "trewin"
+     ],
+     "talks": [
+      {
+       "npc": "trewin",
+       "label": "Bree says you swear the light was lit.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Search the wreck of the Merry Wren for her log, out on the tidal flats (only at low water, about 06:00–10:00 and 18:00–22:00)",
+     "where": "wreck",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 2,
+     "text": "Find where a false harbour light was shown from: the Gull Tower, the ruin above the Saltway",
+     "where": "gull_tower",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 3,
+     "text": "Find out who is paid when ships go aground: Collector Marrow's desk in the customs house (he sits at it by day)",
+     "where": "customs",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 4,
+     "text": "Follow the money to Wreckers' Cove, west along the shore, and into the sea cave under the cliff",
+     "where": "cove",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 5,
+     "text": "Find what the smugglers keep fed at the back of the sea cave",
+     "where": "grotto",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 6,
+     "text": "Decide what becomes of Collector Marrow (the customs house)",
+     "where": "npc:marrow",
+     "whereNpcs": [
+      "marrow"
+     ],
+     "talks": [
+      {
+       "npc": "marrow",
+       "label": "Come with me to Bree Calloway. You can explain the ledger to the whole quay.",
+       "cond": "s=>s.inventory.customsledger>0"
+      },
+      {
+       "npc": "marrow",
+       "label": "This book is worth something to you. 150 crowns, say.",
+       "cond": "s=>s.inventory.customsledger>0"
+      },
+      {
+       "npc": "marrow",
+       "label": "Keep your book. The thing in the cave is dead. That ends it.",
+       "cond": "s=>s.inventory.customsledger>0"
+      }
+     ],
+     "doneTime": []
+    },
+    {
+     "i": 7,
+     "text": "Tell Bree Calloway it is done",
+     "where": "npc:bree",
+     "whereNpcs": [
+      "bree"
+     ],
+     "talks": [
+      {
+       "npc": "bree",
+       "label": "No more false lights on this coast.",
+       "cond": ""
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "sq3",
+   "name": "Mussels and Samphire",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "jowan",
+    "label": "What's good tonight?"
+   },
+   "available": "s=>s.discovered.includes(\"place:gullhaven\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "s=>`Bring Jowan ${B.MUSSELS_FOR_JOWAN} mussels and ${B.SAMPHIRE_FOR_JOWAN} samphire from the tidal flats (you have ${s.inventory.mussels} and ${s.inventory.samphire})`",
+     "where": "npc:jowan",
+     "whereNpcs": [
+      "jowan"
+     ],
+     "talks": [
+      {
+       "npc": "jowan",
+       "label": "Mussels and samphire, as ordered.",
+       "cond": "s=>s.inventory.mussels>=B.MUSSELS_FOR_JOWAN&&s.inventory.samphire>=B.SAMPHIRE_FOR_JOWAN"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "sq4",
+   "name": "The Merry Wren's Bell",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "elowen",
+    "label": "Why is there an empty hook by the chapel door?"
+   },
+   "available": "s=>s.discovered.includes(\"place:gullhaven\")&&G.day(s)>=2",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Bring up the Merry Wren's bell from her foredeck (the wreck on the flats, at low water)",
+     "where": "wreck",
+     "whereNpcs": [],
+     "talks": [],
+     "doneTime": []
+    },
+    {
+     "i": 1,
+     "text": "Carry the bell to Sister Elowen at the sea chapel (it is heavy: you can only walk)",
+     "where": "npc:elowen",
+     "whereNpcs": [
+      "elowen"
+     ],
+     "talks": [
+      {
+       "npc": "elowen",
+       "label": "The Merry Wren's bell.",
+       "cond": "s=>s.inventory.shipsbell>0"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  },
+  {
+   "id": "sq5",
+   "name": "The Keeper's Oil",
+   "kind": "side",
+   "auto": false,
+   "offer": {
+    "npc": "trewin",
+    "label": "You look worried, keeper."
+   },
+   "available": "s=>s.discovered.includes(\"place:lighthouse\")",
+   "stages": [
+    {
+     "i": 0,
+     "text": "s=>`Bring Keeper Trewin ${B.OIL_FOR_KEEPER} flasks of lamp oil (the chandlery on the quay; you have ${s.inventory.oil})`",
+     "where": "npc:trewin",
+     "whereNpcs": [
+      "trewin"
+     ],
+     "talks": [
+      {
+       "npc": "trewin",
+       "label": "Two flasks of lamp oil.",
+       "cond": "s=>s.inventory.oil>=B.OIL_FOR_KEEPER"
+      }
+     ],
+     "doneTime": []
+    }
+   ]
+  }
+ ]
+}

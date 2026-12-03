@@ -1,0 +1,7605 @@
+{
+ "counts": {
+  "Millbrook": 17,
+  "East": 22,
+  "West": 16,
+  "South": 12
+ },
+ "total": 67,
+ "registry": [
+  {
+   "id": "bram",
+   "name": "Bram Thatch, baker",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "by Market stall [market] (3.0 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "outside Bram's bakery (s side, 0.8 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Bram's bakery (s side, 0.8 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Bram's bakery"
+   },
+   "at1200": {
+    "at": "by Market stall [market] (3.0 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "bakers"
+   ],
+   "offers": [
+    "bakers"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "buy & sell",
+   "counters": [
+    "market"
+   ],
+   "u2Home": [
+    "Room behind bakery",
+    "Furnish closed shell"
+   ],
+   "stops": [
+    {
+     "x": -7,
+     "z": 6.4,
+     "from": 6,
+     "to": 20,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Market stall [market] (3.0 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 16,
+     "z": 13.8,
+     "from": 20,
+     "to": 30,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "outside Bram's bakery (s side, 0.8 m)",
+     "area": "Millbrook",
+     "building": "Bram's bakery",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "sera",
+   "name": "Sera Vint, store owner",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "11:00",
+     "fromMin": 360,
+     "toMin": 660,
+     "minutes": 300,
+     "fallback": false,
+     "at": "by Market stall [market] (1.3 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "11:00",
+     "to": "13:00",
+     "fromMin": 660,
+     "toMin": 780,
+     "minutes": 120,
+     "fallback": false,
+     "at": "by Drink from the well [well] (2.4 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "13:00",
+     "to": "19:00",
+     "fromMin": 780,
+     "toMin": 1140,
+     "minutes": 360,
+     "fallback": false,
+     "at": "by Market stall [market] (2.2 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "outside Sera's store (n side, 1.0 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Sera's store (n side, 1.0 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Sera's store"
+   },
+   "at1200": {
+    "at": "by Drink from the well [well] (2.4 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "cart",
+    "sq1"
+   ],
+   "offers": [
+    "cart",
+    "sq1"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "buy & sell",
+   "counters": [
+    "market"
+   ],
+   "u2Home": [
+    "Store back room",
+    "Furnish closed shell"
+   ],
+   "stops": [
+    {
+     "x": -6,
+     "z": 2.6,
+     "from": 7,
+     "to": 11,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Market stall [market] (1.3 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 2,
+     "z": 3,
+     "from": 11,
+     "to": 13,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Drink from the well [well] (2.4 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -5,
+     "z": 2.4,
+     "from": 13,
+     "to": 19,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "by Market stall [market] (2.2 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -26,
+     "z": 11,
+     "from": 19,
+     "to": 31,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 3,
+     "at": "outside Sera's store (n side, 1.0 m)",
+     "area": "Millbrook",
+     "building": "Sera's store",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "brannic",
+   "name": "Brannic, keeper of the town ledger",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "17:00",
+     "fromMin": 360,
+     "toMin": 1020,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Counting House",
+     "clip": "write"
+    },
+    {
+     "stop": 1,
+     "from": "17:00",
+     "to": "06:00",
+     "fromMin": 1020,
+     "toMin": 360,
+     "minutes": 780,
+     "fallback": false,
+     "at": "near board (7.5 m), Millbrook",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near board (7.5 m), Millbrook",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "in Counting House",
+    "clip": "write"
+   },
+   "quests": [
+    "redink",
+    "eq6"
+   ],
+   "offers": [
+    "redink"
+   ],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": "src/sim/state.ts:589 canStartShift: shifts start 08:00-15:00 at his desk",
+   "services": null,
+   "counters": [
+    "ledger_desk (shift starts 08:00-15:00 only)"
+   ],
+   "u2Home": [
+    "Counting House rooms above",
+    "Loft"
+   ],
+   "stops": [
+    {
+     "x": 9.4,
+     "z": -11,
+     "from": 8,
+     "to": 17,
+     "clip": "write",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Counting House",
+     "area": "Millbrook",
+     "building": "Counting House",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 13,
+     "z": -2,
+     "from": 17,
+     "to": 32,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near board (7.5 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tolan",
+   "name": "Tolan, Aldric's clerk",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "until tolanGone (redink outcome)",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "in Counting House",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Counting House",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Counting House",
+    "clip": "idle",
+    "inside": true,
+    "building": "Counting House"
+   },
+   "at1200": {
+    "at": "in Counting House",
+    "clip": "idle"
+   },
+   "quests": [
+    "mq0",
+    "mq1",
+    "mq3",
+    "redink"
+   ],
+   "offers": [],
+   "questTalks": 4,
+   "timed": [],
+   "simCoupling": null,
+   "services": "debt book & Trust",
+   "counters": [
+    "clerk"
+   ],
+   "u2Home": [
+    "Rented inn room",
+    "Assign a specific bed"
+   ],
+   "stops": [
+    {
+     "x": 18.6,
+     "z": -10,
+     "from": 7,
+     "to": 19,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Counting House",
+     "area": "Millbrook",
+     "building": "Counting House",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 18.6,
+     "z": -10,
+     "from": 19,
+     "to": 31,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "in Counting House",
+     "area": "Millbrook",
+     "building": "Counting House",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "vole",
+   "name": "Sergeant Vole, South Gate",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "near gate (3.1 m), Millbrook",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near gate (3.1 m), Millbrook",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near gate (3.1 m), Millbrook",
+    "clip": "idle"
+   },
+   "quests": [
+    "eq1"
+   ],
+   "offers": [
+    "eq1"
+   ],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "raider-tag bounty (talk only)",
+   "counters": null,
+   "u2Home": [
+    "South Gate Watch barracks",
+    "Two beds/bunks, mess, shared privy and trough; shifts"
+   ],
+   "stops": [
+    {
+     "x": -1.8,
+     "z": 30.5,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near gate (3.1 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "petch",
+   "name": "Old Petch",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": null,
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "near well (7.1 m), Millbrook",
+     "clip": "sit"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "outside The Gilded Tankard (n side, 1.0 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside The Gilded Tankard (n side, 1.0 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "The Gilded Tankard"
+   },
+   "at1200": {
+    "at": "near well (7.1 m), Millbrook",
+    "clip": "sit"
+   },
+   "quests": [
+    "mq1",
+    "well",
+    "wq1"
+   ],
+   "offers": [
+    "well",
+    "wq1"
+   ],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Cottage near square",
+    "New cottage"
+   ],
+   "stops": [
+    {
+     "x": -3,
+     "z": 8.06,
+     "from": 8,
+     "to": 18,
+     "clip": "sit",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near well (7.1 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -16,
+     "z": 7,
+     "from": 18,
+     "to": 32,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "outside The Gilded Tankard (n side, 1.0 m)",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "maren",
+   "name": "Maren Soloway, priestess of the Quiet Flame",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "chapel",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in Chapel of the Quiet Flame",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Chapel of the Quiet Flame",
+    "clip": "idle",
+    "inside": true,
+    "building": "Chapel of the Quiet Flame"
+   },
+   "at1200": {
+    "at": "in Chapel of the Quiet Flame",
+    "clip": "idle"
+   },
+   "quests": [
+    "mq1",
+    "mq3",
+    "herbs",
+    "well"
+   ],
+   "offers": [
+    "herbs"
+   ],
+   "questTalks": 4,
+   "timed": [],
+   "simCoupling": null,
+   "services": "healing, blessing, draughts (talk menu only)",
+   "counters": [
+    "flame (blessing only)"
+   ],
+   "u2Home": [
+    "Cell beside chapel",
+    "Small annex"
+   ],
+   "stops": [
+    {
+     "x": -14.5,
+     "z": -19.7,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Chapel of the Quiet Flame",
+     "area": "Millbrook",
+     "building": "Chapel of the Quiet Flame",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "dorran",
+   "name": "Dorran Kade, blacksmith",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in Dorran's smithy",
+     "clip": "hammer"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in Dorran's smithy",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Dorran's smithy",
+    "clip": "idle",
+    "inside": true,
+    "building": "Dorran's smithy"
+   },
+   "at1200": {
+    "at": "in Dorran's smithy",
+    "clip": "hammer"
+   },
+   "quests": [
+    "coat",
+    "sq1"
+   ],
+   "offers": [
+    "coat"
+   ],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": "gear & repairs; blasting charge (sq1)",
+   "counters": [
+    "anvil"
+   ],
+   "u2Home": [
+    "Cottage behind smithy",
+    "New cottage"
+   ],
+   "stops": [
+    {
+     "x": 26.2,
+     "z": 17.6,
+     "from": 7,
+     "to": 18,
+     "clip": "hammer",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Dorran's smithy",
+     "area": "Millbrook",
+     "building": "Dorran's smithy",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 26.6,
+     "z": 15,
+     "from": 18,
+     "to": 31,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "in Dorran's smithy",
+     "area": "Millbrook",
+     "building": "Dorran's smithy",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tomlin",
+   "name": "Tomlin Wren, innkeeper of the Gilded Tankard",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in The Gilded Tankard",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Gilded Tankard",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Gilded Tankard"
+   },
+   "at1200": {
+    "at": "in The Gilded Tankard",
+    "clip": "idle"
+   },
+   "quests": [
+    "bakers"
+   ],
+   "offers": [],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": "food & drink; dice",
+   "counters": [
+    "bar",
+    "dice"
+   ],
+   "u2Home": [
+    "Gilded Tankard upstairs",
+    "Stair and loft"
+   ],
+   "stops": [
+    {
+     "x": -16,
+     "z": 13.4,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in The Gilded Tankard",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "fenn",
+   "name": "Fenn Marlow, hunter",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in The Gilded Tankard",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Gilded Tankard",
+    "clip": "sit",
+    "inside": true,
+    "building": "The Gilded Tankard"
+   },
+   "at1200": {
+    "at": "in The Gilded Tankard",
+    "clip": "sit"
+   },
+   "quests": [
+    "lure"
+   ],
+   "offers": [
+    "lure"
+   ],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Cottage by west wall",
+    "New cottage; pelts outside"
+   ],
+   "stops": [
+    {
+     "x": -18.55,
+     "z": 10.4,
+     "from": 0,
+     "to": 32,
+     "clip": "sit",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in The Gilded Tankard",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "noname",
+   "name": "A man with no name",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "ashRoad",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 2,
+     "from": "06:00",
+     "to": "16:00",
+     "fromMin": 360,
+     "toMin": 960,
+     "minutes": 600,
+     "fallback": false,
+     "at": "Millbrook (-40.2, 30.2)",
+     "clip": "idle"
+    },
+    {
+     "stop": 0,
+     "from": "16:00",
+     "to": "06:00",
+     "fromMin": 960,
+     "toMin": 360,
+     "minutes": 840,
+     "fallback": false,
+     "at": "in The Gilded Tankard",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [
+    "0-6 in The Gilded Tankard"
+   ],
+   "at0200": {
+    "at": "in The Gilded Tankard",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Gilded Tankard"
+   },
+   "at1200": {
+    "at": "Millbrook (-40.2, 30.2)",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "fence: trade quietly (talk menu only)",
+   "counters": null,
+   "u2Home": [
+    "Inn stable loft at night",
+    "Existing role exception by day"
+   ],
+   "stops": [
+    {
+     "x": -13.4,
+     "z": 10.4,
+     "from": 16,
+     "to": 30,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in The Gilded Tankard",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -13.4,
+     "z": 10.4,
+     "from": 0,
+     "to": 6,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "in The Gilded Tankard",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": true,
+     "used": false
+    },
+    {
+     "x": -40.2,
+     "z": 30.2,
+     "from": 6,
+     "to": 16,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "Millbrook (-40.2, 30.2)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "renn",
+   "name": "Captain Ilsa Renn of the Watch",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "watch",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "10:00",
+     "fromMin": 360,
+     "toMin": 600,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near gate (4.0 m), Millbrook",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "10:00",
+     "to": "14:00",
+     "fromMin": 600,
+     "toMin": 840,
+     "minutes": 240,
+     "fallback": false,
+     "at": "by Contract board [board] (1.9 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "14:00",
+     "to": "06:00",
+     "fromMin": 840,
+     "toMin": 360,
+     "minutes": 960,
+     "fallback": false,
+     "at": "near gate (4.0 m), Millbrook",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near gate (4.0 m), Millbrook",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "by Contract board [board] (1.9 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "mq4",
+    "redink",
+    "wq1"
+   ],
+   "offers": [],
+   "questTalks": 6,
+   "timed": [
+    "mq4:1:nightNow: hour >= 20 || hour < 4",
+    "mq4:2:nightNow: hour >= 20 || hour < 4"
+   ],
+   "simCoupling": "src/sim/story.ts:27 nightNow (20:00-04:00) gates mq4 stages 1-2 (\"After 20:00, tell Renn you are ready\")",
+   "services": "raider-tag bounty (talk only)",
+   "counters": null,
+   "u2Home": [
+    "South Gate Watch barracks",
+    "Two beds/bunks, mess, shared privy and trough; shifts"
+   ],
+   "stops": [
+    {
+     "x": 2.2,
+     "z": 29.6,
+     "from": 6,
+     "to": 10,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near gate (4.0 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 6,
+     "z": -1,
+     "from": 10,
+     "to": 14,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Contract board [board] (1.9 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 2.2,
+     "z": 29.6,
+     "from": 14,
+     "to": 30,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near gate (4.0 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "lira",
+   "name": "Lira Voss, scholar of the Spire",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "tower",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "by Knock at Aldric's Spire [spire_door] (0.6 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "by Knock at Aldric's Spire [spire_door] (1.2 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "by Knock at Aldric's Spire [spire_door] (1.2 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "by Knock at Aldric's Spire [spire_door] (0.6 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "mq2",
+    "redink"
+   ],
+   "offers": [],
+   "questTalks": 3,
+   "timed": [],
+   "simCoupling": null,
+   "services": "debt book & Trust after audit=3",
+   "counters": null,
+   "u2Home": [
+    "Aldric's Spire, separate rooms",
+    "Open usable ground-floor access; verify vertical route"
+   ],
+   "stops": [
+    {
+     "x": -31.6,
+     "z": 22,
+     "from": 7,
+     "to": 20,
+     "clip": "idle",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Knock at Aldric's Spire [spire_door] (0.6 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -32.4,
+     "z": 23.2,
+     "from": 20,
+     "to": 31,
+     "clip": "idle",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Knock at Aldric's Spire [spire_door] (1.2 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "aldric",
+   "name": "Aldric Voss, Town Mage",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "tower",
+   "presence": "only after gateHeld (mq4)",
+   "presentAtNewGame": false,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "by Knock at Aldric's Spire [spire_door] (2.7 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "by Knock at Aldric's Spire [spire_door] (2.7 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "by Knock at Aldric's Spire [spire_door] (2.7 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "mq4"
+   ],
+   "offers": [],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Aldric's Spire, separate rooms",
+    "Open usable ground-floor access; verify vertical route"
+   ],
+   "stops": [
+    {
+     "x": -31.4,
+     "z": 24.6,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Knock at Aldric's Spire [spire_door] (2.7 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "11:00",
+     "fromMin": 360,
+     "toMin": 660,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near well (4.5 m), Millbrook",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "11:00",
+     "to": "15:00",
+     "fromMin": 660,
+     "toMin": 900,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near well (6.4 m), Millbrook",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "15:00",
+     "to": "20:00",
+     "fromMin": 900,
+     "toMin": 1200,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near well (9.8 m), Millbrook",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "outside The Gilded Tankard (e side, 1.6 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside The Gilded Tankard (e side, 1.6 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "The Gilded Tankard"
+   },
+   "at1200": {
+    "at": "near well (6.4 m), Millbrook",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Not decided",
+    "Owner must choose household; no invented biography"
+   ],
+   "stops": [
+    {
+     "x": 3.5,
+     "z": 4.5,
+     "from": 7,
+     "to": 11,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near well (4.5 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -4.5,
+     "z": -3,
+     "from": 11,
+     "to": 15,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near well (6.4 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 7,
+     "z": 8.4,
+     "from": 15,
+     "to": 20,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near well (9.8 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -11.6,
+     "z": 16.5,
+     "from": 20,
+     "to": 31,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 3,
+     "at": "outside The Gilded Tankard (e side, 1.6 m)",
+     "area": "Millbrook",
+     "building": "The Gilded Tankard",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "yara",
+   "name": "Yara Fen, herbalist",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "chapel",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "12:00",
+     "fromMin": 360,
+     "toMin": 720,
+     "minutes": 360,
+     "fallback": false,
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "12:00",
+     "to": "18:00",
+     "fromMin": 720,
+     "toMin": 1080,
+     "minutes": 360,
+     "fallback": false,
+     "at": "by Market stall [market] (2.2 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Chapel of the Quiet Flame"
+   },
+   "at1200": {
+    "at": "by Market stall [market] (2.2 m)",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Herb cottage by chapel garden",
+    "New cottage"
+   ],
+   "stops": [
+    {
+     "x": -9.4,
+     "z": -15.4,
+     "from": 6,
+     "to": 12,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+     "area": "Millbrook",
+     "building": "Chapel of the Quiet Flame",
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -9.2,
+     "z": 3.4,
+     "from": 12,
+     "to": 18,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Market stall [market] (2.2 m)",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -9.4,
+     "z": -15.4,
+     "from": 18,
+     "to": 30,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "outside Chapel of the Quiet Flame (s side, 1.7 m)",
+     "area": "Millbrook",
+     "building": "Chapel of the Quiet Flame",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "cael",
+   "name": "Widow Cael",
+   "group": "Millbrook",
+   "fileRegion": "town",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "outside Widow Cael's house (w side, 1.6 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "outside Widow Cael's house (w side, 0.8 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Widow Cael's house (w side, 0.8 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Widow Cael's house"
+   },
+   "at1200": {
+    "at": "outside Widow Cael's house (w side, 1.6 m)",
+    "clip": "idle"
+   },
+   "quests": [
+    "ring"
+   ],
+   "offers": [
+    "ring"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": [
+    "Her house",
+    "Furnish closed shell"
+   ],
+   "stops": [
+    {
+     "x": 22.4,
+     "z": -2,
+     "from": 8,
+     "to": 19,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "outside Widow Cael's house (w side, 1.6 m)",
+     "area": "Millbrook",
+     "building": "Widow Cael's house",
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 23.2,
+     "z": -3.4,
+     "from": 19,
+     "to": 32,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "outside Widow Cael's house (w side, 0.8 m)",
+     "area": "Millbrook",
+     "building": "Widow Cael's house",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "garrow",
+   "name": "Reeve Hollis Garrow",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "17:00",
+     "fromMin": 360,
+     "toMin": 1020,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Reeve's Hall",
+     "clip": "write"
+    },
+    {
+     "stop": 1,
+     "from": "17:00",
+     "to": "20:00",
+     "fromMin": 1020,
+     "toMin": 1200,
+     "minutes": 180,
+     "fallback": false,
+     "at": "near ashford (6.3 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "outside Ashford house (s side, 1.5 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Ashford house (s side, 1.5 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Ashford house"
+   },
+   "at1200": {
+    "at": "in Reeve's Hall",
+    "clip": "write"
+   },
+   "quests": [
+    "eq1",
+    "eq2",
+    "eq6"
+   ],
+   "offers": [],
+   "questTalks": 3,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 266,
+     "z": -13.5,
+     "from": 8,
+     "to": 17,
+     "clip": "write",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Reeve's Hall",
+     "area": "Ashford",
+     "building": "Reeve's Hall",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 264,
+     "z": 6.5,
+     "from": 17,
+     "to": 20,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near ashford (6.3 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 285,
+     "z": -12.5,
+     "from": 20,
+     "to": 32,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "outside Ashford house (s side, 1.5 m)",
+     "area": "Ashford",
+     "building": "Ashford house",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "wenna",
+   "name": "Wenna Brightwater, keeper of the Drowned Lantern",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "food, drink, bed",
+   "counters": [
+    "inn_bar",
+    "inn_bed"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 236,
+     "z": 23.1,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "jory",
+   "name": "Jory, a regular",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 300,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "02:00",
+     "fromMin": 360,
+     "toMin": 120,
+     "minutes": 1200,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 1,
+     "from": "02:00",
+     "to": "06:00",
+     "fromMin": 120,
+     "toMin": 360,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "sitGround",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "in The Drowned Lantern",
+    "clip": "drinkMug"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 241.5,
+     "z": 24,
+     "from": 11,
+     "to": 26,
+     "clip": "drinkMug",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 238,
+     "z": 27.8,
+     "from": 26,
+     "to": 35,
+     "clip": "sitGround",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "merrin",
+   "name": "Merrin Vale, a travelling bard",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 300,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "near shrine (6.5 m), Ashford",
+     "clip": "lute"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "01:00",
+     "fromMin": 1080,
+     "toMin": 60,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "lute"
+    },
+    {
+     "stop": 2,
+     "from": "01:00",
+     "to": "06:00",
+     "fromMin": 60,
+     "toMin": 360,
+     "minutes": 300,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "near shrine (6.5 m), Ashford",
+    "clip": "lute"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "song (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 262,
+     "z": 21.5,
+     "from": 10,
+     "to": 17,
+     "clip": "lute",
+     "face": 0,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "near shrine (6.5 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 240,
+     "z": 28.2,
+     "from": 18,
+     "to": 25,
+     "clip": "lute",
+     "face": 0,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 244,
+     "z": 27,
+     "from": 25,
+     "to": 34,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "dace",
+   "name": "Lodge-master Dace Morrow",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "in The Wardens' Lodge",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "23:00",
+     "fromMin": 1140,
+     "toMin": 1380,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in The Wardens' Lodge",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Wardens' Lodge",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Wardens' Lodge"
+   },
+   "at1200": {
+    "at": "in The Wardens' Lodge",
+    "clip": "idle"
+   },
+   "quests": [
+    "eq6"
+   ],
+   "offers": [
+    "eq6"
+   ],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "Lodge notices; Lodge stores",
+   "counters": [
+    "lodge_board",
+    "lodge_stores"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 281,
+     "z": 26.5,
+     "from": 7,
+     "to": 19,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       279,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in The Wardens' Lodge",
+     "area": "Ashford",
+     "building": "The Wardens' Lodge",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 243,
+     "z": 25.5,
+     "from": 19,
+     "to": 23,
+     "clip": "idle",
+     "face": 2.19,
+     "via": [
+      [
+       279,
+       16.4
+      ],
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 283,
+     "z": 27.5,
+     "from": 23,
+     "to": 31,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       239,
+       16.4
+      ],
+      [
+       279,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in The Wardens' Lodge",
+     "area": "Ashford",
+     "building": "The Wardens' Lodge",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "ilse",
+   "name": "Mother Ilse, apothecary",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "in Mother Ilse's apothecary",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Ashford house",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Ashford house",
+    "clip": "idle",
+    "inside": true,
+    "building": "Ashford house"
+   },
+   "at1200": {
+    "at": "in Mother Ilse's apothecary",
+    "clip": "idle"
+   },
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "apothecary (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 234,
+     "z": 2.6,
+     "from": 7,
+     "to": 19,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       242,
+       -16
+      ],
+      [
+       242,
+       9.6
+      ],
+      [
+       234,
+       9.6
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Mother Ilse's apothecary",
+     "area": "Ashford",
+     "building": "Mother Ilse's apothecary",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 234.5,
+     "z": -15,
+     "from": 19,
+     "to": 31,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       234,
+       9.6
+      ],
+      [
+       242,
+       9.6
+      ],
+      [
+       242,
+       -16
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in Ashford house",
+     "area": "Ashford",
+     "building": "Ashford house",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "corwin",
+   "name": "Corwin Hale, gunsmith",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in Hale & Daughter, gunsmiths",
+     "clip": "hammer"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "Ashford (291, 9.6)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "Ashford (291, 9.6)",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "in Hale & Daughter, gunsmiths",
+    "clip": "hammer"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "gunsmith shop (talk only)",
+   "counters": [
+    "gun_bench (cleaning)"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 280.5,
+     "z": 2.7,
+     "from": 8,
+     "to": 18,
+     "clip": "hammer",
+     "face": 3.14,
+     "via": [
+      [
+       282,
+       9.8
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Hale & Daughter, gunsmiths",
+     "area": "Ashford",
+     "building": "Hale & Daughter, gunsmiths",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 242.9,
+     "z": 23.8,
+     "from": 18,
+     "to": 22,
+     "clip": "idle",
+     "face": 1.11,
+     "via": [
+      [
+       282,
+       9.8
+      ],
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 291,
+     "z": 9.6,
+     "from": 22,
+     "to": 32,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "Ashford (291, 9.6)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin Reed, curios and charms",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 180,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in Tamsin Reed's curios",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "21:00",
+     "fromMin": 1080,
+     "toMin": 1260,
+     "minutes": 180,
+     "fallback": false,
+     "at": "near ashford (5.3 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "21:00",
+     "to": "06:00",
+     "fromMin": 1260,
+     "toMin": 360,
+     "minutes": 540,
+     "fallback": false,
+     "at": "near curio (6.3 m), Ashford",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near curio (6.3 m), Ashford",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "in Tamsin Reed's curios",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "curios (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 253,
+     "z": 2.1,
+     "from": 9,
+     "to": 18,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       257,
+       -2
+      ],
+      [
+       257,
+       9.8
+      ],
+      [
+       253,
+       9.8
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Tamsin Reed's curios",
+     "area": "Ashford",
+     "building": "Tamsin Reed's curios",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 270,
+     "z": 16,
+     "from": 18,
+     "to": 21,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       253,
+       9.8
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "near ashford (5.3 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 251,
+     "z": -2,
+     "from": 21,
+     "to": 33,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       257,
+       9.8
+      ],
+      [
+       257,
+       -2
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "near curio (6.3 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "oskar",
+   "name": "Oskar Penn, fish and tackle",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "14:00",
+     "fromMin": 360,
+     "toMin": 840,
+     "minutes": 480,
+     "fallback": false,
+     "at": "near docks (4.5 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "14:00",
+     "to": "19:00",
+     "fromMin": 840,
+     "toMin": 1140,
+     "minutes": 300,
+     "fallback": false,
+     "at": "by Fish from the pier end [fish_dock] (1.2 m)",
+     "clip": "fish"
+    },
+    {
+     "stop": 2,
+     "from": "19:00",
+     "to": "23:00",
+     "fromMin": 1140,
+     "toMin": 1380,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "23:00",
+     "to": "05:00",
+     "fromMin": 1380,
+     "toMin": 300,
+     "minutes": 360,
+     "fallback": false,
+     "at": "near docks (5.8 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 0,
+     "from": "05:00",
+     "to": "06:00",
+     "fromMin": 300,
+     "toMin": 360,
+     "minutes": 60,
+     "fallback": true,
+     "at": "near docks (4.5 m), Ashford",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near docks (5.8 m), Ashford",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near docks (4.5 m), Ashford",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "fishmonger (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 224.2,
+     "z": 28.5,
+     "from": 5,
+     "to": 14,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       229.5,
+       31
+      ],
+      [
+       225,
+       31
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "near docks (4.5 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 209.6,
+     "z": 44,
+     "from": 14,
+     "to": 19,
+     "clip": "fish",
+     "face": 1.57,
+     "via": [
+      [
+       224,
+       44
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "by Fish from the pier end [fish_dock] (1.2 m)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 243.5,
+     "z": 26.5,
+     "from": 19,
+     "to": 23,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       224,
+       44
+      ],
+      [
+       225,
+       31
+      ],
+      [
+       229.5,
+       31
+      ],
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 225,
+     "z": 33,
+     "from": 23,
+     "to": 29,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       239,
+       16.4
+      ],
+      [
+       229.5,
+       31
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "near docks (5.8 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "aldous",
+   "name": "Brother Aldous, keeper of the shrine",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "chapel",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in Shrine of the Quiet Flame",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Shrine of the Quiet Flame",
+    "clip": "idle",
+    "inside": true,
+    "building": "Shrine of the Quiet Flame"
+   },
+   "at1200": {
+    "at": "in Shrine of the Quiet Flame",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "healing & blessing (talk menu)",
+   "counters": [
+    "shrine"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 255.5,
+     "z": 26.1,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "in Shrine of the Quiet Flame",
+     "area": "Ashford",
+     "building": "Shrine of the Quiet Flame",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "greta",
+   "name": "Greta Holm, bathhouse keeper",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "22:00",
+     "fromMin": 360,
+     "toMin": 1320,
+     "minutes": 960,
+     "fallback": false,
+     "at": "in Ashford bathhouse",
+     "clip": "sweep"
+    },
+    {
+     "stop": 1,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "Ashford (290, 10.5)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "Ashford (290, 10.5)",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "in Ashford bathhouse",
+    "clip": "sweep"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "bath"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 296,
+     "z": 19.2,
+     "from": 6,
+     "to": 22,
+     "clip": "sweep",
+     "face": 0,
+     "via": [
+      [
+       297.5,
+       15.6
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Ashford bathhouse",
+     "area": "Ashford",
+     "building": "Ashford bathhouse",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 290,
+     "z": 10.5,
+     "from": 22,
+     "to": 30,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       297.5,
+       15.6
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "Ashford (290, 10.5)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "joss",
+   "name": "Joss, coachman",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "by Take the coach to Millbrook [coach_ash] (1.4 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "by Take the coach to Millbrook [coach_ash] (1.4 m)",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "coach to Millbrook",
+   "counters": [
+    "coach_ash",
+    "coach_mb"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 223.4,
+     "z": 14.6,
+     "from": 7,
+     "to": 20,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       239,
+       16.4
+      ],
+      [
+       229,
+       12.5
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "by Take the coach to Millbrook [coach_ash] (1.4 m)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 244.5,
+     "z": 24,
+     "from": 20,
+     "to": 31,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       229,
+       12.5
+      ],
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tam",
+   "name": "Tam Ferrow, miner",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "Ashford (224.6, 45.2)",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "Ashford (224.6, 45.2)",
+    "clip": "sitGround",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "Ashford (224.6, 45.2)",
+    "clip": "sitGround"
+   },
+   "quests": [
+    "eq2"
+   ],
+   "offers": [],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 224.6,
+     "z": 45.2,
+     "from": 0,
+     "to": 32,
+     "clip": "sitGround",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "Ashford (224.6, 45.2)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "sela",
+   "name": "Sela Brask",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "near ashford (8.9 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "outside Ashford house (n side, 1.4 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Ashford house (n side, 1.4 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": "Ashford house"
+   },
+   "at1200": {
+    "at": "near ashford (8.9 m), Ashford",
+    "clip": "idle"
+   },
+   "quests": [
+    "eq3"
+   ],
+   "offers": [],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 262,
+     "z": 4.6,
+     "from": 8,
+     "to": 18,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       249,
+       33
+      ],
+      [
+       249,
+       16
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "near ashford (8.9 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 236,
+     "z": 34.6,
+     "from": 18,
+     "to": 32,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       249,
+       16
+      ],
+      [
+       249,
+       33
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "outside Ashford house (n side, 1.4 m)",
+     "area": "Ashford",
+     "building": "Ashford house",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "harl",
+   "name": "Old Harl, retired miner",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 180,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "by Drink from the fountain [fountain] (1.1 m)",
+     "clip": "sit"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "by Drink from the fountain [fountain] (1.1 m)",
+    "clip": "sit"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 266,
+     "z": 16.4,
+     "from": 9,
+     "to": 19,
+     "clip": "sit",
+     "face": 0,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "by Drink from the fountain [fountain] (1.1 m)",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 240,
+     "z": 29,
+     "from": 19,
+     "to": 33,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "kit",
+   "name": "Kit",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "11:00",
+     "fromMin": 360,
+     "toMin": 660,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near curio (7.8 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "11:00",
+     "to": "14:00",
+     "fromMin": 660,
+     "toMin": 840,
+     "minutes": 180,
+     "fallback": false,
+     "at": "near docks (2.8 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "14:00",
+     "to": "18:00",
+     "fromMin": 840,
+     "toMin": 1080,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near ashford (8.4 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "18:00",
+     "to": "21:00",
+     "fromMin": 1080,
+     "toMin": 1260,
+     "minutes": 180,
+     "fallback": false,
+     "at": "outside The Drowned Lantern (e side, 1.0 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 4,
+     "from": "21:00",
+     "to": "06:00",
+     "fromMin": 1260,
+     "toMin": 360,
+     "minutes": 540,
+     "fallback": false,
+     "at": "in Ashford house",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Ashford house",
+    "clip": "idle",
+    "inside": true,
+    "building": "Ashford house"
+   },
+   "at1200": {
+    "at": "near docks (2.8 m), Ashford",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 258,
+     "z": 10,
+     "from": 7,
+     "to": 11,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near curio (7.8 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 222,
+     "z": 32,
+     "from": 11,
+     "to": 14,
+     "clip": "idle",
+     "face": -2.36,
+     "via": [
+      [
+       229.5,
+       31
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "near docks (2.8 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 274,
+     "z": 15,
+     "from": 14,
+     "to": 18,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       229.5,
+       31
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "near ashford (8.4 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 247,
+     "z": 20,
+     "from": 18,
+     "to": 21,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 3,
+     "at": "outside The Drowned Lantern (e side, 1.0 m)",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 236,
+     "z": 38.5,
+     "from": 21,
+     "to": 31,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       249,
+       33
+      ],
+      [
+       236,
+       34.5
+      ]
+     ],
+     "onBench": false,
+     "i": 4,
+     "at": "in Ashford house",
+     "area": "Ashford",
+     "building": "Ashford house",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "edda",
+   "name": "Corporal Edda Strand, bridge watch",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "watch",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "near coach_ash (9.8 m), Ashford",
+     "clip": "guard"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near coach_ash (9.8 m), Ashford",
+    "clip": "guard",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near coach_ash (9.8 m), Ashford",
+    "clip": "guard"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "Ash Road tag bounty (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 219.5,
+     "z": 6.8,
+     "from": 0,
+     "to": 32,
+     "clip": "guard",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near coach_ash (9.8 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "pell",
+   "name": "Watchman Pell, West Gate",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+     "clip": "guard"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+    "clip": "guard",
+    "inside": false,
+    "building": "Mother Ilse's apothecary"
+   },
+   "at1200": {
+    "at": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+    "clip": "guard"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "Ash Road tag bounty (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 229.9,
+     "z": 8.6,
+     "from": 0,
+     "to": 32,
+     "clip": "guard",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "outside Mother Ilse's apothecary (w side, 0.6 m)",
+     "area": "Ashford",
+     "building": "Mother Ilse's apothecary",
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "hobb",
+   "name": "Hobb Varley, farmer",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "12:00",
+     "fromMin": 360,
+     "toMin": 720,
+     "minutes": 360,
+     "fallback": false,
+     "at": "East road (100, 15.5)",
+     "clip": "shoveling"
+    },
+    {
+     "stop": 1,
+     "from": "12:00",
+     "to": "14:00",
+     "fromMin": 720,
+     "toMin": 840,
+     "minutes": 120,
+     "fallback": false,
+     "at": "in Varley farmhouse",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "14:00",
+     "to": "19:00",
+     "fromMin": 840,
+     "toMin": 1140,
+     "minutes": 300,
+     "fallback": false,
+     "at": "East road (112, 1.5)",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Varley farmhouse",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Varley farmhouse",
+    "clip": "idle",
+    "inside": true,
+    "building": "Varley farmhouse"
+   },
+   "at1200": {
+    "at": "in Varley farmhouse",
+    "clip": "idle"
+   },
+   "quests": [
+    "eq4"
+   ],
+   "offers": [
+    "eq4"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "farm shop (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 100,
+     "z": 15.5,
+     "from": 6,
+     "to": 12,
+     "clip": "shoveling",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "East road (100, 15.5)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 96.5,
+     "z": -13,
+     "from": 12,
+     "to": 14,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       96.5,
+       -9.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in Varley farmhouse",
+     "area": "East road",
+     "building": "Varley farmhouse",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 112,
+     "z": 1.5,
+     "from": 14,
+     "to": 19,
+     "clip": "idle",
+     "face": 0,
+     "via": [
+      [
+       96.5,
+       -9.4
+      ],
+      [
+       102,
+       2.5
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "East road (112, 1.5)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 95,
+     "z": -16.5,
+     "from": 19,
+     "to": 30,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       102,
+       2.5
+      ],
+      [
+       96.5,
+       -9.4
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in Varley farmhouse",
+     "area": "East road",
+     "building": "Varley farmhouse",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "nell",
+   "name": "Nell Varley",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "10:00",
+     "fromMin": 360,
+     "toMin": 600,
+     "minutes": 240,
+     "fallback": false,
+     "at": "by Drink from the farm well [farm_well] (3.0 m)",
+     "clip": "sweep"
+    },
+    {
+     "stop": 1,
+     "from": "10:00",
+     "to": "16:00",
+     "fromMin": 600,
+     "toMin": 960,
+     "minutes": 360,
+     "fallback": false,
+     "at": "by Pick windfall apples [orchard] (2.5 m)",
+     "clip": "pick"
+    },
+    {
+     "stop": 2,
+     "from": "16:00",
+     "to": "19:00",
+     "fromMin": 960,
+     "toMin": 1140,
+     "minutes": 180,
+     "fallback": false,
+     "at": "East road (116, -2)",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Varley farmhouse",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Varley farmhouse",
+    "clip": "idle",
+    "inside": true,
+    "building": "Varley farmhouse"
+   },
+   "at1200": {
+    "at": "by Pick windfall apples [orchard] (2.5 m)",
+    "clip": "pick"
+   },
+   "quests": [
+    "eq5"
+   ],
+   "offers": [
+    "eq5"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 100,
+     "z": -6.5,
+     "from": 6,
+     "to": 10,
+     "clip": "sweep",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Drink from the farm well [farm_well] (3.0 m)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 133,
+     "z": 21.5,
+     "from": 10,
+     "to": 16,
+     "clip": "pick",
+     "face": null,
+     "via": [
+      [
+       103,
+       2.5
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "by Pick windfall apples [orchard] (2.5 m)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 116,
+     "z": -2,
+     "from": 16,
+     "to": 19,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       113,
+       1.5
+      ],
+      [
+       113,
+       -1
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "East road (116, -2)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 98,
+     "z": -15,
+     "from": 19,
+     "to": 30,
+     "clip": "idle",
+     "face": null,
+     "via": [
+      [
+       113,
+       -1
+      ],
+      [
+       113,
+       1.5
+      ],
+      [
+       96.5,
+       -9.4
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in Varley farmhouse",
+     "area": "East road",
+     "building": "Varley farmhouse",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "ulric",
+   "name": "Ulric Ashdown, woodcutter",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashford",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "17:00",
+     "fromMin": 360,
+     "toMin": 1020,
+     "minutes": 660,
+     "fallback": false,
+     "at": "near thornwood_camp (4.3 m), East road",
+     "clip": "chop"
+    },
+    {
+     "stop": 1,
+     "from": "17:00",
+     "to": "06:00",
+     "fromMin": 1020,
+     "toMin": 360,
+     "minutes": 780,
+     "fallback": false,
+     "at": "near thornwood_camp (1.5 m), East road",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near thornwood_camp (1.5 m), East road",
+    "clip": "sitGround",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near thornwood_camp (4.3 m), East road",
+    "clip": "chop"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 163.5,
+     "z": -52.5,
+     "from": 7,
+     "to": 17,
+     "clip": "chop",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near thornwood_camp (4.3 m), East road",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 167.4,
+     "z": -55.5,
+     "from": 17,
+     "to": 31,
+     "clip": "sitGround",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near thornwood_camp (1.5 m), East road",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "mags",
+   "name": "Mags the pedlar",
+   "group": "East",
+   "fileRegion": "east",
+   "faction": "ashRoad",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "10:00",
+     "fromMin": 360,
+     "toMin": 600,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near east_gate (2.4 m), East road",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "10:00",
+     "to": "13:00",
+     "fromMin": 600,
+     "toMin": 780,
+     "minutes": 180,
+     "fallback": false,
+     "at": "East road (103, 8.2)",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "13:00",
+     "to": "18:00",
+     "fromMin": 780,
+     "toMin": 1080,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near shrine (5.6 m), Ashford",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in The Drowned Lantern",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Drowned Lantern",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Drowned Lantern"
+   },
+   "at1200": {
+    "at": "East road (103, 8.2)",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "pedlar (talk only)",
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 48,
+     "z": 3.2,
+     "from": 7,
+     "to": 10,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near east_gate (2.4 m), East road",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 103,
+     "z": 8.2,
+     "from": 10,
+     "to": 13,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "East road (103, 8.2)",
+     "area": "East road",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 258,
+     "z": 17,
+     "from": 13,
+     "to": 18,
+     "clip": "idle",
+     "face": null,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near shrine (5.6 m), Ashford",
+     "area": "Ashford",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 242,
+     "z": 25.5,
+     "from": 18,
+     "to": 31,
+     "clip": "idle",
+     "face": -3.14,
+     "via": [
+      [
+       239,
+       16.4
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in The Drowned Lantern",
+     "area": "Ashford",
+     "building": "The Drowned Lantern",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "hesk",
+   "name": "Orla Hesk, headwoman of Fernhollow",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "16:00",
+     "fromMin": 360,
+     "toMin": 960,
+     "minutes": 600,
+     "fallback": false,
+     "at": "in The longhouse",
+     "clip": "write"
+    },
+    {
+     "stop": 1,
+     "from": "16:00",
+     "to": "21:00",
+     "fromMin": 960,
+     "toMin": 1260,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near fernhollow (6.3 m), West",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "21:00",
+     "to": "06:00",
+     "fromMin": 1260,
+     "toMin": 360,
+     "minutes": 540,
+     "fallback": false,
+     "at": "in The longhouse",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The longhouse",
+    "clip": "sit",
+    "inside": true,
+    "building": "The longhouse"
+   },
+   "at1200": {
+    "at": "in The longhouse",
+    "clip": "write"
+   },
+   "quests": [
+    "wq1",
+    "wq2"
+   ],
+   "offers": [],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -278.5,
+     "z": -11.3,
+     "from": 7,
+     "to": 16,
+     "clip": "write",
+     "face": 0,
+     "via": [
+      [
+       -278,
+       -1
+      ],
+      [
+       -278,
+       -4.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in The longhouse",
+     "area": "West",
+     "building": "The longhouse",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -269,
+     "z": 6.5,
+     "from": 16,
+     "to": 21,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near fernhollow (6.3 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -274.5,
+     "z": -6.8,
+     "from": 21,
+     "to": 31,
+     "clip": "sit",
+     "face": -1.57,
+     "via": [
+      [
+       -278,
+       -1
+      ],
+      [
+       -278,
+       -4.4
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in The longhouse",
+     "area": "West",
+     "building": "The longhouse",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "teague",
+   "name": "Davin Teague, keeper of the Heron and Reed",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Heron and Reed",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Heron and Reed"
+   },
+   "at1200": {
+    "at": "in The Heron and Reed",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "inn_bar_w",
+    "inn_bed_w"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -260,
+     "z": -10.9,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "liss",
+   "name": "Liss Teague",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "00:00",
+     "fromMin": 1080,
+     "toMin": 0,
+     "minutes": 360,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "00:00",
+     "to": "06:00",
+     "fromMin": 0,
+     "toMin": 360,
+     "minutes": 360,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Heron and Reed",
+    "clip": "sit",
+    "inside": true,
+    "building": "The Heron and Reed"
+   },
+   "at1200": {
+    "at": "in The Heron and Reed",
+    "clip": "idle"
+   },
+   "quests": [
+    "wq5"
+   ],
+   "offers": [
+    "wq5"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "inn_bed_w"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -258.6,
+     "z": -5.6,
+     "from": 8,
+     "to": 18,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -256.4,
+     "z": -8.2,
+     "from": 18,
+     "to": 24,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -264,
+     "z": -6.4,
+     "from": 24,
+     "to": 32,
+     "clip": "sit",
+     "face": 1.57,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "cadoc",
+   "name": "Cadoc Lowen, barrow-warden",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "15:00",
+     "fromMin": 360,
+     "toMin": 900,
+     "minutes": 540,
+     "fallback": false,
+     "at": "near cadoc_hut (0.9 m), West",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "15:00",
+     "to": "20:00",
+     "fromMin": 900,
+     "toMin": 1200,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near ring (3.2 m), West",
+     "clip": "kneel"
+    },
+    {
+     "stop": 2,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "near cadoc_hut (7.4 m), West",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near cadoc_hut (7.4 m), West",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near cadoc_hut (0.9 m), West",
+    "clip": "idle"
+   },
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": "quest text wq2:0 \"the Ring of Nine at dusk\"; his 15:00-20:00 stop kneels at the Ring",
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -243,
+     "z": -13.6,
+     "from": 6,
+     "to": 15,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near cadoc_hut (0.9 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -183.6,
+     "z": -62.4,
+     "from": 15,
+     "to": 20,
+     "clip": "kneel",
+     "face": 2.51,
+     "via": [
+      [
+       -236,
+       6
+      ],
+      [
+       -200,
+       6
+      ],
+      [
+       -164,
+       -10
+      ],
+      [
+       -176,
+       -45
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "near ring (3.2 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -240.5,
+     "z": -7.5,
+     "from": 20,
+     "to": 30,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       -176,
+       -45
+      ],
+      [
+       -164,
+       -10
+      ],
+      [
+       -200,
+       6
+      ],
+      [
+       -236,
+       6
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "near cadoc_hut (7.4 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "thrush",
+   "name": "Gammer Thrush, wise woman",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "17:00",
+     "fromMin": 360,
+     "toMin": 1020,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in Gammer Thrush's cottage",
+     "clip": "stir"
+    },
+    {
+     "stop": 1,
+     "from": "17:00",
+     "to": "20:00",
+     "fromMin": 1020,
+     "toMin": 1200,
+     "minutes": 180,
+     "fallback": false,
+     "at": "near thrush_cottage (5.1 m), West",
+     "clip": "pick"
+    },
+    {
+     "stop": 2,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "in Gammer Thrush's cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Gammer Thrush's cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Gammer Thrush's cottage"
+   },
+   "at1200": {
+    "at": "in Gammer Thrush's cottage",
+    "clip": "stir"
+   },
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "thrush"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -263.6,
+     "z": 51,
+     "from": 7,
+     "to": 17,
+     "clip": "stir",
+     "face": 3.14,
+     "via": [
+      [
+       -262,
+       44
+      ],
+      [
+       -262,
+       47.5
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Gammer Thrush's cottage",
+     "area": "West",
+     "building": "Gammer Thrush's cottage",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -266.6,
+     "z": 42.4,
+     "from": 17,
+     "to": 20,
+     "clip": "pick",
+     "face": 1.57,
+     "via": [
+      [
+       -262,
+       47.5
+      ],
+      [
+       -262,
+       44
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "near thrush_cottage (5.1 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -260.4,
+     "z": 48.6,
+     "from": 20,
+     "to": 31,
+     "clip": "sit",
+     "face": -1.57,
+     "via": [
+      [
+       -262,
+       44
+      ],
+      [
+       -262,
+       47.5
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Gammer Thrush's cottage",
+     "area": "West",
+     "building": "Gammer Thrush's cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "marra",
+   "name": "Marra Quill, boatwright",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "by Marra Quill's slipway [slipway] (1.7 m)",
+     "clip": "hammer"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near fernhollow (5.7 m), West",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "in A cottage",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in A cottage",
+    "clip": "idle",
+    "inside": true,
+    "building": "A cottage"
+   },
+   "at1200": {
+    "at": "by Marra Quill's slipway [slipway] (1.7 m)",
+    "clip": "hammer"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "slipway"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -291.8,
+     "z": 10.8,
+     "from": 7,
+     "to": 18,
+     "clip": "hammer",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Marra Quill's slipway [slipway] (1.7 m)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -270.5,
+     "z": 15.5,
+     "from": 18,
+     "to": 22,
+     "clip": "idle",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near fernhollow (5.7 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -293,
+     "z": 29,
+     "from": 22,
+     "to": 31,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       -288,
+       29
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in A cottage",
+     "area": "West",
+     "building": "A cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "osric",
+   "name": "Old Osric, pike fisher",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "near jetty (5.5 m), West",
+     "clip": "fish"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "05:00",
+     "fromMin": 1200,
+     "toMin": 300,
+     "minutes": 540,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "sit"
+    },
+    {
+     "stop": 0,
+     "from": "05:00",
+     "to": "06:00",
+     "fromMin": 300,
+     "toMin": 360,
+     "minutes": 60,
+     "fallback": true,
+     "at": "near jetty (5.5 m), West",
+     "clip": "fish"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Heron and Reed",
+    "clip": "sit",
+    "inside": true,
+    "building": "The Heron and Reed"
+   },
+   "at1200": {
+    "at": "near jetty (5.5 m), West",
+    "clip": "fish"
+   },
+   "quests": [
+    "wq4"
+   ],
+   "offers": [
+    "wq4"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -309,
+     "z": 0.62,
+     "from": 5,
+     "to": 20,
+     "clip": "fish",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near jetty (5.5 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -263,
+     "z": -3.5,
+     "from": 20,
+     "to": 29,
+     "clip": "sit",
+     "face": 0,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba Rook, smokehouse",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "outside The smokehouse (e side, 1.4 m)",
+     "clip": "stir"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "23:00",
+     "fromMin": 1140,
+     "toMin": 1380,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near fernhollow (5.6 m), West",
+     "clip": "idle"
+    },
+    {
+     "stop": 2,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in A cottage",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in A cottage",
+    "clip": "idle",
+    "inside": true,
+    "building": "A cottage"
+   },
+   "at1200": {
+    "at": "outside The smokehouse (e side, 1.4 m)",
+    "clip": "stir"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "smokehouse"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -278,
+     "z": 21.6,
+     "from": 6,
+     "to": 19,
+     "clip": "stir",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "outside The smokehouse (e side, 1.4 m)",
+     "area": "West",
+     "building": "The smokehouse",
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -268.5,
+     "z": 17,
+     "from": 19,
+     "to": 23,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near fernhollow (5.6 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -293,
+     "z": 27.2,
+     "from": 23,
+     "to": 30,
+     "clip": "idle",
+     "face": -1.57,
+     "via": [
+      [
+       -288,
+       27.2
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in A cottage",
+     "area": "West",
+     "building": "A cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tobin",
+   "name": "Tobin Crake, smith",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "in Crake's smithy",
+     "clip": "hammer"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "23:00",
+     "fromMin": 1080,
+     "toMin": 1380,
+     "minutes": 300,
+     "fallback": false,
+     "at": "in The Heron and Reed",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 2,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in A cottage",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in A cottage",
+    "clip": "idle",
+    "inside": true,
+    "building": "A cottage"
+   },
+   "at1200": {
+    "at": "in Crake's smithy",
+    "clip": "hammer"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "smithy_west",
+    "smithy_bench"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -265.4,
+     "z": 29.5,
+     "from": 7,
+     "to": 18,
+     "clip": "hammer",
+     "face": 0,
+     "via": [
+      [
+       -266,
+       22
+      ],
+      [
+       -266,
+       25.4
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Crake's smithy",
+     "area": "West",
+     "building": "Crake's smithy",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -257,
+     "z": -3.5,
+     "from": 18,
+     "to": 23,
+     "clip": "drinkMug",
+     "face": 0,
+     "via": [
+      [
+       -260,
+       2
+      ],
+      [
+       -260,
+       -2.4
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Heron and Reed",
+     "area": "West",
+     "building": "The Heron and Reed",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": -248.5,
+     "z": 25,
+     "from": 23,
+     "to": 31,
+     "clip": "idle",
+     "face": -1.57,
+     "via": [
+      [
+       -253.5,
+       25
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in A cottage",
+     "area": "West",
+     "building": "A cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "wynn",
+   "name": "Wynn Calder, shepherd",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "near wynn_fold (6.9 m), West",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "West (-141.6, 41.4)",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "West (-141.6, 41.4)",
+    "clip": "sitGround",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near wynn_fold (6.9 m), West",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -139.4,
+     "z": 34,
+     "from": 6,
+     "to": 20,
+     "clip": "idle",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near wynn_fold (6.9 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -141.6,
+     "z": 41.4,
+     "from": 20,
+     "to": 30,
+     "clip": "sitGround",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "West (-141.6, 41.4)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "vane",
+   "name": "Master Edwin Vane, antiquarian",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "tower",
+   "presence": "while crownFate !== 2",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "by Look over Vane's finds [vane_finds] (1.9 m)",
+     "clip": "write"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "06:00",
+     "fromMin": 1080,
+     "toMin": 360,
+     "minutes": 720,
+     "fallback": false,
+     "at": "by Look over Vane's finds [vane_finds] (3.4 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "by Look over Vane's finds [vane_finds] (3.4 m)",
+    "clip": "idle",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "by Look over Vane's finds [vane_finds] (1.9 m)",
+    "clip": "write"
+   },
+   "quests": [
+    "wq2"
+   ],
+   "offers": [],
+   "questTalks": 3,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -160.5,
+     "z": -26.4,
+     "from": 8,
+     "to": 18,
+     "clip": "write",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Look over Vane's finds [vane_finds] (1.9 m)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -163.4,
+     "z": -22.8,
+     "from": 18,
+     "to": 32,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Look over Vane's finds [vane_finds] (3.4 m)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "sully",
+   "name": "Sully, Vane's digger",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "tower",
+   "presence": "while crownFate !== 2",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "West (-159.4, -34.2)",
+     "clip": "shoveling"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "near vane_dig (5.2 m), West",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near vane_dig (5.2 m), West",
+    "clip": "sitGround",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "West (-159.4, -34.2)",
+    "clip": "shoveling"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -159.4,
+     "z": -34.2,
+     "from": 7,
+     "to": 19,
+     "clip": "shoveling",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "West (-159.4, -34.2)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -165.4,
+     "z": -22.4,
+     "from": 19,
+     "to": 31,
+     "clip": "sitGround",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near vane_dig (5.2 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "nettle",
+   "name": "Nettle Smeath, charcoal burner",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+    "clip": "sit",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+    "clip": "sit"
+   },
+   "quests": [
+    "wq3"
+   ],
+   "offers": [
+    "wq3"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "burner_trade"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -106.41,
+     "z": -24.66,
+     "from": 0,
+     "to": 32,
+     "clip": "sit",
+     "face": 2.76,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by The Smeaths' woodpile and stores [burner_trade] (0.8 m)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "gorse",
+   "name": "Gorse Smeath, charcoal burner",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "only after gorseFreed (wq3)",
+   "presentAtNewGame": false,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "20:00",
+     "fromMin": 360,
+     "toMin": 1200,
+     "minutes": 840,
+     "fallback": false,
+     "at": "near smeath (6.6 m), West",
+     "clip": "sweep"
+    },
+    {
+     "stop": 1,
+     "from": "20:00",
+     "to": "06:00",
+     "fromMin": 1200,
+     "toMin": 360,
+     "minutes": 600,
+     "fallback": false,
+     "at": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)",
+    "clip": "sit",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near smeath (6.6 m), West",
+    "clip": "sweep"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -102.5,
+     "z": -32.4,
+     "from": 6,
+     "to": 20,
+     "clip": "sweep",
+     "face": -0.79,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near smeath (6.6 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -101.2,
+     "z": -25.4,
+     "from": 20,
+     "to": 30,
+     "clip": "sit",
+     "face": 0.6,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "by Warm yourself at the Smeaths' fire [burner_fire] (1.9 m)",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "gorse_lost",
+   "name": "Gorse Smeath, staring at nothing",
+   "group": "West",
+   "fileRegion": "march",
+   "faction": "fernhollow",
+   "presence": "until gorseFreed (wq3)",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "near ring (0.3 m), West",
+     "clip": "sitGround"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near ring (0.3 m), West",
+    "clip": "sitGround",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near ring (0.3 m), West",
+    "clip": "sitGround"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -186,
+     "z": -64.2,
+     "from": 0,
+     "to": 32,
+     "clip": "sitGround",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near ring (0.3 m), West",
+     "area": "West",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "garth",
+   "name": "Watchman Odo Garth, West Gate",
+   "group": "West",
+   "fileRegion": "west",
+   "faction": "watch",
+   "presence": "only after westGateOpen",
+   "presentAtNewGame": false,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "near west_gate (5.2 m), Millbrook",
+     "clip": "guard"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "near west_gate (5.2 m), Millbrook",
+    "clip": "guard",
+    "inside": false,
+    "building": null
+   },
+   "at1200": {
+    "at": "near west_gate (5.2 m), Millbrook",
+    "clip": "guard"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -39.8,
+     "z": 8.6,
+     "from": 0,
+     "to": 32,
+     "clip": "guard",
+     "face": 1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near west_gate (5.2 m), Millbrook",
+     "area": "Millbrook",
+     "building": null,
+     "inside": false,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "bree",
+   "name": "Bree Calloway, harbourmaster",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "11:00",
+     "fromMin": 360,
+     "toMin": 660,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near harbour_office (4.4 m), Coast",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "11:00",
+     "to": "17:00",
+     "fromMin": 660,
+     "toMin": 1020,
+     "minutes": 360,
+     "fallback": false,
+     "at": "in Harbour office",
+     "clip": "write"
+    },
+    {
+     "stop": 2,
+     "from": "17:00",
+     "to": "20:00",
+     "fromMin": 1020,
+     "toMin": 1200,
+     "minutes": 180,
+     "fallback": false,
+     "at": "near notice_coast (6.0 m), Coast",
+     "clip": "point"
+    },
+    {
+     "stop": 3,
+     "from": "20:00",
+     "to": "23:00",
+     "fromMin": 1200,
+     "toMin": 1380,
+     "minutes": 180,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 4,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "in Harbour office",
+    "clip": "write"
+   },
+   "quests": [
+    "sq1",
+    "sq2"
+   ],
+   "offers": [],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": "harbour notices after saltGapOpen",
+   "counters": [
+    "notice_coast",
+    "tide_table"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 61,
+     "z": 364.2,
+     "from": 6,
+     "to": 11,
+     "clip": "idle",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near harbour_office (4.4 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 57.2,
+     "z": 355.2,
+     "from": 11,
+     "to": 17,
+     "clip": "write",
+     "face": 0,
+     "via": [
+      [
+       58,
+       362
+      ],
+      [
+       58,
+       358.6
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in Harbour office",
+     "area": "Coast",
+     "building": "Harbour office",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 67.4,
+     "z": 364.6,
+     "from": 17,
+     "to": 20,
+     "clip": "point",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near notice_coast (6.0 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 72.6,
+     "z": 348.8,
+     "from": 20,
+     "to": 23,
+     "clip": "drinkMug",
+     "face": -3.14,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 61,
+     "z": 326.6,
+     "from": 23,
+     "to": 30,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       61,
+       330
+      ]
+     ],
+     "onBench": false,
+     "i": 4,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "jowan",
+   "name": "Jowan Penhale, keeper of the Anchor and Gull",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": true,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "all day",
+     "to": "",
+     "fromMin": 360,
+     "toMin": 360,
+     "minutes": 1440,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Anchor and Gull",
+    "clip": "idle",
+    "inside": true,
+    "building": "The Anchor and Gull"
+   },
+   "at1200": {
+    "at": "in The Anchor and Gull",
+    "clip": "idle"
+   },
+   "quests": [
+    "sq3"
+   ],
+   "offers": [
+    "sq3"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "food & drink",
+   "counters": [
+    "inn_bar_s",
+    "inn_bed_s"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 70,
+     "z": 342.2,
+     "from": 0,
+     "to": 32,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "trewin",
+   "name": "Amos Trewin, lighthouse keeper",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "12:00",
+     "fromMin": 360,
+     "toMin": 720,
+     "minutes": 360,
+     "fallback": false,
+     "at": "near lighthouse (2.7 m), Coast",
+     "clip": "lookAround"
+    },
+    {
+     "stop": 1,
+     "from": "12:00",
+     "to": "18:00",
+     "fromMin": 720,
+     "toMin": 1080,
+     "minutes": 360,
+     "fallback": false,
+     "at": "near lighthouse (2.6 m), Coast",
+     "clip": "hammer"
+    },
+    {
+     "stop": 2,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near lighthouse (4.0 m), Coast",
+     "clip": "idle"
+    },
+    {
+     "stop": 3,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "in Keeper's cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Keeper's cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Keeper's cottage"
+   },
+   "at1200": {
+    "at": "near lighthouse (2.6 m), Coast",
+    "clip": "hammer"
+   },
+   "quests": [
+    "sq2",
+    "sq5"
+   ],
+   "offers": [
+    "sq5"
+   ],
+   "questTalks": 2,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": [
+    "keeper_log"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 150.2,
+     "z": 385.6,
+     "from": 6,
+     "to": 12,
+     "clip": "lookAround",
+     "face": 2.51,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near lighthouse (2.7 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 145.4,
+     "z": 384.2,
+     "from": 12,
+     "to": 18,
+     "clip": "hammer",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near lighthouse (2.6 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 151,
+     "z": 386.6,
+     "from": 18,
+     "to": 22,
+     "clip": "idle",
+     "face": 2.36,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near lighthouse (4.0 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 144,
+     "z": 377.8,
+     "from": 22,
+     "to": 30,
+     "clip": "sit",
+     "face": 1.57,
+     "via": [
+      [
+       144,
+       372.6
+      ],
+      [
+       144,
+       375.4
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in Keeper's cottage",
+     "area": "Coast",
+     "building": "Keeper's cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "marrow",
+   "name": "Collector Silas Marrow, customs",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "tower",
+   "presence": "while collectorFate !== 1",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "in Customs House",
+     "clip": "write"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "23:00",
+     "fromMin": 1140,
+     "toMin": 1380,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 2,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "in Customs House",
+    "clip": "write"
+   },
+   "quests": [
+    "sq2"
+   ],
+   "offers": [],
+   "questTalks": 3,
+   "timed": [],
+   "simCoupling": "src/sim/south.ts:111 marrowAtDesk() is true 07:00-19:00; the customs desk text says \"come back when he has gone home (after 19:00)\"",
+   "services": null,
+   "counters": [
+    "customs_desk (src/sim/south.ts:111 marrowAtDesk = 07:00-19:00 decides the sq2 outcome)"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 91,
+     "z": 343.2,
+     "from": 7,
+     "to": 19,
+     "clip": "write",
+     "face": 3.14,
+     "via": [
+      [
+       93,
+       354
+      ],
+      [
+       93,
+       350.6
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Customs House",
+     "area": "Coast",
+     "building": "Customs House",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 78.6,
+     "z": 345.4,
+     "from": 19,
+     "to": 23,
+     "clip": "drinkMug",
+     "face": -1.57,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 111,
+     "z": 327.6,
+     "from": 23,
+     "to": 31,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       111,
+       331.6
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "morwenna",
+   "name": "Morwenna Kitto, fish auction",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "13:00",
+     "fromMin": 360,
+     "toMin": 780,
+     "minutes": 420,
+     "fallback": false,
+     "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "13:00",
+     "to": "18:00",
+     "fromMin": 780,
+     "toMin": 1080,
+     "minutes": 300,
+     "fallback": false,
+     "at": "near auction (6.1 m), Coast",
+     "clip": "stir"
+    },
+    {
+     "stop": 2,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 3,
+     "from": "22:00",
+     "to": "05:00",
+     "fromMin": 1320,
+     "toMin": 300,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    },
+    {
+     "stop": 0,
+     "from": "05:00",
+     "to": "06:00",
+     "fromMin": 300,
+     "toMin": 360,
+     "minutes": 60,
+     "fallback": true,
+     "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)",
+     "clip": "idle"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "fish auction",
+   "counters": [
+    "auction"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 91,
+     "z": 362.6,
+     "from": 5,
+     "to": 13,
+     "clip": "idle",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Morwenna Kitto's fish auction [auction] (3.0 m)",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 87,
+     "z": 362.6,
+     "from": 13,
+     "to": 18,
+     "clip": "stir",
+     "face": 0,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near auction (6.1 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 69.4,
+     "z": 348.5,
+     "from": 18,
+     "to": 22,
+     "clip": "drinkMug",
+     "face": -3.14,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 101,
+     "z": 325.6,
+     "from": 22,
+     "to": 29,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       101,
+       329.6
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "nan",
+   "name": "Nan Polgreen, net-mender",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "near chandlery (5.6 m), Coast",
+     "clip": "mendNet"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "21:00",
+     "fromMin": 1080,
+     "toMin": 1260,
+     "minutes": 180,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "sit"
+    },
+    {
+     "stop": 2,
+     "from": "21:00",
+     "to": "06:00",
+     "fromMin": 1260,
+     "toMin": 360,
+     "minutes": 540,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "near chandlery (5.6 m), Coast",
+    "clip": "mendNet"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 107,
+     "z": 359,
+     "from": 7,
+     "to": 18,
+     "clip": "mendNet",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near chandlery (5.6 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 72.4,
+     "z": 350.8,
+     "from": 18,
+     "to": 21,
+     "clip": "sit",
+     "face": 1.57,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 129,
+     "z": 331.6,
+     "from": 21,
+     "to": 31,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       129,
+       336
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "tegen",
+   "name": "Tegen Rowse, shipwright",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "by Tegen Rowse's slipway [shipwright] (3.1 m)",
+     "clip": "hammer"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 2,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "by Tegen Rowse's slipway [shipwright] (3.1 m)",
+    "clip": "hammer"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "sea boots & tackle",
+   "counters": [
+    "shipwright"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 128.2,
+     "z": 361,
+     "from": 7,
+     "to": 18,
+     "clip": "hammer",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Tegen Rowse's slipway [shipwright] (3.1 m)",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 76.6,
+     "z": 349.4,
+     "from": 18,
+     "to": 22,
+     "clip": "drinkMug",
+     "face": -1.57,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 129,
+     "z": 331.2,
+     "from": 22,
+     "to": 31,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       129,
+       336
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "elowen",
+   "name": "Sister Elowen of the sea chapel",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "12:00",
+     "fromMin": 360,
+     "toMin": 720,
+     "minutes": 360,
+     "fallback": false,
+     "at": "in Sea chapel",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "12:00",
+     "to": "16:00",
+     "fromMin": 720,
+     "toMin": 960,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near sea_chapel (4.5 m), Coast",
+     "clip": "sweep"
+    },
+    {
+     "stop": 2,
+     "from": "16:00",
+     "to": "06:00",
+     "fromMin": 960,
+     "toMin": 360,
+     "minutes": 840,
+     "fallback": false,
+     "at": "in Sea chapel",
+     "clip": "kneel"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Sea chapel",
+    "clip": "kneel",
+    "inside": true,
+    "building": "Sea chapel"
+   },
+   "at1200": {
+    "at": "near sea_chapel (4.5 m), Coast",
+    "clip": "sweep"
+   },
+   "quests": [
+    "sq4"
+   ],
+   "offers": [
+    "sq4"
+   ],
+   "questTalks": 1,
+   "timed": [],
+   "simCoupling": null,
+   "services": "fishermen's blessing",
+   "counters": [
+    "sea_chapel"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 46.4,
+     "z": 327.2,
+     "from": 6,
+     "to": 12,
+     "clip": "idle",
+     "face": 1.57,
+     "via": [
+      [
+       52.5,
+       329
+      ],
+      [
+       48.6,
+       329
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Sea chapel",
+     "area": "Coast",
+     "building": "Sea chapel",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 52.2,
+     "z": 333.4,
+     "from": 12,
+     "to": 16,
+     "clip": "sweep",
+     "face": -1.57,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near sea_chapel (4.5 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 46.4,
+     "z": 331.4,
+     "from": 16,
+     "to": 30,
+     "clip": "kneel",
+     "face": 1.57,
+     "via": [
+      [
+       52.5,
+       329
+      ],
+      [
+       48.6,
+       329
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Sea chapel",
+     "area": "Coast",
+     "building": "Sea chapel",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "jago",
+   "name": "Captain Jago Vosper (retired)",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 120,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "18:00",
+     "fromMin": 360,
+     "toMin": 1080,
+     "minutes": 720,
+     "fallback": false,
+     "at": "Coast (81, 364.6)",
+     "clip": "sit"
+    },
+    {
+     "stop": 1,
+     "from": "18:00",
+     "to": "23:00",
+     "fromMin": 1080,
+     "toMin": 1380,
+     "minutes": 300,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 2,
+     "from": "23:00",
+     "to": "06:00",
+     "fromMin": 1380,
+     "toMin": 360,
+     "minutes": 420,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "Coast (81, 364.6)",
+    "clip": "sit"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 81,
+     "z": 364.6,
+     "from": 8,
+     "to": 18,
+     "clip": "sit",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "Coast (81, 364.6)",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 68.8,
+     "z": 348.6,
+     "from": 18,
+     "to": 23,
+     "clip": "drinkMug",
+     "face": 3.14,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 71,
+     "z": 322.6,
+     "from": 23,
+     "to": 32,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       71,
+       327
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "pasco",
+   "name": "Pasco Hendy, chandler",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "in Chandlery",
+     "clip": "idle"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "22:00",
+     "fromMin": 1140,
+     "toMin": 1320,
+     "minutes": 180,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    },
+    {
+     "stop": 2,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "in Chandlery",
+    "clip": "idle"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": "chandlery",
+   "counters": [
+    "chandlery"
+   ],
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 106,
+     "z": 344.9,
+     "from": 7,
+     "to": 19,
+     "clip": "idle",
+     "face": 3.14,
+     "via": [
+      [
+       106,
+       354
+      ],
+      [
+       106,
+       351
+      ]
+     ],
+     "onBench": false,
+     "i": 0,
+     "at": "in Chandlery",
+     "area": "Coast",
+     "building": "Chandlery",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 75.6,
+     "z": 351.6,
+     "from": 19,
+     "to": 22,
+     "clip": "drinkMug",
+     "face": 0,
+     "via": [
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    },
+    {
+     "x": 111,
+     "z": 328.2,
+     "from": 22,
+     "to": 31,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       111,
+       332
+      ]
+     ],
+     "onBench": false,
+     "i": 2,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "lowdy",
+   "name": "Lowdy Pengelly, mussel-picker",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "gullhaven",
+   "presence": "when the tidal flats are exposed, or 10-18, or 22-06 (hidden 06-10 and 18-22 otherwise)",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 0,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "10:00",
+     "fromMin": 360,
+     "toMin": 600,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near flats (5.6 m), Coast",
+     "clip": "pick"
+    },
+    {
+     "stop": 1,
+     "from": "10:00",
+     "to": "18:00",
+     "fromMin": 600,
+     "toMin": 1080,
+     "minutes": 480,
+     "fallback": false,
+     "at": "near notice_coast (6.4 m), Coast",
+     "clip": "scrub"
+    },
+    {
+     "stop": 2,
+     "from": "18:00",
+     "to": "22:00",
+     "fromMin": 1080,
+     "toMin": 1320,
+     "minutes": 240,
+     "fallback": false,
+     "at": "near flats (6.9 m), Coast",
+     "clip": "pick"
+    },
+    {
+     "stop": 3,
+     "from": "22:00",
+     "to": "06:00",
+     "fromMin": 1320,
+     "toMin": 360,
+     "minutes": 480,
+     "fallback": false,
+     "at": "in Cottage",
+     "clip": "sit"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in Cottage",
+    "clip": "sit",
+    "inside": true,
+    "building": "Cottage"
+   },
+   "at1200": {
+    "at": "near notice_coast (6.4 m), Coast",
+    "clip": "scrub"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": "src/sim/south.ts:49 lowdyOnFlats = flatsExposed (low water 08:00 and 20:00, about two hours either side); presence rule in src/main.ts:2257",
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": -8.6,
+     "z": 360.4,
+     "from": 6,
+     "to": 10,
+     "clip": "pick",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "near flats (5.6 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 66.2,
+     "z": 365.6,
+     "from": 10,
+     "to": 18,
+     "clip": "scrub",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 1,
+     "at": "near notice_coast (6.4 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": -18.4,
+     "z": 358.6,
+     "from": 18,
+     "to": 22,
+     "clip": "pick",
+     "face": 3.14,
+     "via": null,
+     "onBench": false,
+     "i": 2,
+     "at": "near flats (6.9 m), Coast",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 59,
+     "z": 326.2,
+     "from": 22,
+     "to": 30,
+     "clip": "sit",
+     "face": 3.14,
+     "via": [
+      [
+       59,
+       330
+      ]
+     ],
+     "onBench": false,
+     "i": 3,
+     "at": "in Cottage",
+     "area": "Coast",
+     "building": "Cottage",
+     "inside": true,
+     "used": true
+    }
+   ]
+  },
+  {
+   "id": "treloar",
+   "name": "Old Treloar, salt carter",
+   "group": "South",
+   "fileRegion": "coast",
+   "faction": "town",
+   "presence": "always",
+   "presentAtNewGame": true,
+   "allDay": false,
+   "fallbackMinutes": 60,
+   "windows": [
+    {
+     "stop": 0,
+     "from": "06:00",
+     "to": "19:00",
+     "fromMin": 360,
+     "toMin": 1140,
+     "minutes": 780,
+     "fallback": false,
+     "at": "by Old Treloar's shrine [shrine_s] (2.3 m)",
+     "clip": "sitGround"
+    },
+    {
+     "stop": 1,
+     "from": "19:00",
+     "to": "06:00",
+     "fromMin": 1140,
+     "toMin": 360,
+     "minutes": 660,
+     "fallback": false,
+     "at": "in The Anchor and Gull",
+     "clip": "drinkMug"
+    }
+   ],
+   "deadStops": [],
+   "at0200": {
+    "at": "in The Anchor and Gull",
+    "clip": "drinkMug",
+    "inside": true,
+    "building": "The Anchor and Gull"
+   },
+   "at1200": {
+    "at": "by Old Treloar's shrine [shrine_s] (2.3 m)",
+    "clip": "sitGround"
+   },
+   "quests": [],
+   "offers": [],
+   "questTalks": 0,
+   "timed": [],
+   "simCoupling": null,
+   "services": null,
+   "counters": null,
+   "u2Home": null,
+   "stops": [
+    {
+     "x": 19.4,
+     "z": 203.4,
+     "from": 7,
+     "to": 19,
+     "clip": "sitGround",
+     "face": 2.36,
+     "via": null,
+     "onBench": false,
+     "i": 0,
+     "at": "by Old Treloar's shrine [shrine_s] (2.3 m)",
+     "area": "Coast",
+     "building": null,
+     "inside": false,
+     "used": true
+    },
+    {
+     "x": 77.7,
+     "z": 346.6,
+     "from": 19,
+     "to": 31,
+     "clip": "drinkMug",
+     "face": 1.57,
+     "via": [
+      [
+       34,
+       218
+      ],
+      [
+       56,
+       256
+      ],
+      [
+       68,
+       298
+      ],
+      [
+       76,
+       330
+      ],
+      [
+       74,
+       356
+      ],
+      [
+       74,
+       352
+      ]
+     ],
+     "onBench": false,
+     "i": 1,
+     "at": "in The Anchor and Gull",
+     "area": "Coast",
+     "building": "The Anchor and Gull",
+     "inside": true,
+     "used": true
+    }
+   ]
+  }
+ ]
+}
