@@ -2,23 +2,24 @@
 
 The game in `src/` runs unchanged. At bundle time every `import 'three'` resolves to `bridge/three-shim.ts`, which
 re-exports three.js with `WebGLRenderer` replaced by `PCRenderer` (`bridge/pcrenderer.ts`); PCRenderer mirrors the
-three.js scene into PlayCanvas each frame. `bridge/autoplay.ts` is the auto-play bot (`]` in game).
+three.js scene into PlayCanvas each frame. `bridge/autoplay/` is the auto-play bot: `]` turns it on and off, `[` and
+`Shift+[` change its mode (Story, Side Stories, Fortune, Self-care, Explore); with the bot off, `[` shows the mode.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `bridge/three-shim.ts`, `bridge/pcrenderer.ts` | The renderer bridge (keep it generic: no game rules here) |
-| `bridge/autoplay.ts` | Auto-play bot |
+| `bridge/autoplay/` | Auto-play bot: `index.ts` (loop, keys, hooks), `arbiter.ts` (safety, then the mode's plan), `safety.ts`, `story.ts`, `sidestories.ts`, `fortune.ts`, `selfcare.ts`, `explore.ts`, `common.ts`, shared `actions.ts`, `combat.ts`, `menus.ts`, `nav.ts`, `input.ts`, `memory.ts` (v2), `overlay.ts` (banner, toast), `lifecycle.ts`, `modeinfo.ts`, `modes.ts`, `planner.ts`, `state.ts`, `world.ts` |
 | `bridge/entry.ts` | Bundle entry: `src/main.ts` + the bot |
 | `bridge/tsconfig.json` | Deliberately empty (keeps the bundle byte-identical to the deployed v0.9.5 build) |
 | `tsconfig.check.json` | Type-check config for the bridge |
-| `build.mjs` | Builds `dist/game.js`, `dist/game.js.gz`, `dist/manifest.json` (sizes, SHA-256, versions, commit) |
+| `build.mjs` | Builds `dist/game.js`, `dist/game.js.gz`, `dist/manifest.json` (sizes, SHA-256, versions, commit); `OUT_DIR=` builds elsewhere; the bundle carries its commit and clean/dirty flag (`__autoplay.build`) |
 | `wardsgame.js` | The PlayCanvas loader script (Editor asset on entity *Game*); finds `game.js.gz` by name |
 | `local/index.html` | Local page: pinned npm PlayCanvas 2.24.3 + `dist/game.js` |
-| `serve.sh` | Serves the repo root on :5301 (and the original `dist/` on :5302) |
-| `tests/` | Browser harness: `run-suites.cjs` (the game's 7 smoke suites), `story-runs.cjs` (seeded bot runs to the ending), `sweep.cjs` (26 comparison scenes) |
-| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline) |
+| `serve.sh` | Serves the repo root on :5301 (and the original `dist/` on :5302) for manual play; the tests do not need it |
+| `tests/` | Browser harness (pages served from the repo by Playwright request routing, `serve-route.cjs`): `run-suites.cjs` (the game's 7 smoke suites), `fixtures.cjs` (P02 scenarios), `trace.cjs` (deterministic matched-seed traces to the ending, and `--compare`), `det.cjs` (seeded page on a virtual clock), `control.cjs` (stop/release and emergency fixtures), `modes.cjs` (keys, banner, 50 switches, memory v2), `planners.cjs` (Self-care, Explore, Fortune, Side Stories acceptance runs), `legal-audit.cjs` (no game-state writes by the bot), `story-runs.cjs` (sped-up runs, not deterministic), `sweep.cjs` (26 comparison scenes) |
+| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline, Stage A P03–P07) |
 
 ## Commands (from the repo root)
 
@@ -30,10 +31,14 @@ npm run test:sim                              # rules tests
 node playcanvas/build.mjs                     # build + manifest
 bash playcanvas/serve.sh                      # http://localhost:5301/playcanvas/local/index.html
 node playcanvas/tests/run-suites.cjs          # 7 browser suites against the PlayCanvas build
-node playcanvas/tests/story-runs.cjs 101 102 103 104   # seeded auto-play runs to the true ending
+node playcanvas/tests/trace.cjs 101 102 103 104        # deterministic Story runs to the true ending (OUT=dir keeps traces)
+node playcanvas/tests/trace.cjs --compare a.json b.json # first difference between two builds' traces
+node playcanvas/tests/control.cjs && node playcanvas/tests/modes.cjs && node playcanvas/tests/planners.cjs
+node playcanvas/tests/legal-audit.cjs         # the bot plays only through controls, look and menu buttons
 ```
 
-Harness env: `URL` (default the local page above), `PLAYWRIGHT_PATH`, `CHROME_PATH`, `MINUTES`, `OUT`.
+Harness env: `BUNDLE` (test another game.js, e.g. a candidate), `URL` (only to use a real server), `PLAYWRIGHT_PATH`,
+`CHROME_PATH`, `MINUTES`, `OUT`, `DAYS`.
 
 ## PlayCanvas project
 
