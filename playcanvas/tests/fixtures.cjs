@@ -39,7 +39,8 @@ const FIX = {
       const m = window.__autoplay.memory; window.__autoplay.stop(); let saveOk = false; try { const o = JSON.parse(localStorage.getItem(sk)); saveOk = !!o && typeof o === 'object' && localStorage.getItem(sk) !== localStorage.getItem(mk); } catch { } return { v: m.v, sessions: m.sessions, saveReadable: saveOk, hadSave: !!before };
     }, [MEM_KEY, SAVE_KEY]);
     await p.close();
-    return { pass: r.v === 1 && r.sessions >= 1 && r.saveReadable && r.hadSave, detail: r, errors: errs };
+    // memory version 2 from P04 (was 1): a fresh memory either way
+    return { pass: (r.v === 1 || r.v === 2) && r.sessions >= 1 && r.saveReadable && r.hadSave, detail: r, errors: errs };
   },
   // Instalment due tomorrow with the money in hand: the bot pays it.
   async debtDue(b) {

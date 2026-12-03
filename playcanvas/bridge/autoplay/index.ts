@@ -4,25 +4,29 @@
 // cleared), keeps itself fed, watered, rested and supplied, and learns from what goes wrong: defeats raise its
 // preparation, spots where it got stuck are avoided, and stalled quests make it try other conversation choices.
 // That memory is kept in this browser between sessions.
+// Modes (P04): "[" picks the next mode while the bot is on (Shift+[ the previous one); with the bot off it shows the
+// mode it would start in. Story is the original bot; the other four are listed in modeinfo.ts with their build status.
 //
-// Layout (P03): state (shared fields) · memory · nav (walk grids) · input · overlay · world (reads) · actions (shared
-// legal actions) · safety · story (the Story plan) · arbiter (safety, then the plan) · combat · menus · this loop.
+// Layout: state (shared fields) · memory (v2) · nav (walk grids) · input · overlay (banner, toast) · world (reads) ·
+// actions (shared legal actions) · safety · story (the Story plan) · modes (a planner per mode) · arbiter (safety,
+// then the plan) · combat · menus · this loop.
 import { bot, ready, W } from './state';
-import { mem, MEM_KEY, learn, saveMem, reloadMem } from './memory';
+import { mem, learn, saveMem, reloadMem, forget, lessonsFor } from './memory';
 import { areaAt, buildGrid, cellOf, findPath } from './nav';
 import { bind, flushTaps, held, key, releaseAll, releaseInputs, tap, taps } from './input';
-import { lines, say, ui, stoppedNotice } from './overlay';
+import { lines, preview, say, stoppedNotice, toast, ui } from './overlay';
 import { canReload, click, enemiesNear } from './world';
 import { prepFor } from './actions';
 import { decide, lastLayer } from './arbiter';
 import { begin, end } from './lifecycle';
 import { fight, face } from './combat';
 import { handleMenu } from './menus';
-import { story } from './story';
-import type { Planner } from './planner';
+import { PLANNERS } from './modes';
+import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 
-/** The plan the bot follows (Story; the other modes arrive in P04-P07). */
-let planner: Planner = story;
+/** The plan the bot follows: the active mode's. */
+const planner = () => PLANNERS[bot.mode];
+bot.mode = mem.mode;                                                 // D02: the last valid mode (Story the first time); never auto-started
 /** Which build this is (commit, uncommitted changes, game version), from the build script. */
 declare const __WARDS_BUILD__: { commit: string | null; dirty: boolean; game: string } | undefined;
 const BUILD = typeof __WARDS_BUILD__ !== 'undefined' ? __WARDS_BUILD__ : null;
@@ -50,8 +54,11 @@ function tick(dt: number) {
     else { mem.debtLost++; learn('Lost the house to the debt: pay the instalments earlier'); stop('Game over: ' + s.gameover); }
     return;
   }
+  if (bot.requested && bot.requested !== bot.mode) trySwitch(g);
   if (!g.modalOpen()) bot.talkClicks = 0;
-  if (g.modalOpen()) { releaseAll(); if (bot.bt > bot.menuAt + 0.45) { bot.menuAt = bot.bt; handleMenu(g, planner); } return; }
+  // menus are answered every 0.45 s; a ledger shift that a mode switch is waiting on is worked faster, so the switch
+  // lands within the 3 s target (D07) without walking out of the shift (which costs pay and attention)
+  if (g.modalOpen()) { releaseAll(); if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
   const a = areaAt(P.pos.x, P.pos.z); if (a) bot.lastArea = a.id;
   if (a?.id === 'vale') { bot.fellHere = false; bot.retreating = ''; }
   if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'vale' ? 30000 : 8000))) buildGrid(g, a);
@@ -64,7 +71,7 @@ function tick(dt: number) {
   if (s.ammo.mag === 0 && canReload(s) && !g.holstered() && g.player.slot === 'carbine' && bot.bt > bot.reloadAt) { tap(bind(g, 'reload')); bot.reloadAt = bot.bt + 3; }
   if (!g.holstered() && !g.world.dungeon && P.pos.z < 32 && Math.abs(P.pos.x) < 42 && !enemiesNear(g, 30).length) g.toggleHolster();   // folk dislike a drawn gun
   if (!bot.task || bot.bt > bot.nextThink) {
-    const nt = decide(g, planner); bot.nextThink = bot.bt + 1.5;
+    const nt = decide(g, planner()); bot.nextThink = bot.bt + 1.5;
     if (nt && (!bot.task || nt.label !== bot.task.label)) { end(bot.task, lastLayer === 'safety' && bot.task?.layer !== 'safety' ? 'preempted' : 'replaced', nt.label); bot.task = begin(nt, lastLayer); bot.path = []; if (!bot.pending) { bot.menuStep = 0; bot.menuSeen = false; } say(nt.label); }
     else if (nt && bot.task) { bot.task.x = nt.x; bot.task.z = nt.z; bot.task.faceX = nt.faceX; bot.task.faceZ = nt.faceZ; bot.task.hold = nt.hold; }
     if (!nt) { end(bot.task, 'dropped', lastLayer); bot.task = null; }
@@ -125,6 +132,48 @@ function tick(dt: number) {
 }
 let last = 0, fast = false;
 function frame(ts: number) { requestAnimationFrame(frame); const dt = Math.min(0.1, last ? (ts - last) / 1000 : 0.016); last = ts; if (!fast) tick(dt); }
+// ---------------- modes: requested, then active at the next safe moment ----------------
+/** An action that must finish before a switch: walking out of a ledger shift early costs pay and attention; an item
+ *  half-picked from the pack; a reload under way. Each lasts a few seconds at most (D07: audited in the switch tests). */
+function busyWith(g: any): string {
+  if (g.s.shift) return 'the ledger shift';
+  if (bot.packUse) return 'the item from the pack';
+  if (g.player.reloading > 0) return 'the reload';
+  return '';
+}
+function trySwitch(g: any) {
+  const wait = busyWith(g);
+  if (wait) { bot.switchWait = wait; bot.switchAfter = wait; return; }
+  const from = bot.mode, to = bot.requested!;
+  // the old plan's task and any menu it was answering are dropped (a shop or a conversation simply closes); movement
+  // keys are let go and the new plan presses what it needs; safety never stopped
+  end(bot.task, 'cancelled', 'mode switch'); bot.task = null; bot.pending = null; bot.menuStep = 0; bot.menuSeen = true; bot.talkClicks = 0;
+  bot.path = []; bot.pathFor = ''; bot.wanderTo = null; bot.nextThink = 0; bot.escSide = ''; bot.escEnd = 0; releaseAll();
+  bot.mode = to; bot.requested = null; bot.switchWait = '';
+  bot.switches.push({ from, to, at: +bot.bt.toFixed(1), waited: +(bot.bt - bot.requestedAt).toFixed(2), after: bot.switchAfter }); if (bot.switches.length > 60) bot.switches.shift();
+  bot.switchAfter = '';
+  mem.mode = to; saveMem();
+  say(`Mode: ${modeInfo(to).name}`);
+}
+/** Ask for a mode. With the bot on, it becomes active at the next safe moment (repeated requests coalesce to the last
+ *  one); with the bot off, it is simply the mode the bot will start in. */
+function request(to: ModeId) {
+  const m = modeInfo(to), what = m.built ? m.blurb : `not built yet (${m.phase}): keeping safe at home`;
+  if (!bot.on) { bot.mode = to; mem.mode = to; saveMem(); toast(`Mode: ${m.name} — ${what}`, m.color); return; }
+  if (to === bot.mode) { bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; }
+  else { if (!bot.requested) bot.requestedAt = bot.bt; bot.requested = to; }
+  toast(`Mode: ${m.name} — ${what}`, m.color);
+}
+/** Is someone typing here? (a text field, a text area, anything editable) */
+function typing(t: EventTarget | null) {
+  if (!(t instanceof HTMLElement)) return false;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA') return true;
+  return t.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'button', 'submit', 'reset', 'color', 'file', 'image'].includes((t as HTMLInputElement).type);
+}
+const yielded = new Set<string>();
+/** D18: if the player has given a bracket to one of the game's actions in Settings, that key is theirs. */
+function boundTo(code: string): string | null { const b = W.__game?.cfg?.().bindings ?? {}; return Object.keys(b).find(a => b[a] === code) ?? null; }
+
 /** Forget everything in flight: the task, a menu waiting on the bot, the pack item, an escape step, a strafe. */
 function clearInFlight() {
   bot.task = null; bot.pending = null; bot.pendingUntil = 0; bot.path = []; bot.menuStep = 0; bot.menuSeen = false; bot.packUse = ''; bot.packTries = 0; bot.talkClicks = 0;
@@ -134,18 +183,28 @@ function start() {
   if (!W.__game) return;
   releaseInputs(); clearInFlight();
   bot.on = true; bot.task = null; bot.pending = null; bot.path = []; lines.length = 0; bot.cooldown = {}; bot.nextThink = 0; bot.wanderTo = null; bot.lastCollapses = -1; bot.stageSeen = {};
-  reloadMem(); mem.sessions++; saveMem();
+  reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
   say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lessons)` : 'Auto play on'); ui(true, 'Looking around…');
 }
 function stop(why = 'Auto play off') {
-  bot.on = false; releaseInputs(); end(bot.task, 'cancelled', why); clearInFlight(); say(why); ui(false);
+  bot.on = false; releaseInputs(); end(bot.task, 'cancelled', why); clearInFlight(); bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; say(why); ui(false);
   if (why !== 'Auto play off') stoppedNotice(why);
 }
+// "]" on/off; "[" next mode (Shift+[ previous) while on, a two-second look at the mode while off. Ignored on the title
+// screen, while typing, when the game has already taken the key (the Settings "press a key" prompt), and for a
+// bracket the player has bound to a game action. A held key does not repeat.
 addEventListener('keydown', e => {
-  if (e.code !== 'BracketRight' || e.repeat || !e.isTrusted) return;
+  if (e.code !== 'BracketRight' && e.code !== 'BracketLeft') return;
+  if (!e.isTrusted || e.defaultPrevented) return;
   if (!W.__game || document.querySelector('#go')) return;              // still on the title screen
+  if (typing(e.target) || typing(document.activeElement)) return;
+  const owner = boundTo(e.code);
+  if (owner) { if (!yielded.has(e.code)) { yielded.add(e.code); toast(`"${e.code === 'BracketLeft' ? '[' : ']'}" is bound to ${owner} in Settings, so auto play leaves it alone`, '#e8be6e', 3000); } return; }
   e.preventDefault(); e.stopPropagation();
-  if (bot.on) stop(); else start();
+  if (e.repeat) return;
+  if (e.code === 'BracketRight') { if (bot.on) stop(); else start(); return; }
+  if (!bot.on) { preview(); return; }
+  request(nextMode(bot.requested ?? bot.mode, e.shiftKey ? -1 : 1));
 }, true);
 // the game lets go of every key when the window loses focus: so does the bot (it presses again when it needs to)
 addEventListener('blur', () => { if (bot.on) releaseInputs(); });
@@ -154,7 +213,7 @@ requestAnimationFrame(frame);
 function diag() {
   const t = bot.task, p = bot.pending, r = (x: number) => +x.toFixed(2);
   return {
-    build: BUILD, on: bot.on, planner: planner.id, layer: lastLayer,
+    build: BUILD, on: bot.on, mode: bot.mode, requested: bot.requested, switchWait: bot.switchWait, switches: bot.switches.slice(-10).map(x => ({ ...x })), planner: planner().id, layer: lastLayer,
     task: t && { id: t.id, label: t.label, layer: t.layer, age: r(bot.bt - (t.since ?? bot.bt)), deadline: t.deadline === undefined ? null : r(t.deadline - bot.bt), use: !!t.use, hold: !!t.hold },
     pending: p && { id: p.id, label: p.label, for: r(bot.pendingUntil - bot.bt), menuStep: bot.menuStep, menuSeen: bot.menuSeen },
     held: [...held], taps: taps.map(([code, at]) => ({ code, in: r(at - bot.bt) })),
@@ -165,7 +224,15 @@ function diag() {
 }
 W.__autoplay = {
   start, stop, get on() { return bot.on; }, get diag() { return diag(); }, build: BUILD, get task() { return bot.task; }, get log() { return [...lines]; }, get memory() { return mem; },
-  forget() { localStorage.removeItem(MEM_KEY); reloadMem(); },
+  /** the active mode; setting it requests a switch (as "[" does), or picks the starting mode while off */
+  get mode() { return bot.mode; }, set mode(v: string) { if (isMode(v)) request(v); },
+  get requested() { return bot.requested; },
+  /** every switch this session (up to 60): from, to, when, how long it waited and for what */
+  get switches() { return bot.switches.map(x => ({ ...x })); },
+  get modes() { return MODES.map(m => ({ ...m })); },
+  lessons: (m?: string) => lessonsFor(isMode(m) ? m : bot.mode),
+  /** forget() everything the bot learned; forget('shared') what all modes share; forget('<mode>') one mode's own */
+  forget: (scope?: string) => { const ok = forget(scope); if (ok && scope === undefined) bot.mode = mem.mode; return ok; },
   /** Testing: drive the bot on the simulation clock (with __game.step), not on display frames. */
   tick, set fast(v: boolean) { fast = v; },
   path: (x: number, z: number, tx: number, tz: number) => { const a = areaAt(x, z); if (!a) return null; buildGrid(W.__game, a); return findPath(a, x, z, tx, tz); },

@@ -1,5 +1,5 @@
 // Builds the PlayCanvas bundle: the unchanged game (src/) with three.js's WebGLRenderer swapped for PCRenderer.
-//   node playcanvas/build.mjs        -> playcanvas/dist/game.js, game.js.gz, manifest.json
+//   node playcanvas/build.mjs        -> playcanvas/dist/game.js, game.js.gz, manifest.json   (OUT_DIR=… to build elsewhere)
 import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -13,7 +13,8 @@ const git = c => { try { return execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe
 // npm rewrites node_modules/.package-lock.json on install; that alone does not make a build "dirty"
 const DIRTY = git(`git status --porcelain -- . ":(exclude)node_modules/.package-lock.json"`) !== '';
 const COMMIT = git('git rev-parse HEAD'), GAME = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
-const BRIDGE = path.join(HERE, 'bridge'), OUT = path.join(HERE, 'dist');
+// OUT_DIR builds somewhere else (a candidate, or while a test run is still reading dist/)
+const BRIDGE = path.join(HERE, 'bridge'), OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(HERE, 'dist');
 mkdirSync(OUT, { recursive: true });
 // every `import 'three'` outside the bridge resolves to the shim (which re-exports three with PCRenderer as WebGLRenderer)
 const plugin = { name: 'pcport', setup(b) {

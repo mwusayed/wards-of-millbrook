@@ -2,12 +2,14 @@
 // game runs on its external clock (its requestAnimationFrame loop stands aside) and setTimeout, requestAnimationFrame
 // and performance.now follow a virtual clock that the test advances; pointer lock is never taken (losing it opens the
 // pause menu on the browser's own schedule). Bot key events are recorded as [sim tick, 'd'|'u', code].
+// Env BUNDLE: test another game.js (e.g. a candidate built with OUT_DIR) instead of playcanvas/dist/game.js.
 // In the page: __drive(cond, maxTicks) runs bot tick → game step 0.1 s → clock +100 ms until cond() holds.
 const { URL, newPage } = require('./browser.cjs');
 
 const init = sd => {
   let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  try { localStorage.removeItem('wards-autoplay-memory'); localStorage.removeItem('wards-of-millbrook-save-v1'); } catch { }
+  // a fresh browser profile each time, unless a test asked to keep memory across a reload (sessionStorage det-keep)
+  try { if (sessionStorage.getItem('det-keep') !== '1') { localStorage.removeItem('wards-autoplay-memory'); localStorage.removeItem('wards-autoplay-memory-unreadable'); localStorage.removeItem('wards-of-millbrook-save-v1'); } } catch { }
   const RT = { st: setTimeout.bind(window), ct: clearTimeout.bind(window), now: performance.now.bind(performance), raf: requestAnimationFrame.bind(window) };
   const V = window.__vclock = { on: false, t: 0, base: 0, q: [], id: 1e9, RT, keys: [] };
   window.setTimeout = (fn, ms, ...x) => { if (!V.on) return RT.st(fn, ms, ...x); const id = V.id++; V.q.push({ id, at: V.t + (+ms || 0), fn, x }); return id; };
@@ -27,8 +29,8 @@ const init = sd => {
   };
 };
 
-/** A page for `seed`, with the game loaded (not started). */
-async function detPage(browser, seed, overrides = {}) {
+/** A page for `seed`, with the game loaded (not started). BUNDLE=/path/game.js runs another build in the same page. */
+async function detPage(browser, seed, overrides = process.env.BUNDLE ? { '/playcanvas/dist/game.js': require('path').resolve(process.env.BUNDLE) } : {}) {
   const p = await newPage(browser, { viewport: { width: 640, height: 360 } }, overrides);
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.addInitScript(init, seed);

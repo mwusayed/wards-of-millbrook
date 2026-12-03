@@ -20,16 +20,18 @@ async function serve(target, overrides = {}) {
     });
   }
 }
+/** BUNDLE=/path/game.js in the environment: serve that file as /playcanvas/dist/game.js (a candidate build). */
+const envOverrides = () => process.env.BUNDLE ? { '/playcanvas/dist/game.js': path.resolve(process.env.BUNDLE) } : {};
 /** Wrap a Playwright module so every page and context it opens is served this way (for the game's own suites). */
 function wrap(pw) {
   const launch = pw.chromium.launch.bind(pw.chromium);
   const chromium = Object.create(pw.chromium);
   chromium.launch = async (...a) => {
     const b = await launch(...a), np = b.newPage.bind(b), nc = b.newContext.bind(b);
-    b.newPage = async (...o) => { const p = await np(...o); await serve(p); return p; };
-    b.newContext = async (...o) => { const c = await nc(...o); await serve(c); return c; };
+    b.newPage = async (...o) => { const p = await np(...o); await serve(p, envOverrides()); return p; };
+    b.newContext = async (...o) => { const c = await nc(...o); await serve(c, envOverrides()); return c; };
     return b;
   };
   return { ...pw, chromium };
 }
-module.exports = { serve, wrap, ROOT, URL: 'http://wards.test/playcanvas/local/index.html', ORIG_URL: 'http://orig.test/index.html' };
+module.exports = { serve, wrap, envOverrides, ROOT, URL: 'http://wards.test/playcanvas/local/index.html', ORIG_URL: 'http://orig.test/index.html' };
