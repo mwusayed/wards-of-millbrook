@@ -197,6 +197,11 @@ t('the Ember can go to the Tower, the Chapel or your own staff, once', () => {
     if (fate === 'tower') assert.equal(s.debt, d - 50); if (fate === 'chapel') assert.ok(s.factions.chapel >= 15); if (fate === 'kept') assert.ok(G.hasTrait(s, 'wardTouched') && G.spellPower(s) > 1.1);
   }
 });
+t('talking to Old Petch advances "Speak with Old Petch" (mq1 stage 0)', () => {
+  const s = G.newGame(); S.startQuest(s, 'mq1'); S.updateQuests(s); assert.equal(s.quests.mq1.stage, 0);
+  S.chooseTalk(s, S.talkChoices(s, 'petch').find(c => c.key.startsWith('stage:mq1:0:'))!.key); S.updateQuests(s);
+  assert.ok(s.quests.mq1.stage >= 1, 'mq1 should move past the Petch stage once he has been asked');
+});
 t('main chain can be played through to an ending', () => {
   const s = G.newGame(); s.crowns = 500; S.updateQuests(s);
   G.eat(s, 'bread'); G.drink(s, 'cistern'); G.wash(s); S.updateQuests(s); S.chooseTalk(s, S.talkChoices(s, 'tolan')[0].key); s.contractsDone = 1; G.payDebt(s, 60); S.updateQuests(s);

@@ -537,7 +537,7 @@ export function chooseTalk(s: GameState, key: string): string {
   const [kind, id, st, ti] = key.split(':'); const q = quest(id); if (!q) return '';
   let t: TalkOpt;
   if (kind === 'offer') { t = q.offer!; startQuest(s, id); t.then?.(s); }
-  else { t = q.stages[Number(st)].talks![Number(ti)]; t.then?.(s); if (!q.stages[Number(st)].done) setFlag(s, `q:${id}:${st}`); }
+  else { t = q.stages[Number(st)].talks![Number(ti)]; t.then?.(s); setFlag(s, `q:${id}:${st}`); }   // port fix: stages with their own test (Petch, mq1) read this flag too
   const reply = typeof t.reply === 'function' ? t.reply(s) : t.reply;
   updateQuests(s);
   return reply;

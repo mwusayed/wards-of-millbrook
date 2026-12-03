@@ -17,8 +17,10 @@
   },
   "devDependencies": {
     "@types/three": "0.170.0",
+    "esbuild": "0.23.1",
+    "playcanvas": "2.24.3",
+    "tsx": "4.19.2",
     "typescript": "5.6.3",
-    "vite": "6.0.7",
-    "tsx": "4.19.2"
+    "vite": "6.0.7"
   }
 }

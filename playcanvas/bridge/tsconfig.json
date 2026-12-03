@@ -1,0 +1,4 @@
+{
+  "//": "Empty on purpose: the bridge compiled with no tsconfig before it moved into the repo; this keeps the bundle byte-identical. Type-check with playcanvas/tsconfig.check.json.",
+  "compilerOptions": {}
+}

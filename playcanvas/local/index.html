@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wards of Millbrook — PlayCanvas build (local)</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}</style></head><body>
+<!-- Serve the repo root (playcanvas/serve.sh), then open /playcanvas/local/index.html.
+     Engine: the pinned npm playcanvas 2.24.3 build. Game: playcanvas/dist/game.js from `node playcanvas/build.mjs`. -->
+<canvas id="pc"></canvas>
+<script src="/node_modules/playcanvas/build/playcanvas.js"></script>
+<script>
+const canvas = document.getElementById('pc');
+const app = new pc.Application(canvas, { mouse: new pc.Mouse(canvas), keyboard: null });
+app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW); app.setCanvasResolution(pc.RESOLUTION_AUTO); window.addEventListener('resize', () => app.resizeCanvas());
+app.start();
+const s = document.createElement('script'); s.src = '/playcanvas/dist/game.js' + location.search; document.body.appendChild(s);
+</script></body></html>

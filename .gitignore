@@ -2,3 +2,4 @@ node_modules/
 shots93/
 *.log
 .DS_Store
+playcanvas/dist/
