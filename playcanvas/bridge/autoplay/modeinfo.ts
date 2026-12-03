@@ -11,8 +11,8 @@ export const MODES: ModeInfo[] = [
   { id: 'story', name: 'Story', color: '#e8be6e', blurb: 'following the quest chain to the ending', built: true, phase: 'P03' },
   { id: 'side', name: 'Side Stories', color: '#8ecbff', blurb: 'finishing side quests in the Vale and Millbrook', built: false, phase: 'P07' },
   { id: 'fortune', name: 'Fortune', color: '#7fdc8c', blurb: 'earning coin and stocking up', built: false, phase: 'P06' },
-  { id: 'selfcare', name: 'Self-care', color: '#ff9fb6', blurb: 'keeping well: food, water, rest and wounds', built: false, phase: 'P05' },
-  { id: 'explore', name: 'Explore', color: '#c7a6ff', blurb: 'seeing the Vale and the town', built: false, phase: 'P05' },
+  { id: 'selfcare', name: 'Self-care', color: '#ff9fb6', blurb: 'keeping well: food, water, rest and wounds', built: true, phase: 'P05' },
+  { id: 'explore', name: 'Explore', color: '#c7a6ff', blurb: 'seeing the Vale and the town', built: true, phase: 'P05' },
 ];
 export const isMode = (x: unknown): x is ModeId => MODES.some(m => m.id === x);
 export const modeInfo = (id: ModeId) => MODES.find(m => m.id === id) ?? MODES[0];

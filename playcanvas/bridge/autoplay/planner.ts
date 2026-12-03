@@ -35,4 +35,6 @@ export interface Planner {
   plan(g: any, ctx: PlanCtx): Task | null;
   /** the story buttons in a conversation this plan may press, best first */
   storyButtons(m: HTMLElement): HTMLElement[];
+  /** fight only what is about to hit (walk on past the rest): the modes that are not out looking for a fight */
+  avoidFights?: boolean;
 }

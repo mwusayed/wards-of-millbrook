@@ -32,11 +32,13 @@ export function weaponFor(g: any, e: any): string {
   if (gun && opts[0] && opts[0][0] !== 'carbine' && opts[0][1] < 1.5 * mult('bullet')) return 'carbine';
   return opts[0]?.[0] ?? (gun ?? 'firebolt');
 }
-export function fight(g: any, dt: number, radius: number): boolean {
+/** Fight what is near. `avoid` (modes not out looking for a fight): only what is about to hit; walk on past the rest. */
+export function fight(g: any, dt: number, radius: number, avoid = false): boolean {
   let foes = enemiesNear(g, radius);
   // falling back out of a dungeon: run for the exit, turning only on what can actually reach us
   if (bot.retreating && (rounds(g.s) < 6 || g.s.hp < 50)) return false;   // too weak to trade blows: just run (sprinting) for the exit
   if (bot.retreating) foes = foes.filter((f: any) => { const df = (DEFS as any)[f.kind]; return ['windup', 'strike', 'chase'].includes(f.state) && f.pos.distanceTo(g.player.pos) < (df?.reach ?? 3) + 1.5; });
+  if (avoid) foes = foes.filter((f: any) => { const df = (DEFS as any)[f.kind]; return ['windup', 'strike', 'chase'].includes(f.state) && f.pos.distanceTo(g.player.pos) < (df?.reach ?? 3) + 2.5; });
   if (!foes.length) return false;
   // nothing to shoot or cast with: strike with the staff what is on top of us, otherwise keep moving (run for it)
   { const s0 = g.s, noGun = rounds(s0) === 0, noMana = s0.mana < ((B.SPELLS as any).firebolt.mana ?? 8);

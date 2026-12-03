@@ -22,6 +22,7 @@ import { begin, end } from './lifecycle';
 import { fight, face } from './combat';
 import { handleMenu } from './menus';
 import { PLANNERS } from './modes';
+import { coverage } from './explore';
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 
 /** The plan the bot follows: the active mode's. */
@@ -65,7 +66,7 @@ function tick(dt: number) {
   if (P.action && !P.action.upper) { releaseAll(); return; }     // sleeping, washing, sitting: wait
   if (bot.pending && bot.bt > bot.pendingUntil) { if (bot.pending.menu && !bot.menuSeen) end(bot.pending, 'menu-timeout', 'no menu answered'); bot.pending = null; }
   // falling back out of a dungeon: run for the exit, only turning on what is right on top of us
-  if (fight(g, dt, bot.task?.fightR ?? (g.world.dungeon ? 26 : 22))) { ui(true, bot.task?.label ?? 'Fighting'); bot.path = []; return; }
+  if (fight(g, dt, bot.task?.fightR ?? (g.world.dungeon ? 26 : 22), !!planner().avoidFights)) { ui(true, bot.task?.label ?? 'Fighting'); bot.path = []; return; }
   if (bot.strafing) { key(bind(g, 'left'), false); key(bind(g, 'right'), false); bot.strafing = false; }
   if (bot.backing) { key(bind(g, 'back'), false); bot.backing = false; }
   if (s.ammo.mag === 0 && canReload(s) && !g.holstered() && g.player.slot === 'carbine' && bot.bt > bot.reloadAt) { tap(bind(g, 'reload')); bot.reloadAt = bot.bt + 3; }
@@ -230,6 +231,8 @@ W.__autoplay = {
   /** every switch this session (up to 60): from, to, when, how long it waited and for what */
   get switches() { return bot.switches.map(x => ({ ...x })); },
   get modes() { return MODES.map(m => ({ ...m })); },
+  /** Explore's view of the defined list: seen, missing, unreachable, villagers talked to */
+  exploreCoverage: () => coverage(W.__game),
   lessons: (m?: string) => lessonsFor(isMode(m) ? m : bot.mode),
   /** forget() everything the bot learned; forget('shared') what all modes share; forget('<mode>') one mode's own */
   forget: (scope?: string) => { const ok = forget(scope); if (ok && scope === undefined) bot.mode = mem.mode; return ok; },

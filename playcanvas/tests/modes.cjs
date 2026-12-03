@@ -124,7 +124,7 @@ const T = {
     return { pass: r0.ok && r1.ok && out.switch?.after === 'the ledger shift' && out.switch.waited <= 3 && !out.shiftOpen && out.crowns > 0, detail: { reached: r0, shift0, ...out }, errors: errs };
   },
   // each unbuilt mode says so, stays home, presses no story button, keeps paying instalments (never the whole debt)
-  // and still looks after the body; underground it climbs out first
+  // and still looks after the body; a built mode shows its own goal instead (which modes are built comes from the build)
   async placeholders(b) {
     const { p, errs } = await detPage(b, 24); await virtualStart(p); const out = {};
     await p.evaluate(() => { const g = window.__game, s = g.s; s.crowns = 400; s.minutes = (s.nextDueDay - 1) * 1440 + 9 * 60; window.__autoplay.mode = 'fortune'; window.__autoplay.start(); });
@@ -134,10 +134,11 @@ const T = {
     out.fortune = await p.evaluate(() => { const g = window.__game, s = g.s, A = window.__autoplay; return { mode: A.mode, debt: s.debt, paid: s.paidThisCycle, said: A.log.some(l => /Fortune is not built yet/.test(l)), storyClicks: A.log.filter(l => / → .*(◆|Give the)/.test(l)).length, dungeon: g.world.dungeon }; });
     await p.evaluate(() => { window.__game.s.needs.hydration = 450; });
     out.drink = await drive(p, '(g, A) => g.s.needs.hydration > 1500', 3000);
+    out.built = await p.evaluate(() => Object.fromEntries(window.__autoplay.modes.map(m => [m.id, m.built])));
     for (const m of ['side', 'selfcare', 'explore']) { await p.evaluate(m => { window.__autoplay.mode = m; }, m); await ticks(p, 30); out[m] = await p.evaluate(() => ({ mode: window.__autoplay.mode, goal: window.__autoplay.diag.task?.label ?? '', banner: document.querySelector('#autoplay-banner')?.textContent ?? '' })); }
     await p.close();
     const ok = out.paid.ok && out.atHome.ok && out.fortune.paid === 60 && out.fortune.debt === 240 && out.fortune.said && !out.fortune.storyClicks && !out.fortune.dungeon && out.drink.ok
-      && ['side', 'selfcare', 'explore'].every(m => out[m].mode === m && /not built yet/.test(out[m].goal) && /not built yet/.test(out[m].banner));
+      && ['side', 'selfcare', 'explore'].every(m => out[m].mode === m && (out.built[m] ? !/not built yet/.test(out[m].goal + out[m].banner) : /not built yet/.test(out[m].goal) && /not built yet/.test(out[m].banner)));
     return { pass: ok, detail: out, errors: errs };
   },
   // in the Old Mill on the Story plan, switch to Explore: it climbs out before anything else
