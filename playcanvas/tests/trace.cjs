@@ -5,7 +5,8 @@
 // What makes it repeatable: see det.cjs (seeded Math.random, the game's external clock, a virtual clock for timers,
 // no pointer lock). Order per tick: bot tick, game step 0.1 s, clock +100 ms.
 // Recorded: every bot log line (with sim tick), every bot key event, a full state hash each game hour, the outcome.
-// Env: DAYS (stop after this many game days, default 90), MINUTES (wall cap, default 40), OUT (folder for JSON).
+// Env: DAYS (stop after this many game days, default 90), MINUTES (wall cap, default 40), OUT (folder for JSON),
+// RESEED=1 (start each game from a reseeded stream: matched campaigns across builds whose world building differs).
 const fs = require('fs'), path = require('path');
 const { launch } = require('./browser.cjs');
 const { detPage, virtualStart } = require('./det.cjs');
@@ -28,7 +29,7 @@ function compare(a, b) {
 
 async function run(browser, seed, bundle) {
   const { p, errs } = await detPage(browser, seed, bundle ? { '/playcanvas/dist/game.js': bundle } : {});
-  const gameSeed = await virtualStart(p);
+  const gameSeed = await virtualStart(p, { reseed: process.env.RESEED === '1' });
   await p.evaluate(() => { const A = window.__autoplay; A.fast = true; A.start(); window.__tr = { lines: [], prev: [], hashes: [] }; });
   const DAYS = Number(process.env.DAYS || 90), MIN = Number(process.env.MINUTES || 40), t0 = Date.now();
   let r = null;

@@ -26,7 +26,12 @@ import { WeatherFx } from './render/weather';
 import { Wraith } from './render/wraith';
 import { Music, type Mood } from './render/music';
 import { setChapelGate } from './render/chapel';
-import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT } from './sim/days';
+import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './sim/days';
+import { LifeDriver } from './render/life';
+import { BAKERY } from './render/bakery';
+import { BRAM } from './sim/residents';
+import type { LifeCond } from './sim/routine';
+import { Reservations } from './sim/reserve';
 import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
 import { openMap as showMap, type MapMark } from './ui/map';
 import * as R from './sim/reach';
@@ -134,6 +139,14 @@ Townsfolk.colliders = world.colliders;
   if (parts.length) { const m = new THREE.Mesh(mergeGeometries(parts.map(g => g.index ? g.toNonIndexed() : g), false)!, wood); m.castShadow = true; m.receiveShadow = true; world.scene.add(m); }
 }
 const folk = NPCS.map(d => { const t = new Townsfolk(d); world.scene.add(t.root); return t; });
+// Stage B pilot (P09): Bram lives in his bakery. His stall is his source stop after alignStops, so the protected
+// 06:00-20:00 spot is exactly where it always was.
+/** Who holds which home spot (bed, stool, privy) right now; transient, never saved. */
+const reservations = new Reservations();
+const life: LifeDriver[] = (() => { const t = folk.find(f => f.def.id === 'bram')!, w = t.def.stops[0];
+  return [new LifeDriver(t, BRAM, BAKERY, { x: w.x, z: w.z, face: w.face ?? 0 }, reservations, world.bakery.privyDoor)]; })();
+/** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */
+const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: day === G.day(s) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
 const boss = new Patriarch(world.scene, enemies, world.colliders, world.mill.arena.clone().setZ(world.mill.origin.z - 33), world.millDarkness, {
   hurtPlayer: amt => hurtPlayer(amt, 'shade'),
   drainMana: amt => { s.mana = Math.max(0, s.mana - amt); },
@@ -574,7 +587,7 @@ function nearestInteractable(): Interactable | null {
 }
 function nearestFolk(): Townsfolk | null {
   let best: Townsfolk | null = null, bd = 2.6;
-  for (const t of folk) { if (!t.present) continue; const d = t.pos.distanceTo(player.pos); if (d < bd) { bd = d; best = t; } }
+  for (const t of folk) { if (!t.present || t.hidden) continue; const d = t.pos.distanceTo(player.pos); if (d < bd) { bd = d; best = t; } }
   return best;
 }
 function promptText(): string | null {
@@ -756,7 +769,7 @@ function openMap() {
   marks.push({ x: -36, z: 22, label: 'Spire', color: '#8fb0ff', shape: 'dot' }, { x: 0, z: 33.5, label: 'South Gate', color: '#cfc8b0', shape: 'dot' }, { x: 44, z: 4.5, label: 'East Gate', color: '#cfc8b0', shape: 'dot' });
   for (const p of EAST_PLACES) { if (p.id === 'east_gate') continue; const at = world.places[p.id], k = s.discovered.includes('place:' + p.id); if (at && (k || p.id === 'ashford')) marks.push({ x: at.x, z: at.z, label: k ? p.name.replace(/^the /, '') : '?', color: k ? '#cfc8b0' : '#77705e', shape: p.id === 'ashford' || p.id === 'copper_hollow' ? 'square' : 'tri' }); }
   for (const site of ['thornwood', 'toll_tower', 'brookfield', 'hollow_road'] as SiteId[]) { const p = world.places['cairn_' + site]; if (s.discovered.includes('cairn_' + site)) marks.push({ x: p.x, z: p.z, label: '', color: '#cfc8b0', shape: 'tri' }); }
-  for (const t of folk) if (t.present && t.mark.visible) marks.push({ x: t.pos.x, z: t.pos.z, label: '', color: '#ffd24a', shape: 'dot' });
+  for (const t of folk) if (t.present && !t.hidden && t.mark.visible) marks.push({ x: t.pos.x, z: t.pos.z, label: '', color: '#ffd24a', shape: 'dot' });
   const c = s.active; if (c) { const done = c.progress >= c.count, cp = done ? boardPlace(c) : c.kind !== 'sweep' ? world.places['cairn_' + c.site] : world.sites[c.site]; marks.push({ x: cp.x + 2, z: cp.z + 2, label: done ? 'Collect pay' : 'Notice', color: '#9fd0ff', shape: 'diamond' }); }
   const coastKnown = S.flag(s, 'saltGapOpen') > 0 || player.pos.z > 136;
   if (coastKnown) {
@@ -2101,6 +2114,7 @@ function stepSim(inp: InputFrame): boolean {
   for (const a of inp.p) { if (hud.modalOpen) break; d.push('press:' + a); pressAction(a); }
   now += TICK_S;
   if (!hud.modalOpen && !s.gameover && !busyCollapse) update(TICK_S);
+  for (const l of life) l.update(s.minutes, s.seed, lifeCond, TICK_S);
   const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, player.pos);
   updateEwe(TICK_S);
   d.push(...tq.run(simTick));
@@ -2560,7 +2574,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },
-  S, T, P, ui, folk, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
+  S, T, P, ui, folk, life, reservations, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
   R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
@@ -2576,7 +2590,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */
   /** CPU cost of one game frame without the GPU (update + visuals + HUD), for before/after measurement. */
-  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
+  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { for (const l of life) l.update(s.minutes, s.seed, lifeCond, 1 / 60); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
   /** P1: advance whole 1/30 s ticks through the same stepSim the game uses (paused while a menu is open). */
   step: (seconds: number) => { const n = Math.round(seconds * 30); for (let i = 0; i < n; i++) { const inp = sampleInput(); if (inp) stepSim(inp); updatePlayerVisual(TICK_S); } },
   sim: simHooks(),

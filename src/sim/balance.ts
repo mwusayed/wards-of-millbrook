@@ -429,3 +429,18 @@ export const HOME_UP: Record<HomeUpId, { name: string; desc: string; cost: numbe
   bookshelf: { name: 'Bookshelf and lamp', desc: 'Reading in your chair teaches twice as much and calms more.', cost: 35 },
   strongbox: { name: 'Iron strongbox', desc: 'Collapsing costs you nothing from your purse.', cost: 50 },
 };
+
+// ---- Resident life (Stage B, P09). Game minutes; 1 game minute passes per real second ----
+// A template time (wake, meals, bed) moves by at most LIFE_JITTER from a per-resident, per-day stream (routine.ts).
+// Durations include the short walk inside the house to the spot.
+export const LIFE_JITTER = 30;
+export const LIFE_PRIVY_MIN = 8, LIFE_WASH_MIN = 8, LIFE_MEAL_HOME_MIN = 20, LIFE_MEAL_WORK_MIN = 10;
+export const LIFE_DRINK_WORK_MIN = 3, LIFE_DRINK_HOME_MIN = 5, LIFE_MOMENT_MIN = 25, LIFE_MOMENT_SHORTEST = 10;
+/** A filler (work at home, rest) shorter than this extends the activity before it instead: no walking across the room for a minute. */
+export const LIFE_FILLER_MIN = 5;
+/** Arrive this many minutes before a protected work window opens. */
+export const LIFE_DEPART_MARGIN = 5;
+/** Seeded privy visits per ordinary day (inclusive), placed only outside protected windows. */
+export const LIFE_PRIVY_VISITS: [number, number] = [2, 4];
+/** A night privy visit stays out of 01:30-02:30 (the 02:00 bed check) and an hour clear of bed and waking. */
+export const LIFE_NIGHT_QUIET: [number, number] = [90, 150];

@@ -10,6 +10,7 @@ import { buildEast, type EastRefs } from './east';
 import { buildMine, type MineRefs } from './mine';
 import { buildWest, inMarshWater, type WestRefs } from './west';
 import { buildBarrow, type BarrowRefs } from './barrow';
+import { buildBakery, type BakeryRefs } from './homes';
 import { buildSouth, type SouthRefs, GAP } from './south';
 import { buildSeaCave, type SeaCaveRefs } from './seacave';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -351,7 +352,7 @@ export class World {
       const glass = this.window(doorSide === 'e' ? maxX : doorSide === 'w' ? minX : cx + 2, doorSide === 's' ? maxZ : doorSide === 'n' ? minZ : cz + 2, 1.7, doorSide === 'e' || doorSide === 'w' ? Math.PI / 2 : 0, true);
       void glass;
     };
-    house(12, 20, 6, 13, MAT.thatch, 'w', 'Bram\'s bakery');
+    this.bakery = buildBakery(this);   // Stage B pilot (P09): was a closed shell with a painted door
     house(24, 31, -6, 2, MAT.thatch, 'w', 'Widow Cael\'s house');
     house(-30, -22, 12, 19, MAT.roof, 'e', 'Sera\'s store');
     // chapel spire
@@ -365,6 +366,8 @@ export class World {
   // ---------------- enterable town buildings (pass 4) ----------------
   nodes: WorldNode[] = [];
   chapel!: ChapelRefs;
+  /** Stage B pilot home (P09). */
+  bakery!: BakeryRefs;
   /** Named places the HUD compass, the map and quests can point at. */
   places: Record<string, THREE.Vector3> = {};
   private townInteriors() {
@@ -673,6 +676,7 @@ export class World {
     const br = this.barrow; if (br) { br.braziers.forEach(b => mark(b.fire)); mark(br.slab.mesh); }
     const so = this.south; if (so) { so.boats.forEach(mark); so.gulls.forEach(g => mark(g.root)); mark(so.sea); mark(so.beam); mark(so.lampRoom); so.rockfall.meshes.forEach(mark); mark(this.scene.getObjectByName('wrenBell')); mark(this.scene.getObjectByName('signalLantern')); mark(this.scene.getObjectByName('wreckBell')); }
     const sc = this.seacave; if (sc) mark(sc.flood);
+    this.bakery?.dynamic.forEach(mark);
     this.scene.updateMatrixWorld(true);
     for (const r of this.regionGroups) {
       const buckets = new Map<string, THREE.Mesh[]>();

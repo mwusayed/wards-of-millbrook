@@ -7,7 +7,11 @@
 const { URL, newPage } = require('./browser.cjs');
 
 const init = sd => {
-  let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let a = sd >>> 0;
+  // restart the stream from the seed (opt-in, before a new game): the game seed then no longer depends on how many
+  // cosmetic draws world building made, which changes whenever geometry changes (P09: the bakery made 646 more)
+  window.__reseed = () => { a = sd >>> 0; };
+  Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   // a fresh browser profile each time, unless a test asked to keep memory across a reload (sessionStorage det-keep)
   try { if (sessionStorage.getItem('det-keep') !== '1') { localStorage.removeItem('wards-autoplay-memory'); localStorage.removeItem('wards-autoplay-memory-unreadable'); localStorage.removeItem('wards-of-millbrook-save-v1'); } } catch { }
   const RT = { st: setTimeout.bind(window), ct: clearTimeout.bind(window), now: performance.now.bind(performance), raf: requestAnimationFrame.bind(window) };
@@ -37,14 +41,18 @@ async function detPage(browser, seed, overrides = process.env.BUNDLE ? { '/playc
   await p.goto(URL); await p.waitForFunction(() => window.__game && window.__autoplay && window.__game.sim, null, { timeout: 90000 });
   return { p, errs };
 }
-/** Switch to the virtual clock, start a standard game and let it settle for 1.5 s of game time. */
-const virtualStart = p => p.evaluate(async () => {
+/** Switch to the virtual clock, start a standard game and let it settle for 1.5 s of game time.
+ *  opts.reseed: restart the seeded stream just before the game starts, so matched seeds give the same campaign on
+ *  builds whose world building draws a different number of cosmetic randoms (off by default: existing records keep
+ *  their mapping from harness seed to game seed). */
+const virtualStart = (p, opts = {}) => p.evaluate(async reseed => {
   const V = window.__vclock, g = window.__game;
   g.sim.setExternalClock(true); V.base = V.RT.now(); V.on = true;
   await new Promise(r => V.RT.raf(() => V.RT.raf(r)));          // frames already queued run once, then freeze
+  if (reseed) window.__reseed();
   g.start('standard'); for (let i = 0; i < 15; i++) { g.step(0.1); V.advance(100); }
   return g.s.seed;
-});
+}, !!opts.reseed);
 /** Run cond (a function of g, A, given as source) in the page through __drive, in slices so the page stays responsive. */
 async function drive(p, cond, maxTicks, slice = 3000) {
   const src = cond.toString();

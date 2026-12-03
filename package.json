@@ -10,7 +10,8 @@
     "test:sim": "tsx tests/sim.test.ts",
     "playtest": "node scripts/bugwalk.cjs http://localhost:5198/ bugwalk-full 8 --max=1500",
     "typecheck": "tsc --noEmit",
-    "bugwalk": "node scripts/bugwalk.cjs"
+    "bugwalk": "node scripts/bugwalk.cjs",
+    "test:routine": "tsx tests/routine.test.ts && tsx tests/homes.test.ts && tsx tests/reserve.test.ts"
   },
   "dependencies": {
     "three": "0.170.0"

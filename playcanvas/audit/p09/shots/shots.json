@@ -1,0 +1,216 @@
+{
+ "day": 5,
+ "log": [
+  {
+   "name": "01-exterior-doorway",
+   "clock": "10:04",
+   "kind": "work",
+   "anchor": "market.stall.bram",
+   "phase": "loop",
+   "bram": [
+    -7,
+    6.4
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "02-dough-before-dawn",
+   "clock": "04:45",
+   "kind": "homework",
+   "anchor": "hh_bakery.work.dough",
+   "phase": "loop",
+   "bram": [
+    15.8,
+    7.75
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "03-stall-midmorning",
+   "clock": "10:04",
+   "kind": "work",
+   "anchor": "market.stall.bram",
+   "phase": "loop",
+   "bram": [
+    -7,
+    6.4
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "04-stall-noon-meal",
+   "clock": "12:22",
+   "kind": "meal",
+   "anchor": "market.stall.bram",
+   "phase": "loop",
+   "bram": [
+    -7,
+    6.4
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "05-walk-home",
+   "clock": "20:08",
+   "kind": "walk",
+   "anchor": "hh_bakery.door",
+   "phase": "travel",
+   "bram": [
+    6.4,
+    8.62
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "06-supper",
+   "clock": "20:34",
+   "kind": "meal",
+   "anchor": "hh_bakery.seat.bram",
+   "phase": "loop",
+   "bram": [
+    16.8,
+    11.25
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "07-evening-moment",
+   "clock": "21:03",
+   "kind": "moment",
+   "anchor": "hh_bakery.moment.doorstep",
+   "phase": "loop",
+   "bram": [
+    11.1,
+    8.5
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "08-privy-door-shut",
+   "clock": "20:19",
+   "kind": "privy",
+   "anchor": "hh_bakery.privy",
+   "phase": "loop",
+   "bram": [
+    19.15,
+    12
+   ],
+   "hidden": true,
+   "door": true,
+   "weather": "clear"
+  },
+  {
+   "name": "09-asleep-0200",
+   "clock": "02:03",
+   "kind": "sleep",
+   "anchor": "hh_bakery.bed.bram",
+   "phase": "loop",
+   "bram": [
+    19.2,
+    7.65
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "storm"
+  },
+  {
+   "name": "10-asleep-third-person",
+   "clock": "02:04",
+   "kind": "sleep",
+   "anchor": "hh_bakery.bed.bram",
+   "phase": "loop",
+   "bram": [
+    19.2,
+    7.65
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "storm"
+  },
+  {
+   "name": "11-bed-closeup-lantern",
+   "clock": "02:03",
+   "kind": "sleep",
+   "anchor": "hh_bakery.bed.bram",
+   "phase": "loop",
+   "bram": [
+    19.2,
+    7.65
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "storm"
+  },
+  {
+   "name": "12-supper-closeup-lantern",
+   "clock": "20:34",
+   "kind": "meal",
+   "anchor": "hh_bakery.seat.bram",
+   "phase": "loop",
+   "bram": [
+    16.8,
+    11.25
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "13-wash-closeup-lantern",
+   "clock": "04:27",
+   "kind": "wash",
+   "anchor": "hh_bakery.wash",
+   "phase": "loop",
+   "bram": [
+    19,
+    9.8
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  },
+  {
+   "name": "14-privy-closeup-lantern",
+   "clock": "20:19",
+   "kind": "privy",
+   "anchor": "hh_bakery.privy",
+   "phase": "loop",
+   "bram": [
+    19.15,
+    12
+   ],
+   "hidden": true,
+   "door": true,
+   "weather": "clear"
+  },
+  {
+   "name": "15-dough-closeup-lantern",
+   "clock": "04:45",
+   "kind": "homework",
+   "anchor": "hh_bakery.work.dough",
+   "phase": "loop",
+   "bram": [
+    15.8,
+    7.75
+   ],
+   "hidden": false,
+   "door": false,
+   "weather": "clear"
+  }
+ ],
+ "errors": []
+}

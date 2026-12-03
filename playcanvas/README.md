@@ -19,7 +19,7 @@ three.js scene into PlayCanvas each frame. `bridge/autoplay/` is the auto-play b
 | `local/index.html` | Local page: pinned npm PlayCanvas 2.24.3 + `dist/game.js` |
 | `serve.sh` | Serves the repo root on :5301 (and the original `dist/` on :5302) for manual play; the tests do not need it |
 | `tests/` | Browser harness (pages served from the repo by Playwright request routing, `serve-route.cjs`): `run-suites.cjs` (the game's 7 smoke suites), `fixtures.cjs` (P02 scenarios), `trace.cjs` (deterministic matched-seed traces to the ending, and `--compare`), `det.cjs` (seeded page on a virtual clock), `control.cjs` (stop/release and emergency fixtures), `modes.cjs` (keys, banner, 50 switches, memory v2), `planners.cjs` (Self-care, Explore, Fortune, Side Stories acceptance runs), `legal-audit.cjs` (no game-state writes by the bot), `story-runs.cjs` (sped-up runs, not deterministic), `sweep.cjs` (26 comparison scenes) |
-| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline, Stage A P03–P07, Stage B P08 resident and home audit in `audit/P08_AUDIT.md` with data in `audit/p08/`) |
+| `audit/` | Phase evidence (P00 inventory, P01 consolidation, P02 baseline, Stage A P03–P07, Stage B P08 resident and home audit in `audit/P08_AUDIT.md` with data in `audit/p08/`, P09 pilot home in `audit/P09_PILOT.md`) |
 
 ## Commands (from the repo root)
 
@@ -28,6 +28,7 @@ npm ci                                        # pinned: three 0.170.0, playcanva
 npx tsc --noEmit                              # type-check the game
 npx tsc -p playcanvas/tsconfig.check.json     # type-check the bridge
 npm run test:sim                              # rules tests
+npm run test:routine                          # Stage B: day planner, pilot home layout, reservations
 node playcanvas/build.mjs                     # build + manifest
 bash playcanvas/serve.sh                      # http://localhost:5301/playcanvas/local/index.html
 node playcanvas/tests/run-suites.cjs          # 7 browser suites against the PlayCanvas build
@@ -35,10 +36,13 @@ node playcanvas/tests/trace.cjs 101 102 103 104        # deterministic Story run
 node playcanvas/tests/trace.cjs --compare a.json b.json # first difference between two builds' traces
 node playcanvas/tests/control.cjs && node playcanvas/tests/modes.cjs && node playcanvas/tests/planners.cjs
 node playcanvas/tests/legal-audit.cjs         # the bot plays only through controls, look and menu buttons
+node playcanvas/tests/life.cjs                # Stage B pilot: Bram's day in the running game (10 fixtures)
+node playcanvas/tests/life-shots.cjs [dir]    # Stage B pilot: rendered shots at the moments his plan names
 ```
 
 Harness env: `BUNDLE` (test another game.js, e.g. a candidate), `URL` (only to use a real server), `PLAYWRIGHT_PATH`,
-`CHROME_PATH`, `MINUTES`, `OUT`, `DAYS`.
+`CHROME_PATH`, `MINUTES`, `OUT`, `DAYS`, `RESEED=1` (trace.cjs: restart the seeded stream just before the game starts,
+so builds whose world building draws a different number of cosmetic randoms still get matched campaigns).
 
 ## PlayCanvas project
 

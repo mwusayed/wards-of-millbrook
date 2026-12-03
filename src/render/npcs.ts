@@ -97,6 +97,12 @@ export class Townsfolk {
   private headTarget = new THREE.Vector3();
   /** Doorways and corners to pass on the way to the current stop (Stop.via). */
   private curStop: Stop | null = null; private viaQ: [number, number][] = [];
+  /** Stage B (render/life.ts): where the resident's day plan sends them now; used instead of the source stop while set. */
+  lifeStop: Stop | null = null;
+  /** Stage B: an exact pose at a home spot (bed, stool, basin); no walking or turning while set. */
+  pose: { x: number; z: number; y: number; yaw: number; clip: ClipName } | null = null;
+  /** Stage B: out of sight and out of reach (inside a closed privy). */
+  hidden = false;
   constructor(public def: NpcDef) {
     this.h = new Humanoid(def.look); this.root = this.h.root;
     if (def.id === 'bram') this.h.handLSlot.add(makeLoaf());
@@ -123,9 +129,19 @@ export class Townsfolk {
   update(dt: number, hour: number, player: THREE.Vector3) {
     this.t += dt; this.talkT = Math.max(0, this.talkT - dt);
     const far = Math.abs(player.x - this.pos.x) + Math.abs(player.z - this.pos.z) > 75;
-    this.root.visible = this.present && !far;
+    this.root.visible = this.present && !far && !this.hidden;
     if (this.mark.visible) { this.mark.rotation.y = this.t * 2; this.mark.position.y = 2.25 * (this.def.look.scale ?? 1) + Math.sin(this.t * 3) * 0.06; }
-    const s = this.stopAt(hour);
+    if (this.pose) {
+      const p = this.pose; this.pos.set(p.x, 0, p.z); this.yaw = p.yaw; this.fidget = null; this.stuckT = 0;
+      this.root.position.set(p.x, p.y, p.z); this.root.rotation.y = p.yaw;
+      if (far || !this.present || this.hidden) return;
+      const pd = player.distanceTo(this.pos);
+      if (pd < 7 && p.clip !== 'sleep') { this.headTarget.set(player.x, player.y + 1.6, player.z); this.h.lookAt = this.headTarget; } else this.h.lookAt = null;
+      if (this.prop) this.prop.visible = false;
+      this.h.apply(clip(p.clip, this.t, 0), dt, 10, p.clip);
+      return;
+    }
+    const s = this.lifeStop ?? this.stopAt(hour);
     if (s !== this.curStop) { this.curStop = s; this.viaQ = s.via ? s.via.map(v => [v[0], v[1]] as [number, number]) : []; }
     while (this.viaQ.length && Math.hypot(this.viaQ[0][0] - this.pos.x, this.viaQ[0][1] - this.pos.z) < 0.7) this.viaQ.shift();
     const target = this.viaQ.length ? new THREE.Vector3(this.viaQ[0][0], 0, this.viaQ[0][1]) : new THREE.Vector3(s.x, 0, s.z);
