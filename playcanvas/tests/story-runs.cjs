@@ -4,14 +4,14 @@
 // game's new-game seed and the bot's random picks come from the run seed. Real-time timers (key-up after a tap) still
 // interleave with the fast loop, so a replay is close to, not guaranteed identical to, the original run.
 // Env: MINUTES (wall-clock cap per run, default 25), URL, PLAYWRIGHT_PATH, CHROME_PATH, OUT (JSON results file).
-const { launch, URL } = require('./browser.cjs');
+const { launch, URL, newPage } = require('./browser.cjs');
 const fs = require('fs');
 const seeds = process.argv.slice(2).map(Number).filter(Boolean);
 if (!seeds.length) seeds.push(101, 102, 103, 104);
 const MIN = Number(process.env.MINUTES || 25);
 
 async function run(browser, seed) {
-  const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  const p = await newPage(browser);
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.addInitScript(sd => {
     let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

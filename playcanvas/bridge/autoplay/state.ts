@@ -1,0 +1,7 @@
+// The bot's shared state (one object, so every module reads and writes the same fields) and the task shape.
+export const W: any = window;
+export interface Task { label: string; x: number; z: number; near: number; use?: boolean; faceX?: number; faceZ?: number; menu?: (m: HTMLElement, step: number) => boolean | 'done'; after?: () => void; cd?: string; cdFor?: number; hold?: () => boolean; fightR?: number }
+export const bot = { on: false, bt: 0, task: null as Task | null, pending: null as Task | null, pendingUntil: 0, path: [] as { x: number; z: number }[], pathFor: '', lastPos: { x: 0, z: 0, t: 0 }, stuck: 0, lastFoe: null as any, reloadAt: 0, usedAt: 0, menuAt: 0, menuStep: 0, menuSeen: false, cooldown: {} as Record<string, number>, fireT: 0, nextThink: 0, wanderTo: null as { x: number; z: number; label: string } | null, clearT: { e: null, t: 0 } as { e: any; t: number }, fleeing: false, meleeAt: 0, backing: false, dodgeAt: 0, breathUntil: 0, strafing: false, packTries: 0, retreating: '', packUse: '', escSide: '', escMid: 0, escEnd: 0, fellHere: false, talkClicks: 0, hits: 0, slotIdx: 0, wardAt: 0, healAt: 0, lastCollapses: -1, stageSeen: {} as Record<string, number>, lastArea: '' };
+export const unreachable = new WeakSet<object>();
+export const VALE_SITES = ['mill_road', 'raider_camp', 'whisper_stones'];
+export const ready = (k: string) => !bot.cooldown[k] || bot.cooldown[k] < bot.bt;

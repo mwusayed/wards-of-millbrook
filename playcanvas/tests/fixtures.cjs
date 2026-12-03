@@ -2,12 +2,11 @@
 // they check that specific situations still behave as before. Each prints PASS/FAIL with a reason.
 //   node playcanvas/tests/fixtures.cjs [name ...]
 // Env: URL (PlayCanvas build), ORIG_URL (original three.js build, for the save-compatibility fixture), PLAYWRIGHT_PATH, CHROME_PATH.
-const { launch, URL } = require('./browser.cjs');
-const ORIG = process.env.ORIG_URL || 'http://localhost:5302/index.html';
+const { launch, URL, ORIG_URL: ORIG, newPage } = require('./browser.cjs');
 const SAVE_KEY = 'wards-of-millbrook-save-v1', MEM_KEY = 'wards-autoplay-memory';
 
 const boot = async (b, url, seed = 7) => {
-  const p = await b.newPage({ viewport: { width: 960, height: 540 } });
+  const p = await newPage(b);
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   await p.addInitScript(sd => { let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, seed);
   await p.goto(url); await p.waitForFunction(() => window.__game, null, { timeout: 60000 });
