@@ -9,6 +9,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(HERE);
+const git = c => { try { return execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return null; } };
+// npm rewrites node_modules/.package-lock.json on install; that alone does not make a build "dirty"
+const DIRTY = git(`git status --porcelain -- . ":(exclude)node_modules/.package-lock.json"`) !== '';
+const COMMIT = git('git rev-parse HEAD'), GAME = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const BRIDGE = path.join(HERE, 'bridge'), OUT = path.join(HERE, 'dist');
 mkdirSync(OUT, { recursive: true });
 // every `import 'three'` outside the bridge resolves to the shim (which re-exports three with PCRenderer as WebGLRenderer)
@@ -17,18 +21,19 @@ const plugin = { name: 'pcport', setup(b) {
 } };
 await esbuild.build({ entryPoints: [path.join(BRIDGE, 'entry.ts')], bundle: true, format: 'iife', minify: true, target: 'es2020',
   outfile: path.join(OUT, 'game.js'), plugins: [plugin], nodePaths: [path.join(ROOT, 'node_modules')], logLevel: 'warning',
-  define: { 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.MODE': '"production"' } });
+  define: { 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.MODE': '"production"',
+    // the build's identity, readable in the page as __autoplay.build (commit and clean/dirty only: same tree, same bytes)
+    __WARDS_BUILD__: JSON.stringify({ commit: COMMIT ? COMMIT.slice(0, 12) : null, dirty: DIRTY, game: GAME }) } });
 
 const js = readFileSync(path.join(OUT, 'game.js'));
 const gz = gzipSync(js, { level: 9 });
 if (!gunzipSync(gz).equals(js)) throw new Error('gzip round trip failed');
 writeFileSync(path.join(OUT, 'game.js.gz'), gz);
 const sha = b => createHash('sha256').update(b).digest('hex');
-const git = c => { try { return execSync(c, { cwd: ROOT }).toString().trim(); } catch { return null; } };
 const pkg = n => JSON.parse(readFileSync(path.join(ROOT, 'node_modules', n, 'package.json'), 'utf8')).version;
 const manifest = {
-  built: new Date().toISOString(), commit: git('git rev-parse HEAD'), dirty: git('git status --porcelain') !== '',
-  versions: { game: JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version, three: pkg('three'), playcanvas: pkg('playcanvas'), esbuild: esbuild.version, node: process.version },
+  built: new Date().toISOString(), commit: COMMIT, dirty: DIRTY,
+  versions: { game: GAME, three: pkg('three'), playcanvas: pkg('playcanvas'), esbuild: esbuild.version, node: process.version },
   'game.js': { bytes: js.length, sha256: sha(js) }, 'game.js.gz': { bytes: gz.length, sha256: sha(gz) },
 };
 writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));

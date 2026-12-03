@@ -2,22 +2,24 @@
 //   node playcanvas/tests/trace.cjs [seed ...]                 run the current build (playcanvas/dist/game.js)
 //   BUNDLE=/path/to/old/game.js node playcanvas/tests/trace.cjs 101   run another bundle in the same page
 //   node playcanvas/tests/trace.cjs --compare a.json b.json      first divergence between two trace files
-// What makes it repeatable: Math.random is seeded before the game loads; the game runs on its external clock (the
-// requestAnimationFrame loop stands aside) and is stepped here; setTimeout, requestAnimationFrame and performance.now
-// run on a virtual clock that advances 100 ms per bot tick; pointer lock is never taken (its loss opens the pause
-// menu on the browser's schedule). Order per tick: bot tick, game step 0.1 s, clock +100 ms.
+// What makes it repeatable: see det.cjs (seeded Math.random, the game's external clock, a virtual clock for timers,
+// no pointer lock). Order per tick: bot tick, game step 0.1 s, clock +100 ms.
 // Recorded: every bot log line (with sim tick), every bot key event, a full state hash each game hour, the outcome.
 // Env: DAYS (stop after this many game days, default 90), MINUTES (wall cap, default 40), OUT (folder for JSON).
 const fs = require('fs'), path = require('path');
-const { launch, URL, newPage } = require('./browser.cjs');
+const { launch } = require('./browser.cjs');
+const { detPage, virtualStart } = require('./det.cjs');
 
 function compare(a, b) {
   const out = { same: true, seeds: [a.seed, b.seed] };
   for (const k of ['lines', 'keys', 'hashes']) {
     const A = a[k], B = b[k], n = Math.min(A.length, B.length); let i = 0;
     while (i < n && JSON.stringify(A[i]) === JSON.stringify(B[i])) i++;
-    const same = i === A.length && i === B.length;
-    out[k] = same ? { same, count: A.length } : { same, index: i, a: A.slice(i, i + 3), b: B.slice(i, i + 3), counts: [A.length, B.length] };
+    let same = i === A.length && i === B.length, note;
+    // the window can end with a tap in flight: the old build's key-up fired in the clock advance after the last step,
+    // the new build's waits for the next bot tick (which never comes). Key-ups on the final tick only: a boundary.
+    if (!same && k === 'keys') { const last = Math.max(a.outcome.tick, b.outcome.tick), rest = [...A.slice(i), ...B.slice(i)]; if (rest.every(e => e[1] === 'u' && e[0] === last)) { same = true; note = `boundary: ${rest.length} key-up(s) on the final tick ${last} differ`; } }
+    out[k] = same ? { same, count: A.length, ...(note ? { note } : {}) } : { same, index: i, a: A.slice(i, i + 3), b: B.slice(i, i + 3), counts: [A.length, B.length] };
     if (!same) out.same = false;
   }
   out.outcome = [a.outcome, b.outcome];
@@ -25,33 +27,9 @@ function compare(a, b) {
 }
 
 async function run(browser, seed, bundle) {
-  const p = await newPage(browser, { viewport: { width: 640, height: 360 } }, bundle ? { '/playcanvas/dist/game.js': bundle } : {});
-  const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
-  await p.addInitScript(sd => {
-    let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    try { localStorage.removeItem('wards-autoplay-memory'); localStorage.removeItem('wards-of-millbrook-save-v1'); } catch { }
-    const RT = { st: setTimeout.bind(window), ct: clearTimeout.bind(window), now: performance.now.bind(performance), raf: requestAnimationFrame.bind(window) };
-    const V = window.__vclock = { on: false, t: 0, base: 0, q: [], id: 1e9, RT, keys: [] };
-    window.setTimeout = (fn, ms, ...x) => { if (!V.on) return RT.st(fn, ms, ...x); const id = V.id++; V.q.push({ id, at: V.t + (+ms || 0), fn, x }); return id; };
-    window.clearTimeout = id => { if (id >= 1e9) V.q = V.q.filter(e => e.id !== id); else RT.ct(id); };
-    performance.now = () => V.on ? V.base + V.t : RT.now();
-    window.requestAnimationFrame = cb => V.on ? 0 : RT.raf(cb);     // frozen while virtual: the harness steps the game
-    V.advance = ms => { V.t += ms; for (;;) { V.q.sort((x, y) => x.at - y.at || x.id - y.id); const e = V.q[0]; if (!e || e.at > V.t) break; V.q.shift(); if (typeof e.fn === 'function') e.fn(...e.x); } };
-    const rec = ty => e => { if (V.on && !e.isTrusted) V.keys.push([window.__game?.sim?.tick ?? -1, ty, e.code]); };
-    addEventListener('keydown', rec('d'), true); addEventListener('keyup', rec('u'), true);
-    // pointer lock comes and goes on the browser's own schedule (and opens the pause menu when lost): never lock here
-    Element.prototype.requestPointerLock = function () { return Promise.resolve(); };
-  }, seed);
-  await p.goto(URL); await p.waitForFunction(() => window.__game && window.__autoplay && window.__game.sim, null, { timeout: 90000 });
-  const gameSeed = await p.evaluate(async () => {
-    const V = window.__vclock, g = window.__game, A = window.__autoplay;
-    g.sim.setExternalClock(true); V.base = V.RT.now(); V.on = true;
-    await new Promise(r => V.RT.raf(() => V.RT.raf(r)));          // let frames already queued run once and freeze
-    g.start('standard'); for (let i = 0; i < 15; i++) { g.step(0.1); V.advance(100); }
-    A.fast = true; A.start();
-    window.__tr = { lines: [], prev: [], hashes: [] };
-    return g.s.seed;
-  });
+  const { p, errs } = await detPage(browser, seed, bundle ? { '/playcanvas/dist/game.js': bundle } : {});
+  const gameSeed = await virtualStart(p);
+  await p.evaluate(() => { const A = window.__autoplay; A.fast = true; A.start(); window.__tr = { lines: [], prev: [], hashes: [] }; });
   const DAYS = Number(process.env.DAYS || 90), MIN = Number(process.env.MINUTES || 40), t0 = Date.now();
   let r = null;
   while (Date.now() - t0 < MIN * 60000) {
