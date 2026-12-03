@@ -1,0 +1,126 @@
+[
+  {
+    "seed": 101,
+    "gameSeed": 905825,
+    "trueEnding": true,
+    "day": 58,
+    "collapses": 24,
+    "missed": 0,
+    "gameover": "won",
+    "lessons": 33,
+    "last": [
+      "Aldric Voss, Town Mage → Goodbye",
+      "◇ Search the tallest of the Whisper Stones for a ring",
+      "The wards are settled and the debt is paid: the game is complete"
+    ],
+    "pageErrors": [],
+    "wallMinutes": 18.5,
+    "trail": [
+      "d50 mq0:D mq1:D mq2:D mq3:3 debt0 col19",
+      "d51 mq0:D mq1:D mq2:D mq3:3 debt0 col19",
+      "d52 mq0:D mq1:D mq2:D mq3:3 debt0 col19",
+      "d54 mq0:D mq1:D mq2:D mq3:3 debt0 col21",
+      "d55 mq0:D mq1:D mq2:D mq3:3 debt0 col21",
+      "d55 mq0:D mq1:D mq2:D mq3:4 debt0 col21",
+      "d57 mq0:D mq1:D mq2:D mq3:4 debt0 col23",
+      "d57 mq0:D mq1:D mq2:D mq3:D mq4:1 debt0 col23",
+      "d57 mq0:D mq1:D mq2:D mq3:D mq4:2 debt0 col23",
+      "d57 mq0:D mq1:D mq2:D mq3:D mq4:3 debt0 col23",
+      "d58 mq0:D mq1:D mq2:D mq3:D mq4:3 debt0 col24",
+      "d58 mq0:D mq1:D mq2:D mq3:D mq4:D debt0 col24"
+    ]
+  },
+  {
+    "seed": 102,
+    "gameSeed": 761889,
+    "trueEnding": true,
+    "day": 17,
+    "collapses": 7,
+    "missed": 0,
+    "gameover": "won",
+    "lessons": 14,
+    "last": [
+      "Paused → Resume",
+      "Paid 118 crowns toward the debt",
+      "The wards are settled and the debt is paid: the game is complete"
+    ],
+    "pageErrors": [],
+    "wallMinutes": 12.8,
+    "trail": [
+      "d11 mq0:D mq1:D mq2:D mq3:3 debt130 col3",
+      "d12 mq0:D mq1:D mq2:D mq3:3 debt130 col3",
+      "d13 mq0:D mq1:D mq2:D mq3:3 debt130 col4",
+      "d14 mq0:D mq1:D mq2:D mq3:3 debt130 col5",
+      "d15 mq0:D mq1:D mq2:D mq3:3 debt70 col5",
+      "d16 mq0:D mq1:D mq2:D mq3:4 debt70 col6",
+      "d16 mq0:D mq1:D mq2:D mq3:D mq4:0 debt70 col6",
+      "d16 mq0:D mq1:D mq2:D mq3:D mq4:1 debt70 col6",
+      "d16 mq0:D mq1:D mq2:D mq3:D mq4:2 debt70 col6",
+      "d17 mq0:D mq1:D mq2:D mq3:D mq4:3 debt70 col7",
+      "d17 mq0:D mq1:D mq2:D mq3:D mq4:D debt10 col7",
+      "d17 mq0:D mq1:D mq2:D mq3:D mq4:D debt0 col7"
+    ]
+  },
+  {
+    "seed": 103,
+    "gameSeed": 544032,
+    "trueEnding": true,
+    "day": 28,
+    "collapses": 8,
+    "missed": 0,
+    "gameover": "won",
+    "lessons": 19,
+    "last": [
+      "Aldric Voss, Town Mage → Goodbye",
+      "◇ Search the tallest of the Whisper Stones for a ring",
+      "The wards are settled and the debt is paid: the game is complete"
+    ],
+    "pageErrors": [],
+    "wallMinutes": 14.7,
+    "trail": [
+      "d22 mq0:D mq1:D mq2:D mq3:3 debt70 col7",
+      "d23 mq0:D mq1:D mq2:D mq3:3 debt70 col7",
+      "d24 mq0:D mq1:D mq2:D mq3:3 debt70 col7",
+      "d24 mq0:D mq1:D mq2:D mq3:3 debt10 col7",
+      "d25 mq0:D mq1:D mq2:D mq3:3 debt10 col7",
+      "d26 mq0:D mq1:D mq2:D mq3:3 debt10 col7",
+      "d26 mq0:D mq1:D mq2:D mq3:4 debt10 col7",
+      "d27 mq0:D mq1:D mq2:D mq3:4 debt10 col8",
+      "d27 mq0:D mq1:D mq2:D mq3:D mq4:1 debt0 col8",
+      "d27 mq0:D mq1:D mq2:D mq3:D mq4:2 debt0 col8",
+      "d27 mq0:D mq1:D mq2:D mq3:D mq4:3 debt0 col8",
+      "d28 mq0:D mq1:D mq2:D mq3:D mq4:D debt0 col8"
+    ]
+  },
+  {
+    "seed": 104,
+    "gameSeed": 225197,
+    "trueEnding": true,
+    "day": 16,
+    "collapses": 4,
+    "missed": 0,
+    "gameover": "won",
+    "lessons": 9,
+    "last": [
+      "◆ Aldric Voss has come down from the Spire. Speak with him",
+      "Aldric Voss → Master Voss.",
+      "The wards are settled and the debt is paid: the game is complete"
+    ],
+    "pageErrors": [],
+    "wallMinutes": 12.3,
+    "trail": [
+      "d12 mq0:D mq1:D mq2:D mq3:3 debt130 col2",
+      "d13 mq0:D mq1:D mq2:D mq3:3 debt130 col3",
+      "d14 mq0:D mq1:D mq2:D mq3:3 debt130 col3",
+      "d14 mq0:D mq1:D mq2:D mq3:4 debt130 col3",
+      "d15 mq0:D mq1:D mq2:D mq3:4 debt130 col4",
+      "d15 mq0:D mq1:D mq2:D mq3:4 debt70 col4",
+      "d15 mq0:D mq1:D mq2:D mq3:D mq4:0 debt10 col4",
+      "d15 mq0:D mq1:D mq2:D mq3:D mq4:1 debt10 col4",
+      "d15 mq0:D mq1:D mq2:D mq3:D mq4:2 debt10 col4",
+      "d15 mq0:D mq1:D mq2:D mq3:D mq4:3 debt10 col4",
+      "d16 mq0:D mq1:D mq2:D mq3:D mq4:3 debt10 col4",
+      "d16 mq0:D mq1:D mq2:D mq3:D mq4:D debt0 col4"
+    ]
+  }
+]
