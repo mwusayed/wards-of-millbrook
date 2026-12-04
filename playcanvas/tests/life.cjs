@@ -99,12 +99,14 @@ const T = {
     const plan = await ev(p, () => window.__game.life[0].plan(2));
     const v = plan.find(x => x.kind === 'privy' && x.start % 1440 >= 1200);
     await ev(p, ([pl, m]) => { window.__t.place(...pl); window.__t.clock(m - 20); }, [[16.0, 10.2], v.start]);
-    // FIXTURE: someone else holds the privy from just before his visit until two minutes before it ends
-    await ev(p, ([a, e]) => window.__game.reservations.claim('hh_bakery.privy', 'fixture', a, e), [v.start - 1, v.end - 2]);
-    await ev(p, n => window.__t.run(n), 20 + (v.end - 3 - v.start));          // to three minutes before the visit ends
-    const waiting = await ev(p, () => window.__t.bram());
-    await ev(p, () => window.__t.run(2));                                      // the claim has lapsed: he goes in
-    const inPrivy = await ev(p, () => window.__t.bram());
+    // FIXTURE: someone else holds the privy from just before his visit until four minutes before it ends (P11: walking
+    // in and shutting the door takes about two seconds, two game minutes)
+    await ev(p, ([a, e]) => window.__game.reservations.claim('hh_bakery.privy', 'fixture', a, e), [v.start - 1, v.end - 3]);
+    await ev(p, n => window.__t.run(n), 20);                                     // to the start of the visit
+    // minute by minute: first he waits at the approach (the privy is held), then, once the claim lapses, he goes in
+    const { waiting, inPrivy } = await ev(p, () => { let waiting = null, inPrivy = null;
+      for (let k = 0; k < 9 && !inPrivy; k++) { window.__t.run(1); const s = window.__t.bram(); if (!waiting && s.phase === 'wait') waiting = s; if (waiting && s.hidden && s.phase === 'loop') inPrivy = s; }
+      return { waiting: waiting || window.__t.bram(), inPrivy: inPrivy || window.__t.bram() }; });
     await p.close();
     const approach = { x: 19.15, z: 10.5 };
     return { pass: waiting.kind === 'privy' && waiting.phase === 'wait' && !waiting.hidden && waiting.visible && dist(waiting, approach) < 0.5 && inPrivy.kind === 'privy' && inPrivy.phase === 'loop' && inPrivy.hidden,

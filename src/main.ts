@@ -156,7 +156,7 @@ const nav = (() => {
 })();
 const life: LifeDriver[] = APPROVED.map(id => {
   const t = folk.find(f => f.def.id === id)!, r = ROUTINES[id];
-  return new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, player: () => player.pos,
+  return new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
     pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st) });
 });
 /** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */

@@ -158,13 +158,14 @@ const T = {
     const { p, errs } = await page(b);
     const blk = await ev(p, () => window.__game.life.find(l => l.r.id === 'renn').plan(3).find(x => x.kind === 'privy'));
     await ev(p, ([pl, m]) => { window.__t.place(...pl); window.__t.clock(m); }, [[9, 25], blk.start - 3]);
-    // FIXTURE (labelled reservation): Vole holds the barracks privy for the first four minutes of Renn's visit
-    await ev(p, blk => window.__game.reservations.claim('hh_watch_barracks.privy', 'vole', blk.start - 3, blk.start + 4), blk);
-    const samples = await ev(p, () => window.__t.run(12, true).map(a => a.find(x => x.id === 'renn')));
+    // FIXTURE (labelled reservation): Vole holds the barracks privy for the first six minutes of Renn's visit (P11:
+    // getting out of bed takes two game minutes, so a shorter hold has lapsed before Renn reaches the privy)
+    await ev(p, blk => window.__game.reservations.claim('hh_watch_barracks.privy', 'vole', blk.start - 3, blk.start + 6), blk);
+    const samples = await ev(p, () => window.__t.run(14, true).map(a => a.find(x => x.id === 'renn')));
     const events = await ev(p, () => window.__game.life.find(l => l.r.id === 'renn').events.filter(e => e.kind === 'privy'));
     await p.close();
-    const waitedVisible = samples.some(x => x.phase === 'wait' && x.visible && !x.hidden), inside = samples.some(x => x.hidden && x.kind === 'privy');
-    return { pass: waitedVisible && inside && events.some(e => e.ok && e.minute >= blk.start + 4), detail: { blk, phases: samples.map(x => x.phase + (x.hidden ? '*' : '')), events }, errors: errs };
+    const waitedVisible = samples.some(x => x.phase === 'wait' && x.visible && !x.hidden), inside = samples.some(x => x.hidden);   // only the privy hides a resident (the block may have moved on during the exit)
+    return { pass: waitedVisible && inside && events.some(e => e.ok && e.minute >= blk.start + 6), detail: { blk, phases: samples.map(x => x.phase + (x.hidden ? '*' : '')), events }, errors: errs };
   },
   // Review Focus 1: the player stands in Bram's privy cubicle when he wants it. The door stays open, he waits outside.
   async playerInCubicle(b) {

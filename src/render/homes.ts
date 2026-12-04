@@ -8,7 +8,24 @@ import { BAKERY } from './bakery';
 import { homeWalls, isAlongX, privyWidth, type HomeLayout, type HomeBox, type PrivyLine, type Side } from './homekit';
 
 export interface PrivyDoor { leaf: THREE.Object3D; box: Box; closed: boolean; setClosed(closed: boolean): void }
-export interface BakeryRefs { privyDoor: PrivyDoor; dynamic: THREE.Object3D[] }
+/** covers: for each bed (by its furniture id), the blanket drawn up over a sleeper, shown only while someone lies in it. */
+export interface BakeryRefs { privyDoor: PrivyDoor; dynamic: THREE.Object3D[]; covers: Record<string, THREE.Object3D> }
+
+/** Stage B (P11): the blanket over a sleeper, from the foot of the bed to the shoulders, high enough to hide the body
+ *  and the robe; hidden until a resident lies down (the driver shows it). The head end is away from the sleep spot's
+ *  offset from the bed centre (the spot lies toward the foot). */
+function bedCover(w: World, bed: { minX: number; maxX: number; minZ: number; maxZ: number }, spot: { x: number; z: number }, mat: THREE.Material): THREE.Object3D {
+  const alongX = bed.maxX - bed.minX > bed.maxZ - bed.minZ, cx = (bed.minX + bed.maxX) / 2, cz = (bed.minZ + bed.maxZ) / 2;
+  const len = alongX ? bed.maxX - bed.minX : bed.maxZ - bed.minZ, wid = alongX ? bed.maxZ - bed.minZ : bed.maxX - bed.minX;
+  const foot = alongX ? Math.sign(spot.x - cx) || 1 : Math.sign(spot.z - cz) || 1, cl = len - 0.55, mid = foot * (len / 2 - cl / 2);
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(alongX ? new THREE.BoxGeometry(cl, 0.22, wid - 0.02) : new THREE.BoxGeometry(wid - 0.02, 0.22, cl), mat);
+  top.position.set(alongX ? cx + mid : cx, 0.77, alongX ? cz : cz + mid); top.castShadow = true; g.add(top);
+  const fold = new THREE.Mesh(alongX ? new THREE.BoxGeometry(0.12, 0.05, wid - 0.06) : new THREE.BoxGeometry(wid - 0.06, 0.05, 0.12), MAT.linen);   // the turned-down sheet at the shoulders
+  fold.position.set(alongX ? cx + mid - foot * cl / 2 : cx, 0.88, alongX ? cz : cz + mid - foot * cl / 2); g.add(fold);
+  g.visible = false; w.scene.add(g);
+  return g;
+}
 
 export function buildBakery(w: World): BakeryRefs {
   // materials are made here, not at module level: world.ts imports this module, so MAT and M are only ready inside calls
@@ -59,7 +76,8 @@ export function buildBakery(w: World): BakeryRefs {
     setClosed(c: boolean) { this.closed = c; hinge.rotation.y = c ? 0 : Math.PI / 2; doorBox.h = c ? 2.0 : 0; },
   };
   privyDoor.setClosed(false);   // open (swung into the room) until someone goes in
-  return { privyDoor, dynamic: [hinge] };
+  const covers = { bed: bedCover(w, B.furniture.find(f => f.id === 'bed')!, B.spots['hh_bakery.bed.bram'], BLANKET) };
+  return { privyDoor, dynamic: [hinge, ...Object.values(covers)], covers };
 }
 
 // ---------------------------------------------------------------- P10: every other approved home, from the home kit
@@ -85,10 +103,12 @@ export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): Hom
     w.add(leaf);
   }
   const box = (b: HomeBox, mat: THREE.Material) => w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, mat, 0, b.collide);
+  const covers: Record<string, THREE.Object3D> = {};
   for (const f of L.furniture) {
     const fx = (f.minX + f.maxX) / 2, fz = (f.minZ + f.maxZ) / 2;
     if (f.id.startsWith('bed.')) {
       box(f, MAT.timber);
+      covers[f.id] = bedCover(w, f, Object.values(L.spots).find(p => p.on === f.id)!, BLANKET);
       const sp = Object.values(L.spots).find(p => p.on === f.id)!, alongX = f.maxX - f.minX > f.maxZ - f.minZ;
       const len = alongX ? f.maxX - f.minX : f.maxZ - f.minZ, wid = alongX ? f.maxZ - f.minZ : f.maxX - f.minX;
       const foot = alongX ? Math.sign(sp.x - fx) : Math.sign(sp.z - fz);             // the sleep spot lies toward the foot
@@ -116,7 +136,7 @@ export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): Hom
   const pa = L.spots[`${L.id}.privy`].approach!, pd = L.privyDoor;
   const roomSide = isAlongX(pd) ? Math.sign(pa[1] - pd.z) : Math.sign(pa[0] - pd.x);   // the door swings open into the room
   const privyDoor = privyDoorFor(w, pd, roomSide);
-  return { privyDoor, dynamic: [privyDoor.leaf] };
+  return { privyDoor, dynamic: [privyDoor.leaf, ...Object.values(covers)], covers };
 }
 
 /** The privy door: hinged at one post, shut across the opening only while the privy is in use (it then blocks), and

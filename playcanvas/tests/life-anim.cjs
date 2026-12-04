@@ -1,0 +1,175 @@
+// Stage B (P11): residents' activity sequences, props, covers, concealment, completion counting and interruptions in the
+// running game, sampled every simulation tick (30 Hz). Deterministic pages (det.cjs).
+// FIXTURE SETUP ONLY uses test hooks: the clock, the player's place and needs, and clearly labelled scenario hooks (a
+// walker held in place, a door locked, a policy switched). Residents are never placed by a test.
+// Run: node playcanvas/tests/life-anim.cjs [fixture ...]
+const { launch } = require('./browser.cjs');
+const { detPage, virtualStart } = require('./det.cjs');
+
+const SQUARE = [2, 6];
+const helpers = () => {
+  const g = window.__game, V = window.__vclock;
+  const L = id => g.life.find(l => l.r.id === id);
+  window.__a = {
+    L,
+    unpin: () => { for (const d of g.life) d.env.pinned = () => false; },
+    clock: m => { g.s.minutes = m; g.step(0.1); V.advance(100); },
+    place: (x, z) => g.teleport(x, z),
+    feed: () => { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; n.fatigue = 10; n.bladder = 0; n.bowel = 0; n.stress = 0; n.hygiene = 90; n.comfort = 80; },
+    /** one sample of a resident: phase, step, root, state the sequence drives */
+    snap: id => { const d = L(id), t = d.t, q = d.seq, home = g.world.homes[d.r.household];
+      return { m: +g.s.minutes.toFixed(3), phase: d.phase, step: q ? q.steps[q.i]?.name ?? null : null, act: d.act, loop: d.loopClip, kind: d.block?.kind, anchor: d.block?.anchor,
+        x: +t.root.position.x.toFixed(3), y: +t.root.position.y.toFixed(3), z: +t.root.position.z.toFixed(3), hidden: !!t.hidden, door: home.privyDoor.closed,
+        cover: Object.values(home.covers).some(c => c.visible), robe: t.h.robe ? t.h.robe.visible : null, prop: d.propName, posed: !!t.pose }; },
+    /** run n ticks (1/30 s each), sampling one resident every tick */
+    ticks: (id, n, until) => { const out = []; for (let k = 0; k < n; k++) { g.step(1 / 30); V.advance(1000 / 30); const s = window.__a.snap(id); out.push(s); if (until && until(s)) break; } return out; },
+    minutes: n => { for (let m = 0; m < n; m++) { if (m % 30 === 0) window.__a.feed(); for (let i = 0; i < 10; i++) { g.step(0.1); V.advance(100); } } },
+  };
+};
+async function page(b, seed = 61) { const { p, errs } = await detPage(b, seed); await virtualStart(p); await p.evaluate(helpers); await p.evaluate(() => window.__a.unpin()); return { p, errs }; }
+const ev = (p, fn, arg) => p.evaluate(fn, arg);
+const jumps = (ss, lim = 0.12) => ss.filter((s, i) => i && Math.hypot(s.x - ss[i - 1].x, s.z - ss[i - 1].z) > lim).map(s => [s.m, s.phase, s.step]);
+const runs = (ss, key) => { const out = []; for (const s of ss) { const v = s[key]; if (!out.length || out[out.length - 1][0] !== v) out.push([v, 1]); else out[out.length - 1][1]++; } return out; };
+const block = (p, id, day, pred) => ev(p, ([id, day, pred]) => window.__a.L(id).plan(day).find(new Function('b', `return ${pred}`)), [id, day, pred]);
+
+const T = {
+  // getting into bed (2 s) and out of it, without a jump, the cover over the sleeper only while lying
+  async bedSequence(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'sleep' && b.start > 2 * 1440 + 1000`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 1]);
+    const into = await ev(p, () => window.__a.ticks('bram', 4000, s => s.phase === 'loop' && s.act === 'bed'));
+    const more = await ev(p, () => window.__a.ticks('bram', 30));
+    await ev(p, ([m]) => window.__a.clock(m), [blk.end - 1]);
+    const out = await ev(p, () => window.__a.ticks('bram', 3000, s => s.phase === 'travel' && s.kind !== 'sleep'));
+    await p.close();
+    const enter = into.filter(s => s.phase === 'enter'), exit = out.filter(s => s.phase === 'exit');
+    const coverEarly = into.filter(s => s.cover && s.phase === 'enter' && s.step !== 'settle').length;
+    const end = out[out.length - 1];
+    const pass = Math.abs(enter.length / 30 - 2.0) <= 0.1 && Math.abs(exit.length / 30 - 2.0) <= 0.1 && !jumps(into).length && !jumps(out).length
+      && !coverEarly && more.every(s => s.cover && s.posed) && exit.length && !exit[exit.length - 1].cover && !end.posed && end.y === 0;
+    return { pass, detail: { enterS: enter.length / 30, exitS: exit.length / 30, steps: runs(enter, 'step'), exitSteps: runs(exit, 'step'), coverEarly, jumps: [...jumps(into), ...jumps(out)].slice(0, 5), end }, errors: errs };
+  },
+  // private acts stay concealed: on every tick the privy door is shut exactly while Bram is hidden
+  async privyConcealed(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'privy' && b.start > 2 * 1440 + 1100`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 2]);
+    const ss = await ev(p, ([n]) => window.__a.ticks('bram', n), [Math.round((blk.end - blk.start + 4) * 30)]);
+    await p.close();
+    const bad = ss.filter(s => s.hidden !== s.door), hiddenLoop = ss.filter(s => s.hidden && s.phase === 'loop').length;
+    return { pass: !bad.length && hiddenLoop > 30 && !ss[ss.length - 1].door && !jumps(ss).length, detail: { ticks: ss.length, hiddenLoop, bad: bad.slice(0, 3), steps: runs(ss.filter(s => s.step), 'step') }, errors: errs };
+  },
+  // washing: sleeves rolled for about a second, the wash, hands dried
+  async washSequence(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 3, `b.kind === 'wash'`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 1]);
+    const ss = await ev(p, ([n]) => window.__a.ticks('bram', n), [Math.round((blk.end - blk.start + 3) * 30)]);
+    await p.close();
+    const r = runs(ss.filter(s => s.step || s.phase === 'loop'), 'step'), sleeves = r.find(x => x[0] === 'sleeves');
+    const order = r.map(x => x[0] ?? 'loop').filter((v, i, a) => a.indexOf(v) === i);
+    const pass = sleeves && Math.abs(sleeves[1] / 30 - 1.0) <= 0.07 && ['sleeves', 'lean', 'loop', 'dry', 'stepOut'].every(k => order.includes(k)) && order.indexOf('dry') > order.indexOf('loop') && !jumps(ss).length;
+    return { pass, detail: { order, sleevesS: sleeves && sleeves[1] / 30, jumps: jumps(ss).slice(0, 4) }, errors: errs };
+  },
+  // the spoon is in the hand only while eating at the table, and put away after
+  async spoonMeal(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'meal' && b.anchor === 'hh_bakery.seat.bram' && b.start > 2 * 1440 + 900`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 1]);
+    const ss = await ev(p, ([n]) => window.__a.ticks('bram', n), [Math.round((blk.end - blk.start + 3) * 30)]);
+    const spoonVisible = await ev(p, () => { const o = window.__a.L('bram').propObj.spoon; return o ? o.visible : null; });
+    await p.close();
+    const inLoop = ss.filter(s => s.phase === 'loop' && s.kind === 'meal'), outside = ss.filter(s => !(s.kind === 'meal' && (s.phase === 'loop' || s.phase === 'enter' && s.step === null)) && s.prop === 'spoon' && s.phase !== 'exit');
+    return { pass: inLoop.length > 100 && inLoop.every(s => s.prop === 'spoon' && s.loop === 'spoon') && !outside.length && spoonVisible === false && ss[ss.length - 1].prop !== 'spoon',   // the drink that follows at the stool brings out the mug
+      detail: { loopTicks: inLoop.length, notSpoon: inLoop.filter(s => s.prop !== 'spoon' || s.loop !== 'spoon').slice(0, 2), outside: outside.slice(0, 3), spoonVisibleAfter: spoonVisible, last: ss[ss.length - 1] }, errors: errs };
+  },
+  // one completion per block for everyone over a full day
+  async noDuplicateEvents(b) {
+    const { p, errs } = await page(b);
+    await ev(p, ([pl]) => { window.__a.place(...pl); window.__a.clock(2 * 1440 + 240); }, [SQUARE]);
+    for (let h = 0; h < 24; h++) await ev(p, () => window.__a.minutes(60));
+    const ev_ = await ev(p, () => Object.fromEntries(window.__game.life.map(d => [d.r.id, d.events.filter(e => e.ok).map(e => `${e.start}:${e.kind}:${e.anchor}`)])));
+    await p.close();
+    const dup = {}; let total = 0;
+    for (const [id, keys] of Object.entries(ev_)) { total += keys.length; const seen = new Set(); for (const k of keys) { if (seen.has(k)) (dup[id] ??= []).push(k); seen.add(k); } }
+    return { pass: !Object.keys(dup).length && total > 120 /* about 16 completions a resident a day; walks are not counted */, detail: { okEvents: total, duplicates: dup }, errors: errs };
+  },
+  // Review Focus 2: a reload half-way into bed, and a reload in the privy, put everything back as the activity leaves it
+  async reloadMidSequence(b) {
+    const out = {};
+    for (const [name, pred, want] of [['bed', `b.kind === 'sleep' && b.start > 2 * 1440 + 1000`, 'swing'], ['privy', `b.kind === 'privy' && b.start > 2 * 1440 + 1100`, null]]) {
+      const { p, errs } = await page(b);
+      const blk = await block(p, 'bram', 2, pred);
+      await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 1]);
+      const at = await ev(p, ([want]) => window.__a.ticks('bram', 6000, s => want ? s.step === want : s.hidden && s.phase === 'loop').pop(), [want]);
+      await ev(p, () => { window.__game.save(); sessionStorage.setItem('det-keep', '1'); });
+      await p.reload(); await p.waitForFunction(() => window.__game && window.__game.sim, null, { timeout: 90000 });
+      await virtualStart(p); await p.evaluate(helpers); await p.evaluate(() => window.__a.unpin());
+      const after = await ev(p, () => { window.__game.load(); window.__a.place(16, 9.5); window.__game.step(0.1); window.__vclock.advance(100); return window.__a.ticks('bram', 15); });
+      await ev(p, () => sessionStorage.removeItem('det-keep')); await p.close();
+      out[name] = { at, after: after[after.length - 1], errs };
+    }
+    const bed = out.bed.after, privy = out.privy.after;
+    const pass = out.bed.at.step === 'swing' && bed.phase === 'loop' && bed.act === 'bed' && bed.cover && !bed.hidden && !bed.door && bed.posed
+      && privy.phase === 'loop' && privy.hidden && privy.door && !out.bed.errs.length && !out.privy.errs.length;
+    return { pass, detail: { bed: [out.bed.at.step, bed], privy }, errors: [...out.bed.errs, ...out.privy.errs] };
+  },
+  // Review Focus 3: held back (labelled) so he reaches his breakfast stool as breakfast ends (work at the dough table
+  // comes next): the exit begins from the pose on screen, the meal is not counted, nothing jumps
+  async lateArrival(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 3, `b.kind === 'meal' && b.anchor === 'hh_bakery.seat.bram' && b.start < 3 * 1440 + 600`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m); }, [blk.start - 1]);
+    // FIXTURE (labelled): Bram is held where he stands until there is just time to reach the stool before the meal ends
+    const ss = await ev(p, ([end]) => {
+      const g = window.__game, d = window.__a.L('bram'), t = d.t, out = [];
+      for (let k = 0; k < 40 * 30; k++) {
+        const left = end - g.s.minutes, ap = d.home.spots['hh_bakery.seat.bram'].approach, dist = Math.hypot(t.pos.x - ap[0], t.pos.z - ap[1]);
+        if (d.phase === 'travel' && d.block.kind === 'meal' && left > dist / 1.6 + 0.35) t.holdAt = [t.pos.x, t.pos.z]; else if (t.holdAt && d.phase === 'travel') t.holdAt = null;
+        g.step(1 / 30); window.__vclock.advance(1000 / 30); out.push(window.__a.snap('bram'));
+        if (out.length > 30 && out[out.length - 1].kind !== 'meal' && out[out.length - 1].phase === 'travel') break;
+      }
+      return out;
+    }, [blk.end]);
+    const events = await ev(p, ([s]) => window.__a.L('bram').events.filter(e => e.start === s), [blk.start]);
+    await p.close();
+    const sawEnter = ss.some(s => s.kind === 'meal' && s.phase === 'enter'), loops = ss.filter(s => s.kind === 'meal' && s.phase === 'loop').length;
+    return { pass: sawEnter && !loops && !jumps(ss).length && events.filter(e => e.ok).length === 0 && events.some(e => !e.ok) && ss.some(s => s.phase === 'exit' && s.kind !== 'meal'),
+      detail: { sawEnter, loopTicks: loops, events, phases: runs(ss, 'phase').slice(-6), jumps: jumps(ss).slice(0, 3) }, errors: errs };
+  },
+  // after a reload and a refused route (labelled locked door), every reservation belongs to a resident's current spot
+  // or to a doorway being crossed
+  async reservationsAudit(b) {
+    const { p, errs } = await page(b);
+    await ev(p, ([pl]) => { window.__a.place(...pl); window.__a.clock(2 * 1440 + 1250); }, [SQUARE]);
+    await ev(p, () => window.__a.minutes(20));
+    // FIXTURE (labelled): the bakery doorway locked for ten minutes, then open again
+    await ev(p, () => { window.__game.nav.setDoor('door:hh_bakery', 'locked'); window.__a.minutes(10); window.__game.nav.setDoor('door:hh_bakery', 'open'); window.__a.minutes(5); });
+    const audit = () => { const g = window.__game, held = [...g.reservations.held.entries()], bad = [];
+      for (const [k, v] of held) { if (v.until <= g.s.minutes) continue; const d = g.life.find(l => l.r.id === v.who);
+        const ok = d && (d.spot && (d.spot.id === k) || k.startsWith('door:') && d.phase === 'travel' || k.startsWith('chat:')); if (!ok) bad.push([k, v.who, d && d.spot && d.spot.id, d && d.phase]); }
+      return { held: held.filter(([, v]) => v.until > g.s.minutes).length, bad }; };
+    const before = await ev(p, audit);
+    await ev(p, () => { window.__game.save(); sessionStorage.setItem('det-keep', '1'); });
+    await p.reload(); await p.waitForFunction(() => window.__game && window.__game.sim, null, { timeout: 90000 });
+    await virtualStart(p); await p.evaluate(helpers); await p.evaluate(() => window.__a.unpin());
+    await ev(p, () => { window.__game.load(); window.__a.place(2, 6); window.__a.minutes(3); });
+    const after = await ev(p, audit);
+    await ev(p, () => sessionStorage.removeItem('det-keep')); await p.close();
+    return { pass: !before.bad.length && !after.bad.length && before.held > 0, detail: { before, after }, errors: errs };
+  },
+};
+
+(async () => {
+  const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(T);
+  const b = await launch(); let bad = 0;
+  for (const n of names) {
+    let r; try { r = await T[n](b); } catch (e) { r = { pass: false, detail: String(e).slice(0, 400), errors: [] }; }
+    if (!r.pass || r.errors?.length) bad++;
+    console.log(`${r.pass && !r.errors?.length ? 'PASS' : 'FAIL'} ${n} ${JSON.stringify(r.detail).slice(0, 2500)}${r.errors?.length ? ' ERRORS ' + r.errors.join(' | ') : ''}`);
+  }
+  await b.close();
+  console.log(`${names.length - bad} passed, ${bad} failed`);
+  process.exit(bad ? 1 : 0);
+})();

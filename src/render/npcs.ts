@@ -1,6 +1,6 @@
 // Millbrook townsfolk (names from Project Archmage / Ledger & Ward). Simple daily routes.
 import * as THREE from 'three';
-import { Humanoid, clip, gaitPose, makeLoaf, makeTool, type ClipName, type Look } from './rig';
+import { Humanoid, clip, gaitPose, makeLoaf, makeTool, type ClipName, type Look, type Pose } from './rig';
 import { collide, type Box } from './world';
 import { EAST_NPCS } from './npcs_east';
 import { WEST_NPCS } from './npcs_west';
@@ -100,7 +100,9 @@ export class Townsfolk {
   /** Stage B (render/life.ts): where the resident's day plan sends them now; used instead of the source stop while set. */
   lifeStop: Stop | null = null;
   /** Stage B: an exact pose at a home spot (bed, stool, basin); no walking or turning while set. */
-  pose: { x: number; z: number; y: number; yaw: number; clip: ClipName } | null = null;
+  /** Placed exactly (a life driver's activity): root place, and either a clip or a full pose (P11 step chains); `walk`
+   *  plays the gait at that speed instead, and `look: false` stops the head turning toward the player (lying down). */
+  pose: { x: number; z: number; y: number; yaw: number; clip: ClipName; pose?: Pose; key?: string; walk?: number; look?: boolean } | null = null;
   /** Stage B: out of sight and out of reach (inside a closed privy). */
   hidden = false;
   /** Stage B (P10): options a life driver sets. A resident driven by a plan follows routes from the game's navigation:
@@ -140,9 +142,10 @@ export class Townsfolk {
       this.root.position.set(p.x, p.y, p.z); this.root.rotation.y = p.yaw;
       if (far || !this.present || this.hidden) return;
       const pd = player.distanceTo(this.pos);
-      if (pd < 7 && p.clip !== 'sleep') { this.headTarget.set(player.x, player.y + 1.6, player.z); this.h.lookAt = this.headTarget; } else this.h.lookAt = null;
+      if (pd < 7 && p.clip !== 'sleep' && p.look !== false) { this.headTarget.set(player.x, player.y + 1.6, player.z); this.h.lookAt = this.headTarget; } else this.h.lookAt = null;
       if (this.prop) this.prop.visible = false;
-      this.h.apply(clip(p.clip, this.t, 0), dt, 10, p.clip);
+      if (p.walk) { this.h.stride(dt, p.walk); this.h.apply(gaitPose(this.h.phase, p.walk, false), dt, 12, 'walk'); }
+      else this.h.apply(p.pose ?? clip(p.clip, this.t, 0), dt, 10, p.key ?? p.clip);
       return;
     }
     const s = this.lifeStop ?? this.stopAt(hour);

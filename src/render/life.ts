@@ -5,8 +5,13 @@
 // What it holds between frames (the block, its phase, the event log, its claims) is transient and starts again after a
 // reload (guide D12). Activities run Eligible → Reserve → Approach → Enter → Loop → Exit → Release (guide section 6):
 // the route is found before anything is claimed, and a refused route claims nothing.
+// P11: entering and leaving a spot plays the activity's step chain (acts.ts): getting into bed and out, sitting down
+// and standing up, the privy door, rolling sleeves. Its events drive the door, the bed cover, the robe, props and
+// sound cues. An activity counts as done once, when its entry finishes; pose blending never logs anything.
 import * as THREE from 'three';
-import { makeTool, type ClipName } from './rig';
+import { makeTool, ease, type ClipName, type Pose } from './rig';
+import { actOf, enterSteps, exitSteps, loopPose, bedEdge, type ActKind, type ActEvent, type ActGeom, type Place, type Step } from './acts';
+import { hashString } from '../sim/rng';
 import type { Townsfolk, Stop } from './npcs';
 import type { HomeLayout, HomeSpot, Pt } from './homekit';
 import type { PrivyDoor } from './homes';
@@ -15,10 +20,10 @@ import { planDay, wakeAt, type LifeBlock, type LifeCond } from '../sim/routine';
 import type { Reservations } from '../sim/reserve';
 import { nearestFit, type NavWorld } from '../sim/nav';
 
-/** travel: walking there; wait: at the approach, the spot held by someone else; enter, loop, leave: in the spot. */
-export type LifePhase = 'travel' | 'wait' | 'enter' | 'loop' | 'leave';
+/** travel: walking there; wait: at the approach, the spot held by someone else; enter, loop, exit: the activity. */
+export type LifePhase = 'travel' | 'wait' | 'enter' | 'loop' | 'exit';
 /** One activity reached (ok) or missed (why): the planner's promise checked against where the resident actually got to. */
-export interface LifeEvent { minute: number; kind: string; anchor: string; ok: boolean; x: number; z: number; why?: string }
+export interface LifeEvent { minute: number; kind: string; anchor: string; ok: boolean; x: number; z: number; why?: string; start?: number }
 interface Spot extends HomeSpot { id: string; posed: boolean }
 /** What a driver needs from the game around it. */
 export interface LifeEnv {
@@ -29,9 +34,11 @@ export interface LifeEnv {
   player: () => { x: number; z: number };
   /** A quest stage that names this resident's place is active: keep the exact source schedule (P08 pins). */
   pinned: () => boolean;
+  /** The home's bed covers, by bed furniture id (P11). */
+  covers?: Record<string, THREE.Object3D>;
+  /** A quiet sound at a place; `id` names the one occurrence, so a cue never repeats frame after frame (P11). */
+  cue?: (kind: 'creak' | 'latch' | 'splash' | 'snore' | 'clink', x: number, z: number, id: string) => void;
 }
-
-const BLEND = 0.3;                                   // seconds to step into or out of a spot (guide section 6)
 const AT_WORK: Partial<Record<string, ClipName>> = { meal: 'eat', drink: 'drink' };
 const SEATED = new Set<string>(['sit', 'sitGround', 'drinkMug', 'write']);
 const KEEP_EVENTS = 300;
@@ -47,17 +54,22 @@ export class LifeDriver {
   /** Seconds the resident has been walking without progress (intentional waits excluded), and the most seen. */
   stuckFor = 0; stuckMax = 0;
   private seed = 0; private cond: (day: number) => LifeCond = () => ({ wet: false, shelter: false });
-  private last = -1; private spot: Spot | null = null; private blend = 0; private entered = false;
+  private last = -1; private spot: Spot | null = null; private entered = false;
   private plans = new Map<string, LifeBlock[]>();
   private broom: THREE.Object3D | null = null;
   private next: Spot | null = null;
+  // the activity being played (P11): its kind and loop clip, the step chain, the pose on screen, props and private state
+  act: ActKind = 'stand'; loopClip: ClipName = 'idle'; seq: { steps: Step[]; i: number; t: number } | null = null;
+  private loopT = 0; private shown: Pose | null = null; private here: Place = { x: 0, z: 0, y: 0, yaw: 0 };
+  propName: 'spoon' | 'mug' | null = null; private propObj: { spoon?: THREE.Object3D; mug?: THREE.Object3D } = {};
+  private inPrivy = false; private covered: string | null = null; private readonly turnSeed: number;
   // doorway and progress bookkeeping for the current walk
   private crossesDoor = false; private nearDoor = false; private holdingDoor = false;
   private mark: Pt = [0, 0]; private still = 0; private rerouted = false; private stuckLogged = false;
   private readonly cubicle: { minX: number; maxX: number; minZ: number; maxZ: number } | null;
 
   constructor(readonly t: Townsfolk, readonly r: ResidentRoutine, readonly home: HomeLayout, readonly env: LifeEnv) {
-    t.viaReach = 0.3; t.noGhost = true;
+    t.viaReach = 0.3; t.noGhost = true; this.turnSeed = hashString(`sleep:${r.id}`);
     const pw = home.furniture.filter(f => f.privyWall || f.id === 'privy_seat');
     this.cubicle = pw.length ? { minX: Math.min(...pw.map(f => f.minX)), maxX: Math.max(...pw.map(f => f.maxX)), minZ: Math.min(...pw.map(f => f.minZ)), maxZ: Math.max(...pw.map(f => f.maxZ)) } : null;
   }
@@ -119,7 +131,7 @@ export class LifeDriver {
     }
     const s = this.home.spots[b.anchor];
     if (!s) throw new Error(`life: no spot ${b.anchor}`);
-    const clip = b.kind === 'meal' && s.clip === 'sit' ? 'drinkMug' : b.kind === 'drink' && s.clip === 'sit' ? 'drinkMug' : s.clip;   // seated eating reuses the seated sip loop (P11 adds a spoon loop)
+    const clip = b.kind === 'meal' && s.clip === 'sit' ? 'spoon' : b.kind === 'drink' && s.clip === 'sit' ? 'drinkMug' : s.clip;   // a meal at the table is eaten with a spoon
     return { ...s, clip, id: b.anchor, posed: !!s.approach };
   }
   /** Waypoints from (x, z) to the spot's approach or the spot (not included), or null when navigation refuses. */
@@ -150,16 +162,91 @@ export class LifeDriver {
     if (via) this.standAt(s, via, [x, z]);
     else { this.t.lifeStop = { x, z, from: 0, to: 32, clip: 'idle', via: [] }; this.crossesDoor = false; this.releaseDoor(); this.mark = [x, z]; this.still = 0; }
   }
+  // ------------------------------------------------------------------ activity sequences (P11)
+  private kindOf(s: Spot): ActKind { return s.posed ? actOf(s.clip, !!s.on && s.on.startsWith('bed'), !!s.hidden) : 'stand'; }
+  private loopOf(s: Spot, kind: ActKind): ClipName { return kind === 'bed' ? 'lie' : kind === 'privy' ? 'sit' : s.clip as ClipName; }
+  private geomOf(s: Spot): ActGeom {
+    const spot: Place = { x: s.x, z: s.z, y: s.y ?? 0, yaw: s.yaw }, approach = s.approach ?? [s.x, s.z];
+    const bed = s.on ? this.home.furniture.find(f => f.id === s.on) : undefined, pd = this.home.privyDoor;
+    const door: Pt | undefined = s.hidden ? ('x0' in pd ? [(pd.x0 + pd.x1) / 2, pd.z] : [pd.x, (pd.z0 + pd.z1) / 2]) : undefined;
+    return { spot, approach, ...(bed && s.on!.startsWith('bed') ? { edge: bedEdge(spot, approach, bed) } : {}), ...(door ? { door } : {}) };
+  }
+  private startSeq(steps: Step[]) {
+    this.seq = { steps, i: 0, t: 0 };
+    if (steps.length) this.fire(steps[0].start);
+  }
+  /** Advance the step chain by dt; true when it has finished. Positions ease (walking steps go at an even pace). */
+  private tickSeq(dt: number): boolean {
+    const q = this.seq!, t = this.t; q.t += dt;
+    while (q.i < q.steps.length && q.t >= q.steps[q.i].dur) {
+      this.fire(q.steps[q.i].end); q.t -= q.steps[q.i].dur; q.i++;
+      if (q.i < q.steps.length) this.fire(q.steps[q.i].start);
+    }
+    if (q.i >= q.steps.length) { const last = q.steps[q.steps.length - 1]; if (last) this.here = last.to; this.seq = null; return true; }
+    const st = q.steps[q.i], k = st.walk ? q.t / st.dur : ease.sine(q.t / st.dur);   // the root moves gently: a sit-down covers up to 0.7 m
+    let dy = st.to.yaw - st.from.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
+    this.here = { x: st.from.x + (st.to.x - st.from.x) * k, z: st.from.z + (st.to.z - st.from.z) * k, y: st.from.y + (st.to.y - st.from.y) * k, yaw: st.from.yaw + dy * k };
+    const pose = st.pose(q.t); this.shown = pose;
+    const speed = st.walk ? Math.hypot(st.to.x - st.from.x, st.to.z - st.from.z) / st.dur : 0;
+    t.pose = { ...this.here, clip: 'idle', pose, key: 'act', ...(speed ? { walk: speed } : {}), look: this.act !== 'bed' };
+    return false;
+  }
+  /** The activity carrying on in its spot. */
+  private loopFrame(dt: number) {
+    const s = this.spot!; this.loopT += dt;
+    const pose = loopPose(this.act, this.loopClip, this.loopT, this.turnSeed); this.shown = pose;
+    this.here = { x: s.x, z: s.z, y: s.y ?? 0, yaw: s.yaw };
+    this.t.pose = { ...this.here, clip: this.act === 'bed' ? 'lie' : this.loopClip, pose, key: 'act', look: this.act !== 'bed' };
+  }
+  private fire(evs: ActEvent[] | undefined) {
+    if (!evs) return;
+    const t = this.t, s = this.spot;
+    for (const e of evs) switch (e) {
+      case 'cover': if (s?.on && this.env.covers?.[s.on]) { this.env.covers[s.on].visible = true; this.covered = s.on; } break;
+      case 'uncover': this.uncover(); break;
+      case 'robeOff': if (t.h.robe) t.h.robe.visible = false; break;
+      case 'robeOn': if (t.h.robe) t.h.robe.visible = true; break;
+      case 'doorShut': this.privy?.setClosed(true); this.inPrivy = true; break;
+      case 'doorOpen': if (this.inPrivy) this.privy?.setClosed(false); this.inPrivy = false; break;
+      case 'hide': t.hidden = true; break;
+      case 'show': t.hidden = false; break;
+      case 'prop': this.setProp(this.loopClip === 'spoon' ? 'spoon' : this.loopClip === 'drinkMug' ? 'mug' : null); break;
+      case 'unprop': this.setProp(null); break;
+      default: this.env.cue?.(e, t.pos.x, t.pos.z, `${e}:${this.r.id}:${this.block?.start ?? 0}:${this.seq?.i ?? 0}:${this.phase}`);
+    }
+  }
+  private uncover() { if (this.covered && this.env.covers?.[this.covered]) this.env.covers[this.covered].visible = false; this.covered = null; }
+  /** A spoon or a mug in the right hand, from the rig's tool set; null puts it away. */
+  private setProp(name: 'spoon' | 'mug' | null) {
+    const h = this.t.h;
+    if (name && !this.propObj[name]) { const o = makeTool(name); o.rotation.set(0.2, 0, 0); h.handRSlot.add(o); this.propObj[name] = o; }
+    for (const k of ['spoon', 'mug'] as const) if (this.propObj[k]) this.propObj[k]!.visible = k === name;
+    this.propName = name;
+  }
+  /** Everything an activity may have left behind, put back: cover, robe, prop, the privy (only if this resident shut it). */
+  private clearAct() {
+    this.uncover(); if (this.t.h.robe) this.t.h.robe.visible = true; this.setProp(null);
+    if (this.inPrivy) { this.privy?.setClosed(false); this.inPrivy = false; }
+    this.t.hidden = false; this.seq = null;
+  }
+  /** The state an entry leaves behind, put on at once (after a reload or a clock jump). */
+  private endOfEntry(s: Spot) {
+    this.clearAct();
+    if (this.act === 'bed') { if (s.on && this.env.covers?.[s.on]) { this.env.covers[s.on].visible = true; this.covered = s.on; } if (this.t.h.robe) this.t.h.robe.visible = false; }
+    if (this.act === 'privy') { this.privy?.setClosed(true); this.inPrivy = true; this.t.hidden = true; }
+    if (this.act === 'seat') this.setProp(this.loopClip === 'spoon' ? 'spoon' : this.loopClip === 'drinkMug' ? 'mug' : null);
+  }
   private props(s: Spot | null) {
-    const busy = !!s && this.phase !== 'travel' && (s.clip === 'sleep' || s.clip === 'wash' || s.clip === 'stir' || !!s.hidden);
+    const busy = !!s && this.phase !== 'travel' && (s.clip === 'sleep' || s.clip === 'wash' || s.clip === 'stir' || !!s.hidden || s.clip === 'spoon' || s.clip === 'drinkMug');
     this.t.h.handLSlot.visible = !busy;                                  // Bram's loaf goes down while he sleeps, washes or works dough
     const sweeping = !!s && s.clip === 'sweep' && this.phase === 'loop';
     if (sweeping && !this.broom) { this.broom = makeTool('broom'); this.broom.rotation.set(0.3, 0, 0); this.t.h.handRSlot.add(this.broom); }
     if (this.broom) this.broom.visible = sweeping;
   }
-  private privacy(on: boolean) { this.t.hidden = on; this.privy?.setClosed(on); }
   private log(m: number, ok: boolean, why?: string) {
-    const b = this.block!; this.events.push({ minute: m, kind: b.kind, anchor: b.anchor, ok, x: +this.t.pos.x.toFixed(2), z: +this.t.pos.z.toFixed(2), ...(why ? { why } : {}) });
+    const b = this.block!;
+    if (ok) { if (this.entered) return; this.entered = true; }            // one completion per block, whatever replays
+    this.events.push({ minute: m, kind: b.kind, anchor: b.anchor, ok, x: +this.t.pos.x.toFixed(2), z: +this.t.pos.z.toFixed(2), ...(why ? { why } : {}), start: b.start });
     if (this.events.length > KEEP_EVENTS) this.events.shift();
   }
   private get doorKey() { return `door:${this.home.id}`; }
@@ -171,26 +258,35 @@ export class LifeDriver {
     if (prevBlock && prevBlock.kind !== 'walk' && !prevBlock.anchor.startsWith('pin:') && !this.entered) this.log(m, false, this.phase === 'wait' ? 'occupied' : 'not reached');
     this.block = b; this.entered = false;
     const s = b.kind === 'walk' ? this.spotOf({ ...b, kind: 'rest' }) : this.spotOf(b);
-    if (prev && prev.id === s.id && b.kind !== 'walk' && this.phase !== 'travel' && this.phase !== 'leave') {   // same spot: carry on there
+    if (prev && prev.id === s.id && b.kind !== 'walk' && this.phase !== 'travel' && this.phase !== 'exit') {   // same spot: carry on there
       this.spot = s;
       if (this.phase === 'loop') {                                                            // change the activity in place
         if (s.posed) this.reserve.claim(s.id, this.r.id, m, b.end);                          // renew the claim for the new activity
-        this.entered = true; this.log(m, true);
-        if (s.posed) this.t.pose = { x: s.x, z: s.z, y: s.y ?? 0, yaw: s.yaw, clip: s.clip as ClipName }; else this.standAt(s, [], [this.t.pos.x, this.t.pos.z]);
-      }                                                                                       // still waiting or stepping in: that goes on, for the new block
+        this.log(m, true);
+        if (s.posed) { this.loopClip = this.loopOf(s, this.act); this.setProp(this.loopClip === 'spoon' ? 'spoon' : this.loopClip === 'drinkMug' ? 'mug' : null); }
+        else this.standAt(s, [], [this.t.pos.x, this.t.pos.z]);
+      } else if (this.phase === 'enter') this.loopClip = this.loopOf(s, this.act);            // still stepping in: that goes on, for the new block
       this.props(s); return;
     }
     if (prev) this.reserve.release(prev.id, this.r.id);
-    if (prev && this.t.pose) { if (prev.hidden) this.privacy(false); this.phase = 'leave'; this.blend = 0; this.spot = prev; this.next = s; return; }
+    if (prev && this.t.pose && (this.phase === 'enter' || this.phase === 'loop')) {          // step out of the activity, from the pose on screen
+      const steps = exitSteps(this.act, this.geomOf(prev), this.shown ?? loopPose(this.act, this.loopClip, this.loopT, this.turnSeed), this.loopClip);
+      if (steps.length) steps[0] = { ...steps[0], from: { ...this.here } };
+      this.spot = prev; this.next = s; this.phase = 'exit'; this.startSeq(steps); return;
+    }
+    if (this.phase === 'exit') { this.next = s; return; }                                    // already leaving: go on to the new spot after
+    this.clearAct(); this.act = 'stand';
     this.spot = s; this.phase = 'travel'; this.t.pose = null; this.go(s, this.t.pos.x, this.t.pos.z); this.props(s);
   }
 
   private step(m: number, dt: number) {
     const s = this.spot!, t = this.t;
-    if (this.phase === 'leave') {
-      this.blend += dt / BLEND; const k = Math.min(1, this.blend), a = s.approach ?? [s.x, s.z];
-      t.pose = { x: s.x + (a[0] - s.x) * k, z: s.z + (a[1] - s.z) * k, y: (s.y ?? 0) * (1 - k), yaw: s.yaw, clip: k < 0.5 ? s.clip as ClipName : 'idle' };
-      if (k >= 1) { t.pose = null; t.pos.set(a[0], 0, a[1]); const n = this.next!; this.next = null; this.spot = n; this.phase = 'travel'; this.go(n, a[0], a[1]); this.props(n); }
+    if (this.phase === 'exit') {
+      if (!this.tickSeq(dt)) return;
+      const a: Pt = [this.here.x, this.here.z];
+      this.clearAct(); this.act = 'stand';
+      t.pose = null; t.pos.set(a[0], 0, a[1]); t.yaw = this.here.yaw;
+      const n = this.next!; this.next = null; this.spot = n; this.phase = 'travel'; this.go(n, a[0], a[1]); this.props(n);
       return;
     }
     if (this.phase === 'travel') {
@@ -201,19 +297,24 @@ export class LifeDriver {
       if (Math.hypot(t.pos.x - a[0], t.pos.z - a[1]) < 0.35) {
         this.releaseDoor(); this.still = 0; this.stuckFor = 0;
         if (s.posed) this.phase = 'wait';                                   // at the approach: claim the spot (below)
-        else { this.phase = 'loop'; this.entered = true; if (!this.block!.anchor.startsWith('pin:')) this.log(m, true); this.props(s); return; }
+        else { this.phase = 'loop'; if (!this.block!.anchor.startsWith('pin:')) this.log(m, true); else this.entered = true; this.props(s); return; }
       } else return;
     }
     if (this.phase === 'wait') {
       if (s.hidden && this.playerInCubicle()) return;                        // never shut the privy door on the player
       if (!this.reserve.claim(s.id, this.r.id, m, this.block!.end)) return;  // someone else is there: wait at the approach
-      this.phase = 'enter'; this.blend = 0; t.lifeStop = null;
+      this.act = this.kindOf(s); this.loopClip = this.loopOf(s, this.act); this.loopT = 0;
+      this.phase = 'enter'; t.lifeStop = null;
+      this.startSeq(enterSteps(this.act, this.geomOf(s), { x: t.pos.x, z: t.pos.z, y: 0, yaw: t.yaw }, this.loopClip));
+      this.props(s);
     }
     if (this.phase === 'enter') {
-      this.blend += dt / BLEND; const k = Math.min(1, this.blend), a = s.approach!;
-      t.pose = { x: a[0] + (s.x - a[0]) * k, z: a[1] + (s.z - a[1]) * k, y: (s.y ?? 0) * k, yaw: s.yaw, clip: k < 0.5 ? 'idle' : s.clip as ClipName };
-      if (k >= 1) { this.phase = 'loop'; this.entered = true; if (s.hidden) this.privacy(true); this.log(m, Math.hypot(t.pos.x - s.x, t.pos.z - s.z) < 0.3); this.props(s); }
+      if (!this.tickSeq(dt)) return;
+      this.phase = 'loop'; this.loopT = 0;
+      if (!this.block!.anchor.startsWith('pin:')) this.log(m, true); else this.entered = true;
+      this.props(s);
     }
+    if (this.phase === 'loop' && s.posed) this.loopFrame(dt);
   }
   private playerInCubicle() {
     const c = this.cubicle, p = this.env.player(); if (!c) return false;
@@ -247,7 +348,7 @@ export class LifeDriver {
 
   /** After a load or a clock jump: put the resident where the plan says, without walking there. */
   private rebuild(b: LifeBlock, minutes: number) {
-    const t = this.t; this.block = b; this.entered = true; this.next = null; this.privacy(false); this.reserve.releaseAll(this.r.id); this.releaseDoor();
+    const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.reserve.releaseAll(this.r.id); this.releaseDoor();
     this.still = 0; this.stuckFor = 0;
     if (b.kind === 'walk') {
       const from = this.spotOf({ ...b, anchor: b.from ?? this.r.anchors.door, kind: 'rest' }), to = this.spotOf({ ...b, kind: 'rest' });
@@ -262,7 +363,9 @@ export class LifeDriver {
     if (s.posed && !this.reserve.claim(s.id, this.r.id, minutes, b.end)) {          // held by someone else: wait at its approach
       t.pose = null; t.pos.set(s.approach![0], 0, s.approach![1]); this.standAt(s, [], s.approach!); this.phase = 'wait'; this.entered = false; this.props(s); return;
     }
-    if (s.posed) { t.lifeStop = null; t.pose = { x: s.x, z: s.z, y: s.y ?? 0, yaw: s.yaw, clip: s.clip as ClipName }; if (s.hidden) this.privacy(true); }
+    if (s.posed) {                                                              // in the spot, as the entry leaves it
+      t.lifeStop = null; this.act = this.kindOf(s); this.loopClip = this.loopOf(s, this.act); this.loopT = 0; this.endOfEntry(s); this.loopFrame(0);
+    }
     else { t.pose = null; t.pos.set(s.x, 0, s.z); this.standAt(s, [], [s.x, s.z]); }
     this.props(s);
   }
