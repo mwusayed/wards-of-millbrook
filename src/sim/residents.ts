@@ -86,8 +86,9 @@ export const MAREN = resident('maren', 'hh_chapel_cell', {
   work: [W(hh(6), hh(22), 'stop:0', 'place', 3)], walkHome: 3,
 });
 export const DORRAN = resident('dorran', 'hh_smith_cottage', {
-  wake: hh(4, 40), bed: hh(22), meals: [[hh(5, 10), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 30), 'home']], drinks: [[hh(15), 'stop:0']],
-  work: [W(hh(6), hh(18), 'stop:0', 'spot', 7)], walkHome: 7, pins: [['sq1', 0]],
+  wake: hh(4, 30), bed: hh(22), meals: [[hh(5, 5), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 45), 'home']], drinks: [[hh(15), 'stop:0']],
+  // the smithy's only door is on its west side, so the walk goes round it (23.4 m)
+  work: [W(hh(6), hh(18), 'stop:0', 'spot', 16)], walkHome: 16, pins: [['sq1', 0]],
 });
 export const PETCH = resident('petch', 'hh_petch_cottage', {
   wake: hh(4, 35), bed: hh(21), meals: [[hh(5, 5), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 30), 'home']],
@@ -108,7 +109,7 @@ export const RENN = resident('renn', 'hh_watch_barracks', {
 });
 export const VOLE = resident('vole', 'hh_watch_barracks', {
   wake: hh(16, 10), bed: hh(35), meals: [[hh(16, 40), 'home'], [hh(24, 30), 'stop:0'], [hh(31, 30), 'stop:0']], drinks: [[hh(28), 'stop:0']],
-  work: [W(hh(17, 30), hh(34), 'stop:0', 'spot', 5)], walkHome: 5, nightRole: 'Watch night shift (D10 default)',
+  work: [W(hh(17, 30), hh(34), 'stop:0', 'spot', 7)], walkHome: 7, nightRole: 'Watch night shift (D10 default)',
 });
 
 export const ROUTINES: Record<string, ResidentRoutine> = { bram: BRAM, sera: SERA, cael: CAEL, maren: MAREN, dorran: DORRAN, petch: PETCH, fenn: FENN, yara: YARA, renn: RENN, vole: VOLE };

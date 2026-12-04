@@ -2,38 +2,16 @@
 // (where Bram goes) and the headless layout tests (tests/homes.test.ts). Proposed in the P08 audit
 // (playcanvas/audit/p08/data-plan.json, pilot); the bed is 0.2 m wider here so Bram (bulk 1.25) fits.
 // Facing follows rig.ts: forward is (-sin yaw, -cos yaw), so yaw 0 faces north (-z), PI south, -PI/2 east, PI/2 west.
-export interface HomeBox { id: string; minX: number; maxX: number; minZ: number; maxZ: number; h: number; collide: boolean; privyWall?: boolean }
-export interface HomeSpot {
-  x: number; z: number; yaw: number; clip: string;
-  /** Root height while in the spot (the bed). */
-  y?: number;
-  /** Where the walk ends before stepping into the spot. */
-  approach?: [number, number];
-  /** Out of sight while in the spot (the closed privy). */
-  hidden?: boolean;
-  outdoors?: boolean;
-  /** The furniture the spot sits on, if any. */
-  on?: string;
-}
-export interface HomeLayout {
-  shell: { minX: number; maxX: number; minZ: number; maxZ: number; h: number };
-  interior: { minX: number; maxX: number; minZ: number; maxZ: number };
-  door: { side: 'w'; z0: number; z1: number; inside: [number, number]; outside: [number, number] };
-  privyDoor: { x0: number; x1: number; z: number };
-  /** The open floor every indoor walk passes through when a straight line would clip furniture. */
-  hub: [number, number];
-  /** Outdoor waypoints from just outside the doorway toward the resident's work spot (the spot itself comes last). */
-  toWork: [number, number][];
-  furniture: HomeBox[];
-  spots: Record<string, HomeSpot>;
-}
+import type { HomeLayout } from './homekit';
+export type { HomeBox, HomeSpot, HomeLayout } from './homekit';
 
 const PI = Math.PI;
 export const BAKERY: HomeLayout = {
+  id: 'hh_bakery', name: "Bram's bakery", kind: 'shell', residents: ['bram'], walls: ['n', 's', 'e', 'w'],
   shell: { minX: 12, maxX: 20, minZ: 6, maxZ: 13, h: 3.0 },
   interior: { minX: 12.15, maxX: 19.85, minZ: 6.15, maxZ: 12.85 },
   // the doorway sits where the closed door used to be drawn (west wall, centred on z 9.5)
-  door: { side: 'w', z0: 8.9, z1: 10.1, inside: [12.9, 9.5], outside: [11.2, 9.5] },
+  door: { side: 'w', at: 9.5, width: 1.2, approach: [11.2, 9.5], threshold: [12, 9.5], exit: [12.9, 9.5], wait: [11.2, 10.4] },
   privyDoor: { x0: 18.75, x1: 19.55, z: 11.12 },
   hub: [16.6, 9.5],
   // playcanvas/audit/p09/tools/commute.cjs: A* on the real colliders with the doorway open, string-pulled so every leg

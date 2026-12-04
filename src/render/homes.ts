@@ -14,12 +14,12 @@ export function buildBakery(w: World): BakeryRefs {
   const BRICK = M(0x9a5b3c), BLANKET = M(0x6d5a3a);
   const B = BAKERY, s = B.shell, cx = (s.minX + s.maxX) / 2, cz = (s.minZ + s.maxZ) / 2;
   const floor = new THREE.Mesh(new THREE.BoxGeometry(s.maxX - s.minX, 0.1, s.maxZ - s.minZ), MAT.wood); floor.position.set(cx, 0.05, cz); floor.receiveShadow = true; w.scene.add(floor);
-  const door = B.door, doorMid = (door.z0 + door.z1) / 2;
-  w.shell(s.minX, s.maxX, s.minZ, s.maxZ, s.h, [['w', doorMid, door.z1 - door.z0]], MAT.plaster);
+  const door = B.door;
+  w.shell(s.minX, s.maxX, s.minZ, s.maxZ, s.h, [['w', door.at, door.width]], MAT.plaster);
   w.roof(s.minX, s.maxX, s.minZ, s.maxZ, s.h, MAT.thatch, "Bram's bakery");
   w.window(s.minX, cz + 2, 1.7, Math.PI / 2, true);                 // the lit window the closed shell had
   // the street door stands open, folded back against the inside of the west wall
-  const street = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 1.15), MAT.timber); street.position.set(s.minX + 0.2, 1.05, door.z1 + 0.6); w.add(street);
+  const street = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 1.15), MAT.timber); street.position.set(s.minX + 0.2, 1.05, door.at + door.width / 2 + 0.6); w.add(street);
 
   const f = Object.fromEntries(B.furniture.map(b => [b.id, b]));
   const box = (id: string, mat: THREE.Material) => { const b = f[id]; w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, mat, 0, b.collide); return b; };
@@ -48,7 +48,7 @@ export function buildBakery(w: World): BakeryRefs {
   w.lights.add(16.2, 2.4, cz, 0xffc58a, 1.1, 7, 1.5, { when: 'night' });
 
   // the privy door: hinged at its west post, shut across the opening only while the privy is in use
-  const pd = B.privyDoor, width = pd.x1 - pd.x0;
+  const pd = B.privyDoor as { x0: number; x1: number; z: number }, width = pd.x1 - pd.x0;
   const hinge = new THREE.Group(); hinge.position.set(pd.x0, 0, pd.z); w.scene.add(hinge);
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - 0.04, 2.0, 0.05), MAT.timber); leaf.position.set(width / 2, 1.0, 0); leaf.castShadow = true; hinge.add(leaf);
   const doorBox: Box = { minX: pd.x0, maxX: pd.x1, minZ: pd.z - 0.05, maxZ: pd.z + 0.05, h: 0 };

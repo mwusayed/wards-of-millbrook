@@ -2,7 +2,7 @@
 // A cell is free only when an actor of the grid's radius fits anywhere inside it, so paths through free cells keep
 // their clearance after smoothing. Run: npm run test:routine
 import assert from 'node:assert/strict';
-import { buildGrid, findPath, clearLine, blockedAt, navBuilds, NavWorld, type NavBox, type NavGrid, type NavDoor } from '../src/sim/nav';
+import { buildGrid, findPath, clearLine, blockedAt, navBuilds, nearestFit, NavWorld, type NavBox, type NavGrid, type NavDoor } from '../src/sim/nav';
 import { mulberry32 } from '../src/sim/rng';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -186,6 +186,16 @@ t('two stairs: the shorter total is chosen', () => {
   const r = nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'u', x: 2, z: 2 });
   assert.ok(r.ok);
   if (r.ok) { assert.deepEqual(r.legs[1].points[0], [1, 8]); assert.ok(Math.abs(r.length - (7 + 6 + Math.hypot(1, 6))) < 1e-9, `length ${r.length}`); }
+});
+
+t('nearestFit: a point the actor fits at is kept; one inside a bench moves to the nearest standable point, never through a wall', () => {
+  const g = buildGrid([box(4, 6, 4, 4.5, 0.45), box(3, 7, 3, 3.1, 3)], AREA, 0.3);
+  assert.deepEqual(nearestFit(g, 2, 2, 1), [2, 2]);
+  const p = nearestFit(g, 5, 4.4, 1);
+  assert.ok(p, 'found'); if (!p) return;
+  assert.ok(Math.abs(p[0] - 5) < 0.06 && Math.abs(p[1] - 4.8) < 0.06, `moved to ${p}`);
+  const pinch = buildGrid([box(3, 7, 3, 3.1, 3), box(3, 7, 2.3, 2.75, 0.45)], AREA, 0.3);
+  assert.equal(nearestFit(pinch, 5, 2.85, 1), null, 'standable ground is only beyond the wall');
 });
 
 console.log(`${passed} passed`);

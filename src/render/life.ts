@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { makeTool, type ClipName } from './rig';
 import type { Townsfolk, Stop } from './npcs';
-import type { HomeLayout, HomeSpot } from './bakery';
+import type { HomeLayout, HomeSpot } from './homekit';
 import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
 import { planDay, wakeAt, type LifeBlock, type LifeCond } from '../sim/routine';
@@ -89,7 +89,7 @@ export class LifeDriver {
   }
   /** The P09 hand-made route: stall, outdoor route, doorway, hub, indoor spot. Kept as the fallback when navigation refuses. */
   private chain(x: number, z: number, s: Spot): Pt[] {
-    const H = this.home, end: Pt = s.approach ?? [s.x, s.z], toWork = H.toWork, chain: Pt[] = [[this.work.x, this.work.z], ...[...toWork].reverse().slice(0, -1), H.door.outside, H.door.inside, H.hub];
+    const H = this.home, end: Pt = s.approach ?? [s.x, s.z], toWork = H.toWork, chain: Pt[] = [[this.work.x, this.work.z], ...[...toWork].reverse().slice(0, -1), H.door.approach, H.door.exit, H.hub];
     // chain index: 0 stall, 1.. outdoor route, then outside, inside, hub
     const iOut = chain.length - 3, iIn = chain.length - 2, iHub = chain.length - 1;
     const nodeOf = (px: number, pz: number): number => {
@@ -102,7 +102,7 @@ export class LifeDriver {
     if (from !== to) for (let i = from + step; i !== to + step; i += step) via.push(chain[i]);
     // indoors, go round by the hub only when the straight line to the first waypoint would clip furniture
     if (from === iHub && via.length && !this.clear([x, z], via[0])) via.unshift(H.hub);
-    if (to === iHub && via.length && via[via.length - 1] === H.hub && this.clear(H.door.inside, end)) via.pop();
+    if (to === iHub && via.length && via[via.length - 1] === H.hub && this.clear(H.door.exit, end)) via.pop();
     return via;
   }
 

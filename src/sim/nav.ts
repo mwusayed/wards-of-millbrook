@@ -276,3 +276,21 @@ export class NavWorld {
     return { ok: true, legs, length: dist[1] };
   }
 }
+
+/** The nearest point within `maxR` where an actor of the grid's radius can stand, reached by a straight line that enters
+ *  no collider (it may leave the ones the point is in): a seat on a bench resolves to the floor in front of it, never
+ *  to the far side of a wall. Null when there is none. */
+export function nearestFit(g: NavGrid, x: number, z: number, maxR: number): [number, number] | null {
+  if (fits(g, x, z)) return [x, z];
+  const own = g.solid.filter(b => insideBox(x, z, b));
+  for (let d = 0.05; d <= maxR + 1e-9; d += 0.05) {
+    let best: [number, number] | null = null, bestA = Infinity;
+    for (let k = 0; k < 64; k++) {
+      const a = (k / 64) * Math.PI * 2, p: [number, number] = [x + Math.cos(a) * d, z + Math.sin(a) * d];
+      if (!fits(g, p[0], p[1]) || g.solid.some(b => !own.includes(b) && segHitsBox([x, z], p, b))) continue;
+      if (k < bestA) { best = [+p[0].toFixed(3), +p[1].toFixed(3)]; bestA = k; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
