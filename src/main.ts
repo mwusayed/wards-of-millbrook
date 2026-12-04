@@ -160,7 +160,8 @@ const life: LifeDriver[] = APPROVED.map(id => {
     pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st) });
 });
 /** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */
-const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: day === G.day(s) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
+// A gate night shelters tonight's plan, and the plan that began yesterday (it runs past midnight into the same night).
+const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: (day === G.day(s) || day === G.day(s) - 1) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
 const boss = new Patriarch(world.scene, enemies, world.colliders, world.mill.arena.clone().setZ(world.mill.origin.z - 33), world.millDarkness, {
   hurtPlayer: amt => hurtPlayer(amt, 'shade'),
   drainMana: amt => { s.mana = Math.max(0, s.mana - amt); },

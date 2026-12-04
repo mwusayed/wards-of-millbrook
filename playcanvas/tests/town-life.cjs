@@ -129,6 +129,95 @@ const T = {
     await p.close();
     return { pass: out.homes === 9 && !out.bad.length, detail: out, errors: errs };
   },
+  // Review Focus 2: Renn walks out of the barracks as Vole walks in. One doorway, one at a time, nobody stuck.
+  async twoWayDoorway(b) {
+    const runs = [];
+    for (const end of [1786, 1787, 1788, 1789]) {
+      const { p, errs } = await page(b);
+      // FIXTURE (labelled): Vole's shift ends at 05:4x instead of 10:00 so his walk home meets Renn's walk out at 05:50
+      await ev(p, end => { const L = window.__game.life.find(l => l.r.id === 'vole'); L.r = { ...L.r, work: [{ ...L.r.work[0], to: end }] }; L.plans.clear(); }, end);
+      await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 330); }, [[9, 25]]);
+      const out = await ev(p, () => {
+        const g = window.__game, R = g.reservations, L = id => g.life.find(l => l.r.id === id), renn = L('renn'), vole = L('vole');
+        let waited = [], holders = new Set(), maxStuck = 0;
+        for (let k = 0; k < 400; k++) {                                     // 40 game minutes, a tenth at a time
+          g.step(0.1); window.__vclock.advance(100);
+          const h = R.holder('door:hh_watch_barracks', g.s.minutes); if (h) holders.add(h);
+          for (const d of [renn, vole]) { if (d.t.holdAt) waited.push(d.r.id); maxStuck = Math.max(maxStuck, d.stuckMax); }
+        }
+        return { renn: window.__t.res('renn'), vole: window.__t.res('vole'), waited: [...new Set(waited)], holders: [...holders], maxStuck, gate: renn.workAt('stop:0') };
+      });
+      await p.close();
+      runs.push({ end, ...out, errs });
+    }
+    const ok = r => Math.hypot(r.renn.x - r.gate.x, r.renn.z - r.gate.z) < 1.2 && r.vole.kind !== 'walk' && r.maxStuck < 10 && !r.errs.length;
+    return { pass: runs.every(ok) && runs.some(r => r.waited.length), detail: runs.map(r => ({ end: r.end, renn: [r.renn.kind, r.renn.x, r.renn.z], vole: [r.vole.kind, r.vole.anchor], waited: r.waited, holders: r.holders, maxStuck: r.maxStuck })), errors: runs.flatMap(r => r.errs) };
+  },
+  // Review Focus 2: the barracks privy is held when Renn wants it; he waits outside it, then goes in. Never two inside.
+  async sharedPrivy(b) {
+    const { p, errs } = await page(b);
+    const blk = await ev(p, () => window.__game.life.find(l => l.r.id === 'renn').plan(3).find(x => x.kind === 'privy'));
+    await ev(p, ([pl, m]) => { window.__t.place(...pl); window.__t.clock(m); }, [[9, 25], blk.start - 3]);
+    // FIXTURE (labelled reservation): Vole holds the barracks privy for the first four minutes of Renn's visit
+    await ev(p, blk => window.__game.reservations.claim('hh_watch_barracks.privy', 'vole', blk.start - 3, blk.start + 4), blk);
+    const samples = await ev(p, () => window.__t.run(12, true).map(a => a.find(x => x.id === 'renn')));
+    const events = await ev(p, () => window.__game.life.find(l => l.r.id === 'renn').events.filter(e => e.kind === 'privy'));
+    await p.close();
+    const waitedVisible = samples.some(x => x.phase === 'wait' && x.visible && !x.hidden), inside = samples.some(x => x.hidden && x.kind === 'privy');
+    return { pass: waitedVisible && inside && events.some(e => e.ok && e.minute >= blk.start + 4), detail: { blk, phases: samples.map(x => x.phase + (x.hidden ? '*' : '')), events }, errors: errs };
+  },
+  // Review Focus 1: the player stands in Bram's privy cubicle when he wants it. The door stays open, he waits outside.
+  async playerInCubicle(b) {
+    const { p, errs } = await page(b);
+    const blk = await ev(p, () => window.__game.life.find(l => l.r.id === 'bram').plan(2).find(x => x.kind === 'privy' && x.start > 2 * 1440 + 1100));
+    await ev(p, ([m]) => { window.__t.place(19.15, 12.1); window.__t.clock(m); }, [blk.start - 2]);
+    const withPlayer = await ev(p, () => { const out = []; for (let k = 0; k < 10 && out.filter(x => x.phase === 'wait').length < 2; k++) { window.__t.run(1); out.push({ ...window.__t.res('bram'), door: window.__game.world.homes.hh_bakery.privyDoor.closed }); } return out; });
+    await ev(p, () => window.__t.place(16.6, 9.5));
+    const after = await ev(p, () => { const out = []; for (let k = 0; k < 3; k++) { window.__t.run(1); out.push({ ...window.__t.res('bram'), door: window.__game.world.homes.hh_bakery.privyDoor.closed }); } return out; });
+    await p.close();
+    const arrived = withPlayer.filter(x => x.kind === 'privy' && x.phase === 'wait');
+    return { pass: arrived.length >= 2 && withPlayer.every(x => !x.door && !x.hidden) && after.some(x => x.hidden && x.door), detail: { blk, withPlayer: withPlayer.map(x => [x.phase, x.door]), after: after.map(x => [x.phase, x.hidden, x.door]) }, errors: errs };
+  },
+  // Review Focus 4: lure stage 1 starts while Fenn sleeps; he gets up and walks to his Tankard seat (never placed)
+  async pinAtNight(b) {
+    const { p, errs } = await page(b, 61, true);
+    await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 120); }, [[-24, 4]]);
+    const before = await ev(p, () => window.__t.res('fenn'));
+    // FIXTURE (labelled quest stage): the lure quest is at stage 1
+    await ev(p, () => { const g = window.__game; g.s.quests.lure = { stage: 1, state: 'active', startDay: Math.floor(g.s.minutes / 1440), doneDay: 0 }; });
+    const walk = await ev(p, () => window.__t.run(40, true).map(a => a.find(x => x.id === 'fenn')));
+    const seat = await ev(p, () => window.__game.life.find(l => l.r.id === 'fenn').workAt('stop:0'));
+    await p.close();
+    const jumps = walk.filter((x, i) => i && Math.hypot(x.x - walk[i - 1].x, x.z - walk[i - 1].z) > 2.0).length, end = walk[walk.length - 1];
+    return { pass: before.kind === 'sleep' && !jumps && !walk.some(x => x.inWall) && Math.hypot(end.x - seat.x, end.z - seat.z) < 1.2, detail: { before: [before.kind, before.x, before.z], end, jumps, seat }, errors: errs };
+  },
+  // Review Focus 5: Petch walks home unseen (far); the player arrives beside his door mid-walk
+  async nearFarDoorway(b) {
+    const { p, errs } = await page(b);
+    await ev(p, () => { window.__t.place(255, 10); window.__t.clock(3 * 1440 + 1080); window.__t.run(6); });
+    const far = await ev(p, () => window.__t.res('petch'));
+    await ev(p, () => window.__t.place(-4, -7.6));
+    const near = await ev(p, () => { const out = []; for (let k = 0; k < 120; k++) { window.__game.step(0.1); window.__vclock.advance(100); out.push(window.__t.res('petch')); } return out; });
+    await ev(p, () => window.__t.run(225));                                 // to 21:51
+    const night = await ev(p, () => window.__t.res('petch')), bed = await ev(p, () => window.__t.places().petch.bed);
+    await p.close();
+    return { pass: !far.visible && !near.some(x => x.inWall) && night.kind === 'sleep' && dist(night, bed) < 0.15, detail: { far, firstNear: near[0], walls: near.filter(x => x.inWall).length, night }, errors: errs };
+  },
+  // a gate night: from 20:00 to 01:00 nobody takes an outdoor moment (across midnight too), and Renn (mq4 stage 1 pin)
+  // holds the gate
+  async gateNightShelter(b) {
+    const { p, errs } = await page(b, 61, true);
+    await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 1190); }, [SQUARE]);
+    // FIXTURE (labelled quest flag and stage): the gate attack has started and mq4 is at stage 1
+    await ev(p, () => { const g = window.__game; g.S.setFlag(g.s, 'gateStarted'); g.s.quests.mq4 = { stage: 1, state: 'active', startDay: Math.floor(g.s.minutes / 1440), doneDay: 0 }; });
+    const samples = await ev(p, () => window.__t.run(310, true));
+    const gate = await ev(p, () => window.__game.life.find(l => l.r.id === 'renn').workAt('stop:2'));
+    await p.close();
+    const outdoor = samples.flat().filter(x => x.kind === 'moment' && /moment\.doorstep$/.test(x.anchor));
+    const renn = samples.map(a => a.find(x => x.id === 'renn')).filter(x => { const m = Math.floor(x.minute) % 1440; return m >= 1200 || m < 60; });
+    const away = renn.filter(x => dist(x, gate) > 1.2);
+    return { pass: !outdoor.length && renn.length > 280 && !away.length, detail: { outdoor: outdoor.slice(0, 5), rennSamples: renn.length, rennAway: away.slice(0, 3) }, errors: errs };
+  },
 };
 
 (async () => {
