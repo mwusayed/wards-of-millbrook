@@ -81,6 +81,8 @@ export class Humanoid {
   private hip: JState = { cur: new THREE.Vector3(), off: new THREE.Vector3(), offV: new THREE.Vector3(), prev: new THREE.Vector3(), seen: false };
   private lastKey: string | undefined = undefined;
   baseHipY = 0.95;
+  /** Stage B (P11): the robe skirt of a robed character (hidden while lying under a blanket), or null. */
+  robe: THREE.Mesh | null = null;
   meshes: THREE.Mesh[] = [];
   /** Gait phase in radians, advanced by stride(). */
   phase = Math.random() * TAU;
@@ -162,6 +164,7 @@ export class Humanoid {
     if (look.robe) {
       const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.95, 9, 1, true), mat(look.coat ?? look.shirt, { side: THREE.DoubleSide, transparent: true, opacity: 0.92 }));
       skirt.position.y = -0.42; skirt.castShadow = true; hips.add(skirt);
+      this.robe = skirt;   // P11: double-sided and transparent, so baking leaves it as its own mesh; it hides while lying in bed
     }
     // v0.8 (ADR-017): one skinned mesh per character instead of ~24 parts (draw calls)
     this.meshes = bakeSkinned(this.root, ALL.map(n => this.j[n])).meshes;
@@ -319,7 +322,9 @@ export type ClipName =
   // v0.8
   | 'rise' | 'sweepBig' | 'snuff' | 'kneelFall' | 'mourn'
   // v0.9
-  | 'mendNet' | 'haul' | 'scrub';
+  | 'mendNet' | 'haul' | 'scrub'
+  // Stage B (P11): resident activities
+  | 'lie' | 'lieSide' | 'spoon' | 'sleeves' | 'dryHands' | 'nap' | 'chat' | 'listen';
 
 const idleBase = (t: number, relax = 1): Pose => {
   // breathing, and a slow weight shift from one leg to the other
@@ -335,6 +340,26 @@ const idleBase = (t: number, relax = 1): Pose => {
 };
 /** Merge b over a (joints in b replace a's). */
 const over = (a: Pose, b: Partial<Record<Joint, Rot>>, extra: Partial<Pose> = {}): Pose => ({ r: { ...a.r, ...b }, hy: extra.hy ?? a.hy, hx: extra.hx ?? a.hx, hz: extra.hz ?? a.hz });
+
+/** Blend two poses joint by joint (a joint missing from one side counts as at rest); k = 0 gives a, k = 1 gives b. */
+export function blendPose(a: Pose, b: Pose, k: number): Pose {
+  const r: Partial<Record<Joint, Rot>> = {}, Z: Rot = [0, 0, 0];
+  for (const j of ALL) {
+    const x = a.r[j], y = b.r[j]; if (!x && !y) continue;
+    const p = x ?? Z, q = y ?? Z, h = 1 - k; r[j] = [p[0] * h + q[0] * k, p[1] * h + q[1] * k, p[2] * h + q[2] * k];   // exact at both ends
+  }
+  const m = (u?: number, w?: number) => (u ?? 0) * (1 - k) + (w ?? 0) * k;
+  return { r, hy: m(a.hy, b.hy), hx: m(a.hx, b.hx), hz: m(a.hz, b.hz) };
+}
+/** Seated legs and hips (the 'sit' clip) under the arms, head and spine of another pose: talking or eating on a stool. */
+export function layerSeated(arms: Pose, t: number): Pose {
+  const sit = clip('sit', t), r: Partial<Record<Joint, Rot>> = {};
+  for (const j of LOWER) if (sit.r[j]) r[j] = sit.r[j];
+  for (const j of UPPER) if (arms.r[j]) r[j] = arms.r[j];
+  return { r, hy: sit.hy, hz: sit.hz, hx: 0 };
+}
+/** A smooth 0 → 1 → 0 bump over [0, 1] with zero slope at both ends. */
+const bump = (u: number) => (u <= 0 || u >= 1 ? 0 : (1 - C(u * TAU)) / 2);
 
 /** Full-body clips. `t` in seconds; `v` = movement speed for gait clips. */
 export function clip(name: ClipName, t: number, v = 0): Pose {
@@ -553,6 +578,46 @@ export function clip(name: ClipName, t: number, v = 0): Pose {
     case 'ready': { // combat stance for humanoid enemies: knees soft, weapon arm up
       const b = S(t * 2.6);
       return { r: { thighL: [0.35, 0, -0.08], thighR: [-0.12, 0, 0.08], kneeL: [-0.45, 0, 0], kneeR: [-0.25, 0, 0], footL: [0.1, 0, 0], footR: [0.37, 0, 0], spine: [-0.1, 0.25, 0], head: [0.06, -0.2, 0], shoulderR: [0.7 + b * 0.04, 0, 0.3], elbowR: [1.1, 0, 0], shoulderL: [0.55, 0, -0.3], elbowL: [1.2, 0, 0] }, hy: -0.06 + b * 0.008 };
+    }
+    // ---- Stage B (P11): resident activities. Built from the existing angles: the lying base is 'sleep', the seated
+    // base is 'sit', the arm work comes from 'eat', 'wash' and 'talk'.
+    case 'lie': { // on the back in bed, hands resting on the belly, slow breathing (the player keeps 'sleep')
+      const br = S(t * 0.9) * 0.02;
+      return { r: { hips: [PI / 2, 0, 0], chest: [br, 0, 0], head: [-0.18 + br * 0.5, 0.12, 0], shoulderL: [0.25, 0, -0.1], shoulderR: [0.25, 0, 0.1],
+        elbowL: [1.05, 0, 0], elbowR: [1.05, 0, 0], handL: [0, 0, -0.2], handR: [0, 0, 0.2], thighL: [0.02, 0, -0.04], thighR: [0.02, 0, 0.04], kneeL: [-0.08, 0, 0], kneeR: [-0.06, 0, 0] }, hy: -0.48 };
+    }
+    case 'lieSide': { // turned onto the side, knees drawn up a little, hands in front
+      const br = S(t * 0.9) * 0.02;
+      return { r: { hips: [PI / 2, 0, 0.85], chest: [br, 0, 0], head: [-0.1, 0, 0.25], shoulderL: [0.3, 0, -0.05], shoulderR: [0.3, 0, 0.05],
+        elbowL: [1.2, 0, 0], elbowR: [1.0, 0, 0], thighL: [0.55, 0, 0], thighR: [0.75, 0, 0], kneeL: [-0.9, 0, 0], kneeR: [-1.1, 0, 0] }, hy: -0.47, hx: 0.05 };
+    }
+    case 'spoon': { // seated at a table: spoon from the bowl to the mouth and back, every 3.5 s
+      const u = (t % 3.5) / 3.5, lift = bump(u) ** 2, br = S(t * 1.6) * 0.015;
+      const arms = over(idleBase(t, 0.3), { spine: [-0.1 + 0.06 * lift + br, 0, 0], head: [-0.18 + 0.12 * lift, 0, 0], shoulderR: [0.65 + 0.45 * lift, 0, -0.12 - 0.18 * lift], elbowR: [1.05 + 0.95 * lift, 0, 0],
+        handR: [0.2 - 0.3 * lift, 0, 0], shoulderL: [0.6, 0, 0.05], elbowL: [0.95, 0, 0], handL: [0, 0, -0.1] });
+      return layerSeated(arms, t);
+    }
+    case 'sleeves': { // about a second: both forearms forward, each hand rolling the other sleeve up, then down again
+      const k = bump(clamp01(t / 1.0)), roll = S(t * 14) * 0.12 * k;
+      return over(idleBase(t, 0.4), { spine: [-0.1 * k, 0, 0], head: [-0.3 * k, 0, 0], shoulderL: [0.75 * k, 0, 0.3 * k], shoulderR: [0.75 * k, 0, -0.3 * k],
+        elbowL: [1.3 * k + roll, 0, 0], elbowR: [1.3 * k - roll, 0, 0], handL: [0, 0.6 * k, 0], handR: [0, -0.6 * k, 0] });
+    }
+    case 'dryHands': { // 0.8 s: hands together in front, rubbing dry
+      const k = bump(clamp01(t / 0.8)), rub = S(t * 16) * 0.08 * k;
+      return over(idleBase(t, 0.4), { spine: [-0.08 * k, 0, 0], head: [-0.25 * k, 0, 0], shoulderL: [0.7 * k, 0, 0.25 * k + rub], shoulderR: [0.7 * k, 0, -0.25 * k + rub],
+        elbowL: [1.3 * k, 0, 0], elbowR: [1.3 * k, 0, 0] });
+    }
+    case 'nap': { // seated: the head sinks over ten seconds, then a start and the head comes up again
+      const u = (t % 12) / 12, drop = u < 0.85 ? ease.inOut(u / 0.85) * 0.55 : 0.55 * (1 - ease.inOut((u - 0.85) / 0.15)), br = S(t * 1.1) * 0.02;
+      const arms = over(idleBase(t, 0.2), { spine: [0.02 - drop * 0.25 + br, 0, 0], chest: [-drop * 0.1, 0, 0], head: [-drop, 0, drop * 0.15], shoulderL: [0.35, 0, -0.02], shoulderR: [0.35, 0, 0.02], elbowL: [1.15, 0, 0], elbowR: [1.15, 0, 0] });
+      return layerSeated(arms, t);
+    }
+    case 'listen': { // standing with a neighbour: hands loosely together, small nods, head tilted
+      const nod = S(t * 1.3) * 0.05;
+      return over(idleBase(t, 0.7), { head: [nod - 0.03, 0.05, 0.05], shoulderL: [0.35, 0, 0.12], shoulderR: [0.35, 0, -0.12], elbowL: [0.95, 0, 0], elbowR: [0.95, 0, 0], handL: [0, 0.4, 0], handR: [0, -0.4, 0] });
+    }
+    case 'chat': { // a conversation: talking for a while, listening for a while (partners run 4 s apart)
+      return blendPose(clip('listen', t), clip('talk', t), bump(((t % 8) + 8) % 8 / 8));
     }
     case 'crossbow': case 'shootBow': {
       const kick = name === 'shootBow' ? Math.exp(-t * 10) : 0;
