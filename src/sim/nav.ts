@@ -189,3 +189,90 @@ export function findPath(g: NavGrid, from: [number, number], to: [number, number
   let length = 0; for (let k = 1; k < pts.length; k++) length += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
   return { ok: true, points: pts, length, cost: found.cost };
 }
+
+// ---- Regions, doors and floors ----
+export type DoorState = 'open' | 'closed' | 'locked';
+/** `box` fills the opening. Only a locked door blocks navigation; a closed door is opened by whoever walks through. */
+export interface NavDoor { id: string; floor: string; box: NavBox; state: DoorState }
+/** A floor is one region with its own walk grid. Floors that share x/z never share cells. */
+export interface NavFloor { id: string; area: NavArea; boxes: NavBox[] }
+export interface NavPoint { floor: string; x: number; z: number }
+export interface StairLink { a: NavPoint; b: NavPoint; length: number }
+export type NavRoute =
+  | { ok: true; legs: { floor: string; points: [number, number][] }[]; length: number }
+  | { ok: false; reason: NavFail };
+
+export class NavWorld {
+  private floors = new Map<string, NavFloor>();
+  private version = new Map<string, number>();
+  private cache = new Map<string, NavGrid>();
+  private doors = new Map<string, NavDoor>();
+  constructor(floors: NavFloor[], private stairs: StairLink[], doors: NavDoor[]) {
+    for (const f of floors) { this.floors.set(f.id, f); this.version.set(f.id, 0); }
+    for (const d of doors) this.doors.set(d.id, { ...d });
+  }
+  door(id: string): NavDoor | undefined { return this.doors.get(id); }
+  /** Opening or closing never changes the topology; locking or unlocking bumps the floor's version once. */
+  setDoor(id: string, s: DoorState): void {
+    const d = this.doors.get(id); if (!d || d.state === s) return;
+    const topo = (d.state === 'locked') !== (s === 'locked');
+    d.state = s;
+    if (topo) this.version.set(d.floor, (this.version.get(d.floor) ?? 0) + 1);
+  }
+  /** The walk grid for a floor and an actor radius, built lazily and cached by floor, radius and topology version. */
+  grid(floor: string, radius = B.NAV_NPC_RADIUS): NavGrid {
+    const f = this.floors.get(floor); if (!f) throw new Error(`unknown floor ${floor}`);
+    const v = this.version.get(floor) ?? 0, key = `${floor}:${radius}`, hit = this.cache.get(key);
+    if (hit && hit.version === v) return hit;
+    const locked = [...this.doors.values()].filter(d => d.floor === floor && d.state === 'locked').map(d => d.box);
+    const g = buildGrid(locked.length ? f.boxes.concat(locked) : f.boxes, f.area, radius, B.NAV_MIN_HEIGHT, v);
+    this.cache.set(key, g);
+    return g;
+  }
+  route(from: NavPoint, to: NavPoint, radius = B.NAV_NPC_RADIUS): NavRoute {
+    if (!this.floors.has(from.floor) || !this.floors.has(to.floor)) return { ok: false, reason: 'out-of-region' };
+    if (from.floor === to.floor) {
+      const r = findPath(this.grid(from.floor, radius), [from.x, from.z], [to.x, to.z]);
+      return r.ok ? { ok: true, legs: [{ floor: from.floor, points: r.points }], length: r.length } : r;
+    }
+    // Check both ends first so a bad goal reports why, not just 'no-route'.
+    const gEnd = this.grid(to.floor, radius), gStart = this.grid(from.floor, radius);
+    if (!inArea(gEnd, to.x, to.z) || !inArea(gStart, from.x, from.z)) return { ok: false, reason: 'out-of-region' };
+    if (!fits(gEnd, to.x, to.z)) return { ok: false, reason: 'goal-blocked' };
+    // Dijkstra over the start, the goal and every stair end; walking legs are found on demand.
+    const nodes: NavPoint[] = [from, to];
+    for (const s of this.stairs) nodes.push(s.a, s.b);
+    const n = nodes.length, dist = new Array<number>(n).fill(Infinity), prev = new Array<number>(n).fill(-1), done = new Array<boolean>(n).fill(false);
+    const walk = new Map<string, NavResult>();
+    const leg = (i: number, j: number): NavResult => {
+      const k = `${i}:${j}`; let r = walk.get(k);
+      if (!r) { r = findPath(this.grid(nodes[i].floor, radius), [nodes[i].x, nodes[i].z], [nodes[j].x, nodes[j].z]); walk.set(k, r); }
+      return r;
+    };
+    const stairOf = (i: number) => (i >= 2 ? { s: (i - 2) >> 1, other: i % 2 === 0 ? i + 1 : i - 1 } : null);
+    dist[0] = 0;
+    for (;;) {
+      let u = -1; for (let i = 0; i < n; i++) if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+      if (u < 0 || u === 1) break;
+      done[u] = true;
+      const st = stairOf(u);
+      if (st && prev[u] !== st.other) { const o = st.other, d = dist[u] + this.stairs[st.s].length; if (d < dist[o]) { dist[o] = d; prev[o] = u; } }
+      for (let j = 1; j < n; j++) {
+        if (j === u || done[j] || nodes[j].floor !== nodes[u].floor) continue;
+        const r = leg(u, j); if (!r.ok) continue;
+        if (dist[u] + r.length < dist[j]) { dist[j] = dist[u] + r.length; prev[j] = u; }
+      }
+    }
+    if (dist[1] === Infinity) return { ok: false, reason: 'no-route' };
+    const chain: number[] = []; for (let k = 1; k >= 0; k = prev[k]) chain.push(k);
+    chain.reverse();
+    const legs: { floor: string; points: [number, number][] }[] = [];
+    for (let k = 1; k < chain.length; k++) {
+      const a = chain[k - 1], b = chain[k];
+      if (nodes[a].floor !== nodes[b].floor) continue; // a stair climb
+      const r = leg(a, b) as Extract<NavResult, { ok: true }>;
+      legs.push({ floor: nodes[a].floor, points: r.points });
+    }
+    return { ok: true, legs, length: dist[1] };
+  }
+}

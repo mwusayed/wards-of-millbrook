@@ -2,7 +2,7 @@
 // A cell is free only when an actor of the grid's radius fits anywhere inside it, so paths through free cells keep
 // their clearance after smoothing. Run: npm run test:routine
 import assert from 'node:assert/strict';
-import { buildGrid, findPath, clearLine, blockedAt, type NavBox, type NavGrid } from '../src/sim/nav';
+import { buildGrid, findPath, clearLine, blockedAt, navBuilds, NavWorld, type NavBox, type NavGrid, type NavDoor } from '../src/sim/nav';
 import { mulberry32 } from '../src/sim/rng';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -126,6 +126,66 @@ t('the search is optimal: grid cost equals a reference Dijkstra over 200 random 
     compared++;
   }
   assert.ok(compared >= 180, `compared ${compared}`);
+});
+
+// ---- doors, floors and stair links (NavWorld) ----
+const room = () => [box(4, 4.2, 4, 5.4), box(4, 4.2, 6.6, 8), box(7.8, 8, 4, 8), box(4, 8, 4, 4.2), box(4, 8, 7.8, 8)];
+const roomDoor = (state: NavDoor['state']): NavDoor => ({ id: 'd', floor: 'g', box: box(4, 4.2, 5.4, 6.6), state });
+
+t('closed openable door is passable, locked door is not', () => {
+  const nw = new NavWorld([{ id: 'g', area: AREA, boxes: room() }], [], [roomDoor('closed')]);
+  const go = () => nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'g', x: 6, z: 6 });
+  assert.ok(go().ok, 'closed');
+  nw.setDoor('d', 'locked'); assert.deepEqual(go(), { ok: false, reason: 'no-route' });
+  nw.setDoor('d', 'open'); assert.ok(go().ok, 'unlocked again');
+});
+
+t('changed topology: locking rebuilds once; opening and closing never rebuild', () => {
+  const nw = new NavWorld([{ id: 'g', area: AREA, boxes: room() }], [], [roomDoor('closed')]);
+  const go = () => nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'g', x: 6, z: 6 });
+  const b0 = navBuilds();
+  go(); nw.setDoor('d', 'open'); go(); nw.setDoor('d', 'closed'); go();
+  assert.equal(navBuilds() - b0, 1, 'open/closed must reuse the grid');
+  nw.setDoor('d', 'locked'); go(); go();
+  assert.equal(navBuilds() - b0, 2, 'locking rebuilds once');
+  nw.setDoor('d', 'closed'); go();
+  assert.equal(navBuilds() - b0, 3, 'unlocking rebuilds once');
+});
+
+t('actor class: a wider radius gets its own grid and cannot pass a 1.12 m gap that the 0.3 m actor can', () => {
+  const nw = new NavWorld([{ id: 'g', area: AREA, boxes: [box(3, 7, 0, 4.44), box(3, 7, 5.56, 10)] }], [], []);
+  const b0 = navBuilds();
+  assert.ok(nw.route({ floor: 'g', x: 1, z: 5 }, { floor: 'g', x: 9, z: 5 }, 0.3).ok);
+  assert.deepEqual(nw.route({ floor: 'g', x: 1, z: 5 }, { floor: 'g', x: 9, z: 5 }, 0.45), { ok: false, reason: 'no-route' });
+  assert.equal(navBuilds() - b0, 2);
+  assert.notEqual(nw.grid('g', 0.3), nw.grid('g', 0.45));
+});
+
+const floors = () => [{ id: 'g', area: AREA, boxes: [] }, { id: 'u', area: AREA, boxes: [] }];
+t('upstairs bed: the route climbs the stair link', () => {
+  const nw = new NavWorld(floors(), [{ a: { floor: 'g', x: 9, z: 9 }, b: { floor: 'u', x: 9, z: 9 }, length: 4 }], []);
+  const r = nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'u', x: 2, z: 2 });
+  assert.ok(r.ok, JSON.stringify(r));
+  if (!r.ok) return;
+  assert.deepEqual(r.legs.map(l => l.floor), ['g', 'u']);
+  assert.deepEqual(r.legs[0].points[r.legs[0].points.length - 1], [9, 9]);
+  assert.deepEqual(r.legs[1].points[0], [9, 9]);
+  assert.ok(Math.abs(r.length - (Math.hypot(8, 8) + 4 + Math.hypot(7, 7))) < 1e-9, `length ${r.length}`);
+});
+
+t('no stair to the floor: no route', () => {
+  const nw = new NavWorld(floors(), [], []);
+  assert.deepEqual(nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'u', x: 2, z: 2 }), { ok: false, reason: 'no-route' });
+});
+
+t('two stairs: the shorter total is chosen', () => {
+  const nw = new NavWorld(floors(), [
+    { a: { floor: 'g', x: 9, z: 9 }, b: { floor: 'u', x: 9, z: 9 }, length: 4 },
+    { a: { floor: 'g', x: 1, z: 8 }, b: { floor: 'u', x: 1, z: 8 }, length: 6 },
+  ], []);
+  const r = nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'u', x: 2, z: 2 });
+  assert.ok(r.ok);
+  if (r.ok) { assert.deepEqual(r.legs[1].points[0], [1, 8]); assert.ok(Math.abs(r.length - (7 + 6 + Math.hypot(1, 6))) < 1e-9, `length ${r.length}`); }
 });
 
 console.log(`${passed} passed`);
