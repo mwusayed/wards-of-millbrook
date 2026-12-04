@@ -452,3 +452,6 @@ export const NAV_CELL = 0.25;
 export const NAV_NPC_RADIUS = 0.3, NAV_MIN_HEIGHT = 0.05;
 /** A start or goal whose own cell is not fully free joins the grid at the nearest free cell within this distance. */
 export const NAV_SNAP = 0.75;
+/** Millbrook's walk-grid region: the walled town (west gate x -43, east gate x 46, south wall z -31, south gate z 33) plus
+ *  a margin. 376 x 272 cells. Other regions get their own grids when an actor there needs one (P13). */
+export const TOWN_AREA = { x0: -46, x1: 48, z0: -32, z1: 36 };

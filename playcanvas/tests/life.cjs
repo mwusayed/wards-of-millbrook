@@ -34,6 +34,22 @@ async function page(b, seed = 61) { const { p, errs } = await detPage(b, seed); 
 const ev = (p, fn, arg) => p.evaluate(fn, arg);
 
 const T = {
+
+  // P10: every spot Bram uses is reachable through the game's own navigation, along legs that cross no blocked cell
+  async navRoutesBram(b) {
+    const { p, errs } = await page(b);
+    const out = await ev(p, () => {
+      const g = window.__game; if (!g.nav || !g.navLib) return { missing: true };
+      const L = g.life.find(l => l.t.def.id === 'bram'), H = L.home, grid = g.nav.grid('town'), door = H.door.outside;
+      const goals = Object.entries(H.spots).map(([id, s]) => [id, s.approach || [s.x, s.z]]).concat([['stall', [L.work.x, L.work.z]]]);
+      return goals.map(([id, to]) => { const r = g.nav.route({ floor: 'town', x: door[0], z: door[1] }, { floor: 'town', x: to[0], z: to[1] });
+        if (!r.ok) return { id, ok: false, reason: r.reason };
+        const pts = r.legs[0].points; let bad = 0; for (let i = 2; i < pts.length - 1; i++) if (!g.navLib.clearLine(grid, pts[i - 1], pts[i])) bad++;
+        return { id, ok: true, bad, n: pts.length, len: +r.length.toFixed(1) }; });
+    });
+    await p.close();
+    return { pass: Array.isArray(out) && out.every(r => r.ok && r.bad === 0), detail: out, errors: errs };
+  },
   async bedAt0200(b) {
     const { p, errs } = await page(b);
     await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 100); }, [BAKERY_FLOOR]);
@@ -99,14 +115,14 @@ const T = {
     await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(2 * 1440 + 240); }, [SQUARE]);   // 04:00 on day 2
     const samples = [];
     for (let h = 0; h < 24; h++) samples.push(...await ev(p, () => window.__t.run(60, true)));
-    const events = await ev(p, () => window.__game.life[0].events.slice());
+    const events = await ev(p, () => window.__game.life[0].events.slice()), navFails = await ev(p, () => (window.__game.life[0].navFails || []).slice());
     await p.close();
     const ok = k => events.filter(e => e.kind === k && e.ok), missed = events.filter(e => !e.ok);
     const at0200 = samples.find(s => Math.floor(s.minute) === 120), stuck = Math.max(...samples.map(s => s.stuck));
     const jumps = samples.filter((s, i) => i && ((Math.floor(s.minute) - Math.floor(samples[i - 1].minute) + 1440) % 1440) !== 1).length;
     const meals = ok('meal'), privy = ok('privy'), wash = ok('wash'), moment = ok('moment');
-    return { pass: samples.length === 1440 && !jumps && meals.length >= 2 && privy.length >= 2 && wash.length === 1 && moment.length === 1 && !missed.length && at0200 && at0200.kind === 'sleep' && dist(at0200, BED) < 0.15 && stuck < 3,
-      detail: { minutes: samples.length, jumps, meals: meals.length, privy: privy.length, wash: wash.length, moment: moment.length, missed, at0200, stuck, events: events.length }, errors: errs };
+    return { pass: samples.length === 1440 && !jumps && meals.length >= 2 && privy.length >= 2 && wash.length === 1 && moment.length === 1 && !missed.length && !navFails.length && at0200 && at0200.kind === 'sleep' && dist(at0200, BED) < 0.15 && stuck < 3,
+      detail: { minutes: samples.length, navFails, jumps, meals: meals.length, privy: privy.length, wash: wash.length, moment: moment.length, missed, at0200, stuck, events: events.length }, errors: errs };
   },
   async farMode(b) {
     const { p, errs } = await page(b);

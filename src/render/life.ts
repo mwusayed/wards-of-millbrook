@@ -11,6 +11,7 @@ import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
 import { planDay, wakeAt, type LifeBlock, type LifeCond } from '../sim/routine';
 import type { Reservations } from '../sim/reserve';
+import type { NavWorld } from '../sim/nav';
 
 /** travel: walking there; wait: at the approach, the spot held by someone else; enter, loop, leave: in the spot. */
 export type LifePhase = 'travel' | 'wait' | 'enter' | 'loop' | 'leave';
@@ -32,7 +33,9 @@ export class LifeDriver {
   private plans = new Map<string, LifeBlock[]>();
   private broom: THREE.Object3D | null = null;
 
-  constructor(readonly t: Townsfolk, readonly r: ResidentRoutine, readonly home: HomeLayout, readonly work: { x: number; z: number; face: number }, readonly reserve: Reservations, readonly privy?: PrivyDoor) {}
+  constructor(readonly t: Townsfolk, readonly r: ResidentRoutine, readonly home: HomeLayout, readonly work: { x: number; z: number; face: number }, readonly reserve: Reservations, readonly privy?: PrivyDoor, readonly nav?: NavWorld) {}
+  /** Routes the navigation service refused (each then used the hand-made doorway chain). Empty in a healthy town. */
+  navFails: { minute: number; reason: string; from: Pt; to: Pt }[] = [];
 
   /** The day plan (from waking on `day` to the next waking), cached per seed, day and conditions. */
   plan(day: number): LifeBlock[] {
@@ -74,8 +77,18 @@ export class LifeDriver {
       for (const f of this.home.furniture) if (f.collide && x > f.minX - 0.32 && x < f.maxX + 0.32 && z > f.minZ - 0.32 && z < f.maxZ + 0.32) return false; }
     return true;
   }
-  /** Waypoints from (x, z) to the spot, along stall · outdoor route · doorway · hub · indoor spot. */
+  /** Waypoints from (x, z) to the spot (the spot itself not included), through the game's navigation service. */
   private route(x: number, z: number, s: Spot): Pt[] {
+    if (this.nav) {
+      const end: Pt = s.approach ?? [s.x, s.z], r = this.nav.route({ floor: 'town', x, z }, { floor: 'town', x: end[0], z: end[1] });
+      if (r.ok) return r.legs[0].points.slice(1, -1);
+      this.navFails.push({ minute: this.last, reason: r.reason, from: [+x.toFixed(2), +z.toFixed(2)], to: end });
+      if (this.navFails.length > KEEP_EVENTS) this.navFails.shift();
+    }
+    return this.chain(x, z, s);
+  }
+  /** The P09 hand-made route: stall, outdoor route, doorway, hub, indoor spot. Kept as the fallback when navigation refuses. */
+  private chain(x: number, z: number, s: Spot): Pt[] {
     const H = this.home, end: Pt = s.approach ?? [s.x, s.z], toWork = H.toWork, chain: Pt[] = [[this.work.x, this.work.z], ...[...toWork].reverse().slice(0, -1), H.door.outside, H.door.inside, H.hub];
     // chain index: 0 stall, 1.. outdoor route, then outside, inside, hub
     const iOut = chain.length - 3, iIn = chain.length - 2, iHub = chain.length - 1;

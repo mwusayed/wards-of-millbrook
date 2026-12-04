@@ -28,6 +28,7 @@ import { Music, type Mood } from './render/music';
 import { setChapelGate } from './render/chapel';
 import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './sim/days';
 import { LifeDriver } from './render/life';
+import { NavWorld, clearLine, blockedAt, fits } from './sim/nav';
 import { BAKERY } from './render/bakery';
 import { BRAM } from './sim/residents';
 import type { LifeCond } from './sim/routine';
@@ -143,8 +144,10 @@ const folk = NPCS.map(d => { const t = new Townsfolk(d); world.scene.add(t.root)
 // 06:00-20:00 spot is exactly where it always was.
 /** Who holds which home spot (bed, stool, privy) right now; transient, never saved. */
 const reservations = new Reservations();
+/** Stage B (P10): the game's own navigation. One town floor; homes add their doors in P10b. */
+const nav = new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes: world.colliders }], [], []);
 const life: LifeDriver[] = (() => { const t = folk.find(f => f.def.id === 'bram')!, w = t.def.stops[0];
-  return [new LifeDriver(t, BRAM, BAKERY, { x: w.x, z: w.z, face: w.face ?? 0 }, reservations, world.bakery.privyDoor)]; })();
+  return [new LifeDriver(t, BRAM, BAKERY, { x: w.x, z: w.z, face: w.face ?? 0 }, reservations, world.bakery.privyDoor, nav)]; })();
 /** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */
 const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: day === G.day(s) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
 const boss = new Patriarch(world.scene, enemies, world.colliders, world.mill.arena.clone().setZ(world.mill.origin.z - 33), world.millDarkness, {
@@ -2574,7 +2577,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },
-  S, T, P, ui, folk, life, reservations, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
+  S, T, P, ui, folk, life, reservations, nav, navLib: { clearLine, blockedAt, fits }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
   R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
