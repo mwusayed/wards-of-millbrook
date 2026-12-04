@@ -40,8 +40,8 @@ const T = {
     const { p, errs } = await page(b);
     const out = await ev(p, () => {
       const g = window.__game; if (!g.nav || !g.navLib) return { missing: true };
-      const L = g.life.find(l => l.t.def.id === 'bram'), H = L.home, grid = g.nav.grid('town'), door = H.door.outside;
-      const goals = Object.entries(H.spots).map(([id, s]) => [id, s.approach || [s.x, s.z]]).concat([['stall', [L.work.x, L.work.z]]]);
+      const L = g.life.find(l => l.t.def.id === 'bram'), H = L.home, grid = g.nav.grid('town'), door = H.door.approach;
+      const goals = Object.entries(H.spots).map(([id, s]) => [id, s.approach || [s.x, s.z]]).concat([['stall', (w => [w.x, w.z])(L.workAt(L.r.work[0].anchor))]]);
       return goals.map(([id, to]) => { const r = g.nav.route({ floor: 'town', x: door[0], z: door[1] }, { floor: 'town', x: to[0], z: to[1] });
         if (!r.ok) return { id, ok: false, reason: r.reason };
         const pts = r.legs[0].points; let bad = 0; for (let i = 2; i < pts.length - 1; i++) if (!g.navLib.clearLine(grid, pts[i - 1], pts[i])) bad++;

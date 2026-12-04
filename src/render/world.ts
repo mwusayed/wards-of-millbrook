@@ -10,7 +10,8 @@ import { buildEast, type EastRefs } from './east';
 import { buildMine, type MineRefs } from './mine';
 import { buildWest, inMarshWater, type WestRefs } from './west';
 import { buildBarrow, type BarrowRefs } from './barrow';
-import { buildBakery, type BakeryRefs } from './homes';
+import { buildBakery, buildHome, type BakeryRefs, type HomeRefs } from './homes';
+import { HOMES } from './town-homes';
 import { buildSouth, type SouthRefs, GAP } from './south';
 import { buildSeaCave, type SeaCaveRefs } from './seacave';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -93,7 +94,7 @@ export class World {
     const sc = this.sun.shadow.camera; sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 1; sc.far = 160;
     this.sun.shadow.bias = -0.0008; s.add(this.sun); s.add(this.sun.target);
     this.lights = new LightPool(s, 6);
-    this.ground(); this.home(); this.town(); this.countingHouse(); this.decorBuildings(); this.townInteriors(); this.walls(); this.vale(); this.valeProps(); this.oldMill(); this.chapel = buildChapel(this); this.east = buildEast(this); this.mine = buildMine(this); this.west = buildWest(this); this.barrow = buildBarrow(this); this.south = buildSouth(this); this.seacave = buildSeaCave(this); this.flushInstances(); this.groupRegions(); this.mergeStatic();
+    this.ground(); this.home(); this.town(); this.countingHouse(); this.decorBuildings(); this.townInteriors(); this.townHomes(); this.walls(); this.vale(); this.valeProps(); this.oldMill(); this.chapel = buildChapel(this); this.east = buildEast(this); this.mine = buildMine(this); this.west = buildWest(this); this.barrow = buildBarrow(this); this.south = buildSouth(this); this.seacave = buildSeaCave(this); this.flushInstances(); this.groupRegions(); this.mergeStatic();
   }
 
   // ---------------- helpers ----------------
@@ -342,19 +343,10 @@ export class World {
   }
 
   private decorBuildings() {
-    const house = (minX: number, maxX: number, minZ: number, maxZ: number, roofMat: THREE.Material, doorSide: 'n' | 's' | 'e' | 'w', name: string, tall = 3.0) => {
-      this.shell(minX, maxX, minZ, maxZ, tall, [], MAT.plaster);
-      // closed door
-      const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
-      const d = new THREE.Mesh(new THREE.BoxGeometry(doorSide === 'n' || doorSide === 's' ? 1.2 : 0.12, 2.1, doorSide === 'n' || doorSide === 's' ? 0.12 : 1.2), MAT.timber);
-      d.position.set(doorSide === 'e' ? maxX + 0.12 : doorSide === 'w' ? minX - 0.12 : cx, 1.05, doorSide === 's' ? maxZ + 0.12 : doorSide === 'n' ? minZ - 0.12 : cz); this.add(d);
-      this.roof(minX, maxX, minZ, maxZ, tall, roofMat, name);
-      const glass = this.window(doorSide === 'e' ? maxX : doorSide === 'w' ? minX : cx + 2, doorSide === 's' ? maxZ : doorSide === 'n' ? minZ : cz + 2, 1.7, doorSide === 'e' || doorSide === 'w' ? Math.PI / 2 : 0, true);
-      void glass;
-    };
     this.bakery = buildBakery(this);   // Stage B pilot (P09): was a closed shell with a painted door
-    house(24, 31, -6, 2, MAT.thatch, 'w', 'Widow Cael\'s house');
-    house(-30, -22, 12, 19, MAT.roof, 'e', 'Sera\'s store');
+    // Stage B (P10): Widow Cael's house and Sera's store were closed shells with painted doors; now opened and furnished
+    this.homes.hh_cael = buildHome(this, HOMES.hh_cael, MAT.thatch);
+    this.homes.hh_store = buildHome(this, HOMES.hh_store, MAT.roof);
     // chapel spire
     const sp = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4, 4), MAT.roofSlate); sp.position.set(-14.5, 6.6, -19); sp.rotation.y = Math.PI / 4; this.add(sp);
     // Aldric's Spire, decorative tower in the west
@@ -368,12 +360,22 @@ export class World {
   chapel!: ChapelRefs;
   /** Stage B pilot home (P09). */
   bakery!: BakeryRefs;
+  /** Stage B (P10): every approved home's moving parts (the privy door), by household id. */
+  homes: Record<string, HomeRefs> = {};
+  /** Stage B (P10): the new buildings for approved residents, at the P08 survey's free sites (town-homes.ts). Maren's cell
+   *  leans on the chapel's west wall, whose doorway is cut in townInteriors. */
+  private townHomes() {
+    this.homes.hh_bakery = this.bakery;
+    this.homes.hh_chapel_cell = buildHome(this, HOMES.hh_chapel_cell, MAT.roofSlate);
+    for (const id of ['hh_smith_cottage', 'hh_petch_cottage', 'hh_fenn_cottage', 'hh_herb_cottage']) this.homes[id] = buildHome(this, HOMES[id], MAT.thatch);
+    this.homes.hh_watch_barracks = buildHome(this, HOMES.hh_watch_barracks, MAT.roofSlate);
+  }
   /** Named places the HUD compass, the map and quests can point at. */
   places: Record<string, THREE.Vector3> = {};
   private townInteriors() {
-    const open = (minX: number, maxX: number, minZ: number, maxZ: number, tall: number, door: ['n' | 's' | 'e' | 'w', number, number], roofMat: THREE.Material, name: string, floorMat: THREE.Material) => {
+    const open = (minX: number, maxX: number, minZ: number, maxZ: number, tall: number, door: ['n' | 's' | 'e' | 'w', number, number], roofMat: THREE.Material, name: string, floorMat: THREE.Material, more: ['n' | 's' | 'e' | 'w', number, number][] = []) => {
       const f = new THREE.Mesh(new THREE.BoxGeometry(maxX - minX, 0.1, maxZ - minZ), floorMat); f.position.set((minX + maxX) / 2, 0.05, (minZ + maxZ) / 2); f.receiveShadow = true; this.scene.add(f);
-      this.shell(minX, maxX, minZ, maxZ, tall, [door], MAT.plaster); this.roof(minX, maxX, minZ, maxZ, tall, roofMat, name);
+      this.shell(minX, maxX, minZ, maxZ, tall, [door, ...more], MAT.plaster); this.roof(minX, maxX, minZ, maxZ, tall, roofMat, name);
     };
     const fire = (x: number, y: number, z: number, r = 0.25) => { const f = new THREE.Mesh(new THREE.ConeGeometry(r, r * 2, 6), MAT.fire.clone()); f.position.set(x, y, z); this.scene.add(f); this.fires.push(f); };
     const stool = (x: number, z: number) => this.block(x, z, 0.4, 0.4, 0.45, MAT.wood, 0, false);
@@ -393,7 +395,8 @@ export class World {
     const tsign = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.08), MAT.wood); tsign.position.set(-16, 2.85, 7.75); this.add(tsign);
     const tmug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 8), MAT.brass); tmug.position.set(-16, 2.85, 7.66); tmug.rotation.x = Math.PI / 2; this.scene.add(tmug);
     // --- Chapel of the Quiet Flame: brazier, pews ---
-    open(-18, -11, -22, -16, 4.2, ['s', -14.5, 1.6], MAT.roofSlate, 'Chapel of the Quiet Flame', MAT.stone);
+    // Stage B (P10): a doorway in the west wall, south of the pews, into Maren's cell (town-homes.ts hh_chapel_cell)
+    { const d = HOMES.hh_chapel_cell.door; open(-18, -11, -22, -16, 4.2, ['s', -14.5, 1.6], MAT.roofSlate, 'Chapel of the Quiet Flame', MAT.stone, [['w', d.at, d.width]]); }
     this.cyl(-14.5, -21, 0.5, 0.9, MAT.stoneDark, 0, 10); fire(-14.5, 1.15, -21, 0.22); this.lights.add(-14.5, 1.6, -20.6, 0xffc070, 3.4, 11, 1.4, { flicker: 0.06 });
     for (const x of [-16.6, -12.4]) for (const z of [-18.6, -17.4]) this.block(x, z, 1.9, 0.45, 0.45, MAT.wood);
     for (const x of [-17.6, -11.4]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 6), MAT.linen); c.position.set(x, 1.5, -21.6); this.scene.add(c); }
@@ -676,7 +679,7 @@ export class World {
     const br = this.barrow; if (br) { br.braziers.forEach(b => mark(b.fire)); mark(br.slab.mesh); }
     const so = this.south; if (so) { so.boats.forEach(mark); so.gulls.forEach(g => mark(g.root)); mark(so.sea); mark(so.beam); mark(so.lampRoom); so.rockfall.meshes.forEach(mark); mark(this.scene.getObjectByName('wrenBell')); mark(this.scene.getObjectByName('signalLantern')); mark(this.scene.getObjectByName('wreckBell')); }
     const sc = this.seacave; if (sc) mark(sc.flood);
-    this.bakery?.dynamic.forEach(mark);
+    for (const h of Object.values(this.homes)) h.dynamic.forEach(mark);
     this.scene.updateMatrixWorld(true);
     for (const r of this.regionGroups) {
       const buckets = new Map<string, THREE.Mesh[]>();

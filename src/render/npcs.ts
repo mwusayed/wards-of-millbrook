@@ -93,7 +93,7 @@ export class Townsfolk {
   present = true;
   mark: THREE.Mesh;
   private fidget: { clip: ClipName; t: number; dur: number } | null = null; private fidgetT = 4 + Math.random() * 10;
-  private prop: THREE.Object3D | null = null; private stuckT = 0; private detour = 0;
+  private prop: THREE.Object3D | null = null; stuckT = 0; private detour = 0;
   private headTarget = new THREE.Vector3();
   /** Doorways and corners to pass on the way to the current stop (Stop.via). */
   private curStop: Stop | null = null; private viaQ: [number, number][] = [];
@@ -103,6 +103,10 @@ export class Townsfolk {
   pose: { x: number; z: number; y: number; yaw: number; clip: ClipName } | null = null;
   /** Stage B: out of sight and out of reach (inside a closed privy). */
   hidden = false;
+  /** Stage B (P10): options a life driver sets. A resident driven by a plan follows routes from the game's navigation:
+   *  waypoints are taken closer (viaReach), a stuck walker never pushes through a wall (noGhost: the driver re-routes
+   *  instead), and holdAt makes the walker step aside and wait (a doorway someone else is using). */
+  viaReach = 0.7; noGhost = false; holdAt: [number, number] | null = null;
   constructor(public def: NpcDef) {
     this.h = new Humanoid(def.look); this.root = this.h.root;
     if (def.id === 'bram') this.h.handLSlot.add(makeLoaf());
@@ -143,25 +147,26 @@ export class Townsfolk {
     }
     const s = this.lifeStop ?? this.stopAt(hour);
     if (s !== this.curStop) { this.curStop = s; this.viaQ = s.via ? s.via.map(v => [v[0], v[1]] as [number, number]) : []; }
-    while (this.viaQ.length && Math.hypot(this.viaQ[0][0] - this.pos.x, this.viaQ[0][1] - this.pos.z) < 0.7) this.viaQ.shift();
-    const target = this.viaQ.length ? new THREE.Vector3(this.viaQ[0][0], 0, this.viaQ[0][1]) : new THREE.Vector3(s.x, 0, s.z);
+    while (this.viaQ.length && Math.hypot(this.viaQ[0][0] - this.pos.x, this.viaQ[0][1] - this.pos.z) < this.viaReach) this.viaQ.shift();
+    const hold = this.holdAt;
+    const target = hold ? new THREE.Vector3(hold[0], 0, hold[1]) : this.viaQ.length ? new THREE.Vector3(this.viaQ[0][0], 0, this.viaQ[0][1]) : new THREE.Vector3(s.x, 0, s.z);
     const dist = Math.hypot(target.x - this.pos.x, target.z - this.pos.z);
-    let c: ClipName = s.clip; let v = 0;
+    let c: ClipName = hold ? 'idle' : s.clip; let v = 0;
     const speed = this.def.speed ?? 1.6;
-    if (dist > 0.3 || this.viaQ.length) {
+    if (dist > 0.3 || (!hold && this.viaQ.length)) {
       // far from the player nobody watches: move straight, no collision tests
       const step = Math.min(dist, speed * dt);
       let heading: number | null;
       if (far) { const dx = target.x - this.pos.x, dz = target.z - this.pos.z; this.pos.x += dx / dist * step; this.pos.z += dz / dist * step; heading = Math.atan2(dx, dz); }
       else heading = this.walk(target, step);
-      if (heading === null) { this.stuckT += dt; if (this.stuckT > 3) { this.pos.x += (target.x - this.pos.x) / dist * step; this.pos.z += (target.z - this.pos.z) / dist * step; } }
+      if (heading === null) { this.stuckT += dt; if (this.stuckT > 3 && !this.noGhost) { this.pos.x += (target.x - this.pos.x) / dist * step; this.pos.z += (target.z - this.pos.z) / dist * step; } }
       else this.stuckT = 0;
       const want = heading === null ? this.yaw : heading + Math.PI;
       let dl = want - this.yaw; while (dl > Math.PI) dl -= 2 * Math.PI; while (dl < -Math.PI) dl += 2 * Math.PI; this.yaw += dl * Math.min(1, dt * 7);
       c = 'walk'; v = speed; this.fidget = null;
     } else {
       const near = player.distanceTo(this.pos) < 3.5 && s.clip !== 'write' && s.clip !== 'sit' && s.clip !== 'hammer' && s.clip !== 'sitGround' && s.clip !== 'drinkMug';
-      const want = near ? Math.atan2(-(player.x - this.pos.x), -(player.z - this.pos.z)) : s.face ?? this.yaw;
+      const want = near ? Math.atan2(-(player.x - this.pos.x), -(player.z - this.pos.z)) : hold ? this.yaw : s.face ?? this.yaw;
       let dl = want - this.yaw; while (dl > Math.PI) dl -= 2 * Math.PI; while (dl < -Math.PI) dl += 2 * Math.PI; this.yaw += dl * Math.min(1, dt * 3);
       if (this.talkT > 0) { c = this.talkT > 1.2 && this.talkT < 2.4 ? 'wave' : 'talk'; this.fidget = null; }
       else if (s.clip === 'idle') {

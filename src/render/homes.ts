@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { MAT, M, type World, type Box } from './world';
 import { makeLoaf } from './rig';
 import { BAKERY } from './bakery';
+import { homeWalls, isAlongX, privyWidth, type HomeLayout, type HomeBox, type PrivyLine, type Side } from './homekit';
 
 export interface PrivyDoor { leaf: THREE.Object3D; box: Box; closed: boolean; setClosed(closed: boolean): void }
 export interface BakeryRefs { privyDoor: PrivyDoor; dynamic: THREE.Object3D[] }
@@ -59,4 +60,77 @@ export function buildBakery(w: World): BakeryRefs {
   };
   privyDoor.setClosed(false);   // open (swung into the room) until someone goes in
   return { privyDoor, dynamic: [hinge] };
+}
+
+// ---------------------------------------------------------------- P10: every other approved home, from the home kit
+export type HomeRefs = BakeryRefs;
+
+/** Build a home from its kit layout: floor, walls with the doorway (an annex builds only its own three walls; its
+ *  doorway is cut in the parent's wall by the caller), roof, window, furniture, a shelf over each bed head, a hearth,
+ *  night lights and the hinged privy door. Colliders are the layout's, so navigation and the layout tests agree. */
+export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): HomeRefs {
+  const BLANKET = M(0x6d5a3a), s = L.shell, cx = (s.minX + s.maxX) / 2, cz = (s.minZ + s.maxZ) / 2, d = L.door;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(s.maxX - s.minX, 0.1, s.maxZ - s.minZ), MAT.wood); floor.position.set(cx, 0.05, cz); floor.receiveShadow = true; w.scene.add(floor);
+  if (L.kind === 'annex') for (const b of homeWalls(L)) w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, MAT.plaster);
+  else w.shell(s.minX, s.maxX, s.minZ, s.maxZ, s.h, [[d.side, d.at, d.width]], MAT.plaster);
+  w.roof(s.minX, s.maxX, s.minZ, s.maxZ, s.h, roofMat, L.name);
+  // a lit window in the wall facing the doorway
+  const back: Side = d.side === 'n' ? 's' : d.side === 's' ? 'n' : d.side === 'e' ? 'w' : 'e';
+  if (L.walls.includes(back)) w.window(back === 'e' ? s.maxX : back === 'w' ? s.minX : cx, back === 's' ? s.maxZ : back === 'n' ? s.minZ : cz, 1.7, back === 'e' || back === 'w' ? Math.PI / 2 : 0, true);
+  // the street door stands open, folded back against the inside of its wall
+  if (L.kind !== 'annex') {
+    const along = d.side === 'n' || d.side === 's', inward = d.side === 'n' || d.side === 'w' ? 1 : -1, wallAt = d.side === 'n' ? s.minZ : d.side === 's' ? s.maxZ : d.side === 'w' ? s.minX : s.maxX;
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(along ? 1.15 : 0.06, 2.1, along ? 0.06 : 1.15), MAT.timber);
+    if (along) leaf.position.set(d.at + d.width / 2 + 0.6, 1.05, wallAt + inward * 0.2); else leaf.position.set(wallAt + inward * 0.2, 1.05, d.at + d.width / 2 + 0.6);
+    w.add(leaf);
+  }
+  const box = (b: HomeBox, mat: THREE.Material) => w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, mat, 0, b.collide);
+  for (const f of L.furniture) {
+    const fx = (f.minX + f.maxX) / 2, fz = (f.minZ + f.maxZ) / 2;
+    if (f.id.startsWith('bed.')) {
+      box(f, MAT.timber);
+      const sp = Object.values(L.spots).find(p => p.on === f.id)!, alongX = f.maxX - f.minX > f.maxZ - f.minZ;
+      const len = alongX ? f.maxX - f.minX : f.maxZ - f.minZ, wid = alongX ? f.maxZ - f.minZ : f.maxX - f.minX;
+      const foot = alongX ? Math.sign(sp.x - fx) : Math.sign(sp.z - fz);             // the sleep spot lies toward the foot
+      const put = (m: THREE.Mesh, along: number, y: number) => { m.position.set(alongX ? fx + along : fx, y, alongX ? fz : fz + along); w.add(m); };
+      put(new THREE.Mesh(alongX ? new THREE.BoxGeometry(len - 0.2, 0.18, wid - 0.1) : new THREE.BoxGeometry(wid - 0.1, 0.18, len - 0.2), MAT.linen), 0, 0.54);
+      put(new THREE.Mesh(alongX ? new THREE.BoxGeometry(len * 0.55, 0.06, wid - 0.08) : new THREE.BoxGeometry(wid - 0.08, 0.06, len * 0.55), BLANKET), foot * len * 0.2, 0.65);
+      put(new THREE.Mesh(alongX ? new THREE.BoxGeometry(0.38, 0.12, wid * 0.65) : new THREE.BoxGeometry(wid * 0.65, 0.12, 0.38), MAT.linen), -foot * (len / 2 - 0.35), 0.68);
+      // a shelf on the wall over the bed head (decoration)
+      const shelf = new THREE.Mesh(alongX ? new THREE.BoxGeometry(0.3, 0.06, 1.0) : new THREE.BoxGeometry(1.0, 0.06, 0.3), MAT.timber);
+      put(shelf, -foot * (len / 2 - 0.05), 1.6);
+    } else if (f.id === 'table') {
+      box(f, MAT.woodLight);
+      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.09, 0.08, 10), MAT.wood); bowl.position.set(fx, f.h + 0.04, fz); w.add(bowl);
+      const loaf = makeLoaf(); loaf.position.set(fx + 0.25, f.h + 0.06, fz); w.add(loaf);
+    } else if (f.id === 'basin') {
+      box(f, MAT.wood);
+      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.12, 0.1, 10), MAT.stone); bowl.position.set(fx, f.h + 0.05, fz); w.add(bowl);
+    } else if (f.id === 'hearth') {
+      box(f, MAT.stoneDark);
+      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.28, 6), MAT.fire.clone()); fire.position.set(fx, f.h + 0.14, fz); w.scene.add(fire); w.fires.push(fire);
+      w.lights.add(fx, f.h + 0.5, fz, 0xff9a4a, 1.2, 5, 1.5, { flicker: 0.1, when: 'night' });
+    } else box(f, f.privyWall ? MAT.plaster : f.id === 'chest' ? MAT.timber : MAT.wood);
+  }
+  w.lights.add(cx, s.h - 0.6, cz, 0xffc58a, 1.0, 7, 1.5, { when: 'night' });
+  const pa = L.spots[`${L.id}.privy`].approach!, pd = L.privyDoor;
+  const roomSide = isAlongX(pd) ? Math.sign(pa[1] - pd.z) : Math.sign(pa[0] - pd.x);   // the door swings open into the room
+  const privyDoor = privyDoorFor(w, pd, roomSide);
+  return { privyDoor, dynamic: [privyDoor.leaf] };
+}
+
+/** The privy door: hinged at one post, shut across the opening only while the privy is in use (it then blocks), and
+ *  swung open into the room (roomSide: +1 toward +z or +x from the opening) otherwise. */
+function privyDoorFor(w: World, pd: PrivyLine, roomSide: number): PrivyDoor {
+  const alongX = isAlongX(pd), width = privyWidth(pd);
+  const hinge = new THREE.Group(); w.scene.add(hinge);
+  if (alongX) hinge.position.set(pd.x0, 0, pd.z); else { hinge.position.set(pd.x, 0, pd.z0); hinge.rotation.y = -Math.PI / 2; }
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - 0.04, 2.0, 0.05), MAT.timber); leaf.position.set(width / 2, 1.0, 0); leaf.castShadow = true; hinge.add(leaf);
+  const doorBox: Box = alongX ? { minX: pd.x0, maxX: pd.x1, minZ: pd.z - 0.05, maxZ: pd.z + 0.05, h: 0 } : { minX: pd.x - 0.05, maxX: pd.x + 0.05, minZ: pd.z0, maxZ: pd.z1, h: 0 };
+  w.colliders.push(doorBox);
+  // rotation.y turns the leaf's +x: +PI/2 points it to -z, -PI/2 to +z (along x); from the z-aligned base, +PI/2 points it to +x
+  const base = hinge.rotation.y, open = alongX ? (roomSide < 0 ? Math.PI / 2 : -Math.PI / 2) : (roomSide > 0 ? Math.PI / 2 : -Math.PI / 2);
+  const door: PrivyDoor = { leaf: hinge, box: doorBox, closed: false, setClosed(c: boolean) { this.closed = c; hinge.rotation.y = base + (c ? 0 : open); doorBox.h = c ? 2.0 : 0; } };
+  door.setClosed(false);
+  return door;
 }
