@@ -444,3 +444,11 @@ export const LIFE_DEPART_MARGIN = 5;
 export const LIFE_PRIVY_VISITS: [number, number] = [2, 4];
 /** A night privy visit stays out of 01:30-02:30 (the 02:00 bed check) and an hour clear of bed and waking. */
 export const LIFE_NIGHT_QUIET: [number, number] = [90, 150];
+
+// ---- Navigation for town actors (Stage B, P10). Metres ----
+/** Walk-grid cell size. A cell is free only when an actor of the grid's radius fits anywhere inside it. */
+export const NAV_CELL = 0.25;
+/** Townsfolk collide as a 0.3 m circle (render/npcs.ts) and cannot step up, so every collider above NAV_MIN_HEIGHT blocks. */
+export const NAV_NPC_RADIUS = 0.3, NAV_MIN_HEIGHT = 0.05;
+/** A start or goal whose own cell is not fully free joins the grid at the nearest free cell within this distance. */
+export const NAV_SNAP = 0.75;
