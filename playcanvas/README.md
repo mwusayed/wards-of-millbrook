@@ -28,7 +28,7 @@ npm ci                                        # pinned: three 0.170.0, playcanva
 npx tsc --noEmit                              # type-check the game
 npx tsc -p playcanvas/tsconfig.check.json     # type-check the bridge
 npm run test:sim                              # rules tests
-npm run test:routine                          # Stage B: day planner, pilot home layout, reservations
+npm run test:routine                          # Stage B: day planner, every home's layout, reservations, navigation
 node playcanvas/build.mjs                     # build + manifest
 bash playcanvas/serve.sh                      # http://localhost:5301/playcanvas/local/index.html
 node playcanvas/tests/run-suites.cjs          # 7 browser suites against the PlayCanvas build
@@ -36,8 +36,10 @@ node playcanvas/tests/trace.cjs 101 102 103 104        # deterministic Story run
 node playcanvas/tests/trace.cjs --compare a.json b.json # first difference between two builds' traces
 node playcanvas/tests/control.cjs && node playcanvas/tests/modes.cjs && node playcanvas/tests/planners.cjs
 node playcanvas/tests/legal-audit.cjs         # the bot plays only through controls, look and menu buttons
-node playcanvas/tests/life.cjs                # Stage B pilot: Bram's day in the running game (10 fixtures)
+node playcanvas/tests/life.cjs                # Stage B pilot: Bram's day in the running game (11 fixtures)
 node playcanvas/tests/life-shots.cjs [dir]    # Stage B pilot: rendered shots at the moments his plan names
+node playcanvas/tests/town-life.cjs           # Stage B (P10): all ten residents at home, doorways, privies, pins (11 fixtures)
+node playcanvas/tests/town-shots.cjs [dir]    # Stage B (P10): every new or opened home by day and at night
 ```
 
 Harness env: `BUNDLE` (test another game.js, e.g. a candidate), `URL` (only to use a real server), `PLAYWRIGHT_PATH`,

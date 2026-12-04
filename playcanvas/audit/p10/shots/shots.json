@@ -1,0 +1,396 @@
+{
+ "day": 3,
+ "log": [
+  {
+   "name": "hh_cael-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    17.25,
+    -2
+   ],
+   "residents": [
+    {
+     "id": "cael",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      22.4,
+      -2
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_cael-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    24.9,
+    -2
+   ],
+   "residents": [
+    {
+     "id": "cael",
+     "kind": "sleep",
+     "anchor": "hh_cael.bed.cael",
+     "phase": "loop",
+     "at": [
+      29.4,
+      -5.2
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_store-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    -15.25,
+    17.2
+   ],
+   "residents": [
+    {
+     "id": "sera",
+     "kind": "walk",
+     "anchor": "stop:1",
+     "phase": "travel",
+     "at": [
+      -3.82,
+      2.71
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_store-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    -22.9,
+    17.2
+   ],
+   "residents": [
+    {
+     "id": "sera",
+     "kind": "sleep",
+     "anchor": "hh_store.bed.sera",
+     "phase": "loop",
+     "at": [
+      -28.4,
+      18.2
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_chapel_cell-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    -15.75,
+    -20.4
+   ],
+   "residents": [
+    {
+     "id": "maren",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      -14.5,
+      -19.7
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_chapel_cell-2-night-0200",
+   "clock": "02:03",
+   "camera": [
+    -18.9,
+    -20.4
+   ],
+   "residents": [
+    {
+     "id": "maren",
+     "kind": "sleep",
+     "anchor": "hh_chapel_cell.bed.maren",
+     "phase": "loop",
+     "at": [
+      -20.15,
+      -18.3
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_smith_cottage-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    30.75,
+    16
+   ],
+   "residents": [
+    {
+     "id": "dorran",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      26.2,
+      17.6
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_smith_cottage-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    33.9,
+    16
+   ],
+   "residents": [
+    {
+     "id": "dorran",
+     "kind": "sleep",
+     "anchor": "hh_smith_cottage.bed.dorran",
+     "phase": "loop",
+     "at": [
+      37.4,
+      14.3
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_petch_cottage-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    -4,
+    -7
+   ],
+   "residents": [
+    {
+     "id": "petch",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      -3,
+      8.06
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_petch_cottage-2-night-0200",
+   "clock": "02:03",
+   "camera": [
+    -4,
+    -10.65
+   ],
+   "residents": [
+    {
+     "id": "petch",
+     "kind": "sleep",
+     "anchor": "hh_petch_cottage.bed.petch",
+     "phase": "loop",
+     "at": [
+      -6.2,
+      -13.15
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_fenn_cottage-1-street-1100",
+   "clock": "11:01",
+   "camera": [
+    -38,
+    -10.25
+   ],
+   "residents": [
+    {
+     "id": "fenn",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      -18.55,
+      10.4
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_fenn_cottage-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    -38,
+    -17.9
+   ],
+   "residents": [
+    {
+     "id": "fenn",
+     "kind": "sleep",
+     "anchor": "hh_fenn_cottage.bed.fenn",
+     "phase": "loop",
+     "at": [
+      -39.7,
+      -21.4
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_herb_cottage-1-street-1100",
+   "clock": "11:02",
+   "camera": [
+    -6,
+    -15.25
+   ],
+   "residents": [
+    {
+     "id": "yara",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      -9.4,
+      -15.4
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_herb_cottage-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    -6,
+    -18.4
+   ],
+   "residents": [
+    {
+     "id": "yara",
+     "kind": "sleep",
+     "anchor": "hh_herb_cottage.bed.yara",
+     "phase": "loop",
+     "at": [
+      -8.2,
+      -20.9
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_watch_barracks-1-street-1100",
+   "clock": "11:02",
+   "camera": [
+    4.25,
+    30.25
+   ],
+   "residents": [
+    {
+     "id": "renn",
+     "kind": "work",
+     "anchor": "stop:1",
+     "phase": "loop",
+     "at": [
+      6,
+      -1
+     ],
+     "visible": true
+    },
+    {
+     "id": "vole",
+     "kind": "rest",
+     "anchor": "hh_watch_barracks.seat.vole",
+     "phase": "loop",
+     "at": [
+      4.53,
+      16.8
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_watch_barracks-2-night-0200",
+   "clock": "02:04",
+   "camera": [
+    4.25,
+    22.6
+   ],
+   "residents": [
+    {
+     "id": "renn",
+     "kind": "sleep",
+     "anchor": "hh_watch_barracks.bed.renn",
+     "phase": "loop",
+     "at": [
+      2.55,
+      17.1
+     ],
+     "visible": true
+    },
+    {
+     "id": "vole",
+     "kind": "work",
+     "anchor": "stop:0",
+     "phase": "loop",
+     "at": [
+      -1.8,
+      30.5
+     ],
+     "visible": true
+    }
+   ]
+  },
+  {
+   "name": "hh_watch_barracks-3-vole-asleep-1400",
+   "clock": "14:04",
+   "camera": [
+    4.25,
+    22.6
+   ],
+   "residents": [
+    {
+     "id": "renn",
+     "kind": "walk",
+     "anchor": "stop:2",
+     "phase": "travel",
+     "at": [
+      4.87,
+      5.46
+     ],
+     "visible": true
+    },
+    {
+     "id": "vole",
+     "kind": "sleep",
+     "anchor": "hh_watch_barracks.bed.vole",
+     "phase": "loop",
+     "at": [
+      2.55,
+      19.5
+     ],
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
