@@ -63,7 +63,7 @@ export class LifeDriver {
 
   // ------------------------------------------------------------------ spots and routes
   private spotOf(b: LifeBlock): Spot {
-    if (b.anchor === this.r.work.anchor) return { id: b.anchor, x: this.work.x, z: this.work.z, yaw: this.work.face, clip: AT_WORK[b.kind] ?? 'idle', outdoors: true, posed: false };
+    if (b.anchor === this.r.work[0].anchor) return { id: b.anchor, x: this.work.x, z: this.work.z, yaw: this.work.face, clip: AT_WORK[b.kind] ?? 'idle', outdoors: true, posed: false };
     const s = this.home.spots[b.anchor];
     if (!s) throw new Error(`life: no spot ${b.anchor}`);
     const clip = b.kind === 'meal' && s.clip === 'sit' ? 'drinkMug' : b.kind === 'drink' && s.clip === 'sit' ? 'drinkMug' : s.clip;   // seated eating reuses the seated sip loop (P11 adds a spoon loop)
@@ -96,7 +96,7 @@ export class LifeDriver {
       if (this.inside(px, pz)) return iHub;
       let best = 0, bd = Infinity; for (let i = 0; i <= iOut; i++) { const d = Math.hypot(chain[i][0] - px, chain[i][1] - pz); if (d < bd) { bd = d; best = i; } } return best;
     };
-    const from = nodeOf(x, z), to = s.id === this.r.work.anchor ? 0 : s.id === this.r.anchors.door ? iIn : s.outdoors ? iOut : iHub;
+    const from = nodeOf(x, z), to = s.id === this.r.work[0].anchor ? 0 : s.id === this.r.anchors.door ? iIn : s.outdoors ? iOut : iHub;
     if (from === iHub && to === iHub) return this.clear([x, z], end) ? [] : [H.hub];
     const via: Pt[] = [], step = from < to ? 1 : -1;
     if (from !== to) for (let i = from + step; i !== to + step; i += step) via.push(chain[i]);

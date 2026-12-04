@@ -3,7 +3,9 @@
 // wake 04:30, breakfast 05:00, stall snack 12:00, supper 20:20, bed 21:30, stall 06:00-20:00, walk >= 14 game minutes.
 import assert from 'node:assert/strict';
 import { planDay, blockAt, type LifeBlock } from '../src/sim/routine';
-import { BRAM } from '../src/sim/residents';
+import { BRAM, ROUTINES, APPROVED, type ResidentRoutine } from '../src/sim/residents';
+import * as B from '../src/sim/balance';
+import { readFileSync } from 'node:fs';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
@@ -129,6 +131,74 @@ t('the block found from the clock alone matches the day plans, across midnight a
 t('planning never touches Math.random (combat and cosmetic streams stay untouched)', () => {
   const real = Math.random; Math.random = () => { throw new Error('Math.random called'); };
   try { planDay(BRAM, 3, 9, DRY); blockAt(BRAM, 3, 9 * 1440 + 500, dry); } finally { Math.random = real; }
+});
+
+// ---- P10: several work windows, a night shift and every approved resident ----
+t("Bram's plans are unchanged by the generalisation (recorded from the P09 planner)", () => {
+  const want = JSON.parse(readFileSync(new URL('./fixtures/bram-plans.json', import.meta.url), 'utf8')) as Record<string, LifeBlock[]>;
+  for (const [k, plan] of Object.entries(want)) {
+    const [seed, day, c] = k.split(':');
+    assert.deepEqual(planDay(BRAM, +seed, +day, { wet: c[0] === '1', shelter: c[1] === '1' }), plan, `plan ${k}`);
+  }
+});
+
+const R = (id: string) => ROUTINES[id];
+const anchorAt = (r: ResidentRoutine, seed: number, m: number) => blockAt(r, seed, m, dry);
+
+t('Renn: gate 06-10, square 10-14, gate 14-23, walking at 10:00 and 14:00, in bed at 02:00', () => each((seed, day) => {
+  const r = R('renn'), D = day * 1440, [g1, sq, g2] = r.work;
+  assert.deepEqual([g1.from, g1.to, sq.from, sq.to, g2.from, g2.to], [360, 600, 600, 840, 840, 1380]);
+  assert.equal(anchorAt(r, seed, D + 420).anchor, g1.anchor);
+  const at10 = anchorAt(r, seed, D + 600), at14 = anchorAt(r, seed, D + 840);
+  assert.equal(at10.kind, 'walk'); assert.equal(at10.anchor, sq.anchor);
+  assert.equal(at14.kind, 'walk'); assert.equal(at14.anchor, g2.anchor);
+  assert.equal(anchorAt(r, seed, D + 720).anchor, sq.anchor);
+  const night = anchorAt(r, seed, D + 1440 + 120);
+  assert.equal(night.kind, 'sleep'); assert.equal(night.anchor, r.anchors.bed);
+}));
+
+t('Vole: on the gate 17:30-10:00 including 02:00, home in his bunk at 14:00 (or at its privy)', () => each((seed, day) => {
+  const r = R('vole'), D = day * 1440, w = r.work[0];
+  assert.deepEqual([w.from, w.to], [1050, 2040]);
+  for (const m of [D + 1050, D + 1440 + 120, D + 1440 + 600 - 1]) assert.equal(anchorAt(r, seed, m).anchor, w.anchor, `at ${hhmm(m)}`);
+  const day2 = anchorAt(r, seed, D + 1440 + 840);
+  assert.ok((day2.kind === 'sleep' && day2.anchor === r.anchors.bed) || (day2.kind === 'privy' && day2.anchor === r.anchors.privy), `${day2.kind} at ${day2.anchor}`);
+}));
+
+t('Fenn: at his Tankard table 09:00-23:00 with two meals there, breakfast at home', () => each((seed, day) => {
+  const r = R('fenn'), w = r.work[0], meals = planDay(r, seed, day, DRY).filter(b => b.kind === 'meal');
+  assert.deepEqual([w.from, w.to], [540, 1380]);
+  assert.deepEqual(meals.map(b => b.anchor), [r.anchors.seat, w.anchor, w.anchor]);
+}));
+
+const inWindow = (r: ResidentRoutine, day: number, b: LifeBlock) => r.work.some(w => b.start < day * 1440 + w.to && b.end > day * 1440 + w.from);
+t('every approved resident keeps the daily invariants over 5 seeds and 8 days', () => {
+  assert.deepEqual([...APPROVED].sort(), ['bram', 'cael', 'dorran', 'fenn', 'maren', 'petch', 'renn', 'sera', 'vole', 'yara']);
+  for (const id of APPROVED) {
+    const r = R(id);
+    for (const seed of SEEDS) for (const day of DAYS.slice(0, 8)) {
+      const p = planDay(r, seed, day, DRY), next = planDay(r, seed, day + 1, DRY), D = day * 1440, tag = `${id} seed ${seed} day ${day}`;
+      for (let i = 1; i < p.length; i++) assert.equal(p[i].start, p[i - 1].end, `${tag}: gap before ${p[i].kind} at ${hhmm(p[i].start)}`);
+      assert.equal(p[p.length - 1].end, next[0].start, `${tag}: night ends at the next waking`);
+      assert.ok(p.every(b => b.end > b.start), `${tag}: empty block`);
+      for (const w of r.work) for (let m = D + w.from; m < D + w.to; m += 5)
+        assert.equal(blockAt(r, seed, m, dry).anchor, w.anchor, `${tag}: away from ${w.anchor} at ${hhmm(m)}`);
+      const privy = p.filter(b => b.kind === 'privy');
+      assert.ok(privy.length >= 2 && privy.length <= 4, `${tag}: ${privy.length} privy visits`);
+      for (const b of privy) { assert.equal(b.anchor, r.anchors.privy); assert.ok(!inWindow(r, day, b), `${tag}: privy in a work window at ${hhmm(b.start)}`); }
+      const meals = p.filter(b => b.kind === 'meal');
+      assert.equal(meals.length, 3, `${tag}: meals`);
+      meals.forEach((b, i) => assert.ok(Math.abs(b.start - (D + r.meals[i].at)) <= B.LIFE_JITTER, `${tag}: meal ${i} at ${hhmm(b.start)}, template ${hhmm(r.meals[i].at)}`));
+      const wash = p.filter(b => b.kind === 'wash');
+      assert.equal(wash.length, 1, `${tag}: wash`); assert.equal(wash[0].anchor, r.anchors.wash);
+      const moment = p.filter(b => b.kind === 'moment');
+      assert.equal(moment.length, 1, `${tag}: moment`); assert.ok(moment[0].end - moment[0].start >= B.LIFE_MOMENT_SHORTEST, `${tag}: moment too short`);
+      for (const b of p) if (b.kind === 'homework' || b.kind === 'rest') assert.ok(b.end - b.start >= B.LIFE_FILLER_MIN, `${tag}: ${b.kind} of ${b.end - b.start} min`);
+      const at2 = blockAt(r, seed, D + 1440 + 120, dry);
+      if (r.nightRole) assert.equal(at2.anchor, r.work[0].anchor, `${tag}: night role at 02:00`);
+      else { assert.equal(at2.kind, 'sleep', `${tag}: ${at2.kind} at 02:00`); assert.equal(at2.anchor, r.anchors.bed); }
+    }
+  }
 });
 
 console.log(`\n${passed} routine tests passed`);

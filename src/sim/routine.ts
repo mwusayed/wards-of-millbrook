@@ -22,12 +22,15 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, hi
 /** When the resident wakes on `day` (absolute game minutes). */
 export const wakeAt = (r: ResidentRoutine, seed: number, day: number) => day * 1440 + r.wake + jitter(seed, day, r.id, 'wake');
 
-/** The plan from waking on `day` to waking on `day + 1`: back-to-back blocks, the work window held for its whole length. */
+/** The plan from waking on `day` to waking on `day + 1`: back-to-back blocks, every work window held for its whole
+ *  length. Between consecutive windows the resident walks at the boundary, as the source walker does. */
 export function planDay(r: ResidentRoutine, seed: number, day: number, cond: LifeCond): LifeBlock[] {
   const D = day * 1440, out: LifeBlock[] = [], j = (key: string) => jitter(seed, day, r.id, key);
+  const W = r.work, first = W[0], last = W[W.length - 1];
   const wake = wakeAt(r, seed, day), nextWake = wakeAt(r, seed, day + 1), bed = D + r.bed + j('bed');
-  const workFrom = D + r.work.from, workTo = D + r.work.to, depart = workFrom - r.commute - B.LIFE_DEPART_MARGIN;
+  const workFrom = D + first.from, workTo = D + last.to, depart = workFrom - first.walk - B.LIFE_DEPART_MARGIN;
   const [vMin, vMax] = B.LIFE_PRIVY_VISITS, visits = vMin + Math.floor(lifeRand(seed, day, r.id, 'privy') * (vMax - vMin + 1));
+  const fillKind: LifeKind = r.homework ? 'homework' : 'rest', fillAt = r.homework ?? r.anchors.seat;
   let t = wake;
   const add = (kind: LifeKind, end: number, anchor: string, from?: string) => {
     if (end <= t) return;
@@ -35,34 +38,46 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   };
   // a short filler stretches the activity before it, so nobody walks across the room for a minute
   const fill = (kind: LifeKind, end: number, anchor: string) => {
-    const last = out[out.length - 1];
-    if (end > t && end - t < B.LIFE_FILLER_MIN && last && last.kind !== 'walk') { last.end = end; t = end; } else add(kind, end, anchor);
+    const lastBlock = out[out.length - 1];
+    if (end > t && end - t < B.LIFE_FILLER_MIN && lastBlock && lastBlock.kind !== 'walk') { lastBlock.end = end; t = end; } else add(kind, end, anchor);
   };
+  const windowOf = (at: number) => W.find(w => at >= w.from && at < w.to);
 
-  // Morning at home: privy, wash, breakfast, then work at home until it is time to leave.
+  // Morning at home: privy, wash, breakfast, then work at home (or sit at the table) until it is time to leave.
   add('privy', t + B.LIFE_PRIVY_MIN, r.anchors.privy);
   add('wash', t + B.LIFE_WASH_MIN, r.anchors.wash);
   const breakfast = clamp(D + r.meals[0].at + j('meal0'), t, depart - B.LIFE_MEAL_HOME_MIN);
-  fill('homework', breakfast, r.homework);
+  fill(fillKind, breakfast, fillAt);
   add('meal', breakfast + B.LIFE_MEAL_HOME_MIN, r.meals[0].where);
-  fill('homework', depart, r.homework);
-  add('walk', depart + r.commute, r.work.anchor, r.anchors.door);
+  fill(fillKind, depart, fillAt);
+  add('walk', depart + first.walk, first.anchor, r.anchors.door);
 
-  // The protected work window: the midday meal and a drink are taken in place.
-  const noon = clamp(D + r.meals[1].at + j('meal1'), workFrom, workTo - B.LIFE_MEAL_WORK_MIN - B.LIFE_DRINK_WORK_MIN);
-  const drink = clamp(D + r.workDrink.at + j('drink'), noon + B.LIFE_MEAL_WORK_MIN, workTo - B.LIFE_DRINK_WORK_MIN);
-  add('work', noon, r.work.anchor);
-  add('meal', noon + B.LIFE_MEAL_WORK_MIN, r.meals[1].where);
-  add('work', drink, r.work.anchor);
-  add('drink', drink + B.LIFE_DRINK_WORK_MIN, r.workDrink.where);
-  add('work', workTo, r.work.anchor);
-  add('walk', workTo + r.commute, r.anchors.door, r.work.anchor);
+  // The protected work windows: meals and drinks whose time falls in a window are taken there, in place.
+  type Item = { kind: LifeKind; at: number; key: string; dur: number };
+  W.forEach((w, i) => {
+    if (i > 0) add('walk', D + w.from + w.walk, w.anchor, W[i - 1].anchor);
+    const items: Item[] = [];
+    for (const k of [1, 2]) if (windowOf(r.meals[k].at) === w) items.push({ kind: 'meal', at: r.meals[k].at, key: `meal${k}`, dur: B.LIFE_MEAL_WORK_MIN });
+    r.drinks.forEach((d, k) => { if (windowOf(d.at) === w) items.push({ kind: 'drink', at: d.at, key: k ? `drink${k}` : 'drink', dur: B.LIFE_DRINK_WORK_MIN }); });
+    items.sort((a, b) => a.at - b.at);
+    items.forEach((it, k) => {
+      const rest = items.slice(k).reduce((n, x) => n + x.dur, 0), s = clamp(D + it.at + j(it.key), t, D + w.to - rest);
+      add('work', s, w.anchor);
+      add(it.kind, s + it.dur, w.anchor);
+    });
+    add('work', D + w.to, w.anchor);
+  });
+  add('walk', workTo + r.walkHome, r.anchors.door, last.anchor);
 
   // Evening at home: privy, supper (waiting at the table if home early), a drink, the optional moment, bed.
   add('privy', t + B.LIFE_PRIVY_MIN, r.anchors.privy);
-  const supper = clamp(D + r.meals[2].at + j('meal2'), t, bed - B.LIFE_MEAL_HOME_MIN - B.LIFE_DRINK_HOME_MIN - B.LIFE_MOMENT_SHORTEST);
-  fill('rest', supper, r.anchors.seat);
-  add('meal', supper + B.LIFE_MEAL_HOME_MIN, r.meals[2].where);
+  const suppers = [1, 2].filter(k => !windowOf(r.meals[k].at));
+  suppers.forEach((k, n) => {
+    const after = (suppers.length - 1 - n) * B.LIFE_MEAL_HOME_MIN;
+    const at = clamp(D + r.meals[k].at + j(`meal${k}`), t, bed - B.LIFE_MEAL_HOME_MIN - after - B.LIFE_DRINK_HOME_MIN - B.LIFE_MOMENT_SHORTEST);
+    fill('rest', at, r.anchors.seat);
+    add('meal', at + B.LIFE_MEAL_HOME_MIN, r.meals[k].where);
+  });
   add('drink', t + B.LIFE_DRINK_HOME_MIN, r.anchors.seat);
   const third = visits >= 3 && bed - t >= B.LIFE_MOMENT_SHORTEST + B.LIFE_PRIVY_MIN;
   add('moment', Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), cond.wet || cond.shelter ? r.moments.wet : r.moments.dry);

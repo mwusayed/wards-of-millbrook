@@ -1,38 +1,116 @@
-// Stage B residents: daily routine templates (P09 pilot: Bram only).
-// Times are game minutes after midnight. Wake, meal and bed times are targets: the day planner (routine.ts) moves each
-// by at most B.LIFE_JITTER. Work windows never move: they are the protected quest-service windows found in the P08 audit
-// (playcanvas/audit/P08_AUDIT.md): Bram stands at the market stall 06:00-20:00 in the source schedule (npcs.ts).
+// Stage B residents: daily routine templates (P09 pilot Bram; P10 every approved Millbrook resident).
+// Times are game minutes after midnight of the day the resident wakes; a time past 1440 is after the next midnight.
+// Wake, meal and bed times are targets: the day planner (routine.ts) moves each by at most B.LIFE_JITTER. Work windows
+// never move: they are the protected quest-service windows from the P08 audit (playcanvas/audit/p08/data-plan.json).
 // Anchor ids name places that the presentation side (render/life.ts) resolves to positions; this module stays pure data.
+// A work anchor `stop:N` is the resident's own source schedule stop N (render/npcs.ts), so their working places are the
+// source's exactly. Walking minutes are at 1.6 m per game minute over the routes measured in tests/homes.test.ts.
+//
+// Wake and bed leave room for the 30-minute jitter: waking up to 30 minutes late still allows privy, wash, breakfast and
+// the walk before the first window, and going to bed up to 30 minutes early still allows the walk home, privy, supper,
+// a drink and a short moment. That is why some wake times are earlier than the P08 proposals (see the P10 report).
 export interface LifeSlot { at: number; where: string }
+export type ProtectClass = 'spot' | 'place' | 'available';
+export interface WorkWindow {
+  from: number; to: number; anchor: string; cls: ProtectClass;
+  /** Game minutes to walk here: from the house door for the first window, from the previous window's anchor otherwise. */
+  walk: number;
+}
 export interface ResidentRoutine {
   id: string;
   household: string;
   wake: number;
   bed: number;
-  /** Breakfast, the midday meal and supper. */
+  /** Breakfast (always at home), the midday meal and supper. A meal whose time falls in a work window is taken there. */
   meals: [LifeSlot, LifeSlot, LifeSlot];
-  /** A drink taken at the work place during the work window. */
-  workDrink: LifeSlot;
-  work: { from: number; to: number; anchor: string };
-  /** Game minutes to walk between the house door and the work anchor (measured path 20.9 m at 1.6 m per game minute = 13.1). */
-  commute: number;
-  /** Work at home that fills the morning before leaving. */
-  homework: string;
+  /** Drinks taken in place during the work windows. */
+  drinks: LifeSlot[];
+  /** Consecutive work windows. The last may run past midnight (a night shift). */
+  work: WorkWindow[];
+  /** Game minutes from the last window's anchor to the house door. */
+  walkHome: number;
+  /** Work at home that fills the morning before leaving; without one the resident sits at the table. */
+  homework?: string;
   anchors: { bed: string; seat: string; privy: string; wash: string; door: string };
   /** The optional life moment: outdoors on dry days, indoors when it rains or the town shelters. */
   moments: { dry: string; wet: string };
+  /** Quest stages that pin the resident to the exact source schedule while active (P08 pins). */
+  pins: [quest: string, stage: number][];
+  /** A night trade: on duty at 02:00 instead of in bed. */
+  nightRole?: string;
 }
+
+const hh = (h: number, m = 0) => h * 60 + m;
+/** Home anchors follow one naming rule: `<household>.bed.<id>`, `.seat.<id>`, `.privy`, `.wash`, `.door`, `.moment.doorstep`. */
+const home = (household: string, id: string) => ({
+  anchors: { bed: `${household}.bed.${id}`, seat: `${household}.seat.${id}`, privy: `${household}.privy`, wash: `${household}.wash`, door: `${household}.door` },
+  moments: { dry: `${household}.moment.doorstep`, wet: `${household}.seat.${id}` },
+});
 
 export const BRAM: ResidentRoutine = {
   id: 'bram', household: 'hh_bakery',
   wake: 270, bed: 1290,
   meals: [{ at: 300, where: 'hh_bakery.seat.bram' }, { at: 720, where: 'market.stall.bram' }, { at: 1220, where: 'hh_bakery.seat.bram' }],
-  workDrink: { at: 900, where: 'market.stall.bram' },
-  work: { from: 360, to: 1200, anchor: 'market.stall.bram' },
-  commute: 14,
+  drinks: [{ at: 900, where: 'market.stall.bram' }],
+  work: [{ from: 360, to: 1200, anchor: 'market.stall.bram', cls: 'spot', walk: 14 }],
+  walkHome: 14,
   homework: 'hh_bakery.work.dough',
   anchors: { bed: 'hh_bakery.bed.bram', seat: 'hh_bakery.seat.bram', privy: 'hh_bakery.privy', wash: 'hh_bakery.wash', door: 'hh_bakery.door' },
   moments: { dry: 'hh_bakery.moment.doorstep', wet: 'hh_bakery.seat.bram' },
+  pins: [],
 };
 
-export const ROUTINES: Record<string, ResidentRoutine> = { bram: BRAM };
+/** Build a template: `meals` are [time, where] with 'home' meaning the resident's own seat. */
+function resident(id: string, household: string, t: { wake: number; bed: number; meals: [number, string][]; drinks?: [number, string][]; work: WorkWindow[]; walkHome: number; homework?: string; pins?: [string, number][]; nightRole?: string }): ResidentRoutine {
+  const h = home(household, id), where = (w: string) => (w === 'home' ? h.anchors.seat : w);
+  return {
+    id, household, wake: t.wake, bed: t.bed,
+    meals: t.meals.map(([at, w]) => ({ at, where: where(w) })) as ResidentRoutine['meals'],
+    drinks: (t.drinks ?? []).map(([at, w]) => ({ at, where: where(w) })),
+    work: t.work, walkHome: t.walkHome, ...(t.homework ? { homework: t.homework } : {}),
+    ...h, pins: t.pins ?? [], ...(t.nightRole ? { nightRole: t.nightRole } : {}),
+  };
+}
+const W = (from: number, to: number, anchor: string, cls: ProtectClass, walk: number): WorkWindow => ({ from, to, anchor, cls, walk });
+
+export const SERA = resident('sera', 'hh_store', {
+  wake: hh(4, 30), bed: hh(22, 30), meals: [[hh(5, 15), 'home'], [hh(12), 'stop:1'], [hh(19, 30), 'home']], drinks: [[hh(15), 'stop:2']],
+  work: [W(hh(6), hh(11), 'stop:0', 'available', 17), W(hh(11), hh(13), 'stop:1', 'available', 6), W(hh(13), hh(19), 'stop:2', 'available', 5)], walkHome: 17,
+});
+export const CAEL = resident('cael', 'hh_cael', {
+  wake: hh(6), bed: hh(21), meals: [[hh(6, 30), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 15), 'home']],
+  work: [W(hh(8), hh(19), 'stop:0', 'available', 2)], walkHome: 2,
+});
+export const MAREN = resident('maren', 'hh_chapel_cell', {
+  wake: hh(4, 45), bed: hh(23), meals: [[hh(5), 'home'], [hh(12, 30), 'stop:0'], [hh(19), 'stop:0']], drinks: [[hh(16), 'stop:0']],
+  work: [W(hh(6), hh(22), 'stop:0', 'place', 3)], walkHome: 3,
+});
+export const DORRAN = resident('dorran', 'hh_smith_cottage', {
+  wake: hh(4, 40), bed: hh(22), meals: [[hh(5, 10), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 30), 'home']], drinks: [[hh(15), 'stop:0']],
+  work: [W(hh(6), hh(18), 'stop:0', 'spot', 7)], walkHome: 7, pins: [['sq1', 0]],
+});
+export const PETCH = resident('petch', 'hh_petch_cottage', {
+  wake: hh(4, 35), bed: hh(21), meals: [[hh(5, 5), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 30), 'home']],
+  work: [W(hh(6), hh(18), 'stop:0', 'spot', 14)], walkHome: 14, pins: [['mq1', 0]],
+});
+export const FENN = resident('fenn', 'hh_fenn_cottage', {
+  wake: hh(7, 20), bed: hh(24, 30), meals: [[hh(7, 50), 'home'], [hh(13), 'stop:0'], [hh(20), 'stop:0']], drinks: [[hh(17), 'stop:0']],
+  work: [W(hh(9), hh(23), 'stop:0', 'place', 28)], walkHome: 28, pins: [['lure', 1]],
+});
+export const YARA = resident('yara', 'hh_herb_cottage', {
+  wake: hh(4, 45), bed: hh(21, 30), meals: [[hh(5, 15), 'home'], [hh(12, 30), 'stop:1'], [hh(18, 45), 'home']],
+  work: [W(hh(6), hh(12), 'stop:0', 'available', 3), W(hh(12), hh(18), 'stop:1', 'available', 13)], walkHome: 14,
+});
+export const RENN = resident('renn', 'hh_watch_barracks', {
+  wake: hh(4, 40), bed: hh(24), meals: [[hh(5, 10), 'home'], [hh(12), 'stop:1'], [hh(19), 'stop:2']], drinks: [[hh(16), 'stop:2']],
+  work: [W(hh(6), hh(10), 'stop:0', 'spot', 5), W(hh(10), hh(14), 'stop:1', 'spot', 23), W(hh(14), hh(23), 'stop:2', 'spot', 23)], walkHome: 5,
+  pins: [['mq4', 0], ['mq4', 1], ['mq4', 2], ['wq1', 0]],
+});
+export const VOLE = resident('vole', 'hh_watch_barracks', {
+  wake: hh(16, 10), bed: hh(35), meals: [[hh(16, 40), 'home'], [hh(24, 30), 'stop:0'], [hh(31, 30), 'stop:0']], drinks: [[hh(28), 'stop:0']],
+  work: [W(hh(17, 30), hh(34), 'stop:0', 'spot', 5)], walkHome: 5, nightRole: 'Watch night shift (D10 default)',
+});
+
+export const ROUTINES: Record<string, ResidentRoutine> = { bram: BRAM, sera: SERA, cael: CAEL, maren: MAREN, dorran: DORRAN, petch: PETCH, fenn: FENN, yara: YARA, renn: RENN, vole: VOLE };
+/** Residents with an approved home (P08). Pip (O1), Garth (O3) and the upper-floor households (O2) keep their source schedules. */
+export const APPROVED = Object.keys(ROUTINES);
