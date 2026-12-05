@@ -184,6 +184,13 @@ const life: LifeDriver[] = APPROVED.map(id => {
 });
 /** The life driver of each resident who has one. */
 const lifeOf = new Map<Townsfolk, LifeDriver>(life.map(l => [l.t, l]));
+/** P12: townsfolk on source schedules are rebuilt from the clock after a load or a clock jump over 2 game minutes (the
+ *  P09 contract the life drivers keep), so a reload finds them where they would be; a new game keeps the source opening. */
+let folkClock = -1, folkSync = false;
+function syncFolk() {
+  if (folkSync || (folkClock >= 0 && Math.abs(s.minutes - folkClock) > 2)) for (const f of folk) if (!lifeOf.has(f)) f.rebuildAt(s.minutes);
+  folkSync = false; folkClock = s.minutes;
+}
 /** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */
 // A gate night shelters tonight's plan, and the plan that began yesterday (it runs past midnight into the same night).
 const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: (day === G.day(s) || day === G.day(s) - 1) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
@@ -2023,7 +2030,7 @@ function loadFrom(id: SlotId): boolean {
 /** Load a save string into the running game (slots and replays use the same path). */
 function applySaveString(raw: string | null): boolean {
   const o = raw ? G.deserialize(raw) : null; if (!o) return false;
-  s = o.s; resetWorldState();
+  s = o.s; resetWorldState(); folkSync = true;
   feed.load(o.extra?.feed); // P1: always, so an older save without feed data starts the feed fresh
   if (o.extra?.pos) { player.pos.set(o.extra.pos[0], 0, o.extra.pos[1]); if (world.inMillArea(player.pos)) { world.setMillMode(true); spawnMill(); } else if (world.inChapelArea(player.pos)) { world.setDungeon('chapel'); spawnChapel(); } else if (world.inMineArea(player.pos)) { world.setDungeon('mine'); spawnMine(); } else if (world.inBarrowArea(player.pos)) { world.setDungeon('barrow'); barrowWoke = { ante: false, hall: false }; } else if (world.inSeaCaveArea(player.pos)) { world.setDungeon('seacave'); caveGuards = false; } else world.setDungeon(null); player.yaw = o.extra.yaw ?? 0; player.view = o.extra.view ?? 'first'; selectSlot(o.extra.slot ?? 'carbine'); if (o.extra.holstered) toggleHolster(); }
   applyClock(o.extra?.p1);
@@ -2157,7 +2164,7 @@ function stepSim(inp: InputFrame): boolean {
   now += TICK_S;
   if (!hud.modalOpen && !s.gameover && !busyCollapse) update(TICK_S);
   for (const l of life) l.update(s.minutes, s.seed, lifeCond, TICK_S);
-  const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, folkEye ?? player.pos);
+  syncFolk(); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, folkEye ?? player.pos);
   updateEwe(TICK_S);
   d.push(...tq.run(simTick));
   if (simTick % 15 === 0) storyTick();
@@ -2635,7 +2642,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */
   /** CPU cost of one game frame without the GPU (update + visuals + HUD), for before/after measurement. */
-  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { for (const l of life) l.update(s.minutes, s.seed, lifeCond, 1 / 60); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, folkEye ?? player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
+  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { for (const l of life) l.update(s.minutes, s.seed, lifeCond, 1 / 60); syncFolk(); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, folkEye ?? player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
   /** P1: advance whole 1/30 s ticks through the same stepSim the game uses (paused while a menu is open). */
   step: (seconds: number) => { const n = Math.round(seconds * 30); for (let i = 0; i < n; i++) { const inp = sampleInput(); if (inp) stepSim(inp); updatePlayerVisual(TICK_S); } },
   sim: simHooks(),

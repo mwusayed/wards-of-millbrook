@@ -14,6 +14,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUT = process.env.P12_SLICES || '/home/claude/evidence/p12/slices';
 
 const SQUARE = [2, 6];
+/** Every Millbrook walker: the 10 residents with homes and the 8 on source schedules. */
+const WALKERS = ['bram', 'sera', 'brannic', 'tolan', 'vole', 'petch', 'maren', 'dorran', 'tomlin', 'fenn', 'noname', 'renn', 'lira', 'aldric', 'pip', 'yara', 'cael', 'garth'];
 const D = 1440, DAY = 3;
 const hm = m => { m = Math.floor(m); return `${String(Math.floor((m % D) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 
@@ -270,6 +272,91 @@ const T = {
     const after = out.afterEnd, pass = out.maxSitting === 1 && out.waited.length >= 2 && !out.tooClose.length && !out.onApproach.length && out.monitorMax <= 10 && out.stuckMax <= 10
       && after && !after.still.length && !WHO.includes(after.bench) && !after.queue.length && oneEach;
     return { pass, detail: { approach: out.approach, seat: out.seat, settled: out.settled.filter((r, i) => i % 40 === 0).slice(0, 6), maxSitting: out.maxSitting, waited: out.waited, tooClose: out.tooClose.slice(0, 4), onApproach: out.onApproach.slice(0, 4), monitorMax: out.monitorMax, stuckMax: +out.stuckMax.toFixed(2), afterEnd: after, events: out.events, queueKeys: out.queueKeys, samples: out.samples.slice(0, 6) }, errors: errs };
+  },
+  // P12 Task 6: the same hours lived without a break (page A) and saved, reloaded and loaded at T (page B), compared at
+  // T + 1, 5, 30 and 120 for every Millbrook walker. Cases: 23:59, 00:00, mid-way through Bram's supper and through
+  // Vole's privy visit after his shift. Plus: the save holds no top-level key a P11 save did not.
+  async reloadCompare(b) {
+    const KEY = 'wards-of-millbrook-save-v1', CHECKS = [1, 5, 30, 120];
+    const { p: p0 } = await page(b);
+    const mids = await ev(p0, day => { const W = window.__w, mid = x => x.start + Math.floor((x.end - x.start) / 2);
+      const sup = W.life('bram').plan(day).find(x => x.kind === 'meal' && x.anchor === W.life('bram').r.anchors.seat && x.start % 1440 > 1080);
+      const priv = W.life('vole').plan(day).find(x => x.kind === 'privy' && x.start >= (day + 1) * 1440 + 600);
+      return { bram: mid(sup), vole: mid(priv), sup: [sup.start, sup.end], priv: [priv.start, priv.end] }; }, DAY);
+    await p0.close();
+    const cases = [['23:59', DAY * D + 1439], ['00:00', (DAY + 1) * D], ["Bram's supper", mids.bram], ["Vole's privy", mids.vole]];
+    // in-page: every walker as it stands, and the run of minutes with feeding at the same marks on both pages
+    const snap = () => { const g = window.__game, life = new Map(g.life.map(L => [L.r.id, L]));
+      return g.folk.filter(t => window.__wk.includes(t.def.id)).map(t => { const L = life.get(t.def.id);
+        return { id: t.def.id, life: !!L, present: t.present, kind: L?.block?.kind ?? null, anchor: L?.block?.anchor ?? null, phase: L?.phase ?? null, posed: !!t.pose, x: +t.pos.x.toFixed(3), z: +t.pos.z.toFixed(3) }; }); };
+    // quest pins stay live on both pages, as in play (a quest that starts in the half hour before T pins its resident on
+    // both); the reloaded page's own start continues the kept save, so nothing could be switched off before it rebuilds
+    const prep = ([ids, pl]) => { const g = window.__game; window.__wk = ids; g.s.nextDueDay = 999; g.s.gameover = null; g.teleport(...pl); };
+    const runTo = ([from, to, checks, snapSrc]) => { const W = window.__w, out = {}, snap = (0, eval)(snapSrc);
+      for (let m = from; m < to; m++) { if (m % 30 === 0) W.feed(); W.minute(); if (checks.includes(m + 1)) out[m + 1] = snap(); } return out; };
+    const results = [], errors = [];
+    for (const [label, T] of cases) {
+      const marks = CHECKS.map(c => T + c);
+      // page A: T - 30 to T + 120 without a break
+      const A = await page(b);
+      await ev(A.p, prep, [WALKERS, SQUARE]); await ev(A.p, m => window.__w.clock(m), T - 30);
+      const a = await ev(A.p, runTo, [T - 30, T + 120, marks, `(${snap})`]);
+      const aEvents = await ev(A.p, () => Object.fromEntries(window.__game.life.map(L => [L.r.id, L.events.map(e => ({ kind: e.kind, anchor: e.anchor, ok: e.ok, start: e.start ?? null, minute: e.minute }))])));
+      await A.p.close(); errors.push(...A.errs);
+      // page B: the same to T, then save, reload the page, load, and on
+      const B = await page(b);
+      await ev(B.p, prep, [WALKERS, SQUARE]); await ev(B.p, m => window.__w.clock(m), T - 30);
+      await ev(B.p, runTo, [T - 30, T, [], `(${snap})`]);
+      const before = await ev(B.p, key => { const g = window.__game, ev = Object.fromEntries(g.life.map(L => [L.r.id, L.events.map(e => ({ kind: e.kind, anchor: e.anchor, ok: e.ok, start: e.start ?? null, minute: e.minute }))]));
+        g.save(); sessionStorage.setItem('det-keep', '1'); return { ev, text: localStorage.getItem(key), minutes: g.s.minutes }; }, KEY);
+      // the player's reload: the page comes back, the title screen offers Continue (the save just written, put back exactly
+      // in case anything touched it), and the game goes on from it; no settling steps first (det.cjs virtualStart takes
+      // 15, which would run past T and, at 23:59, let the game's own start-of-day autosave replace the save)
+      await B.p.reload(); await B.p.waitForFunction(() => window.__game && window.__game.sim, null, { timeout: 90000 });
+      const loaded = await ev(B.p, async ([ids, pl, key, text]) => {
+        const g = window.__game, V = window.__vclock;
+        g.sim.setExternalClock(true); V.base = V.RT.now(); V.on = true;
+        await new Promise(r => V.RT.raf(() => V.RT.raf(r)));
+        localStorage.setItem(key, text); g.start('standard');
+        window.__wk = ids; g.s.nextDueDay = 999; g.s.gameover = null;
+        return { ok: true, minutes: g.s.minutes, pinned: g.life.filter(L => L.env.pinned()).map(L => L.r.id), title: !!document.querySelector('#go') };
+      }, [WALKERS, SQUARE, KEY, before.text]);
+      await ev(B.p, helpers);
+      const bb = await ev(B.p, runTo, [Math.round(loaded.minutes), T + 120, marks, `(${snap})`]);
+      const after = await ev(B.p, () => { sessionStorage.removeItem('det-keep'); return Object.fromEntries(window.__game.life.map(L => [L.r.id, L.events.map(e => ({ kind: e.kind, anchor: e.anchor, ok: e.ok, start: e.start ?? null, minute: e.minute }))])); });
+      await B.p.close(); errors.push(...B.errs);
+      // compare
+      const diffs = [];
+      for (const c of CHECKS) {
+        const sa = a[T + c] || [], sb = bb[T + c] || [];
+        if (!sa.length || !sb.length) { diffs.push({ at: `T+${c}`, what: 'missing checkpoint' }); continue; }
+        for (const x of sa) {
+          const y = sb.find(q => q.id === x.id); if (!y) { diffs.push({ at: `T+${c}`, id: x.id, what: 'missing' }); continue; }
+          const d = +Math.hypot(x.x - y.x, x.z - y.z).toFixed(2);
+          if (!x.present && !y.present) continue;
+          if (x.life) {
+            if (x.kind !== y.kind || x.anchor !== y.anchor) diffs.push({ at: `T+${c}`, id: x.id, what: 'block', a: `${x.kind} ${x.anchor}`, b: `${y.kind} ${y.anchor}` });
+            else if (c >= 5 && x.phase !== y.phase && !(['loop', 'enter'].includes(x.phase) && ['loop', 'enter'].includes(y.phase))) diffs.push({ at: `T+${c}`, id: x.id, what: 'phase', a: x.phase, b: y.phase });
+            if (d > (x.posed && y.posed ? 0.3 : 2)) diffs.push({ at: `T+${c}`, id: x.id, what: 'place', d, a: [x.phase, x.posed, x.x, x.z], b: [y.phase, y.posed, y.x, y.z] });
+          } else if (d > 0.5) diffs.push({ at: `T+${c}`, id: x.id, what: 'source place', d, a: [x.x, x.z], b: [y.x, y.z] });
+        }
+      }
+      // events: nothing completed twice; the block rebuilt at the load is not counted
+      const twice = [], rebuilt = [];
+      for (const id of Object.keys(after)) {
+        const pre = new Set(before.ev[id].filter(e => e.ok).map(e => `${e.kind}|${e.anchor}|${e.start}`));
+        for (const e of after[id].filter(e => e.ok)) { const k = `${e.kind}|${e.anchor}|${e.start}`; if (pre.has(k)) twice.push([id, k]); if (e.start !== null && e.start < T) rebuilt.push([id, k]); }
+      }
+      results.push({ label, T: hm(T), loaded: loaded.ok, pinned: loaded.pinned, at: loaded.minutes, diffs, twice, rebuilt, save: before.text, marksA: Object.keys(a), marksB: Object.keys(bb) });
+    }
+    // the save's top-level keys against a save written by the P11 bundle (before P12)
+    const p11 = await detPage(b, 61, { '/playcanvas/dist/game.js': require('path').resolve(process.env.P11_BUNDLE || '/home/claude/port/baseline/p11-game.js') });
+    await virtualStart(p11.p);
+    const oldKeys = await ev(p11.p, key => { window.__game.save(); return Object.keys(JSON.parse(localStorage.getItem(key))).sort(); }, KEY);
+    await p11.p.close();
+    const newKeys = Object.keys(JSON.parse(results[0].save)).sort(), extraKeys = newKeys.filter(k => !oldKeys.includes(k));
+    const pass = results.every(r => r.loaded && !r.diffs.length && !r.twice.length && !r.rebuilt.length) && !extraKeys.length && newKeys.length === oldKeys.length;
+    return { pass, detail: { mids: { bram: [hm(mids.sup[0]), hm(mids.sup[1])], vole: [hm(mids.priv[0]), hm(mids.priv[1])] }, cases: results.map(r => ({ label: r.label, T: r.T, loaded: r.loaded, loadedAt: r.at, pinned: r.pinned, marks: [r.marksA, r.marksB], diffs: r.diffs.length, first: r.diffs.slice(0, 12), twice: r.twice, rebuilt: r.rebuilt })), saveKeys: { p11: oldKeys, p12: newKeys, extra: extraKeys } }, errors };
   },
 };
 

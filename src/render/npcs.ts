@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Humanoid, clip, gaitPose, makeLoaf, makeTool, type ClipName, type Look, type Pose } from './rig';
 import { collide, type Box } from './world';
+import { sourceStopAt, sourcePlace } from '../sim/source';
 import { EAST_NPCS } from './npcs_east';
 import { WEST_NPCS } from './npcs_west';
 import { SOUTH_NPCS } from './npcs_south';
@@ -120,9 +121,14 @@ export class Townsfolk {
     const s = def.stops[0]; this.pos.set(s.x, 0, s.z);
     this.mark = new THREE.Mesh(MARK_GEO, MARK_MAT); this.mark.position.y = 2.25 * (def.look.scale ?? 1); this.mark.visible = false; this.root.add(this.mark);
   }
-  stopAt(hour: number): Stop {
-    const h = hour < 6 ? hour + 24 : hour;
-    return this.def.stops.find(s => h >= s.from && h < s.to) ?? this.def.stops[0];
+  stopAt(hour: number): Stop { return sourceStopAt(this.def.stops, hour); }
+  /** P12: a source-schedule walker rebuilt from the clock (on a load, or a clock jump over 2 minutes; sim/source): at the
+   *  stop for the hour, or on the walk there at the planned distance, with the waypoints still ahead. Not for Stage B
+   *  residents, whose life drivers rebuild them. */
+  rebuildAt(minutes: number) {
+    const p = sourcePlace(this.def.stops, minutes, Townsfolk.router ?? (() => null), this.def.speed ?? 1.6);
+    this.pos.set(p.at[0], 0, p.at[1]); this.curStop = p.stop; this.viaQ = p.via.map(v => [v[0], v[1]] as [number, number]);
+    this.stuckT = 0; this.detour = 0; this.fidget = null; this.root.position.copy(this.pos);
   }
   /** Step toward a point, sliding around walls; tries a few headings when the direct one is blocked. */
   private walk(target: THREE.Vector3, step: number): number | null {

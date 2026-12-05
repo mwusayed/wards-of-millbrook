@@ -6,6 +6,7 @@
 // Run: npm run test:routine
 import assert from 'node:assert/strict';
 import { NavWorld, clearLine, detourVia, type NavBox } from '../src/sim/nav';
+import { sourceStopAt, sourcePlace } from '../src/sim/source';
 import { Townsfolk, NPCS, type NpcDef } from '../src/render/npcs';
 import * as THREE from 'three';
 
@@ -94,6 +95,50 @@ t('the source\'s own via waypoints and Stage B life stops never ask the router',
     assert.equal(calls, 0, 'life stop');
     const c = walker(DAY, HOME); run(c, 8.5, 1, DESK);
     assert.equal(calls, 1, 'a source stop without its own via asks once, when it begins');
+  } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
+});
+
+// ---- P12 Task 6: source walkers rebuilt from the clock (a load, or a clock jump over 2 minutes)
+const D = 1440, at = (d: number, h: number, m = 0) => d * D + h * 60 + m;
+
+t("the walker's stopAt is the pure sourceStopAt rule, for every walker at every half hour", () => {
+  for (const def of NPCS) { const w = new Townsfolk(def); for (let h = 0; h < 24; h += 0.5) assert.equal(w.stopAt(h), sourceStopAt(def.stops, h), `${def.id} at ${h}`); }
+});
+
+t('sourcePlace: at the stop for the hour once the walk there is over', () => {
+  const p = sourcePlace(DAY, at(2, 12), () => null), q = sourcePlace(DAY, at(2, 20), () => null);
+  assert.deepEqual([p.at, p.via, p.stop], [DESK, [], DAY[0]]);
+  assert.deepEqual([q.at, q.via, q.stop], [HOME, [], DAY[1]]);
+});
+
+t('sourcePlace: within the walk, on the route at 1.6 m per game minute, with the waypoints still ahead', () => {
+  // hours 6-8 fall back to the first stop (the desk), so the walk from home starts at 06:00
+  const straight = sourcePlace(DAY, at(2, 6, 3), () => null), L = Math.hypot(DESK[0] - HOME[0], DESK[1] - HOME[1]);
+  assert.ok(Math.abs(straight.at[0] - (HOME[0] + (DESK[0] - HOME[0]) * 4.8 / L)) < 1e-9 && Math.abs(straight.at[1] - (HOME[1] + (DESK[1] - HOME[1]) * 4.8 / L)) < 1e-9, JSON.stringify(straight));
+  const wp: [number, number] = [12.9, -6.5], routed = sourcePlace(DAY, at(2, 6, 1), () => [wp]);
+  const l1 = Math.hypot(wp[0] - HOME[0], wp[1] - HOME[1]);
+  assert.ok(Math.abs(routed.at[0] - (HOME[0] + (wp[0] - HOME[0]) * 1.6 / l1)) < 1e-9, JSON.stringify(routed));
+  assert.deepEqual(routed.via, [wp]);
+  const past = sourcePlace(DAY, at(2, 6, 4), () => [wp]);
+  assert.deepEqual(past.via, [], 'past the waypoint: none left');
+});
+
+t("sourcePlace: the source's own via is walked, not the router's route", () => {
+  const own: NpcDef['stops'] = [{ ...DAY[0], via: [[12.9, -4], [12.9, -6.5]] }, DAY[1]];
+  const p = sourcePlace(own, at(2, 6, 1), () => { throw new Error('router asked'); });
+  assert.deepEqual(p.via, [[12.9, -4], [12.9, -6.5]]);
+});
+
+t('rebuildAt puts a source walker on its route by the door, and it walks on to the desk unstuck', () => {
+  const w = world(HOUSE);
+  Townsfolk.colliders = HOUSE; Townsfolk.router = (a, b) => detourVia(w, 'town', a, b);
+  try {
+    const f = walker(DAY, [0, 0]);
+    f.rebuildAt(at(2, 6, 2));
+    const p = sourcePlace(DAY, at(2, 6, 2), Townsfolk.router);
+    assert.deepEqual([f.pos.x, f.pos.z], p.at);
+    const longest = run(f, 6 + 2 / 60, 60, DESK);
+    assert.ok(longest <= 10 && Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `stuck ${longest} s, at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
   } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
 });
 
