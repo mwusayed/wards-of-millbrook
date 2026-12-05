@@ -320,8 +320,9 @@ export class EnemyManager {
             const want = e.kind === 'imp' ? (dist < 5 ? -1 : dist > 10 ? 1 : 0) : e.kind === 'bandit' ? (dist < 9 ? -1 : dist > 18 ? 1 : 0) : e.kind === 'pistoleer' ? (dist < 10 ? -1 : dist > 16 ? 1 : 0) : dist < 8 ? -1 : dist > 13 ? 1 : 0;
             const side = new THREE.Vector3(-toP.z, 0, toP.x).normalize().multiplyScalar(e.strafe * 0.7);
             const v = toP.clone().normalize().multiplyScalar(want).add(side);
-            // P13: out of sight, and not backing off, it finds a way to where it can see you
-            if (!los && want >= 0) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed);
+            // P13: out of sight it finds a way to where it can see you, even inside its back-off distance (backing away
+            // blind only dithers at that distance; it steps back once it can see you)
+            if (!los) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed);
             if (gameplayRng.next() < dt * 0.3) e.strafe *= -1;
             if (los && dist < D.reach && e.t > (e.kind === 'imp' ? 0.8 : e.kind === 'bandit' ? 1.6 : 1.2)) { e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
           } else if (e.kind === 'boar') {

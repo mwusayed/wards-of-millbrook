@@ -2,6 +2,7 @@
 // synthetic colliders, at normal speed (1/30 s ticks). Each fixture is run with navigation off (the source) and on.
 // Labelled test setup only: enemies are spawned and placed directly, the player stands still. Run: npm run test:enemies
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { EnemyManager, DEFS, type Enemy } from '../src/render/enemies';
 import { AreaMaps, RouteQueue, type NavReason } from '../src/sim/enemynav';
@@ -166,6 +167,18 @@ t('a collider that comes or goes at runtime (a gate, a slab) rebuilds the enemy 
   for (let k = 10; k < 20; k++) m.update(DT, k * DT, player, true, () => {});
   assert.equal(maps.builds, b0 + 1, 'rebuilt once');
   const g = maps.grid([0, 0], 'hound'); assert.ok(g.blocked[Math.floor((8 - g.area.z0) / g.cell) * g.w + Math.floor((0 - g.area.x0) / g.cell)] === 1);
+});
+
+t('a ranged enemy without sight finds a place to shoot from, instead of dithering at its back-off distance', () => {
+  // the toll tower's real colliders (dumped from the game); the player behind the tower, a crossbowman 8.3 m away on the
+  // far side, inside its 9 m back-off distance: the in-game matched encounter's pair
+  const T = JSON.parse(readFileSync(new URL('./fixtures/toll-colliders-p13.json', import.meta.url), 'utf8')).boxes.map((b: number[]) => box(b[0], b[1], b[2], b[3], b[4]));
+  const f: Fixture = { kind: 'bandit', home: [176.94, 41.39], start: [176.94, 41.39], player: [180, 34], secs: 60, boxes: T };
+  const off = run(f, false), on = run(f, true); ev('off', off); ev('on ', on);
+  const windups = (r: Run) => r.trace.filter((s, i) => s.state === 'windup' && r.trace[i - 1]?.state !== 'windup').length;
+  console.log(`     shots: off ${windups(off)}, on ${windups(on)}`);
+  assert.ok(windups(on) >= 3, `shots taken with navigation: ${windups(on)}`);
+  sound(on, 'on');
 });
 
 console.log(`${passed} passed`);

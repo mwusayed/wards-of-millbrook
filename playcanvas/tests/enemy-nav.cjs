@@ -42,19 +42,72 @@ const helpers = () => {
     free: (home, kind, x, z) => { const gr = g.enemies.nav.maps.grid(home, kind); return g.navLib.blockedAt(gr, x, z) ? null : [x, z]; },
     /** The first pair (in a fixed scan) round `c` where the enemy's straight line to the player is blocked, both stand
      *  free, and the enemy's grid has a route between 1.3x the distance and 45 m. */
-    hardPair: (c, kind, R = 24) => {
+    hardPair: (c, kind, R = 24, tall = false) => {
       const gr = g.enemies.nav.maps.grid(c, kind), L = g.navLib;
+      // with `tall`, a box taller than eye height must stand on the line too, so neither side can see the other
+      const segBox = (a, b, x) => { let t0 = 0, t1 = 1; const d = [b[0] - a[0], b[1] - a[1]], lo = [x.minX, x.minZ], hi = [x.maxX, x.maxZ];
+        for (let k = 0; k < 2; k++) { if (Math.abs(d[k]) < 1e-12) { if (a[k] <= lo[k] || a[k] >= hi[k]) return false; continue; } let u = (lo[k] - a[k]) / d[k], v = (hi[k] - a[k]) / d[k]; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); if (t0 >= t1) return false; } return true; };
+      const sightBlocked = (a, b) => g.world.colliders.some(x => x.h >= 2 && segBox(a, b, x));
       for (let r = 8; r <= R; r += 2) for (let a = 0; a < 16; a++) {
         const P = [c[0] + Math.cos(a * Math.PI / 8) * r * 0.5, c[1] + Math.sin(a * Math.PI / 8) * r * 0.5];
         if (L.blockedAt(gr, P[0], P[1])) continue;
         for (let b = 0; b < 16; b++) {
           const S = [P[0] + Math.cos(b * Math.PI / 8) * r, P[1] + Math.sin(b * Math.PI / 8) * r];
-          if (L.blockedAt(gr, S[0], S[1]) || L.clearLine(gr, S, P)) continue;
+          if (L.blockedAt(gr, S[0], S[1]) || L.clearLine(gr, S, P) || (tall && !sightBlocked(S, P))) continue;
           const res = L.findPath(gr, S, P);
           if (res.ok && res.length > r * 1.3 && res.length < 50) return { P, S, d: +r.toFixed(1), route: +res.length.toFixed(1) };
         }
       }
       return null;
+    },
+    /** An open pair round `c`: 12 m apart with the straight line clear on the kind's grid, and the lines 3 and 6 m to
+     *  each side clear too (open ground: room for a strafing or circling enemy, no wall to hide behind). */
+    openPair: (c, kind) => {
+      const gr = g.enemies.nav.maps.grid(c, kind), L = g.navLib;
+      for (let r = 0; r <= 30; r += 2) for (let a = 0; a < 16; a++) {
+        const P = [c[0] + Math.cos(a * Math.PI / 8) * r, c[1] + Math.sin(a * Math.PI / 8) * r];
+        for (let b = 0; b < 8; b++) {
+          const u = [Math.cos(b * Math.PI / 4), Math.sin(b * Math.PI / 4)], S = [P[0] + u[0] * 12, P[1] + u[1] * 12], n = [-u[1] * 3, u[0] * 3];
+          if ([0, 1, -1, 2, -2].every(k => L.clearLine(gr, [P[0] - u[0] * 6 + n[0] * k, P[1] - u[1] * 6 + n[1] * k], [S[0] + u[0] * 6 + n[0] * k, S[1] + u[1] * 6 + n[1] * k]))) return { P, S };
+        }
+      }
+      return null;
+    },
+    /** D13, one matched encounter: from the fixture save (so the gameplay stream starts the same), one enemy of `kind`
+     *  chasing from S, the player held at P with plenty of revolver rounds, firing whenever the enemy is in sight (the
+     *  game's own aim hook and fire). Up to `secs`, or a second after the kill. */
+    matchedRun: (kind, S, Pp, nav, secs, shoot = true) => {
+      const P = window.__p13;
+      g.load(); for (let i = 0; i < 3; i++) { g.step(0.1); V.advance(100); }
+      g.enemyNav(nav ? [kind] : []); P.clear();
+      g.teleport(Pp[0], Pp[1]); P.keep(); g.s.ammo.reserve = 500;
+      const id = P.spawn(kind, S[0], S[1]), e = g.enemies.list.find(x => x.id === id);
+      const shots0 = g.s.counters.shots ?? 0, hits0 = g.s.counters.hits ?? 0;
+      // the enemy's own blows and shots, as the combat hook receives them (the place itself may hurt too: water, cold)
+      let dealt = 0; const H = g.enemies.hooks, hp = H.hurtPlayer; H.hurtPlayer = (amt, src) => { dealt += amt; return hp(amt, src); };
+      let hurt = 0, inSight = 0, windups = 0, kill = null, grind = 0, grindMax = 0, ask = 0, sec0 = [e.pos.x, e.pos.z], reached = false, firstSight = null;
+      for (let k = 0; k < secs * 10; k++) {
+        const t = k / 10;
+        g.teleport(Pp[0], Pp[1]); P.keep();
+        // FIXTURE: only this encounter's enemy (a place's own enemies, such as the chapel's, are spawned when the player is there)
+        for (const x of [...g.enemies.list]) if (x !== e) g.enemies.remove(x);
+        if (e.alive) {
+          const eye = new g.THREE_V(Pp[0], 1.62, Pp[1]), d = e.center().sub(eye), dist = d.length();
+          const h = g.enemies.raycast(eye, d.normalize(), dist + 0.5);
+          if (h && h.e === e) { inSight++; if (firstSight === null) firstSight = t; if (shoot) { g.faceNearestEnemy(); g.fire(); } }
+        }
+        g.step(0.1); V.advance(100); while (g.modalOpen()) g.closeModal();
+        if (g.s.hp < 100) hurt += 100 - g.s.hp;
+        if (!e.alive) { if (kill === null) kill = t; if (t - kill > 1) break; continue; }
+        if (e.state === 'windup' && e.t < 0.11) windups++;
+        if (Math.hypot(e.pos.x - Pp[0], e.pos.z - Pp[1]) < e.def.reach + 0.5) reached = true;
+        if (e.moveAskT === g.now) ask++;
+        if ((k + 1) % 10 === 0) { const net = Math.hypot(e.pos.x - sec0[0], e.pos.z - sec0[1]); if (ask === 10 && net < 0.05) { grind++; grindMax = Math.max(grindMax, grind); } else grind = 0; ask = 0; sec0 = [e.pos.x, e.pos.z]; }
+      }
+      H.hurtPlayer = hp;
+      const out = { dealt: Math.round(dealt), hurt: Math.round(hurt), kill, firstSight, inSight: +(inSight / 10).toFixed(1), windups, shots: (g.s.counters.shots ?? 0) - shots0, hits: (g.s.counters.hits ?? 0) - hits0, reached, grindMax };
+      P.clear(); g.enemyNav(null);
+      return out;
     },
     /** Run `secs` of game time at normal speed with the player held at `at`; per enemy id, measure grinding (whole seconds
      *  asking to move every step with under 5 cm net), the largest step, ticks inside a collider, reaching the player,
@@ -171,6 +224,35 @@ for (const [name, a] of Object.entries(AREAS)) FIXTURES[name] = async p => {
   }
   return out;
 };
+// D13: matched encounters per kind, navigation off and on, in open ground (where nothing may change) and behind an
+// obstacle in the kind's own place
+const HOME_OF = { hound: 'town', raider: 'town', shade: 'town', drowned: 'chapel', imp: 'chapel', wolf: 'fold', boar: 'fold', bandit: 'toll',
+  hollow: 'mine', wight: 'barrow', wisp: 'barrow', crab: 'flats', smuggler: 'cove', pistoleer: 'cove' };
+/** D13 rule (P13 ruling): with navigation, a kind behind an obstacle may threaten the player at most MATCH_CAP times what
+ *  the same kind does in open ground over the same time (navigation restores the designed threat, never adds to it). */
+const MATCH_CAP = 1.25;
+/** Kinds that strafe or sidle round you: in open ground they still drift beside walls, where navigation acts, so their
+ *  open runs are held to MATCH_CAP of the source rather than to an exact match. */
+const STRAFERS = new Set(['shade', 'imp', 'bandit', 'pistoleer', 'crab']);
+FIXTURES.matched = async p => {
+  await p.evaluate(() => { const g = window.__game; g.teleport(31.5, 16); window.__p13.keep(); g.s.ammo.reserve = 500; g.save(); });
+  const out = {};
+  for (const [kind, place] of Object.entries(HOME_OF)) {
+    const cs = await p.evaluate(c => { const w = window.__game.world; const vs = c === 'town' ? [{ x: 0, z: 2 }, { x: 24, z: 10 }] : c === 'chapel' ? [w.chapel.spawn, w.chapel.origin] : c === 'fold' ? [{ x: 138, z: -18 }, w.sites.brookfield] : c === 'toll' ? [w.sites.toll_tower] : c === 'mine' ? [w.mine.spawn, w.mine.checkpoint] : c === 'barrow' ? [w.barrow.hallMid, w.barrow.spawn] : c === 'flats' ? [w.sites.tidal_flats, w.sites.wreckers_cove, w.seacave.origin] : [w.sites.wreckers_cove, w.sites.saltway, w.sites.gull_tower]; vs.push({ x: 0, z: 2 }, { x: 24, z: 10 }); return vs.map(v => [v.x, v.z]); }, place);
+    let hard = null, open = null;
+    for (const c of cs) { hard ??= await p.evaluate(([c, k]) => window.__p13.hardPair(c, k, 24, true), [c, kind]); open ??= await p.evaluate(([c, k]) => window.__p13.openPair(c, k), [c, kind]); }
+    const r = { place, pair: { hard, open } };
+    for (const [enc, pair] of [['open', open], ['hard', hard]]) {
+      if (!pair) { r[enc] = null; continue; }
+      r[enc] = {};
+      // passive: the player never fires (the enemy's whole threat over 60 s); fight: the player fires on sight (up to 120 s)
+      for (const mode of ['passive', 'fight']) for (const nav of [false, true])
+        r[enc][`${mode}-${nav ? 'on' : 'off'}`] = await p.evaluate(([k, S, P, nav, secs, shoot]) => window.__p13.matchedRun(k, S, P, nav, secs, shoot), [kind, pair.S, pair.P, nav, mode === 'passive' ? 60 : 120, mode === 'fight']);
+    }
+    out[kind] = r;
+  }
+  return out;
+};
 FIXTURES.reloadMidChase = async p => {
   return p.evaluate(() => {
     const g = window.__game, P = window.__p13;
@@ -197,6 +279,11 @@ const CHECKS = {
   gateWave: r => [r.on.cost.searchesMax <= 1 /* ENEMY_NAV_SEARCHES_PER_TICK */, worst(r.on, 'grindMax') <= 30, worst(r.on, 'jumps') === 0, worst(r.on, 'inside') === 0, any(r.on, 'reached')],
   millGateShut: r => [worst(r.on, 'crossed') === 0, worst(r.on, 'grindMax') <= 30, r.on.after?.rebuilt === true, worst(r.on, 'inside') === 0],
   reloadMidChase: r => [r.sameKeys, !r.navWords, r.after.grindMax <= 30],
+  // every kind had both encounters; in open ground navigation changes nothing; behind an obstacle it never grinds
+  matched: r => Object.entries(r).filter(([k]) => k !== 'verdict').flatMap(([k, x]) => [!!x.open && !!x.hard,
+    !x.open ? false : STRAFERS.has(k) ? x.open['passive-on'].dealt <= MATCH_CAP * Math.max(1, x.open['passive-off'].dealt) && x.open['passive-on'].grindMax <= 30
+      : JSON.stringify(x.open['passive-on']) === JSON.stringify(x.open['passive-off']) && JSON.stringify(x.open['fight-on']) === JSON.stringify(x.open['fight-off']),
+    x.hard ? x.hard['passive-on'].grindMax <= 30 && x.hard['fight-on'].grindMax <= 30 : false]),
 };
 for (const name of Object.keys(AREAS)) CHECKS[name] = r => Object.values(r.pairs).flatMap(x => x ? [worst(x.on, 'grindMax') <= 30, worst(x.on, 'jumps') === 0, worst(x.on, 'inside') === 0, any(x.on, 'reached')] : [false]);
 
@@ -212,7 +299,7 @@ for (const name of Object.keys(AREAS)) CHECKS[name] = r => Object.values(r.pairs
     const t0 = Date.now();
     const r = await FIXTURES[name](p);
     // every run kept the player standing: no collapse, and the clock moved only by the run's own time
-    const runs = [r.off, r.on, ...Object.values(r.pairs || {}).flatMap(x => x ? [x.off, x.on] : [])].filter(Boolean);
+    const runs = name === 'matched' ? [] : [r.off, r.on, ...Object.values(r.pairs || {}).flatMap(x => x ? [x.off, x.on] : [])].filter(Boolean);
     const sane = runs.every(x => !x.collapsed && x.minutes <= 2 * 90 + 1);
     const checks = [...CHECKS[name](r), sane], ok = checks.every(c => c === true);
     if (!ok) fails++;
@@ -222,6 +309,21 @@ for (const name of Object.keys(AREAS)) CHECKS[name] = r => Object.values(r.pairs
     if (r.off) { console.log('     off', brief(r.off)); console.log('     on ', brief(r.on)); }
     if (r.pairs) for (const [k, x] of Object.entries(r.pairs)) { console.log(`     ${k} pair ${JSON.stringify(x?.pair)}`); if (x) { console.log('     off', brief(x.off)); console.log('     on ', brief(x.on)); } }
     if (process.env.P13_DEBUG) console.log('     state', JSON.stringify(await p.evaluate(() => { const g = window.__game; return { modal: g.modalOpen(), prompt: g.prompt?.(), minutes: g.s.minutes, hp: g.s.hp, gameover: g.s.gameover, dungeon: g.world.dungeon }; })));
+    if (name === 'matched') {
+      for (const [k, x] of Object.entries(r)) for (const enc of ['open', 'hard']) if (x[enc]) for (const mode of ['passive', 'fight']) {
+        const f = m => `dealt ${m.dealt} hurt ${m.hurt} kill ${m.kill ?? '-'} sight ${m.firstSight ?? '-'}/${m.inSight}s windups ${m.windups} shots ${m.shots} grind ${m.grindMax}${m.reached ? ' R' : ''}`;
+        console.log(`     ${k.padEnd(9)} ${enc} ${mode.padEnd(7)} off: ${f(x[enc][mode + '-off'])} | on: ${f(x[enc][mode + '-on'])}`);
+      } else console.log(`     ${k} ${enc}: no pair`);
+      // the ruling per kind: navigation on where the obstacle encounter's threat stays within MATCH_CAP of open ground
+      const verdict = {};
+      for (const [k, x] of Object.entries(r)) {
+        if (!x.open || !x.hard) { verdict[k] = 'off: no matched pair'; continue; }
+        const o = x.open['passive-on'], h = x.hard['passive-on'], cap = Math.max(o.dealt, 1) * MATCH_CAP;
+        verdict[k] = h.grindMax > 30 ? 'off: grinds' : h.dealt > cap ? `off: ${h.dealt} dealt behind cover > ${MATCH_CAP} x ${o.dealt} in the open` : `on: ${h.dealt} dealt behind cover vs ${o.dealt} in the open (source ${x.hard['passive-off'].dealt})`;
+      }
+      console.log('     verdict', JSON.stringify(verdict, null, 1).replace(/\n/g, '\n     '));
+      r.verdict = verdict;
+    }
     if (name === 'reloadMidChase') console.log('     ', JSON.stringify({ sameKeys: r.sameKeys, navWords: r.navWords, left: r.left, mid: r.mid.grindMax, after: r.after }));
   }
   if (errs.length) { console.log('page errors:', errs); fails++; }
