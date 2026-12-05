@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { EnemyManager, DEFS, type Enemy } from '../src/render/enemies';
 import { AreaMaps, RouteQueue, type NavReason } from '../src/sim/enemynav';
+import { SoundBus } from '../src/sim/senses';
 import { gameplayRng } from '../src/sim/rng';
 import * as B from '../src/sim/balance';
 import type { Box } from '../src/render/world';
@@ -224,6 +225,115 @@ t('an enemy that dies or is removed leaves nothing in the route queue', () => {
   m.remove(c); m.remove(a);
   for (let k = 0; k < 5; k++) q.tick();
   assert.equal(q.waiting, 0); assert.equal(q.result(a.id) ?? q.result(b.id) ?? q.result(c.id), undefined, 'no stale results');
+});
+
+// ---- P14: senses (sound, last-known position, search, the alert tell) ----
+interface SenseRun { states: string[]; pos: [number, number][]; e: Enemy; m: EnemyManager; hears: number; goals: ([number, number] | null)[]; tells: (string | null)[]; los: boolean[]; yaw: number[] }
+/** One enemy at `start` (home `home`), navigation on as P13 ships it and senses on or off for its kind. `script(k, now,
+ *  player, m)` moves the player and emits sounds (labelled test setup). */
+function senseRun(kind: EnemyKind, home: [number, number], start: [number, number], boxes: Box[], secs: number, senses: boolean,
+  script: (k: number, now: number, player: THREE.Vector3, m: EnemyManager) => void, o: { tag?: string | null; state?: 'idle' | 'chase'; hp?: number; seed?: number } = {}): SenseRun {
+  gameplayRng.state = o.seed ?? 4242;
+  const m = new EnemyManager(new THREE.Scene(), boxes, { hurtPlayer: () => {}, killed: () => {}, sound: () => {}, playerShielded: () => false });
+  m.nav = { maps: new AreaMaps(() => boxes, () => [], () => null), queue: new RouteQueue(), kinds: new Set([kind]) };
+  m.sounds = new SoundBus(); m.sense = { kinds: new Set(senses ? [kind] : []) };
+  let hears = 0; const h = m.sounds.hear.bind(m.sounds); m.sounds.hear = (...a) => { hears++; return h(...a); };
+  const e = m.spawn(kind, new THREE.Vector3(home[0], 0, home[1]), o.tag ?? null);
+  e.pos.set(start[0], 0, start[1]); e.prevX = e.lastX = start[0]; e.prevZ = e.lastZ = start[1]; e.wanderTarget.copy(e.pos); e.state = o.state ?? 'idle'; e.t = 0;
+  if (o.hp !== undefined) e.hp = o.hp;
+  const player = new THREE.Vector3(1000, 0, 1000), r: SenseRun = { states: [], pos: [], e, m, hears: 0, goals: [], tells: [], los: [], yaw: [] };
+  for (let k = 0; k < secs * 30; k++) {
+    const now = k * DT; script(k, now, player, m);
+    m.update(DT, now, player, true, () => {});
+    r.states.push(e.state); r.pos.push([e.pos.x, e.pos.z]); r.goals.push(e.goal ? [e.goal.x, e.goal.z] : null); r.tells.push(e.tell); r.los.push(e.los); r.yaw.push(e.yaw);
+  }
+  r.hears = hears; return r;
+}
+const at = (p: THREE.Vector3, x: number, z: number) => p.set(x, 0, z);
+
+t('a hidden player is not followed: the hound goes where it last saw them, searches, and goes idle without healing', () => {
+  // seen at (0, 10) for a second, then gone to (40, 30), out of its sight; it never hears a thing
+  const script = (k: number, _: number, P: THREE.Vector3) => k < 30 ? at(P, 0, 10) : at(P, 40, 30);
+  const off = senseRun('hound', [0, 0], [0, 0], [], 25, false, script, { hp: 30 }), on = senseRun('hound', [0, 0], [0, 0], [], 25, true, script, { hp: 30 });
+  const nearest = (r: SenseRun) => Math.min(...r.pos.slice(30).map(([x, z]) => Math.hypot(x - 40, z - 30)));
+  assert.ok(nearest(off) < 12, `the source follows the live player (RED evidence): ${nearest(off).toFixed(1)} m`);
+  assert.ok(nearest(on) > 30, `with senses it never comes near: ${nearest(on).toFixed(1)} m`);
+  assert.ok(on.states.includes('search'), 'it searched');
+  assert.equal(on.states[on.states.length - 1], 'idle');
+  assert.equal(on.e.hp, 30, 'no heal when a search ends');
+  const searchAt = on.states.indexOf('search');
+  assert.ok(Math.hypot(on.pos[searchAt][0], on.pos[searchAt][1] - 10) <= B.LASTSEEN_REACHED_M + 0.3, `searched at ${on.pos[searchAt]}`);
+});
+
+t('out of sight, the chase goal is the last seen or heard point, never the live player', () => {
+  // the player is seen, steps behind an L-shaped wall and walks on, quietly, along the far side
+  const W = [box(-20, 20, 9.9, 10.1, 3), box(19.9, 20.1, 10, 30, 3)];
+  const path = (k: number): [number, number] => k < 30 ? [22, 8] : k < 60 ? [22 - (k - 30) * 0.05, 8 + (k - 30) * 0.15] : [20.5 - (k - 60) * 0.1, 12.5];
+  const on = senseRun('hound', [0, 0], [0, 0], W, 15, true, (k, _, P) => { const [x, z] = path(k); at(P, x, z); });
+  let checked = 0;
+  for (let k = 61; k < on.states.length; k++) if (on.states[k] === 'chase' && !on.los[k] && on.goals[k]) {
+    const [px, pz] = path(k), [gx, gz] = on.goals[k]!; checked++;
+    if (Math.hypot(px - 20.5, pz - 12.5) > 1) assert.ok(Math.hypot(gx - px, gz - pz) > 1, `tick ${k}: goal ${on.goals[k]} tracks the player at ${[px, pz]}`);
+  }
+  assert.ok(checked > 10, `checked ${checked} unseen chase ticks`);
+});
+
+t('a gunshot 25 m away sends an idle raider to the shot, not to the player, within one sense pass', () => {
+  const on = senseRun('raider', [0, 0], [0, 0], [], 6, true, (k, now, P, m) => {   // open ground: no wall halves the shot
+    if (k < 15) at(P, 0, 25); else at(P, 15, 25);
+    if (k === 10) m.sounds!.emit('gunshot', 'player', 0, 25, now);
+  });
+  const first = on.states.findIndex(s => s === 'investigate');
+  assert.ok(first >= 10 && first <= 10 + Math.ceil(30 / B.ENEMY_SENSE_HZ), `investigating from tick ${first}`);
+  assert.deepEqual(on.goals[first]!.map(v => +v.toFixed(3)), [0, 25]);
+  assert.equal(on.tells[first], 'heard');
+});
+
+t('beyond radius: a gunshot at 31 m leaves an idle raider idle', () => {
+  const on = senseRun('raider', [0, 0], [0, 0], [], 4, true, (k, now, P, m) => { at(P, 0, 31); if (k === 5) m.sounds!.emit('gunshot', 'player', 0, 31, now); });
+  assert.ok(!on.states.includes('investigate') && !on.states.includes('chase'), on.states.filter((s, i) => s !== on.states[i - 1]).join('>'));
+});
+
+t('a tell comes before aggression: alert lasts ENEMY_ALERT_S between sight and chase, with no wind-up in it', () => {
+  const on = senseRun('hound', [0, 0], [0, 0], [], 4, true, (k, _, P) => at(P, 0, 6));
+  const a = on.states.indexOf('alert'), c = on.states.indexOf('chase'), w = on.states.indexOf('windup');
+  assert.ok(a >= 0 && c > a, on.states.filter((s, i) => s !== on.states[i - 1]).join('>'));
+  assert.ok(Math.abs((c - a) * DT - B.ENEMY_ALERT_S) <= 2 * DT, `alert ${((c - a) * DT).toFixed(2)} s`);
+  assert.ok(w < 0 || w > c, 'no wind-up before the chase');
+  assert.equal(on.tells[a], 'alert');
+  const off = senseRun('hound', [0, 0], [0, 0], [], 4, false, (k, _, P) => at(P, 0, 6));
+  assert.ok(!off.states.includes('alert'), 'the source has no tell');
+});
+
+t('posts: a hollow hears a shot, turns to it, and does not move', () => {
+  const on = senseRun('hollow', [0, 0], [0, 0], [box(-6, 6, 4.9, 5.1, 3)], 3, true, (k, now, P, m) => { at(P, 10, 10); if (k === 3) m.sounds!.emit('gunshot', 'player', 10, 10, now); });
+  const end = on.pos[on.pos.length - 1];
+  assert.ok(Math.hypot(end[0], end[1]) < 0.01, `moved to ${end}`);
+  const want = Math.atan2(-10, -10); let d = on.yaw[on.yaw.length - 1] - want; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+  assert.ok(Math.abs(d) < 0.3, `faces the shot (off by ${d.toFixed(2)})`);
+  assert.ok(!on.states.includes('investigate'));
+});
+
+t('gate attackers keep chasing a hidden player (wave cannot stall)', () => {
+  const script = (k: number, _: number, P: THREE.Vector3) => k < 30 ? at(P, 0, 10) : at(P, 40, 30);
+  const on = senseRun('hound', [0, 0], [0, 0], [], 15, true, script, { tag: 'gate' });
+  const end = on.pos[on.pos.length - 1];
+  assert.ok(Math.hypot(end[0] - 40, end[1] - 30) < 3, `it went on to the player: ${end}`);
+  assert.ok(!on.states.includes('search'));
+});
+
+t('senses off: identical to P13 in the open and behind the L-wall', () => {
+  for (const [kind, boxes, P] of [['hound', [], [6, 14]], ['raider', [box(-6, 6, 4.9, 5.1), box(5.9, 6.1, -1, 5.1)], [8, 8]], ['shade', [], [6, 14]]] as [EnemyKind, Box[], [number, number]][]) {
+    const f: Fixture = { kind, home: [0, 0], start: [0, 0], player: P, secs: 20, boxes };
+    const p13 = run(f, true);
+    const off = senseRun(kind, [0, 0], [0, 0], boxes, 20, false, (_, __, pl) => at(pl, P[0], P[1]), { state: 'chase', seed: 12345 });
+    assert.deepEqual(off.pos.map(([x, z]) => [x, z]), p13.trace.map(s => [s.x, s.z]), kind);
+  }
+});
+
+t('the sense pass runs ENEMY_SENSE_HZ times a second, not every frame', () => {
+  const on = senseRun('hound', [0, 0], [0, 0], [], 2, true, (_, __, P) => at(P, 100, 100));
+  assert.equal(on.hears, 2 * B.ENEMY_SENSE_HZ, `hear() ran ${on.hears} times in 2 s`);
 });
 
 console.log(`${passed} passed`);

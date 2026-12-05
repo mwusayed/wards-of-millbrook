@@ -5,7 +5,8 @@ import { Humanoid, Hound, clip, gaitPose, layered, makeClub, makeCrossbow, makeT
 import { collide, rayBoxes, type Box } from './world';
 import { Crab } from './crab';
 import type { EnemyKind } from '../sim/contracts';
-import { NavAgent, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
+import { NavAgent, ENEMY_CAPS, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
+import { searchPoint, type SoundBus, type SoundEvent } from '../sim/senses';
 
 import { gameplayRng } from '../sim/rng';
 import * as B from '../sim/balance';
@@ -52,7 +53,9 @@ export const RESIST: Partial<Record<EnemyKind, Partial<Record<DamageKind, number
 };
 const RANGED = (k: EnemyKind) => k === 'shade' || k === 'imp' || k === 'bandit' || k === 'pistoleer';
 const GUNNER = (k: EnemyKind) => k === 'bandit' || k === 'pistoleer';
-type AIState = 'idle' | 'chase' | 'windup' | 'strike' | 'recover' | 'hit' | 'dead' | 'return';
+/** P14 adds `alert` (the tell before a chase), `investigate` (walking to a sound) and `search` (looking round the last
+ *  known point), for the kinds senses are on for. */
+type AIState = 'idle' | 'chase' | 'windup' | 'strike' | 'recover' | 'hit' | 'dead' | 'return' | 'alert' | 'investigate' | 'search';
 
 /** How a blow was delivered (the Cinder Wraith adapts to this). */
 export type DamageKind = 'bullet' | 'fire' | 'frost' | 'spark' | 'melee';
@@ -78,6 +81,12 @@ export class Enemy {
   agent: NavAgent | null = null; navKey = '';
   /** P13 diagnostics: the agent's last reason, and the sim time of the last tick it asked to move (fixtures measure grinding by it). */
   navReason: NavReason | null = null; moveAskT = -1;
+  /** P14 senses (transient, never saved): where it last saw you and when; the latest point it heard and when; the point
+   *  it is walking toward when it cannot see you (diagnostic); its search (centre, start tick, point index); the tell
+   *  shown over it; the yaw it turns to after a sound it will not leave its post for. */
+  lastSeen: THREE.Vector3 | null = null; seenAt = -1; heard: THREE.Vector3 | null = null; heardAt = -1; goal: THREE.Vector3 | null = null;
+  searchC = new THREE.Vector3(); searchTick = 0; searchK = 0; searchT = 0; tell: 'alert' | 'heard' | null = null; tellMark: THREE.Sprite | null = null;
+  pendingHeard: SoundEvent | null = null;
   constructor(public kind: EnemyKind, public home: THREE.Vector3, public tag: string | null, public elite = false) {
     if (tag?.startsWith('elite')) this.elite = true;
     this.hp = DEFS[kind].hp;
@@ -133,6 +142,9 @@ const PMAT = { fire: new THREE.MeshBasicMaterial({ color: 0xff7a2a }), frost: ne
 function glowTex(): THREE.Texture { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!; const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.4, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
 const GT = typeof document !== 'undefined' ? glowTex() : null;
 const PGLOW: Record<string, THREE.SpriteMaterial> = { fire: new THREE.SpriteMaterial({ map: GT, color: 0xff7a2a, blending: THREE.AdditiveBlending, depthWrite: false }), frost: new THREE.SpriteMaterial({ map: GT, color: 0x8fe0ff, blending: THREE.AdditiveBlending, depthWrite: false }), orb: new THREE.SpriteMaterial({ map: GT, color: 0xb48cff, blending: THREE.AdditiveBlending, depthWrite: false }) };
+/** P14: the tell marks ('!' alert, '?' heard), drawn once; none in a headless test. */
+function markTex(ch: string, col: string): THREE.Texture { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,.75)'; g.strokeText(ch, 32, 34); g.fillStyle = col; g.fillText(ch, 32, 34); return new THREE.CanvasTexture(c); }
+const TELL_MAT = typeof document !== 'undefined' ? { alert: new THREE.SpriteMaterial({ map: markTex('!', '#ffcf3a'), depthTest: false, transparent: true }), heard: new THREE.SpriteMaterial({ map: markTex('?', '#e6e6f2'), depthTest: false, transparent: true }) } : null;
 export interface Projectile { mesh: THREE.Mesh; vel: THREE.Vector3; life: number; owner: 'player' | 'enemy'; dmg: number; kind: 'fire' | 'frost' | 'orb' | 'bolt' | 'shot'; light?: THREE.PointLight; src?: EnemyKind | string }
 
 /** v0.8: a grave-light: a cold core, a halo and three motes that orbit it. Not a body: it bobs, weaves and swells. */
@@ -180,6 +192,19 @@ export class EnemyManager {
   private navColliders = -1;
   /** P13: grids built so far this tick (at most ENEMY_NAV_BUILDS_PER_TICK). */
   private navBuildsTick = 0;
+  /** P14: the sound bus the player's sounds go to; which kinds sense; the one wall rule for hearing (a wall taller than
+   *  SOUND_WALL_H crossed at 1 m above the ground); time to the next sense pass; passes run (diagnostic). */
+  sounds: SoundBus | null = null;
+  sense: { kinds: Set<EnemyKind> } | null = null;
+  wallBetween = (ax: number, az: number, bx: number, bz: number) => {
+    const L = Math.hypot(bx - ax, bz - az); if (L < 1e-6) return false;
+    const tall = this.colliders.filter(b => b.h > B.SOUND_WALL_H);
+    return rayBoxes(tall, new THREE.Vector3(ax, 1, az), new THREE.Vector3((bx - ax) / L, 0, (bz - az) / L), L) < L;
+  };
+  private senseT = 0; sensePasses = 0;
+  /** P14: senses apply to this enemy: its kind is on, and it is not a gate attacker or a boss's summons (those keep the
+   *  source's chase: a wave or an arena must not stall because they lost you). */
+  private senses(e: Enemy) { return !!this.sense && this.sense.kinds.has(e.kind) && e.tag !== 'gate' && !(e.tag?.endsWith('_call')); }
   constructor(private scene: THREE.Scene, private colliders: Box[], private hooks: CombatHooks) {}
 
   spawn(kind: EnemyKind, home: THREE.Vector3, tag: string | null, elite = false, rise = false): Enemy {
@@ -204,7 +229,7 @@ export class EnemyManager {
     if (status === 'burn') e.burnUntil = now + 3;
     if (status === 'slow') e.slowUntil = now + 3;
     if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; e.agent?.reset(); this.hooks.killed(e); return; }
-    if (e.state === 'idle' || e.state === 'return') e.state = 'chase';
+    if (e.state === 'idle' || e.state === 'return' || e.state === 'alert' || e.state === 'investigate' || e.state === 'search') { e.state = 'chase'; e.tell = null; }
     if (e.model instanceof Humanoid) e.model.flinch((Math.random() - 0.5) * 0.6, 1, Math.min(1.6, amount / 22));
     const big = amount >= e.def.hp * 0.3;
     if (e.state !== 'windup' && e.state !== 'strike' && amount >= 15) { e.state = 'hit'; e.t = big ? -0.35 : 0; e.anim = 0; e.lastHitBig = big; }
@@ -246,6 +271,15 @@ export class EnemyManager {
     // P13: the route searches asked for last tick, within the per-tick budget
     if (this.nav && this.colliders.length !== this.navColliders) { if (this.navColliders >= 0) this.nav.maps.invalidate(); this.navColliders = this.colliders.length; }
     this.navBuildsTick = 0;
+    // P14: one sense pass ENEMY_SENSE_HZ times a second for the whole list (never per enemy per frame)
+    if (this.sounds && this.sense && this.senseT <= 1e-6) {
+      this.senseT += 1 / B.ENEMY_SENSE_HZ; this.sensePasses++;
+      this.sounds.expire(now);
+      const ls = this.list.filter(e => e.alive && !e.external && e.rise <= 0 && e.sinkT === 0 && this.senses(e) && ENEMY_CAPS[e.kind].hears);
+      const heard = this.sounds.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z })), now, this.wallBetween);
+      for (const e of ls) { const ev = heard.get(e.id); if (ev) e.pendingHeard = ev; }
+    }
+    this.senseT -= dt;
     if (this.nav) { const t0 = performance.now(); this.nav.queue.tick(); this.navMsLast = performance.now() - t0; this.navMsMax = Math.max(this.navMsMax, this.navMsLast); }
     // ---- enemies ----
     for (const e of [...this.list]) {
@@ -305,8 +339,24 @@ export class EnemyManager {
       };
       e.voiceT -= dt;
       const pan = Math.max(-1, Math.min(1, toP.x / 20));
+      // P14 senses
+      const sensing = this.senses(e);
+      const heardNow = sensing ? e.pendingHeard : null; e.pendingHeard = null;
+      const startSearch = (c: THREE.Vector3) => { e.state = 'search'; e.t = 0; e.tell = 'heard'; e.searchC.copy(c).setY(0); e.searchTick = Math.round(now * 30); e.searchK = 0; e.searchT = 0; e.agent?.reset(); };
+      const toAlert = () => { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); };
+      /** a heard sound: an investigating kind goes to it (returns true); a post only turns to it */
+      const hearSound = () => {
+        if (!heardNow) return false;
+        e.heard = new THREE.Vector3(heardNow.x, 0, heardNow.z); e.heardAt = heardNow.t;
+        if (!ENEMY_CAPS[e.kind].investigates) return false;
+        if (e.state !== 'investigate') { this.hooks.sound('hiss', pan); e.agent?.reset(); }
+        e.state = 'investigate'; e.t = 0; e.tell = 'heard'; e.goal = e.heard; return true;
+      };
       switch (e.state) {
         case 'idle': {
+          if (playerAlive && los && sensing) { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
+          if (heardNow && hearSound()) break;
+          if (sensing && e.heard && now - e.heardAt < 3) face(e.heard, 4);   // a post: it turns to the sound and stays
           if (playerAlive && los) { e.state = 'chase'; e.t = 0; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
           if (e.kind === 'drowned' || e.kind === 'hollow' || e.kind === 'wight') break; // the drowned, the hollowed and the barrow dead stand where they are until something living comes near
           if (e.pos.distanceTo(e.wanderTarget) < 0.6 || e.t > 6) { e.t = 0; e.wanderTarget.copy(e.home).add(new THREE.Vector3((gameplayRng.next() - 0.5) * 12, 0, (gameplayRng.next() - 0.5) * 12)); }
@@ -323,6 +373,22 @@ export class EnemyManager {
           if (!playerAlive || (fromHome > 48 && e.tag !== 'gate')) { e.state = 'return'; break; }
           // P13: the agent could not get it to you: it goes home as at the leash; the gate's attackers never leave (they wait)
           const giveUp = () => { if (e.tag !== 'gate') { e.state = 'return'; e.t = 0; } };
+          if (sensing) {
+            if (los) { e.lastSeen = player.clone().setY(0); e.seenAt = now; e.goal = null; }
+            else {
+              if (heardNow) { e.heard = new THREE.Vector3(heardNow.x, 0, heardNow.z); e.heardAt = heardNow.t; }
+              // out of sight it walks to where it last saw or heard you, never to where you are; only a blow within
+              // reach (as the source) is still struck
+              const close = !RANGED(e.kind) && e.kind !== 'boar' && dist <= D.reach * (e.kind === 'wisp' ? 0.8 : 0.85);
+              if (!close) {
+                const goal = e.heard && e.heardAt > e.seenAt ? e.heard : e.lastSeen;
+                if (!goal || Math.hypot(goal.x - e.pos.x, goal.z - e.pos.z) <= B.LASTSEEN_REACHED_M) { startSearch(goal ?? e.pos); break; }
+                e.goal = goal; face(goal);
+                if (go(goal, 'lastseen', goal.clone().sub(e.pos).setY(0), D.speed) === 'giveup') startSearch(e.pos);
+                break;
+              }
+            }
+          }
           if (e.voiceT < 0) { e.voiceT = 4 + Math.random() * 4; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); }
           face(player);
           if (RANGED(e.kind)) {
@@ -356,6 +422,36 @@ export class EnemyManager {
             if (dist > D.reach * 0.85) { if (go(player, 'player', toP.clone(), D.speed) === 'giveup') giveUp(); }
             else if (e.t > 0.2) { e.state = 'windup'; e.t = 0; e.anim = 0; }
           }
+          break;
+        }
+        case 'alert': {
+          face(player, 10);
+          if (los) { e.lastSeen = player.clone().setY(0); e.seenAt = now; }
+          if (e.t >= B.ENEMY_ALERT_S) { e.state = 'chase'; e.t = 0; e.tell = null; }
+          break;
+        }
+        case 'investigate': {
+          if (playerAlive && los) { toAlert(); break; }
+          if (fromHome > 48) { e.state = 'return'; e.tell = null; break; }
+          if (heardNow) hearSound();
+          const goal = e.heard!; e.goal = goal; face(goal, 6);
+          if (Math.hypot(goal.x - e.pos.x, goal.z - e.pos.z) <= B.LASTSEEN_REACHED_M) { startSearch(goal); break; }
+          if (go(goal, 'investigate', goal.clone().sub(e.pos).setY(0), D.speed * 0.6) === 'giveup') startSearch(e.pos);
+          break;
+        }
+        case 'search': {
+          if (playerAlive && los) { toAlert(); break; }
+          if (fromHome > 48) { e.state = 'return'; e.tell = null; break; }
+          if (heardNow && hearSound()) break;
+          e.searchT += dt;
+          const p = searchPoint(e.id, e.searchTick, e.searchK, [e.searchC.x, e.searchC.z]), pt = new THREE.Vector3(p[0], 0, p[1]);
+          e.goal = pt;
+          if (Math.hypot(pt.x - e.pos.x, pt.z - e.pos.z) < 0.8 || e.searchT > (e.searchK + 1) * (B.SEARCH_S / B.SEARCH_POINTS)) e.searchK++;
+          if (e.searchK >= B.SEARCH_POINTS || e.searchT >= B.SEARCH_S) {
+            // nothing found: back to its idle where it stands, with no heal (the idle wander takes it home)
+            e.state = 'idle'; e.t = 0; e.tell = null; e.goal = null; e.lastSeen = null; e.heard = null; e.wanderTarget.copy(e.pos); break;
+          }
+          face(pt, 5); go(pt, 'search', pt.clone().sub(e.pos).setY(0), D.speed * 0.5);
           break;
         }
         case 'windup': {
@@ -429,6 +525,11 @@ export class EnemyManager {
   }
 
   private pose(e: Enemy, dt: number) {
+    // P14: the tell over its head: '!' (it has seen you and is about to come) and '?' (it heard something, or is searching)
+    if (TELL_MAT && (e.tell || e.tellMark)) {
+      if (!e.tellMark) { e.tellMark = new THREE.Sprite(TELL_MAT.alert); e.tellMark.scale.setScalar(0.45); e.tellMark.position.y = e.def.height + 0.45; e.root.add(e.tellMark); }
+      e.tellMark.visible = !!e.tell && e.alive; if (e.tell) e.tellMark.material = TELL_MAT[e.tell];
+    }
     // measured ground speed drives the gait, so feet keep pace with the ground
     const moved = Math.hypot(e.pos.x - e.lastX, e.pos.z - e.lastZ) / Math.max(dt, 1e-4); e.lastX = e.pos.x; e.lastZ = e.pos.z;
     e.spd += (Math.min(moved, 12) - e.spd) * Math.min(1, dt * 10);
