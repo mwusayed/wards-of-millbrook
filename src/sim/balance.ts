@@ -441,6 +441,9 @@ export const LIFE_FILLER_MIN = 5;
 /** P12: residents waiting for a held seat, bed or privy queue at places this far apart, back from its approach (keys
  *  queue:<spot>:<k>, k < LIFE_QUEUE_PLACES), so nobody stands on the way in or on another waiter. */
 export const LIFE_QUEUE_STEP = 0.7, LIFE_QUEUE_PLACES = 4;
+/** A queue place whose walk from the approach is longer than the straight line by more than this lies round a wall or
+ *  a bed: it is not used. */
+export const LIFE_QUEUE_DETOUR = 1.0;
 /** Arrive this many minutes before a protected work window opens. */
 export const LIFE_DEPART_MARGIN = 5;
 /** Seeded privy visits per ordinary day (inclusive), placed only outside protected windows. */

@@ -126,6 +126,7 @@ export function townPlans(rs: ResidentRoutine[], seed: number, day: number, cond
     const a = sorted[i], b = sorted[j];
     if (!near.has([a.household, b.household].sort().join('|'))) continue;
     const ma = moment(a.id), mb = moment(b.id), from = Math.max(ma.start, mb.start), to = Math.min(ma.end, mb.end);
+    if (ma.anchor === a.moments.wet || mb.anchor === b.moments.wet) continue;   // indoors (the next day is wet or sheltering)
     if (to - from < B.LIFE_CHAT_MIN) continue;
     const key = `${a.id}+${b.id}`;
     cands.push({ a, b, from, to, order: lifeRand(seed, day, key, 'chatOrder'), key });

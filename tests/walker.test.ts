@@ -7,6 +7,11 @@
 import assert from 'node:assert/strict';
 import { NavWorld, clearLine, detourVia, type NavBox } from '../src/sim/nav';
 import { sourceStopAt, sourcePlace } from '../src/sim/source';
+import { queueStand } from '../src/sim/reserve';
+import { HOMES, PUBLIC_SPOTS, townColliders } from '../src/render/town-homes';
+import { buildGrid } from '../src/sim/nav';
+import * as Bal from '../src/sim/balance';
+import { readFileSync } from 'node:fs';
 import { Townsfolk, NPCS, type NpcDef } from '../src/render/npcs';
 import * as THREE from 'three';
 
@@ -140,6 +145,32 @@ t('rebuildAt puts a source walker on its route by the door, and it walks on to t
     const longest = run(f, 6 + 2 / 60, 60, DESK);
     assert.ok(longest <= 10 && Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `stuck ${longest} s, at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
   } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
+});
+
+// ---- P12 final review: a waiter is only ever sent to a queue place it can walk to
+t('every queue place a waiter is sent to is reached from the approach along its route, never stalled; each public spot has places', () => {
+  const W = JSON.parse(readFileSync(new URL('../playcanvas/audit/p08/world.json', import.meta.url), 'utf8'));
+  const town = townColliders(W.colliders.map(([minX, maxX, minZ, maxZ, h]: number[]) => ({ minX, maxX, minZ, maxZ, h }))), g = buildGrid(town, Bal.TOWN_AREA, Bal.NAV_NPC_RADIUS);
+  Townsfolk.colliders = town;
+  try {
+    const bad: string[] = []; let used = 0;
+    const spots = [...Object.values(HOMES).flatMap(H => Object.entries(H.spots)), ...Object.entries(PUBLIC_SPOTS)];
+    for (const [id, s] of spots) {
+      if (!s.approach) continue;
+      let places = 0;
+      for (let k = 0; k < Bal.LIFE_QUEUE_PLACES; k++) {
+        const q = queueStand(g, [s.x, s.z], s.approach, k); if (!q) continue;
+        places++; used++;
+        const w = walker(DAY, s.approach); w.viaReach = 0.3; w.noGhost = true;
+        w.lifeStop = { x: q.at[0], z: q.at[1], from: 0, to: 32, clip: 'idle', via: q.via };
+        const longest = run(w, 12, 25, q.at);
+        if (longest > 10 || Math.hypot(w.pos.x - q.at[0], w.pos.z - q.at[1]) > 0.35) bad.push(`${id} place ${k}: ended ${w.pos.x.toFixed(2)}, ${w.pos.z.toFixed(2)}, stuck ${longest} s`);
+      }
+      if (id in PUBLIC_SPOTS) assert.ok(places >= 2, `${id}: ${places} queue places`);
+    }
+    assert.deepEqual(bad, []);
+    assert.ok(used > 100, `${used} places in use`);
+  } finally { Townsfolk.colliders = []; }
 });
 
 console.log(`\nwalker: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

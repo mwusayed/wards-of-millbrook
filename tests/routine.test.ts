@@ -296,6 +296,26 @@ t('a moment that runs past midnight into a wet or sheltering day is indoors', ()
   assert.ok(crossing > 0, 'some seed has Fenn\'s moment crossing midnight');
 });
 
+t('no chat is paired from a moment that is indoors because the next day is wet or sheltering', () => {
+  // real routines never pair a moment that crosses midnight: only Fenn's evening runs that late, and no neighbour's
+  // overlaps it. Two test neighbours living Fenn's day (labelled test routines, one per household of a neighbour pair) do.
+  const [ha, hb] = NEIGHBOURS[0], fenn = ROUTINES.fenn;
+  const a: ResidentRoutine = { ...fenn, id: 'late_a', household: ha }, b: ResidentRoutine = { ...fenn, id: 'late_b', household: hb };
+  let chatsDry = 0, checked = 0;
+  for (let seed = 1; seed <= 400; seed++) for (const day of [2, 3, 4]) {
+    const dry = townPlans([a, b], seed, day, DRY), chat = dry[a.id].find(x => x.anchor.startsWith('chat:'));
+    if (!chat || chat.end <= (day + 1) * 1440) continue;               // a chat running past midnight on a dry night
+    chatsDry++;
+    for (const next of [WET, GATE]) {
+      checked++;
+      const mixed = townPlans([a, b], seed, day, DRY, next);
+      for (const r of [a, b]) assert.ok(!mixed[r.id].some(x => x.anchor.startsWith('chat:')), `seed ${seed} day ${day}: ${r.id} chats outdoors into a ${next.wet ? 'wet' : 'sheltering'} day`);
+    }
+  }
+  assert.ok(chatsDry > 0, 'the late neighbours do chat across midnight on a dry night');
+  assert.ok(checked > 0);
+});
+
 t("blockAt plans each day with the next day's conditions", () => {
   const vole = ROUTINES.vole, cond = (d: number) => (d === 4 ? WET : DRY);
   for (const seed of SEEDS) {

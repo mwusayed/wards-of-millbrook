@@ -18,7 +18,7 @@ import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
 import { planDay, wakeAt, type LifeBlock, type LifeCond, type TownPlanner } from '../sim/routine';
 import * as B from '../sim/balance';
-import { queuePlace, type Reservations } from '../sim/reserve';
+import { queueStand, type Reservations } from '../sim/reserve';
 import { nearestFit, fits, type NavWorld } from '../sim/nav';
 import { PUBLIC_SPOTS, chatPlaces, type StandPlace } from './town-homes';
 import { snorePeriod } from './cues';
@@ -420,17 +420,21 @@ export class LifeDriver {
   }
   private get doorKey() { return `door:${this.home.id}`; }
   private releaseDoor() { if (this.holdingDoor) this.reserve.release(this.doorKey, this.r.id); this.holdingDoor = false; this.t.holdAt = null; }
-  /** P12: someone else holds the spot: stand at the first free queue place (LIFE_QUEUE_STEP × (k + 1) back from the
-   *  approach, away from the spot, snapped to the walk grid), facing the spot. With every place taken, stay put. */
+  /** P12: queue places per spot (sim/reserve queueStand), worked out once: the walk grid does not change while waiting. */
+  private static queueStands = new Map<string, ({ at: Pt; via: Pt[] } | null)[]>();
+  /** P12: someone else holds the spot: walk to the first free queue place (LIFE_QUEUE_STEP × (k + 1) back from the
+   *  approach, away from the spot, snapped to the walk grid; places round a wall or a bed are never used) and face the
+   *  spot. With every place taken, wait at the approach. */
   private queueUp(s: Spot, m: number) {
     if (this.queueKey && this.reserve.holder(this.queueKey, m) === this.r.id) return;
     this.queueKey = null;
-    for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) {
-      const key = `queue:${s.id}:${k}`;
-      if (!this.reserve.claim(key, this.r.id, m, this.block!.end)) continue;
+    let stands = LifeDriver.queueStands.get(s.id);
+    if (!stands) { stands = []; for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) stands.push(queueStand(this.env.nav.grid('town'), [s.x, s.z], s.approach!, k)); LifeDriver.queueStands.set(s.id, stands); }
+    for (let k = 0; k < stands.length; k++) {
+      const q = stands[k], key = `queue:${s.id}:${k}`;
+      if (!q || !this.reserve.claim(key, this.r.id, m, this.block!.end)) continue;
       this.queueKey = key;
-      const raw = queuePlace([s.x, s.z], s.approach!, k), at = nearestFit(this.env.nav.grid('town'), raw[0], raw[1], 1.5) ?? s.approach!;
-      this.t.lifeStop = { x: at[0], z: at[1], from: 0, to: 32, clip: 'idle', face: Math.atan2(-(s.x - at[0]), -(s.z - at[1])), via: [] };
+      this.t.lifeStop = { x: q.at[0], z: q.at[1], from: 0, to: 32, clip: 'idle', face: Math.atan2(-(s.x - q.at[0]), -(s.z - q.at[1])), via: q.via.map(v => [v[0], v[1]] as Pt) };
       return;
     }
   }
