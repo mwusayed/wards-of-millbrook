@@ -5,6 +5,7 @@ import { Humanoid, Hound, clip, gaitPose, layered, makeClub, makeCrossbow, makeT
 import { collide, rayBoxes, type Box } from './world';
 import { Crab } from './crab';
 import type { EnemyKind } from '../sim/contracts';
+import { NavAgent, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
 
 import { gameplayRng } from '../sim/rng';
 export interface EnemyDef { hp: number; speed: number; sight: number; reach: number; windup: number; dmg: number; recover: number; radius: number; height: number }
@@ -71,6 +72,11 @@ export class Enemy {
   /** Driven by another controller (the boss): skipped by the normal AI loop. */
   external = false; defOverride: EnemyDef | null = null; onDamage: ((amt: number, status?: 'burn' | 'slow', kind?: DamageKind) => void) | null = null;
   chargeDir = new THREE.Vector3(); chargeHit = false;
+  /** P13: this enemy's navigation agent (made on first use, only for kinds navigation is on for); transient, never saved.
+   *  `navKey` names the goal it walks toward ('player' or 'wander'); a new goal resets the agent. */
+  agent: NavAgent | null = null; navKey = '';
+  /** P13 diagnostics: the agent's last reason, and the sim time of the last tick it asked to move (fixtures measure grinding by it). */
+  navReason: NavReason | null = null; moveAskT = -1;
   constructor(public kind: EnemyKind, public home: THREE.Vector3, public tag: string | null, public elite = false) {
     if (tag?.startsWith('elite')) this.elite = true;
     this.hp = DEFS[kind].hp;
@@ -161,9 +167,16 @@ export interface CombatHooks {
   playerShielded(): boolean;
 }
 
+/** P13: enemy navigation. Null, or a kind not in `kinds`: the enemy moves exactly as before P13. */
+export interface EnemyNav { maps: AreaMaps; queue: RouteQueue; kinds: Set<EnemyKind> }
 export class EnemyManager {
   list: Enemy[] = [];
   projectiles: Projectile[] = [];
+  nav: EnemyNav | null = null;
+  /** P13 diagnostics: milliseconds of route work in the last tick and the most in any tick, and the slowest grid build. */
+  navMsLast = 0; navMsMax = 0; navBuildMsMax = 0;
+  /** P13: the collider count the grids were built for; a gate or a slab that comes or goes changes it. */
+  private navColliders = -1;
   constructor(private scene: THREE.Scene, private colliders: Box[], private hooks: CombatHooks) {}
 
   spawn(kind: EnemyKind, home: THREE.Vector3, tag: string | null, elite = false, rise = false): Enemy {
@@ -227,6 +240,9 @@ export class EnemyManager {
   }
 
   update(dt: number, now: number, player: THREE.Vector3, playerAlive: boolean, onPlayerProjectileHit: (p: Projectile, e: Enemy | null, at: THREE.Vector3) => void) {
+    // P13: the route searches asked for last tick, within the per-tick budget
+    if (this.nav && this.colliders.length !== this.navColliders) { if (this.navColliders >= 0) this.nav.maps.invalidate(); this.navColliders = this.colliders.length; }
+    if (this.nav) { const t0 = performance.now(); this.nav.queue.tick(); this.navMsLast = performance.now() - t0; this.navMsMax = Math.max(this.navMsMax, this.navMsLast); }
     // ---- enemies ----
     for (const e of [...this.list]) {
       if (e.external) continue;
@@ -256,9 +272,26 @@ export class EnemyManager {
         dir.normalize().multiplyScalar(speed * slow * dt);
         // separation
         for (const o of this.list) if (o !== e && o.alive) { const s = e.pos.clone().sub(o.pos); const l = s.length(); if (l < 1.2 && l > 0.01) dir.add(s.multiplyScalar((1.2 - l) * 0.08)); }
+        e.moveAskT = now;
         const [x, z] = collide(this.colliders, e.pos.x + dir.x, e.pos.z + dir.z, D.radius);
         let md = Math.atan2(-dir.x, -dir.z) - e.yaw; while (md > Math.PI) md -= Math.PI * 2; while (md < -Math.PI) md += Math.PI * 2; e.moveDir = md;
         e.pos.set(x, 0, z);
+      };
+      // P13: walk toward `goal` by the navigation agent where it is on for this kind. `straight` is the source's own
+      // movement vector: it is used unchanged whenever the agent goes direct, so a clear line moves exactly as before.
+      const nav = this.nav && this.nav.kinds.has(e.kind) ? this.nav : null;
+      const go = (goal: THREE.Vector3, key: string, straight: THREE.Vector3, speed: number): 'moved' | 'hold' | 'giveup' => {
+        if (!nav) { move(straight, speed); return 'moved'; }
+        if (e.navKey !== key) { e.agent?.reset(); e.navKey = key; }
+        e.agent ??= new NavAgent(e.id);
+        const b0 = nav.maps.builds, t0 = performance.now(), grid = nav.maps.grid([e.home.x, e.home.z], e.kind);
+        if (nav.maps.builds !== b0) this.navBuildMsMax = Math.max(this.navBuildMsMax, performance.now() - t0);
+        const st = e.agent.steer([e.pos.x, e.pos.z], [goal.x, goal.z], now, { grid, queue: nav.queue });
+        e.navReason = st.reason;
+        if (st.mode === 'giveup') return 'giveup';
+        if (!st.dir) return 'hold';
+        move(st.mode === 'direct' ? straight : new THREE.Vector3(st.dir[0], 0, st.dir[1]), speed);
+        return 'moved';
       };
       e.voiceT -= dt;
       const pan = Math.max(-1, Math.min(1, toP.x / 20));
@@ -267,7 +300,7 @@ export class EnemyManager {
           if (playerAlive && los) { e.state = 'chase'; e.t = 0; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
           if (e.kind === 'drowned' || e.kind === 'hollow' || e.kind === 'wight') break; // the drowned, the hollowed and the barrow dead stand where they are until something living comes near
           if (e.pos.distanceTo(e.wanderTarget) < 0.6 || e.t > 6) { e.t = 0; e.wanderTarget.copy(e.home).add(new THREE.Vector3((gameplayRng.next() - 0.5) * 12, 0, (gameplayRng.next() - 0.5) * 12)); }
-          const w = e.wanderTarget.clone().sub(e.pos); if (w.length() > 0.6) { face(e.wanderTarget, 4); move(w, D.speed * 0.3); }
+          const w = e.wanderTarget.clone().sub(e.pos); if (w.length() > 0.6) { face(e.wanderTarget, 4); go(e.wanderTarget, 'wander', w, D.speed * 0.3); }
           break;
         }
         case 'return': {
@@ -278,23 +311,27 @@ export class EnemyManager {
         }
         case 'chase': {
           if (!playerAlive || (fromHome > 48 && e.tag !== 'gate')) { e.state = 'return'; break; }
+          // P13: the agent could not get it to you: it goes home as at the leash; the gate's attackers never leave (they wait)
+          const giveUp = () => { if (e.tag !== 'gate') { e.state = 'return'; e.t = 0; } };
           if (e.voiceT < 0) { e.voiceT = 4 + Math.random() * 4; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); }
           face(player);
           if (RANGED(e.kind)) {
             // keep distance, strafe, cast when in range with line of sight
             const want = e.kind === 'imp' ? (dist < 5 ? -1 : dist > 10 ? 1 : 0) : e.kind === 'bandit' ? (dist < 9 ? -1 : dist > 18 ? 1 : 0) : e.kind === 'pistoleer' ? (dist < 10 ? -1 : dist > 16 ? 1 : 0) : dist < 8 ? -1 : dist > 13 ? 1 : 0;
             const side = new THREE.Vector3(-toP.z, 0, toP.x).normalize().multiplyScalar(e.strafe * 0.7);
-            move(toP.clone().normalize().multiplyScalar(want).add(side), D.speed);
+            const v = toP.clone().normalize().multiplyScalar(want).add(side);
+            // P13: out of sight, and not backing off, it finds a way to where it can see you
+            if (!los && want >= 0) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed);
             if (gameplayRng.next() < dt * 0.3) e.strafe *= -1;
             if (los && dist < D.reach && e.t > (e.kind === 'imp' ? 0.8 : e.kind === 'bandit' ? 1.6 : 1.2)) { e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
           } else if (e.kind === 'boar') {
             // close to charging distance, then paw the ground and go
-            if (dist > 8.5 || !los) move(toP.clone(), D.speed);
+            if (dist > 8.5 || !los) { if (go(player, 'player', toP.clone(), D.speed) === 'giveup') giveUp(); }
             else if (e.t > 0.5) { e.state = 'windup'; e.t = 0; e.anim = 0; this.hooks.sound('growl', pan); }
           } else if (e.kind === 'wisp') {
             // weave in: a sideways drift that swings back and forth, closing all the time
             const side = new THREE.Vector3(-toP.z, 0, toP.x).normalize().multiplyScalar(Math.sin(e.anim * 2.4 + e.strafe) * 0.9);
-            if (dist > D.reach * 0.8) move(toP.clone().normalize().add(side), D.speed);
+            if (dist > D.reach * 0.8) { const v = toP.clone().normalize().add(side); if (!los) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed); }
             else if (e.t > 0.15) { e.state = 'windup'; e.t = 0; e.anim = 0; this.hooks.sound('hiss', pan); }
           } else if (e.kind === 'crab' && dist > 1.6 && dist < 6 && e.t < 1.1 + (e.strafe > 0 ? 0.5 : 0)) {
             // sidle round you at about three metres, facing you, then dart in
@@ -305,7 +342,7 @@ export class EnemyManager {
             const side = new THREE.Vector3(-toP.z, 0, toP.x).normalize().multiplyScalar(e.strafe);
             move(side.add(toP.clone().normalize().multiplyScalar(dist > 4.5 ? 0.6 : -0.2)), D.speed * 0.8);
           } else {
-            if (dist > D.reach * 0.85) move(toP.clone(), D.speed);
+            if (dist > D.reach * 0.85) { if (go(player, 'player', toP.clone(), D.speed) === 'giveup') giveUp(); }
             else if (e.t > 0.2) { e.state = 'windup'; e.t = 0; e.anim = 0; }
           }
           break;

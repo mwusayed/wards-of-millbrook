@@ -30,6 +30,7 @@ import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './si
 import { LifeDriver } from './render/life';
 import { CueGate, cueVolume, type CueKind } from './render/cues';
 import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia } from './sim/nav';
+import { AreaMaps, RouteQueue } from './sim/enemynav';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
 import { TownPlanner, type LifeCond } from './sim/routine';
@@ -157,6 +158,15 @@ const nav = (() => {
     box: { minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 } }));
   return new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes: world.colliders.filter(b => !moving.has(b)) }], [], doors);
 })();
+/** P13: enemy navigation. One walk grid per encounter window and enemy radius, built from the colliders as they stand;
+ *  every home's doorway and every privy door blocks enemies whatever its state (no enemy opens a home). The kinds it is on
+ *  for come from balance.ts (ENEMY_NAV_KINDS); every other enemy moves exactly as before. A change in the collider list
+ *  (a gate, a slab) is noticed by the enemy manager, which drops the grids. */
+const enemyBlocked = [
+  ...Object.values(HOMES).map(L => ({ minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 })),
+  ...Object.values(world.homes).map(h => h.privyDoor.box),
+];
+enemies.nav = { maps: new AreaMaps(() => world.colliders, () => enemyBlocked, () => null), queue: new RouteQueue(), kinds: new Set(B.ENEMY_NAV_KINDS) };
 /** P12: source-schedule townsfolk (no life driver) whose straight walk to a new stop meets a wall go round by the town
  *  navigation's route (sim/nav detourVia); a clear line is walked exactly as before. Off the town floor nothing changes. */
 Townsfolk.router = (a, b) => detourVia(nav, 'town', a, b);
@@ -2630,6 +2640,15 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
    *  every resident far while the player fights, to show presentation never reaches combat randomness. */
   folkEye: (pt: [number, number] | null) => { folkEye = pt ? new THREE.Vector3(pt[0], 0, pt[1]) : null; },
+  /** TEST HOOK (labelled, P13): which enemy kinds walk by navigation (null: the shipped list in balance.ts). */
+  enemyNav: (kinds: EnemyKind[] | null) => { enemies.nav!.kinds = new Set(kinds ?? B.ENEMY_NAV_KINDS); for (const e of enemies.list) e.agent?.reset(); },
+  /** TEST HOOK (labelled, P13): enemy navigation diagnostics. */
+  enemyNavStats: () => {
+    const n = enemies.nav!, reasons: Record<string, number> = {};
+    for (const e of enemies.list) if (e.alive && e.navReason) reasons[e.navReason] = (reasons[e.navReason] ?? 0) + 1;
+    return { kinds: [...n.kinds], grids: n.maps.size, builds: n.maps.builds, searchesLastTick: n.queue.ranLast, waiting: n.queue.waiting,
+      routeMsLast: enemies.navMsLast, routeMsMax: enemies.navMsMax, buildMsMax: enemies.navBuildMsMax, reasons };
+  },
   talkTo: (id: string) => { const t = folk.find(f => f.def.id === id)!; player.pos.set(t.pos.x + 1, 0, t.pos.z + 0.5); openTalk(t); },
   key: (code: string, ms = 300) => new Promise<void>(r => { keys.add(code); setTimeout(() => { keys.delete(code); r(); }, ms); }),
   press: (code: string) => { dispatchEvent(new KeyboardEvent('keydown', { code })); dispatchEvent(new KeyboardEvent('keyup', { code })); },
