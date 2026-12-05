@@ -31,6 +31,7 @@ import { LifeDriver } from './render/life';
 import { CueGate, cueVolume, type CueKind } from './render/cues';
 import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia, findPath, lastExpanded } from './sim/nav';
 import { AreaMaps, RouteQueue, warmUp as warmEnemyNav } from './sim/enemynav';
+import { SoundBus } from './sim/senses';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
 import { TownPlanner, type LifeCond } from './sim/routine';
@@ -168,6 +169,11 @@ const enemyBlocked = [
 ];
 enemies.nav = { maps: new AreaMaps(() => world.colliders, () => enemyBlocked, () => null), queue: new RouteQueue(), kinds: new Set(B.ENEMY_NAV_KINDS) };
 warmEnemyNav();
+/** P14: the player's sounds (each shot; a footstep every SOUND_STEP_S while moving, running or walking), heard by the
+ *  enemy kinds senses are on for (balance.ts ENEMY_SENSE_KINDS). Transient: never saved. */
+const enemySounds = new SoundBus();
+enemies.sounds = enemySounds; enemies.sense = { kinds: new Set(B.ENEMY_SENSE_KINDS) };
+let stepSoundT = 0;
 /** P12: source-schedule townsfolk (no life driver) whose straight walk to a new stop meets a wall go round by the town
  *  navigation's route (sim/nav detourVia); a clear line is walked exactly as before. Off the town floor nothing changes. */
 Townsfolk.router = (a, b) => detourVia(nav, 'town', a, b);
@@ -489,6 +495,7 @@ function fire() {
   const shot = G.tryFire(s);
   if (shot === 'empty') { sfx.dry(); startReload(); return; }
   if (shot === 'misfire') { sfx.dry(); player.fireCd = 0.5; feed.push(s, 'misfire', 'Click. The fouled revolver misfires. Clean it: gun oil from your pack, or Dorran for three crowns.', 'combat', 3, 20); return; }
+  enemySounds.emit('gunshot', 'player', player.pos.x, player.pos.z, now);   // P14: a shot is heard 30 m off
   const gun = G.firearm(s), GD = B.GUNS[gun], rifle = gun !== 'revolver', silver = gun === 'revolver' && G.lastSilver;
   player.fireCd = gun === 'revolver' ? 0.4 : GD.cooldown; player.lastCombat = now;
   sfx.shot(); if (gun === 'scattergun') setTimeout(() => sfx.shot(), 18); if (rifle) setTimeout(() => sfx.reload(), gun === 'longrifle' ? 420 : 260);
@@ -2411,6 +2418,7 @@ function update(dt: number) {
   const wantSprint = cfg.runToggle ? runLatched : runHeld;
   const load = G.loadState(s);
   player.sprinting = player.moving && wantSprint && !s.staminaLocked && mz < 0 && !s.carryingCrate && !coast.carryingBell(s) && load.canSprint;
+  if (player.moving) { stepSoundT -= dt; if (stepSoundT <= 1e-9) { stepSoundT += B.SOUND_STEP_S; enemySounds.emit(player.sprinting ? 'run' : 'walk', 'player', player.pos.x, player.pos.z, now); } } else stepSoundT = 0;
   let speed = (player.sprinting ? 7.2 : 4.2) * load.speedMult * G.moveMult(s);
   if (s.needs.fatigue > B.T.exhausted) speed *= 0.8;
   if (s.needs.calories < B.T.starving) speed *= 0.85;
@@ -2643,6 +2651,9 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   folkEye: (pt: [number, number] | null) => { folkEye = pt ? new THREE.Vector3(pt[0], 0, pt[1]) : null; },
   /** TEST HOOK (labelled, P13): which enemy kinds walk by navigation (null: the shipped list in balance.ts). */
   enemyNav: (kinds: EnemyKind[] | null) => { enemies.nav!.kinds = new Set(kinds ?? B.ENEMY_NAV_KINDS); for (const e of enemies.list) e.agent?.reset(); },
+  /** TEST HOOK (labelled, P14): which enemy kinds sense (null: the shipped list in balance.ts), and the sound bus. */
+  enemySense: (kinds: EnemyKind[] | null) => { enemies.sense!.kinds = new Set(kinds ?? B.ENEMY_SENSE_KINDS); },
+  sounds: enemySounds,
   /** TEST HOOK (labelled, P13): enemy navigation diagnostics. */
   enemyNavStats: () => {
     const n = enemies.nav!, reasons: Record<string, number> = {};
