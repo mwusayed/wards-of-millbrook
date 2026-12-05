@@ -189,6 +189,13 @@ function start() {
   reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
   say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lessons)` : 'Auto play on'); ui(true, 'Looking around…');
 }
+/** When the player takes over ("]"), a conversation the bot itself opened (a talk task) is closed, so no menu is left
+ *  open; any other menu stays for the player to read. (Found in P11: the modes fixture's last stop landed in the bot's
+ *  talk with Lira once the residents' timings changed.) */
+function closeOwnTalk(owner: { cd?: string } | null) {
+  const g = W.__game;
+  if (owner?.cd?.startsWith('talk:') && g?.modalOpen()) g.closeModal();
+}
 function stop(why = 'Auto play off') {
   bot.on = false; releaseInputs(); end(bot.task, 'cancelled', why); clearInFlight(); bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; say(why); ui(false);
   if (why !== 'Auto play off') stoppedNotice(why);
@@ -205,7 +212,7 @@ addEventListener('keydown', e => {
   if (owner) { if (!yielded.has(e.code)) { yielded.add(e.code); toast(`"${e.code === 'BracketLeft' ? '[' : ']'}" is bound to ${owner} in Settings, so auto play leaves it alone`, '#e8be6e', 3000); } return; }
   e.preventDefault(); e.stopPropagation();
   if (e.repeat) return;
-  if (e.code === 'BracketRight') { if (bot.on) stop(); else start(); return; }
+  if (e.code === 'BracketRight') { if (bot.on) { const owner = bot.pending ?? bot.task; stop(); closeOwnTalk(owner); } else start(); return; }
   if (!bot.on) { preview(); return; }
   request(nextMode(bot.requested ?? bot.mode, e.shiftKey ? -1 : 1));
 }, true);
