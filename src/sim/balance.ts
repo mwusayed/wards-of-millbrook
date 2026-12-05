@@ -477,10 +477,11 @@ export const ENEMY_NAV_RADIUS_SLACK = 0.125;
  *  P13, so a late campaign's wanderers at every site never ask for a grid. At most ENEMY_NAV_BUILDS_PER_TICK grids are
  *  built in one tick (an enemy whose grid is not built yet goes straight meanwhile). */
 export const ENEMY_NAV_ACTIVE_M = 64, ENEMY_NAV_BUILDS_PER_TICK = 1;
-/** One route search expands at most ENEMY_NAV_MAX_EXPAND cells; at most ENEMY_NAV_SEARCHES_PER_TICK run in a tick. One a
- *  tick: in the town a search measured up to 6.4 ms in the browser, so two in one tick reached 11 ms (P13 fixtures);
- *  thirty waiting enemies are all served within a second. */
-export const ENEMY_NAV_MAX_EXPAND = 40000, ENEMY_NAV_SEARCHES_PER_TICK = 1;
+/** One route search expands at most ENEMY_NAV_MAX_EXPAND cells (about 7 ms at the 0.6 µs a cell measured warm; a search
+ *  needing more answers 'search-cap', and the enemy waits as for a route it cannot have). At most
+ *  ENEMY_NAV_SEARCHES_PER_TICK run in a tick: in the town a search measured up to 6.4 ms in the browser, so two in one
+ *  tick reached 11 ms (P13 fixtures); thirty waiting enemies are all served within a second. */
+export const ENEMY_NAV_MAX_EXPAND = 12000, ENEMY_NAV_SEARCHES_PER_TICK = 1;
 /** A goal an enemy cannot stand on (the player against a wall or on a ledge) is reached at the nearest free cell within
  *  this distance. */
 export const ENEMY_NAV_GOAL_SNAP = 3;

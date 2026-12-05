@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ENEMY_CAPS, BOSSES, AreaMaps, RouteQueue, NavAgent, type EnemyCaps, type NavMode, type NavReason } from '../src/sim/enemynav';
-import { findPath, buildGrid, blockedAt, type NavBox, type NavGrid, type NavResult } from '../src/sim/nav';
+import { findPath, buildGrid, blockedAt, lastExpanded, type NavBox, type NavGrid, type NavResult } from '../src/sim/nav';
 import { collide } from '../src/render/world';
 import { gameplayRng } from '../src/sim/rng';
 import * as B from '../src/sim/balance';
@@ -271,6 +271,20 @@ t('the agent never reads Math.random or gameplayRng', () => {
 // ---- P13 Task 6: the switch ----
 t('ENEMY_NAV_KINDS matches the P13 ruling: every kind but the drowned (playcanvas/audit/P13_ENEMIES.md section 6)', () => {
   assert.deepEqual([...B.ENEMY_NAV_KINDS].sort(), KINDS.filter(k => k !== 'drowned').sort());
+});
+
+// ---- final review: one search's cost ----
+t('one search is cut off at ENEMY_NAV_MAX_EXPAND cells (about 7 ms at the measured 0.6 µs a cell): a 72 m route round the toll tower holds instead', () => {
+  const T = JSON.parse(readFileSync(new URL('./fixtures/toll-colliders-p13.json', import.meta.url), 'utf8')).boxes.map((b: number[]) => box(b[0], b[1], b[2], b[3], b[4]));
+  const g = buildGrid(T, { x0: 112, x1: 240, z0: -30, z1: 98 }, 0.4 - B.ENEMY_NAV_RADIUS_SLACK);
+  const full = findPath(g, [176.9, 41.4], [215, 30]);
+  assert.ok(full.ok && lastExpanded() > 20000, `the uncapped search expands ${lastExpanded()} cells`);
+  assert.ok(B.ENEMY_NAV_MAX_EXPAND <= 12000, `cap ${B.ENEMY_NAV_MAX_EXPAND}`);
+  const q = new RouteQueue(), a = new NavAgent(1);
+  a.steer([176.9, 41.4], [215, 30], 0, { grid: g, queue: q }); q.tick();
+  assert.ok(lastExpanded() <= B.ENEMY_NAV_MAX_EXPAND);
+  assert.deepEqual(a.steer([176.9, 41.4], [215, 30], 0.1, { grid: g, queue: q }), { dir: null, mode: 'hold', reason: 'unreachable' });
+  assert.ok(a.log.some(l => l.reason === 'search-cap'));
 });
 
 console.log(`${passed} passed`);
