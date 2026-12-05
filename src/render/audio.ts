@@ -1,4 +1,22 @@
 // Procedural sound effects (Web Audio), in the spirit of VEILWORK's audio.ts.
+import type { CueKind } from './cues';
+/** P11 residents' cues, quiet: a layer is a filtered noise burst or a tone sweep, its peak at volume 1. */
+type CueLayer = { noise: [freq: number, q: number, type: BiquadFilterType]; peak: number; dec: number; a: number; at?: number }
+  | { tone: [f0: number, f1: number, type: OscillatorType]; peak: number; dec: number; a: number; at?: number };
+const CUES: Record<CueKind, CueLayer[]> = {
+  // a slow breath in through the nose: a low rasp and a throaty hum
+  snore: [{ noise: [240, 2.5, 'bandpass'], peak: 0.05, dec: 0.9, a: 0.45 }, { tone: [95, 75, 'sawtooth'], peak: 0.02, dec: 0.8, a: 0.4 }],
+  // hands into the basin water
+  splash: [{ noise: [1700, 0.9, 'bandpass'], peak: 0.07, dec: 0.3, a: 0.01 }, { noise: [3800, 1.5, 'highpass'], peak: 0.035, dec: 0.18, a: 0.01, at: 0.08 }],
+  // wood taking weight: a stool, a bench, a bed frame
+  creak: [{ tone: [170, 135, 'sawtooth'], peak: 0.035, dec: 0.32, a: 0.05 }, { noise: [950, 7, 'bandpass'], peak: 0.03, dec: 0.28, a: 0.04 }],
+  // the privy door's wooden latch
+  latch: [{ noise: [2600, 5, 'bandpass'], peak: 0.06, dec: 0.05, a: 0.002 }, { tone: [1100, 850, 'square'], peak: 0.025, dec: 0.05, a: 0.002 }],
+  // a spoon against a bowl
+  clink: [{ tone: [2600, 2520, 'triangle'], peak: 0.045, dec: 0.16, a: 0.002 }, { tone: [3900, 3850, 'sine'], peak: 0.02, dec: 0.1, a: 0.002 }],
+};
+export const CUE_KINDS = Object.keys(CUES) as CueKind[];
+
 export class Sfx {
   ctx: AudioContext | null = null;
   master!: GainNode;
@@ -79,4 +97,18 @@ export class Sfx {
   good() { this.tone(660, 660, 0.12, 0.15, 'triangle'); setTimeout(() => this.tone(990, 990, 0.12, 0.2, 'triangle'), 110); }
   bad() { this.tone(300, 220, 0.15, 0.3, 'square'); }
   death() { this.tone(200, 40, 0.35, 0.9, 'sawtooth', 0.02); }
+  /** A resident's cue at `vol` (0..1, from the distance): every layer at most 0.08 x vol. Nothing at volume 0. */
+  cue(kind: CueKind, vol: number) {
+    if (!this.ctx || !(vol > 0)) return;
+    const v = Math.min(1, vol);
+    for (const L of CUES[kind]) {
+      const play = () => 'noise' in L ? this.noise(L.noise[0], L.noise[1], L.peak * v, L.dec, L.noise[2], L.a) : this.tone(L.tone[0], L.tone[1], L.peak * v, L.dec, L.tone[2], L.a);
+      if (L.at) setTimeout(play, L.at * 1000); else play();
+    }
+  }
+  snore(vol = 1) { this.cue('snore', vol); }
+  splash(vol = 1) { this.cue('splash', vol); }
+  creak(vol = 1) { this.cue('creak', vol); }
+  latch(vol = 1) { this.cue('latch', vol); }
+  clink(vol = 1) { this.cue('clink', vol); }
 }

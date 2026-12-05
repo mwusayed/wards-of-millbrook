@@ -356,6 +356,31 @@ const T = {
       && later[0].spot === steps[0].door && later[1].spot === steps[1].door && !heldLater.some(([k]) => /^chat/.test(k)) && steps.every(x => x.evs === 1);
     return { pass, detail: { day: c.day, anchor: c.blk.anchor, met, opened, right: [ra.chat, rb.chat, ra.spot, rb.spot], heldNow, later: later.map(x => [x.phase, x.spot]), steps }, errors: errs };
   },
+  // ---- P11 Task 6: quiet, bounded cues ----
+  // beside a sleeper for 60 s: 12-18 snores; from 5 m away none; no cue id ever twice; nothing heard beyond its radius
+  async cueRate(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'sleep' && b.start > 2 * 1440 + 1000`);
+    const bed = await ev(p, () => { const d = window.__a.L('bram'), s = d.home.spots[d.r.anchors.bed]; return { x: s.x, z: s.z, ap: s.approach }; });
+    await ev(p, ([m, ap]) => { window.__a.clock(m); window.__a.place(...ap); window.__game.step(0.1); window.__game.cues.length = 0; }, [blk.start + 120, bed.ap]);
+    const near = await ev(p, () => { const t0 = window.__game.cues.length; window.__a.ticks('bram', 60 * 30); return window.__game.cues.slice(t0); });
+    const where = await ev(p, ([x, z]) => { window.__a.place(x - 5, z); window.__game.step(0.1); const q = window.__game.player.pos; return { x: q.x, z: q.z }; }, [bed.x, bed.z]);
+    const far = await ev(p, () => { const t0 = window.__game.cues.length; window.__a.ticks('bram', 30 * 30); return window.__game.cues.slice(t0); });
+    // and the other cues over a morning at home, heard from the middle of the room: out of bed (creak), the privy
+    // (latch), the basin (splash), breakfast on the stool (creak, the spoon's clinks)
+    const morning = await ev(p, () => { const d = window.__a.L('bram'), n = d.plan(2); return { wake: n[n.length - 1].end, meal: d.plan(3).find(b => b.kind === 'meal') }; });
+    await ev(p, ([m]) => { window.__a.clock(m); window.__a.place(16, 9.5); }, [morning.wake - 1]);
+    await ev(p, ([n]) => window.__a.minutes(n), [morning.meal.end - morning.wake + 2]);
+    const all = await ev(p, () => window.__game.cues.slice());
+    await p.close();
+    const snores = near.filter(c => c.kind === 'snore'), farD = Math.hypot(where.x - bed.x, where.z - bed.z);
+    const ids = all.map(c => c.id), dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+    const kinds = [...new Set(all.map(c => c.kind))].sort(), beyond = all.filter(c => c.d > (c.kind === 'snore' ? 4 : 6) || c.vol <= 0 || c.vol > 1);
+    const perSecond = Math.max(0, ...all.map(c => all.filter(o => o.t >= c.t && o.t < c.t + 1).length));
+    const pass = snores.length >= 12 && snores.length <= 18 && farD >= 4.9 && !far.some(c => c.kind === 'snore') && !dup.length && !beyond.length && perSecond <= 4
+      && ['clink', 'creak', 'latch', 'snore', 'splash'].every(k => kinds.includes(k));
+    return { pass, detail: { snores: snores.length, period: snores.length > 1 ? +((snores[snores.length - 1].t - snores[0].t) / (snores.length - 1)).toFixed(2) : null, farD: +farD.toFixed(2), far: far.length, cues: all.length, kinds, dup: dup.slice(0, 3), beyond: beyond.slice(0, 3), perSecond }, errors: errs };
+  },
 };
 
 (async () => {

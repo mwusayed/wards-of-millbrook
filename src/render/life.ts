@@ -21,6 +21,7 @@ import * as B from '../sim/balance';
 import type { Reservations } from '../sim/reserve';
 import { nearestFit, fits, type NavWorld } from '../sim/nav';
 import { PUBLIC_SPOTS, chatPlaces, type StandPlace } from './town-homes';
+import { snorePeriod } from './cues';
 
 /** travel: walking there; wait: at the approach, the spot held by someone else; enter, loop, exit: the activity. */
 export type LifePhase = 'travel' | 'wait' | 'enter' | 'loop' | 'exit';
@@ -51,7 +52,8 @@ export interface LifeEnv {
 }
 /** A neighbour chat in progress (P11): heading for my place, waiting there for the partner, or talking. */
 export interface ChatState { anchor: string; partner: string; place: string; state: 'go' | 'wait' | 'on'; absent: number; offset: number }
-const CHAT_CYCLE = 8;   // the 'chat' clip talks for half of an 8 s cycle and listens for the other; partners run 4 s apart
+const CHAT_CYCLE = 8;
+const SPOON_CYCLE = 3.5;   // the 'spoon' clip's bowl-to-mouth cycle (rig.ts)   // the 'chat' clip talks for half of an 8 s cycle and listens for the other; partners run 4 s apart
 const AT_WORK: Partial<Record<string, ClipName>> = { meal: 'eat', drink: 'drink' };
 const SEATED = new Set<string>(['sit', 'sitGround', 'drinkMug', 'write']);
 const KEEP_EVENTS = 300;
@@ -76,6 +78,8 @@ export class LifeDriver {
   private loopT = 0; private shown: Pose | null = null; private here: Place = { x: 0, z: 0, y: 0, yaw: 0 };
   propName: 'spoon' | 'mug' | null = null; private propObj: { spoon?: THREE.Object3D; mug?: THREE.Object3D } = {};
   private inPrivy = false; private covered: string | null = null; private readonly turnSeed: number;
+  /** Cues carried on by a loop (P11): a sleeper's breath every few seconds, the spoon against the bowl each mouthful. */
+  private readonly snoreEvery: number; private beat = '';
   // conversation (P11): asked for when the walker's talk timer rises; started at the next safe boundary (no entry or
   // exit chain playing); 'hold' keeps a walker where they stand, 'seq' plays sit-up/talk/return in the spot
   talking: 'hold' | 'seq' | null = null; private wantTalk = false; private lastTalkT = 0; private talkBack = false;
@@ -96,7 +100,7 @@ export class LifeDriver {
   private readonly cubicle: { minX: number; maxX: number; minZ: number; maxZ: number } | null;
 
   constructor(readonly t: Townsfolk, readonly r: ResidentRoutine, readonly home: HomeLayout, readonly env: LifeEnv) {
-    t.viaReach = 0.3; t.noGhost = true; this.turnSeed = hashString(`sleep:${r.id}`);
+    t.viaReach = 0.3; t.noGhost = true; this.turnSeed = hashString(`sleep:${r.id}`); this.snoreEvery = snorePeriod(r.id);
     const pw = home.furniture.filter(f => f.privyWall || f.id === 'privy_seat');
     this.cubicle = pw.length ? { minX: Math.min(...pw.map(f => f.minX)), maxX: Math.max(...pw.map(f => f.maxX)), minZ: Math.min(...pw.map(f => f.minZ)), maxZ: Math.max(...pw.map(f => f.maxZ)) } : null;
   }
@@ -348,12 +352,17 @@ export class LifeDriver {
     t.pose = { ...this.here, clip: 'idle', pose, key: 'act', ...(speed ? { walk: speed } : {}), look: this.act !== 'bed' };
     return false;
   }
-  /** The activity carrying on in its spot. */
+  /** The activity carrying on in its spot, with its own cues: a snore at the start of each breath while asleep, a
+   *  clink at each mouthful. Each occurrence is named once (`snore:<id>:<block>:<n>`), so the game's gate plays it once. */
   private loopFrame(dt: number) {
     const s = this.spot!; this.loopT += dt;
     const pose = loopPose(this.act, this.loopClip, this.loopT, this.turnSeed); this.shown = pose;
     this.here = { x: s.x, z: s.z, y: s.y ?? 0, yaw: s.yaw };
     this.t.pose = { ...this.here, clip: this.act === 'bed' ? 'lie' : this.loopClip, pose, key: 'act', look: this.act !== 'bed' };
+    const kind = this.act === 'bed' && !this.talking ? 'snore' : this.loopClip === 'spoon' ? 'clink' : null;
+    if (!kind) return;
+    const n = Math.floor(this.loopT / (kind === 'snore' ? this.snoreEvery : SPOON_CYCLE)), id = `${kind}:${this.r.id}:${this.block?.start ?? 0}:${n}`;   // the spoon is in the bowl as each cycle starts
+    if (id !== this.beat) { this.beat = id; this.env.cue?.(kind, s.x, s.z, id); }
   }
   private fire(evs: ActEvent[] | undefined) {
     if (!evs) return;

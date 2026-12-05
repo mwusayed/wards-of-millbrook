@@ -464,3 +464,6 @@ export const LIFE_SLEEPY_TRADE = true;
  *  each candidate pair with chance LIFE_CHAT_CHANCE, one pair per resident; a chat lasts at most LIFE_CHAT_MAX minutes.
  *  A partner who is not on the way for LIFE_CHAT_WAIT minutes is absent: the other has their own doorstep moment. */
 export const LIFE_CHAT_MIN = 10, LIFE_CHAT_CHANCE = 0.5, LIFE_CHAT_MAX = 20, LIFE_CHAT_WAIT = 5;
+/** Residents' quiet sound cues: heard only within these metres (a snore closer than the rest), at most LIFE_CUE_PER_S of
+ *  them in any one second, each occurrence once. */
+export const LIFE_CUE_RADIUS = { snore: 4, other: 6 }, LIFE_CUE_PER_S = 4;

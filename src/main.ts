@@ -28,6 +28,7 @@ import { Music, type Mood } from './render/music';
 import { setChapelGate } from './render/chapel';
 import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './sim/days';
 import { LifeDriver } from './render/life';
+import { CueGate, cueVolume, type CueKind } from './render/cues';
 import { NavWorld, clearLine, blockedAt, fits, nearestFit } from './sim/nav';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
@@ -158,12 +159,22 @@ const nav = (() => {
  *  pairing; chat places stand on open ground, outside every building. */
 const townPlanner = new TownPlanner(APPROVED.map(id => ROUTINES[id]));
 const lifeById = new Map<string, LifeDriver>();
+/** Stage B (P11): residents' quiet cues, heard only close by, each occurrence once, a few a second at most. The last
+ *  few hundred played are kept for the test fixtures (id, kind, game time, distance, volume). */
+const cueGate = new CueGate(B.LIFE_CUE_PER_S);
+const cuesPlayed: { id: string; kind: CueKind; t: number; d: number; vol: number }[] = [];
+const playCue = (kind: CueKind, x: number, z: number, id: string) => {
+  const d = Math.hypot(player.pos.x - x, player.pos.z - z), vol = cueVolume(kind, d);
+  if (vol <= 0 || !cueGate.allow(id, now)) return;
+  sfx.cue(kind, vol);
+  cuesPlayed.push({ id, kind, t: +now.toFixed(3), d: +d.toFixed(2), vol: +vol.toFixed(3) }); if (cuesPlayed.length > 500) cuesPlayed.shift();
+};
 const outdoors = (x: number, z: number) => !world.buildings.some(b => x > b.minX - 0.5 && x < b.maxX + 0.5 && z > b.minZ - 0.5 && z < b.maxZ + 0.5);
 const life: LifeDriver[] = APPROVED.map(id => {
   const t = folk.find(f => f.def.id === id)!, r = ROUTINES[id];
   const d = new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
     pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st),
-    town: townPlanner, peer: other => lifeById.get(other), homeOf: other => HOMES[ROUTINES[other]?.household], outdoors });
+    town: townPlanner, peer: other => lifeById.get(other), homeOf: other => HOMES[ROUTINES[other]?.household], outdoors, cue: playCue });
   lifeById.set(id, d); return d;
 });
 /** The life driver of each resident who has one. */
@@ -2600,7 +2611,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },
-  S, T, P, ui, folk, life, reservations, nav, navLib: { clearLine, blockedAt, fits, nearestFit }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
+  S, T, P, ui, folk, life, reservations, nav, cues: cuesPlayed, navLib: { clearLine, blockedAt, fits, nearestFit }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
   R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
