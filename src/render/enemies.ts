@@ -190,7 +190,7 @@ export class EnemyManager {
     this.scene.add(e.root); this.list.push(e); return e;
   }
   nextId = 0;
-  remove(e: Enemy) { this.scene.remove(e.root); this.list = this.list.filter(x => x !== e); }
+  remove(e: Enemy) { e.agent?.reset(); this.scene.remove(e.root); this.list = this.list.filter(x => x !== e); }
   /** v0.8: the night's dead go back into the ground at dawn (no reward). */
   sink(e: Enemy) { if (e.alive && e.sinkT === 0) { e.sinkT = 0.001; e.state = 'idle'; } }
   clearTag(tag: string) { for (const e of [...this.list]) if (e.tag === tag) this.remove(e); }
@@ -203,7 +203,7 @@ export class EnemyManager {
     e.hp -= amount; e.flash = 0.15;
     if (status === 'burn') e.burnUntil = now + 3;
     if (status === 'slow') e.slowUntil = now + 3;
-    if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; this.hooks.killed(e); return; }
+    if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; e.agent?.reset(); this.hooks.killed(e); return; }
     if (e.state === 'idle' || e.state === 'return') e.state = 'chase';
     if (e.model instanceof Humanoid) e.model.flinch((Math.random() - 0.5) * 0.6, 1, Math.min(1.6, amount / 22));
     const big = amount >= e.def.hp * 0.3;

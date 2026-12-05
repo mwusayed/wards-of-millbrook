@@ -212,4 +212,18 @@ t('at most ENEMY_NAV_BUILDS_PER_TICK grids are built in a tick; an enemy whose g
   assert.equal(seen[5], 3);
 });
 
+t('an enemy that dies or is removed leaves nothing in the route queue', () => {
+  const { m, maps } = manager([box(-6, 6, 4.9, 5.1)], ['hound']);
+  const q = m.nav!.queue, player = new THREE.Vector3(0, 0, 12);
+  const a = m.spawn('hound', new THREE.Vector3(-2, 0, 0), null), b = m.spawn('hound', new THREE.Vector3(2, 0, 0), null), c = m.spawn('hound', new THREE.Vector3(0, 0, -1), null);
+  for (const e of [a, b, c]) { e.pos.copy(e.home); e.state = 'chase'; }
+  m.update(DT, 0, player, true, () => {}); m.update(DT, DT, player, true, () => {});   // the grid, then three requests
+  assert.ok(maps.builds === 1 && q.waiting >= 2, `waiting ${q.waiting}`);
+  m.damage(a, 999, 0.1); m.remove(b);
+  assert.equal(q.waiting, 1, 'only the living, present enemy still waits');
+  m.remove(c); m.remove(a);
+  for (let k = 0; k < 5; k++) q.tick();
+  assert.equal(q.waiting, 0); assert.equal(q.result(a.id) ?? q.result(b.id) ?? q.result(c.id), undefined, 'no stale results');
+});
+
 console.log(`${passed} passed`);
