@@ -455,3 +455,8 @@ export const NAV_SNAP = 0.75;
 /** Millbrook's walk-grid region: the walled town (west gate x -43, east gate x 46, south wall z -31, south gate z 33) plus
  *  a margin. 376 x 272 cells. Other regions get their own grids when an actor there needs one (P13). */
 export const TOWN_AREA = { x0: -46, x1: 48, z0: -32, z1: 36 };
+
+// ---- Stage B (P11): resident activities ----
+/** D17 default, not yet confirmed by the owner: a resident asleep in bed can be woken to talk (and trade). When false,
+ *  sleepers are not offered for talk at all. */
+export const LIFE_SLEEPY_TRADE = true;

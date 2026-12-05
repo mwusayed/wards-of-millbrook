@@ -159,6 +159,8 @@ const life: LifeDriver[] = APPROVED.map(id => {
   return new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
     pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st) });
 });
+/** The life driver of each resident who has one. */
+const lifeOf = new Map<Townsfolk, LifeDriver>(life.map(l => [l.t, l]));
 /** Each day's conditions for the routines: wet weather, or a night the town shelters (the gate attack). */
 // A gate night shelters tonight's plan, and the plan that began yesterday (it runs past midnight into the same night).
 const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: (day === G.day(s) || day === G.day(s) - 1) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
@@ -600,9 +602,11 @@ function nearestInteractable(): Interactable | null {
   }
   return best;
 }
+/** Stage B (P11): whether a resident asleep in bed can be woken to talk and trade (D17 default: yes; owner to confirm). */
+const lifePolicy = { sleepyTrade: B.LIFE_SLEEPY_TRADE };
 function nearestFolk(): Townsfolk | null {
   let best: Townsfolk | null = null, bd = 2.6;
-  for (const t of folk) { if (!t.present || t.hidden) continue; const d = t.pos.distanceTo(player.pos); if (d < bd) { bd = d; best = t; } }
+  for (const t of folk) { if (!t.present || t.hidden) continue; if (!lifePolicy.sleepyTrade && lifeOf.get(t)?.asleep) continue; const d = t.pos.distanceTo(player.pos); if (d < bd) { bd = d; best = t; } }
   return best;
 }
 function promptText(): string | null {
@@ -2600,7 +2604,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   interactAt: (id: string) => { const it = world.interactables.find(i => i.id === id)!; player.pos.set(it.pos.x, 0, it.pos.z); player.yaw = it.facing ?? player.yaw; interact(); },
   attack: () => attack(), melee: () => melee(), slot: (sl: Slot) => selectSlot(sl), view: (v: 'first' | 'third') => { player.view = v; },
   faceNearestEnemy: () => { const e = enemies.list.filter(x => x.alive).sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0]; if (!e) return null; const d = e.center().sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); return e; },
-  closeModal: () => closeTopModal(), modalOpen: () => hud.modalOpen, save, load,
+  closeModal: () => closeTopModal(), prompt: () => promptText(), lifePolicy, modalOpen: () => hud.modalOpen, save, load,
   saveTo, loadFrom, slotMeta, newGame, openSlots, boss, wraith, gate, feed, openSettings,
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */

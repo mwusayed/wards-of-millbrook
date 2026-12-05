@@ -23,6 +23,8 @@ const helpers = () => {
         cover: Object.values(home.covers).some(c => c.visible), robe: t.h.robe ? t.h.robe.visible : null, prop: d.propName, posed: !!t.pose }; },
     /** run n ticks (1/30 s each), sampling one resident every tick */
     ticks: (id, n, until) => { const out = []; for (let k = 0; k < n; k++) { g.step(1 / 30); V.advance(1000 / 30); const s = window.__a.snap(id); out.push(s); if (until && until(s)) break; } return out; },
+    /** talk to a resident through the game's own talk action, then close the dialogue (the game pauses while it is open) */
+    talk: id => { window.__game.talkTo(id); const open = window.__game.modalOpen(); while (window.__game.modalOpen()) window.__game.closeModal(); return open; },
     minutes: n => { for (let m = 0; m < n; m++) { if (m % 30 === 0) window.__a.feed(); for (let i = 0; i < 10; i++) { g.step(0.1); V.advance(100); } } },
   };
 };
@@ -138,8 +140,8 @@ const T = {
     return { pass: sawEnter && !loops && !jumps(ss).length && events.filter(e => e.ok).length === 0 && events.some(e => !e.ok) && ss.some(s => s.phase === 'exit' && s.kind !== 'meal'),
       detail: { sawEnter, loopTicks: loops, events, phases: runs(ss, 'phase').slice(-6), jumps: jumps(ss).slice(0, 3) }, errors: errs };
   },
-  // after a reload and a refused route (labelled locked door), every reservation belongs to a resident's current spot
-  // or to a doorway being crossed
+  // after a refused route (labelled locked door), a conversation and a reload, every reservation belongs to a resident's
+  // current spot or to a doorway being crossed
   async reservationsAudit(b) {
     const { p, errs } = await page(b);
     await ev(p, ([pl]) => { window.__a.place(...pl); window.__a.clock(2 * 1440 + 1250); }, [SQUARE]);
@@ -150,6 +152,10 @@ const T = {
       for (const [k, v] of held) { if (v.until <= g.s.minutes) continue; const d = g.life.find(l => l.r.id === v.who);
         const ok = d && (d.spot && (d.spot.id === k) || k.startsWith('door:') && d.phase === 'travel' || k.startsWith('chat:')); if (!ok) bad.push([k, v.who, d && d.spot && d.spot.id, d && d.phase]); }
       return { held: held.filter(([, v]) => v.until > g.s.minutes).length, bad }; };
+    // and an interruption: the player talks to Bram (he keeps his spot while he answers)
+    await ev(p, () => { window.__a.talk('bram'); window.__a.ticks('bram', 60); });
+    const during = await ev(p, audit);
+    await ev(p, () => window.__a.minutes(2));
     const before = await ev(p, audit);
     await ev(p, () => { window.__game.save(); sessionStorage.setItem('det-keep', '1'); });
     await p.reload(); await p.waitForFunction(() => window.__game && window.__game.sim, null, { timeout: 90000 });
@@ -157,7 +163,87 @@ const T = {
     await ev(p, () => { window.__game.load(); window.__a.place(2, 6); window.__a.minutes(3); });
     const after = await ev(p, audit);
     await ev(p, () => sessionStorage.removeItem('det-keep')); await p.close();
-    return { pass: !before.bad.length && !after.bad.length && before.held > 0, detail: { before, after }, errors: errs };
+    return { pass: !during.bad.length && !before.bad.length && !after.bad.length && before.held > 0, detail: { during, before, after }, errors: errs };
+  },
+  // walking residents stop, face you, and walk on afterwards
+  async talkWalking(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 3, `b.kind === 'walk' && b.anchor === 'market.stall.bram'`);
+    await ev(p, ([m]) => { window.__a.place(4, 8); window.__a.clock(m); window.__a.minutes(4); }, [blk.start]);
+    const before = await ev(p, () => window.__a.snap('bram'));
+    const opened = await ev(p, () => window.__a.talk('bram'));
+    const during = await ev(p, () => window.__a.ticks('bram', 9 * 30));
+    const after = await ev(p, () => { window.__a.minutes(25); return window.__a.snap('bram'); });
+    const stall = await ev(p, () => window.__a.L('bram').workAt('market.stall.bram'));
+    await p.close();
+    const still = during.slice(9, 5 * 30), moved = Math.max(...still.map((x, i) => i ? Math.hypot(x.x - still[i - 1].x, x.z - still[i - 1].z) : 0));
+    return { pass: opened && before.phase === 'travel' && moved < 0.01 && Math.hypot(after.x - stall.x, after.z - stall.z) < 1.2 && !jumps(during).length,
+      detail: { before: [before.phase, before.x, before.z], moved, after: [after.kind, after.x, after.z] }, errors: errs };
+  },
+  // asleep: sits up on the edge of the bed to talk, then lies down again; still one sleep, nothing new counted
+  async talkAsleep(b) {
+    const { p, errs } = await page(b);
+    await ev(p, () => { window.__a.place(17.6, 7.5); window.__a.clock(3 * 1440 + 120); window.__a.minutes(1); });
+    const n0 = await ev(p, () => window.__a.L('bram').events.length);
+    await ev(p, () => window.__a.talk('bram'));
+    const ss = await ev(p, () => window.__a.ticks('bram', 12 * 30));
+    const n1 = await ev(p, () => window.__a.L('bram').events.length);
+    await p.close();
+    const sat = ss.filter(x => x.step === 'talk' && Math.abs(x.y - 0.15) < 0.02).length, end = ss[ss.length - 1];
+    return { pass: sat > 60 && end.phase === 'loop' && end.act === 'bed' && end.cover && n1 === n0 && !jumps(ss).length,
+      detail: { steps: runs(ss, 'step'), satTicks: sat, end, newEvents: n1 - n0 }, errors: errs };
+  },
+  async talkSeated(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'meal' && b.anchor === 'hh_bakery.seat.bram' && b.start > 2 * 1440 + 900`);
+    await ev(p, ([m]) => { window.__a.place(16, 10); window.__a.clock(m + 5); window.__a.minutes(1); }, [blk.start]);
+    await ev(p, () => window.__a.talk('bram'));
+    const ss = await ev(p, () => window.__a.ticks('bram', 8 * 30));
+    await p.close();
+    const talking = ss.filter(x => x.step === 'talk');
+    return { pass: talking.length > 60 && ss.every(x => x.posed && Math.hypot(x.x - 16.8, x.z - 11.25) < 0.01 && x.y === 0) && ss[ss.length - 1].phase === 'loop' && ss[ss.length - 1].prop === 'spoon' && talking.every(x => x.prop === null),
+      detail: { steps: runs(ss, 'step'), last: ss[ss.length - 1] }, errors: errs };
+  },
+  // Review Focus 1: talked to while getting into bed: the entry finishes first, then he sits up to talk
+  async talkDuringBedIn(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'sleep' && b.start > 2 * 1440 + 1000`);
+    await ev(p, ([m]) => { window.__a.place(16, 9.5); window.__a.clock(m - 1); }, [blk.start]);
+    await ev(p, () => window.__a.ticks('bram', 4000, s => s.step === 'sitDown'));
+    await ev(p, () => window.__a.talk('bram'));
+    const ss = await ev(p, () => window.__a.ticks('bram', 14 * 30));
+    await p.close();
+    const order = runs(ss, 'step').map(x => x[0]), firstTalk = order.indexOf('talk');
+    return { pass: firstTalk > order.indexOf('swing') && order.indexOf('swing') >= 0 && order.indexOf('sitUp') < firstTalk && !jumps(ss).length && ss[ss.length - 1].phase === 'loop',
+      detail: { order }, errors: errs };
+  },
+  // Review Focus 5: talked to twice in quick succession: one conversation, timers not stacked, nothing counted twice
+  async talkTwice(b) {
+    const { p, errs } = await page(b);
+    const blk = await block(p, 'bram', 2, `b.kind === 'meal' && b.anchor === 'hh_bakery.seat.bram' && b.start > 2 * 1440 + 900`);
+    await ev(p, ([m]) => { window.__a.place(16, 10); window.__a.clock(m + 5); window.__a.minutes(1); }, [blk.start]);
+    const n0 = await ev(p, () => window.__a.L('bram').events.length);
+    await ev(p, () => window.__a.talk('bram'));
+    const a = await ev(p, () => window.__a.ticks('bram', 30));
+    await ev(p, () => window.__a.talk('bram'));
+    const c = await ev(p, () => window.__a.ticks('bram', 10 * 30));
+    const n1 = await ev(p, () => window.__a.L('bram').events.length);
+    await p.close();
+    const talkS = [...a, ...c].filter(x => x.step === 'talk').length / 30;
+    return { pass: talkS > 6 && talkS < 7.6 && n1 === n0 && c[c.length - 1].phase === 'loop', detail: { talkS, newEvents: n1 - n0, last: c[c.length - 1].step }, errors: errs };
+  },
+  // the sleepy-trade policy: off (labelled), a sleeper is not offered for talk; an awake resident still is
+  async sleepyTradeOff(b) {
+    const { p, errs } = await page(b);
+    // FIXTURE (labelled policy switch): sleepy trading off, as the owner may choose (D17)
+    await ev(p, () => { window.__game.lifePolicy.sleepyTrade = false; window.__a.place(18.1, 7.6); window.__a.clock(3 * 1440 + 120); window.__a.minutes(1); });
+    const asleep = await ev(p, () => window.__game.prompt());
+    await ev(p, () => { window.__game.lifePolicy.sleepyTrade = true; window.__game.step(0.1); });
+    const allowed = await ev(p, () => window.__game.prompt());
+    await ev(p, () => { window.__game.lifePolicy.sleepyTrade = false; window.__a.clock(3 * 1440 + 720); window.__a.minutes(2); const w = window.__a.L('bram').workAt('market.stall.bram'); window.__a.place(w.x + 1, w.z + 0.5); window.__game.step(0.1); });
+    const awake = await ev(p, () => window.__game.prompt());
+    await p.close();
+    return { pass: !/Bram/.test(asleep || '') && /Bram/.test(allowed || '') && /Bram/.test(awake || ''), detail: { asleep, allowed, awake }, errors: errs };
   },
 };
 

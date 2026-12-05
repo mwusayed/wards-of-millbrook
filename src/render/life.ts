@@ -9,7 +9,7 @@
 // and standing up, the privy door, rolling sleeves. Its events drive the door, the bed cover, the robe, props and
 // sound cues. An activity counts as done once, when its entry finishes; pose blending never logs anything.
 import * as THREE from 'three';
-import { makeTool, ease, type ClipName, type Pose } from './rig';
+import { makeTool, ease, clip, blendPose, layerSeated, type ClipName, type Pose } from './rig';
 import { actOf, enterSteps, exitSteps, loopPose, bedEdge, type ActKind, type ActEvent, type ActGeom, type Place, type Step } from './acts';
 import { hashString } from '../sim/rng';
 import type { Townsfolk, Stop } from './npcs';
@@ -63,6 +63,11 @@ export class LifeDriver {
   private loopT = 0; private shown: Pose | null = null; private here: Place = { x: 0, z: 0, y: 0, yaw: 0 };
   propName: 'spoon' | 'mug' | null = null; private propObj: { spoon?: THREE.Object3D; mug?: THREE.Object3D } = {};
   private inPrivy = false; private covered: string | null = null; private readonly turnSeed: number;
+  // conversation (P11): asked for when the walker's talk timer rises; started at the next safe boundary (no entry or
+  // exit chain playing); 'hold' keeps a walker where they stand, 'seq' plays sit-up/talk/return in the spot
+  talking: 'hold' | 'seq' | null = null; private wantTalk = false; private lastTalkT = 0; private talkBack = false;
+  /** Asleep in bed (for the sleepy-trade policy): lying down or getting into bed, not already sitting up to talk. */
+  get asleep() { return this.act === 'bed' && (this.phase === 'loop' || this.phase === 'enter') && !this.talking; }
   // doorway and progress bookkeeping for the current walk
   private crossesDoor = false; private nearDoor = false; private holdingDoor = false;
   private mark: Pt = [0, 0]; private still = 0; private rerouted = false; private stuckLogged = false;
@@ -100,6 +105,11 @@ export class LifeDriver {
     this.last = m;
     const b = this.env.pinned() ? this.pinBlock(m) : this.blockAt(m);
     if (jump) { this.rebuild(b, minutes); return; }
+    // conversation: the player spoke (the talk timer rose); answer at the next safe boundary, then resume
+    const tk = this.t.talkT, rising = tk > this.lastTalkT + 0.01 && tk > 0.5; this.lastTalkT = tk;
+    if (rising && !this.talking && !this.t.hidden) this.wantTalk = true;
+    if (this.wantTalk && this.phase !== 'enter' && this.phase !== 'exit' && this.block) { this.wantTalk = false; this.startTalk(); }
+    if (this.talking) { this.talkStep(b, m, dt); return; }
     // a changed anchor counts as a new block too: the plan can move a block indoors mid-way (the town starts sheltering)
     if (!this.block || b.start !== this.block.start || b.kind !== this.block.kind || b.anchor !== this.block.anchor) this.begin(b, m);
     this.step(m, dt);
@@ -162,6 +172,51 @@ export class LifeDriver {
     if (via) this.standAt(s, via, [x, z]);
     else { this.t.lifeStop = { x, z, from: 0, to: 32, clip: 'idle', via: [] }; this.crossesDoor = false; this.releaseDoor(); this.mark = [x, z]; this.still = 0; }
   }
+  // ------------------------------------------------------------------ conversation (P11)
+  private talkPose(kind: ActKind): (t: number) => Pose {
+    return kind === 'bed' || kind === 'seat' || kind === 'nap' ? t => layerSeated(clip('talk', t), t) : t => clip('talk', t);
+  }
+  /** Start answering: a walker (or anyone not in a posed spot) holds still and the walker's own talk gestures play;
+   *  in a spot the resident turns to talk there: sitting up on the bed's edge, upright on a stool, standing at the
+   *  basin. The spot stays claimed: the activity resumes afterwards. */
+  private startTalk() {
+    const t = this.t, s = this.spot;
+    if (this.phase !== 'loop' || !t.pose || !s?.posed || this.act === 'stand' || this.act === 'privy') {
+      this.releaseDoor(); t.holdAt = [t.pos.x, t.pos.z]; this.talking = 'hold'; return;
+    }
+    const g = this.geomOf(s), shown = this.shown ?? loopPose(this.act, this.loopClip, this.loopT, this.turnSeed), talk = this.talkPose(this.act);
+    const steps: Step[] = [];
+    let at: Place = { ...this.here }, from: Pose | ((t: number) => Pose) = shown;
+    if (this.act === 'bed') { const up = { ...exitSteps('bed', g, shown, this.loopClip)[0], from: at }; steps.push(up); at = up.to; from = t => clip('sit', t + 0.9); }
+    steps.push({ name: 'talk', dur: Infinity, pose: (u => (x: number) => blendPose(typeof u === 'function' ? u(x) : u, talk(x), ease.inOut(x / 0.3)))(from), from: at, to: at, start: ['unprop'] });
+    this.talking = 'seq'; this.startSeq(steps);
+  }
+  /** While talking; when the talk timer runs out, go back to the activity if its block goes on, else step out of it. */
+  private talkStep(b: LifeBlock, m: number, dt: number) {
+    const t = this.t;
+    if (this.talking === 'hold') {
+      if (t.talkT > 0) { t.holdAt = [t.pos.x, t.pos.z]; return; }
+      t.holdAt = null; this.talking = null; this.mark = [t.pos.x, t.pos.z]; this.still = 0; return;
+    }
+    const q = this.seq;
+    if (q && q.steps[q.i]?.name === 'talk' && t.talkT <= 0) {
+      const s = this.spot!, g = this.geomOf(s), shown = this.shown!, same = b.start === this.block!.start && b.anchor === this.block!.anchor;
+      const at = { ...this.here }, calm = (to: (u: number) => Pose): Step => ({ name: 'calm', dur: 0.3, pose: u => blendPose(shown, to(u), ease.inOut(u / 0.3)), from: at, to: at });
+      let rest: Step[];
+      if (this.act === 'bed') rest = same ? [calm(u => clip('sit', u + 0.5)), ...enterSteps('bed', g, at, 'lie').slice(2)] : [calm(u => clip('sit', u + 0.6)), ...exitSteps('bed', g, clip('sit', 0.6), this.loopClip).slice(1)];
+      else if (same) rest = [{ ...calm(u => loopPose(this.act, this.loopClip, this.loopT + u, this.turnSeed)), name: 'resume', end: ['prop'] }];
+      else rest = exitSteps(this.act, g, shown, this.loopClip).map((st, i) => (i ? st : { ...st, from: at }));
+      this.seq = null; this.startSeq(rest); this.talkBack = same;
+    }
+    if (!this.seq) { this.talking = null; return; }
+    if (!this.tickSeq(dt)) return;
+    this.talking = null;
+    if (this.talkBack) { this.phase = 'loop'; this.loopFrame(0); return; }      // back to the activity (nothing new counted)
+    const a: Pt = [this.here.x, this.here.z];                                                       // stepped out: on to the next block
+    this.clearAct(); this.act = 'stand'; t.pose = null; t.pos.set(a[0], 0, a[1]); t.yaw = this.here.yaw; this.phase = 'travel';
+    void m;
+  }
+
   // ------------------------------------------------------------------ activity sequences (P11)
   private kindOf(s: Spot): ActKind { return s.posed ? actOf(s.clip, !!s.on && s.on.startsWith('bed'), !!s.hidden) : 'stand'; }
   private loopOf(s: Spot, kind: ActKind): ClipName { return kind === 'bed' ? 'lie' : kind === 'privy' ? 'sit' : s.clip as ClipName; }
@@ -348,7 +403,7 @@ export class LifeDriver {
 
   /** After a load or a clock jump: put the resident where the plan says, without walking there. */
   private rebuild(b: LifeBlock, minutes: number) {
-    const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.reserve.releaseAll(this.r.id); this.releaseDoor();
+    const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.talking = null; this.wantTalk = false; t.holdAt = null; this.reserve.releaseAll(this.r.id); this.releaseDoor();
     this.still = 0; this.stuckFor = 0;
     if (b.kind === 'walk') {
       const from = this.spotOf({ ...b, anchor: b.from ?? this.r.anchors.door, kind: 'rest' }), to = this.spotOf({ ...b, kind: 'rest' });
