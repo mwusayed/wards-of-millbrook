@@ -492,6 +492,24 @@ export const ENEMY_NAV_REPLAN_M = 2, ENEMY_NAV_REPLAN_S = 1, ENEMY_NAV_WAYPOINT_
  *  replans, the second backs off for ENEMY_NAV_BACKOFF_S, the third gives up. Holding for a target it cannot reach is
  *  waiting, not a stall; after ENEMY_NAV_GIVEUP_S of it, it gives up. */
 export const ENEMY_NAV_PROGRESS_M = 0.3, ENEMY_NAV_STALL_S = 2, ENEMY_NAV_BACKOFF_S = 1, ENEMY_NAV_GIVEUP_S = 20;
+// ---- Enemy senses (P14). Metres, seconds ----
+/** Sound radii, U2's proposed starting values. A sound lives SOUND_TTL_S; the bus keeps at most SOUND_MAX_EVENTS. */
+export const SOUND_RADIUS = { gunshot: 30, run: 8, walk: 3 } as const;
+export const SOUND_TTL_S = 1.0, SOUND_MAX_EVENTS = 64, SOUND_CELL_M = 16;
+/** The one wall rule: a wall taller than SOUND_WALL_H on the straight line from sound to listener makes the radius
+ *  SOUND_WALL_FACTOR of itself. No other occlusion. */
+export const SOUND_WALL_FACTOR = 0.5, SOUND_WALL_H = 1.5;
+/** The player's footsteps make one sound every SOUND_STEP_S while moving (running or walking). */
+export const SOUND_STEP_S = 0.5;
+/** Enemies sense (hear) in one pass ENEMY_SENSE_HZ times a second; line of sight keeps its own 0.20-0.25 s cadence. */
+export const ENEMY_SENSE_HZ = 5;
+/** The tell: an enemy that sees you stands ENEMY_ALERT_S, facing you, with its cry, before it chases. */
+export const ENEMY_ALERT_S = 0.4;
+/** Out of sight, an enemy goes to where it last saw (or heard) you; within LASTSEEN_REACHED_M it searches SEARCH_POINTS
+ *  points within SEARCH_RADIUS_M for at most SEARCH_S, then goes back to its idle. */
+export const SEARCH_S = 8, SEARCH_RADIUS_M = 4, SEARCH_POINTS = 3, LASTSEEN_REACHED_M = 1.5;
+/** The enemy kinds that sense (hear, keep a last-known position, search). Empty: every enemy perceives exactly as P13. */
+export const ENEMY_SENSE_KINDS: readonly EnemyKind[] = [];
 /** The enemy kinds that walk by the navigation agent (any kind not listed moves exactly as before P13). P13 ruling, from
  *  matched encounters per kind (playcanvas/audit/P13_ENEMIES.md section 6): with navigation, no kind behind cover
  *  threatens the player more than the same kind in open ground, and in open ground the straight chasers are unchanged.

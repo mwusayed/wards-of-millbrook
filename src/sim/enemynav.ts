@@ -8,14 +8,16 @@ import { buildGrid, findPath, clearLine, blockedAt, nearestFree, components, typ
 
 export type EnemyMove = 'walk' | 'float';
 export type Terrain = 'water' | 'deepWater';
-export interface EnemyCaps { radius: number; move: EnemyMove; opensDoors: false; climbs: false; avoids: Terrain[] }
+/** P14: `hears` sounds; `investigates`: leaves its post to go to a sound (the drowned, hollows and wights stand where
+ *  they are until something living comes near: they only turn to it). */
+export interface EnemyCaps { radius: number; move: EnemyMove; opensDoors: false; climbs: false; avoids: Terrain[]; hears: boolean; investigates: boolean }
 
-const walk = (radius: number): EnemyCaps => ({ radius, move: 'walk', opensDoors: false, climbs: false, avoids: [] });
+const walk = (radius: number, investigates = true): EnemyCaps => ({ radius, move: 'walk', opensDoors: false, climbs: false, avoids: [], hears: true, investigates });
 export const ENEMY_CAPS: Record<EnemyKind, EnemyCaps> = {
-  hound: walk(0.5), raider: walk(0.4), shade: walk(0.4), drowned: walk(0.42), imp: walk(0.3),
-  wolf: walk(0.45), boar: walk(0.55), bandit: walk(0.4), hollow: walk(0.42), wight: walk(0.42),
+  hound: walk(0.5), raider: walk(0.4), shade: walk(0.4), drowned: walk(0.42, false), imp: walk(0.3),
+  wolf: walk(0.45), boar: walk(0.55), bandit: walk(0.4), hollow: walk(0.42, false), wight: walk(0.42, false),
   // a grave-light bobs at about 1.35 m but still collides as a 0.3 m circle on the ground, like everything else
-  wisp: { radius: 0.3, move: 'float', opensDoors: false, climbs: false, avoids: [] },
+  wisp: { radius: 0.3, move: 'float', opensDoors: false, climbs: false, avoids: [], hears: true, investigates: true },
   crab: walk(0.45), smuggler: walk(0.4), pistoleer: walk(0.4),
 };
 
