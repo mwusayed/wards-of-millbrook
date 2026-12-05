@@ -2,8 +2,8 @@
 // Expected times are the template literals from the P08 data plan (playcanvas/audit/p08/data-plan.json, bram):
 // wake 04:30, breakfast 05:00, stall snack 12:00, supper 20:20, bed 21:30, stall 06:00-20:00, walk >= 14 game minutes.
 import assert from 'node:assert/strict';
-import { planDay, blockAt, type LifeBlock } from '../src/sim/routine';
-import { BRAM, ROUTINES, APPROVED, type ResidentRoutine } from '../src/sim/residents';
+import { planDay, blockAt, townPlans, wakeAt, type LifeBlock, type LifeCond } from '../src/sim/routine';
+import { BRAM, ROUTINES, APPROVED, NEIGHBOURS, type ResidentRoutine } from '../src/sim/residents';
 import * as B from '../src/sim/balance';
 import { readFileSync } from 'node:fs';
 
@@ -172,33 +172,105 @@ t('Fenn: at his Tankard table 09:00-23:00 with two meals there, breakfast at hom
 }));
 
 const inWindow = (r: ResidentRoutine, day: number, b: LifeBlock) => r.work.some(w => b.start < day * 1440 + w.to && b.end > day * 1440 + w.from);
+/** The block at minute m in a resident's plans (from waking to waking), for any planner. */
+const blockIn = (r: ResidentRoutine, seed: number, m: number, planOf: (day: number) => LifeBlock[]) => {
+  const today = Math.floor(m / 1440), p = planOf(m < wakeAt(r, seed, today) ? today - 1 : today);
+  return p.find(b => b.start <= m && m < b.end) ?? p[p.length - 1];
+};
+/** The P10 daily invariants for one resident's day, from whichever planner made it. */
+function keepsInvariants(r: ResidentRoutine, seed: number, day: number, planOf: (day: number) => LifeBlock[]) {
+  const id = r.id, p = planOf(day), next = planOf(day + 1), D = day * 1440, tag = `${id} seed ${seed} day ${day}`;
+  for (let i = 1; i < p.length; i++) assert.equal(p[i].start, p[i - 1].end, `${tag}: gap before ${p[i].kind} at ${hhmm(p[i].start)}`);
+  assert.equal(p[p.length - 1].end, next[0].start, `${tag}: night ends at the next waking`);
+  assert.ok(p.every(b => b.end > b.start), `${tag}: empty block`);
+  for (const w of r.work) for (let m = D + w.from; m < D + w.to; m += 5)
+    assert.equal(blockIn(r, seed, m, planOf).anchor, w.anchor, `${tag}: away from ${w.anchor} at ${hhmm(m)}`);
+  const privy = p.filter(b => b.kind === 'privy');
+  assert.ok(privy.length >= 2 && privy.length <= 4, `${tag}: ${privy.length} privy visits`);
+  for (const b of privy) { assert.equal(b.anchor, r.anchors.privy); assert.ok(!inWindow(r, day, b), `${tag}: privy in a work window at ${hhmm(b.start)}`); }
+  const meals = p.filter(b => b.kind === 'meal');
+  assert.equal(meals.length, 3, `${tag}: meals`);
+  meals.forEach((b, i) => assert.ok(Math.abs(b.start - (D + r.meals[i].at)) <= B.LIFE_JITTER, `${tag}: meal ${i} at ${hhmm(b.start)}, template ${hhmm(r.meals[i].at)}`));
+  const wash = p.filter(b => b.kind === 'wash');
+  assert.equal(wash.length, 1, `${tag}: wash`); assert.equal(wash[0].anchor, r.anchors.wash);
+  const moment = p.filter(b => b.kind === 'moment');
+  assert.equal(moment.length, 1, `${tag}: moment`); assert.ok(moment[0].end - moment[0].start >= B.LIFE_MOMENT_SHORTEST, `${tag}: moment too short`);
+  for (const b of p) if (b.kind === 'homework' || b.kind === 'rest') assert.ok(b.end - b.start >= B.LIFE_FILLER_MIN, `${tag}: ${b.kind} of ${b.end - b.start} min`);
+  const at2 = blockIn(r, seed, D + 1440 + 120, planOf);
+  if (r.nightRole) assert.equal(at2.anchor, r.work[0].anchor, `${tag}: night role at 02:00`);
+  else { assert.equal(at2.kind, 'sleep', `${tag}: ${at2.kind} at 02:00`); assert.equal(at2.anchor, r.anchors.bed); }
+}
+
 t('every approved resident keeps the daily invariants over 5 seeds and 8 days', () => {
   assert.deepEqual([...APPROVED].sort(), ['bram', 'cael', 'dorran', 'fenn', 'maren', 'petch', 'renn', 'sera', 'vole', 'yara']);
-  for (const id of APPROVED) {
-    const r = R(id);
-    for (const seed of SEEDS) for (const day of DAYS.slice(0, 8)) {
-      const p = planDay(r, seed, day, DRY), next = planDay(r, seed, day + 1, DRY), D = day * 1440, tag = `${id} seed ${seed} day ${day}`;
-      for (let i = 1; i < p.length; i++) assert.equal(p[i].start, p[i - 1].end, `${tag}: gap before ${p[i].kind} at ${hhmm(p[i].start)}`);
-      assert.equal(p[p.length - 1].end, next[0].start, `${tag}: night ends at the next waking`);
-      assert.ok(p.every(b => b.end > b.start), `${tag}: empty block`);
-      for (const w of r.work) for (let m = D + w.from; m < D + w.to; m += 5)
-        assert.equal(blockAt(r, seed, m, dry).anchor, w.anchor, `${tag}: away from ${w.anchor} at ${hhmm(m)}`);
-      const privy = p.filter(b => b.kind === 'privy');
-      assert.ok(privy.length >= 2 && privy.length <= 4, `${tag}: ${privy.length} privy visits`);
-      for (const b of privy) { assert.equal(b.anchor, r.anchors.privy); assert.ok(!inWindow(r, day, b), `${tag}: privy in a work window at ${hhmm(b.start)}`); }
-      const meals = p.filter(b => b.kind === 'meal');
-      assert.equal(meals.length, 3, `${tag}: meals`);
-      meals.forEach((b, i) => assert.ok(Math.abs(b.start - (D + r.meals[i].at)) <= B.LIFE_JITTER, `${tag}: meal ${i} at ${hhmm(b.start)}, template ${hhmm(r.meals[i].at)}`));
-      const wash = p.filter(b => b.kind === 'wash');
-      assert.equal(wash.length, 1, `${tag}: wash`); assert.equal(wash[0].anchor, r.anchors.wash);
-      const moment = p.filter(b => b.kind === 'moment');
-      assert.equal(moment.length, 1, `${tag}: moment`); assert.ok(moment[0].end - moment[0].start >= B.LIFE_MOMENT_SHORTEST, `${tag}: moment too short`);
-      for (const b of p) if (b.kind === 'homework' || b.kind === 'rest') assert.ok(b.end - b.start >= B.LIFE_FILLER_MIN, `${tag}: ${b.kind} of ${b.end - b.start} min`);
-      const at2 = blockAt(r, seed, D + 1440 + 120, dry);
-      if (r.nightRole) assert.equal(at2.anchor, r.work[0].anchor, `${tag}: night role at 02:00`);
-      else { assert.equal(at2.kind, 'sleep', `${tag}: ${at2.kind} at 02:00`); assert.equal(at2.anchor, r.anchors.bed); }
+  for (const id of APPROVED) for (const seed of SEEDS) for (const day of DAYS.slice(0, 8)) keepsInvariants(R(id), seed, day, d => planDay(R(id), seed, d, DRY));
+});
+
+// ---- P11: optional moments (bench naps) and neighbour chats, paired by a town-level pass ----
+const ALL_RS = APPROVED.map(R);
+const CHAT_DAYS = Array.from({ length: 40 }, (_, i) => i + 1);
+const town = new Map<string, Record<string, LifeBlock[]>>();
+const tp = (seed: number, day: number, cond: LifeCond = DRY) => { const k = `${seed}:${day}:${+cond.wet}${+cond.shelter}`; let v = town.get(k); if (!v) { v = townPlans(ALL_RS, seed, day, cond); town.set(k, v); } return v; };
+
+t('chats are symmetric and bounded', () => {
+  const near = new Set(NEIGHBOURS.map(([a, b]) => [a, b].sort().join('|')));
+  let chats = 0;
+  for (const seed of SEEDS) for (const day of CHAT_DAYS) {
+    const plans = tp(seed, day), byAnchor = new Map<string, [string, LifeBlock][]>();
+    for (const r of ALL_RS) {
+      const mine = plans[r.id].filter(b => b.anchor.startsWith('chat:'));
+      assert.ok(mine.length <= 1, `${r.id} in ${mine.length} chats (seed ${seed} day ${day})`);
+      for (const b of mine) byAnchor.set(b.anchor, [...(byAnchor.get(b.anchor) ?? []), [r.id, b]]);
+    }
+    for (const [anchor, both] of byAnchor) {
+      chats++;
+      const ids = anchor.slice(5).split('+'), tag = `${anchor} seed ${seed} day ${day}`;
+      assert.deepEqual(ids, [...ids].sort(), `${tag}: ids sorted`);
+      assert.deepEqual(both.map(([id]) => id).sort(), ids, `${tag}: both residents have it`);
+      const [[, a], [, b]] = both;
+      assert.equal(a.kind, 'moment'); assert.equal(a.start, b.start, `${tag}: same start`); assert.equal(a.end, b.end, `${tag}: same end`);
+      assert.ok(a.end - a.start >= B.LIFE_CHAT_MIN && a.end - a.start <= B.LIFE_CHAT_MAX, `${tag}: ${a.end - a.start} minutes`);
+      assert.ok(near.has([R(ids[0]).household, R(ids[1]).household].sort().join('|')), `${tag}: not neighbours`);
+      for (const id of ids) {   // inside both residents' own optional moments
+        const own = planDay(R(id), seed, day, DRY).find(x => x.kind === 'moment')!;
+        assert.ok(a.start >= own.start && a.end <= own.end, `${tag}: outside ${id}'s moment ${hhmm(own.start)}-${hhmm(own.end)}`);
+      }
     }
   }
+  assert.ok(chats >= 20, `chats happen (${chats} over ${SEEDS.length * CHAT_DAYS.length} town days)`);
+  for (const seed of SEEDS) for (const cond of [WET, GATE])
+    assert.ok(Object.values(tp(seed, 3, cond)).flat().every(b => !b.anchor.startsWith('chat:')), 'no chats when wet or sheltering');
+});
+
+t('every resident still keeps the daily invariants under townPlans', () => {
+  for (const r of ALL_RS) for (const seed of SEEDS) for (const day of CHAT_DAYS.slice(0, 12)) keepsInvariants(r, seed, day, d => tp(seed, d)[r.id]);
+});
+
+t("Bram's townPlans day equals his planDay day when he is not paired", () => {
+  for (const seed of SEEDS) for (const day of CHAT_DAYS) {
+    const p = tp(seed, day).bram;
+    if (!p.some(b => b.anchor.startsWith('chat:'))) assert.deepEqual(p, planDay(BRAM, seed, day, DRY), `seed ${seed} day ${day}`);
+  }
+  for (const seed of SEEDS) for (const cond of [WET, GATE]) assert.deepEqual(tp(seed, 5, cond).bram, planDay(BRAM, seed, 5, cond));
+});
+
+t('bench naps: chosen by the daily seed from role lists; residents without a list keep the doorstep', () => {
+  const seen = new Map<string, Set<string>>();
+  for (const r of ALL_RS) for (const seed of SEEDS) for (const day of CHAT_DAYS) {
+    const m = planDay(r, seed, day, DRY).find(b => b.kind === 'moment')!;
+    assert.ok([r.moments.dry, ...(r.moments.extra ?? [])].includes(m.anchor), `${r.id}: ${m.anchor}`);
+    if (!seen.has(r.id)) seen.set(r.id, new Set()); seen.get(r.id)!.add(m.anchor);
+  }
+  assert.equal(BRAM.moments.extra, undefined);
+  const nappers = ALL_RS.filter(r => r.moments.extra?.length);
+  assert.ok(nappers.length >= 2, 'at least two residents nap on the bench');
+  for (const r of nappers) assert.equal(seen.get(r.id)!.size, 1 + r.moments.extra!.length, `${r.id}: every choice occurs`);
+  for (const r of ALL_RS) for (const cond of [WET, GATE]) assert.equal(planDay(r, 7, 4, cond).find(b => b.kind === 'moment')!.anchor, r.moments.wet, `${r.id}: indoors when wet`);
+});
+
+t('town planning never touches Math.random', () => {
+  const real = Math.random; Math.random = () => { throw new Error('Math.random called'); };
+  try { townPlans(ALL_RS, 3, 9, DRY); } finally { Math.random = real; }
 });
 
 console.log(`\n${passed} routine tests passed`);

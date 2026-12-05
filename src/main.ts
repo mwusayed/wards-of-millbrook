@@ -31,7 +31,7 @@ import { LifeDriver } from './render/life';
 import { NavWorld, clearLine, blockedAt, fits, nearestFit } from './sim/nav';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
-import type { LifeCond } from './sim/routine';
+import { TownPlanner, type LifeCond } from './sim/routine';
 import { Reservations } from './sim/reserve';
 import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
 import { openMap as showMap, type MapMark } from './ui/map';
@@ -154,10 +154,17 @@ const nav = (() => {
     box: { minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 } }));
   return new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes: world.colliders.filter(b => !moving.has(b)) }], [], doors);
 })();
+/** Stage B (P11): every resident's day plans from one town-level planner, so neighbours paired for a chat read the same
+ *  pairing; chat places stand on open ground, outside every building. */
+const townPlanner = new TownPlanner(APPROVED.map(id => ROUTINES[id]));
+const lifeById = new Map<string, LifeDriver>();
+const outdoors = (x: number, z: number) => !world.buildings.some(b => x > b.minX - 0.5 && x < b.maxX + 0.5 && z > b.minZ - 0.5 && z < b.maxZ + 0.5);
 const life: LifeDriver[] = APPROVED.map(id => {
   const t = folk.find(f => f.def.id === id)!, r = ROUTINES[id];
-  return new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
-    pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st) });
+  const d = new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
+    pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st),
+    town: townPlanner, peer: other => lifeById.get(other), homeOf: other => HOMES[ROUTINES[other]?.household], outdoors });
+  lifeById.set(id, d); return d;
 });
 /** The life driver of each resident who has one. */
 const lifeOf = new Map<Townsfolk, LifeDriver>(life.map(l => [l.t, l]));

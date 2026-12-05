@@ -460,3 +460,7 @@ export const TOWN_AREA = { x0: -46, x1: 48, z0: -32, z1: 36 };
 /** D17 default, not yet confirmed by the owner: a resident asleep in bed can be woken to talk (and trade). When false,
  *  sleepers are not offered for talk at all. */
 export const LIFE_SLEEPY_TRADE = true;
+/** Neighbour chats: a town-level pass pairs neighbours whose dry-day moments overlap by at least LIFE_CHAT_MIN minutes,
+ *  each candidate pair with chance LIFE_CHAT_CHANCE, one pair per resident; a chat lasts at most LIFE_CHAT_MAX minutes.
+ *  A partner who is not on the way for LIFE_CHAT_WAIT minutes is absent: the other has their own doorstep moment. */
+export const LIFE_CHAT_MIN = 10, LIFE_CHAT_CHANCE = 0.5, LIFE_CHAT_MAX = 20, LIFE_CHAT_WAIT = 5;

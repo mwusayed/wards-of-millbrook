@@ -11,6 +11,13 @@ export class Reservations {
     this.held.set(spot, { who, until });
     return true;
   }
+  /** Claim every key for `who` until `until`, or none of them: true if `who` holds them all afterwards (P11: both
+   *  partners of a chat are taken together, so nobody is ever half in a conversation). */
+  claimAll(keys: string[], who: string, now: number, until: number): boolean {
+    for (const k of keys) { const h = this.held.get(k); if (h && h.who !== who && now < h.until) return false; }
+    for (const k of keys) this.held.set(k, { who, until });
+    return true;
+  }
   /** Who holds `spot` at game minute `now`, if anyone. */
   holder(spot: string, now: number): string | null {
     const h = this.held.get(spot);

@@ -135,7 +135,9 @@ const T = {
     for (const end of [1786, 1787, 1788, 1789]) {
       const { p, errs } = await page(b);
       // FIXTURE (labelled): Vole's shift ends at 05:4x instead of 10:00 so his walk home meets Renn's walk out at 05:50
-      await ev(p, end => { const L = window.__game.life.find(l => l.r.id === 'vole'); L.r = { ...L.r, work: [{ ...L.r.work[0], to: end }] }; L.plans.clear(); }, end);
+      // (P11: the drivers read their plans from the shared town planner, so the changed routine goes there too)
+      await ev(p, end => { const L = window.__game.life.find(l => l.r.id === 'vole'), T = L.env.town; L.r = { ...L.r, work: [{ ...L.r.work[0], to: end }] }; L.plans.clear();
+        T.rs.splice(T.rs.findIndex(r => r.id === 'vole'), 1, L.r); T.cache.clear(); }, end);
       await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 330); }, [[9, 25]]);
       const out = await ev(p, () => {
         const g = window.__game, R = g.reservations, L = id => g.life.find(l => l.r.id === id), renn = L('renn'), vole = L('vole');

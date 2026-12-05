@@ -4,7 +4,7 @@
 // Math.random or the gameplay stream, so planning cannot shift combat or cosmetic randomness.
 import * as B from './balance';
 import { hashString, mulberry32 } from './rng';
-import type { ResidentRoutine } from './residents';
+import { NEIGHBOURS, type ResidentRoutine } from './residents';
 
 export type LifeKind = 'sleep' | 'privy' | 'wash' | 'meal' | 'drink' | 'work' | 'homework' | 'walk' | 'moment' | 'rest';
 /** One activity from `start` to `end` (absolute game minutes) at `anchor`; a walk goes from `from` to `anchor`. */
@@ -80,7 +80,7 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   });
   add('drink', t + B.LIFE_DRINK_HOME_MIN, r.anchors.seat);
   const third = visits >= 3 && bed - t >= B.LIFE_MOMENT_SHORTEST + B.LIFE_PRIVY_MIN;
-  add('moment', Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), cond.wet || cond.shelter ? r.moments.wet : r.moments.dry);
+  add('moment', Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), cond.wet || cond.shelter ? r.moments.wet : dryMoment(r, seed, day));
   fill('rest', bed - (third ? B.LIFE_PRIVY_MIN : 0), r.anchors.seat);
   if (third) add('privy', bed, r.anchors.privy);
 
@@ -96,6 +96,82 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   }
   add('sleep', nextWake, r.anchors.bed);
   return out;
+}
+
+/** The day's dry-weather moment: the doorstep, or one of the resident's extra moments (a bench nap), seeded. */
+function dryMoment(r: ResidentRoutine, seed: number, day: number): string {
+  const all = r.moments.extra?.length ? [r.moments.dry, ...r.moments.extra] : null;
+  return all ? all[Math.floor(lifeRand(seed, day, r.id, 'moment') * all.length)] : r.moments.dry;
+}
+
+/** Every resident's plan for `day` (planDay), then the town-level pass (P11): neighbours whose dry-day moments overlap
+ *  by LIFE_CHAT_MIN or more are paired with chance LIFE_CHAT_CHANCE, in a seeded order, each resident in one pair at
+ *  most. The chat takes the start of the overlap for at most LIFE_CHAT_MAX minutes, at anchor `chat:<a>+<b>` (ids
+ *  sorted), with the same times in both plans; the rest of each moment is rest at home. Pure in (seed, day, cond). */
+export function townPlans(rs: ResidentRoutine[], seed: number, day: number, cond: LifeCond): Record<string, LifeBlock[]> {
+  const plans: Record<string, LifeBlock[]> = {};
+  for (const r of rs) plans[r.id] = planDay(r, seed, day, cond);
+  if (cond.wet || cond.shelter) return plans;
+  const near = new Set(NEIGHBOURS.map(([a, b]) => [a, b].sort().join('|')));
+  const moment = (id: string) => plans[id].find(b => b.kind === 'moment')!;
+  const cands: { a: ResidentRoutine; b: ResidentRoutine; from: number; to: number; order: number; key: string }[] = [];
+  const sorted = [...rs].sort((x, y) => (x.id < y.id ? -1 : 1));
+  for (let i = 0; i < sorted.length; i++) for (let j = i + 1; j < sorted.length; j++) {
+    const a = sorted[i], b = sorted[j];
+    if (!near.has([a.household, b.household].sort().join('|'))) continue;
+    const ma = moment(a.id), mb = moment(b.id), from = Math.max(ma.start, mb.start), to = Math.min(ma.end, mb.end);
+    if (to - from < B.LIFE_CHAT_MIN) continue;
+    const key = `${a.id}+${b.id}`;
+    cands.push({ a, b, from, to, order: lifeRand(seed, day, key, 'chatOrder'), key });
+  }
+  cands.sort((x, y) => x.order - y.order || (x.key < y.key ? -1 : 1));   // seeded order; ties by the pair's ids
+  const taken = new Set<string>();
+  for (const c of cands) {
+    if (taken.has(c.a.id) || taken.has(c.b.id) || lifeRand(seed, day, c.key, 'chat') >= B.LIFE_CHAT_CHANCE) continue;
+    taken.add(c.a.id); taken.add(c.b.id);
+    const end = Math.min(c.to, c.from + B.LIFE_CHAT_MAX), anchor = `chat:${c.key}`;
+    plans[c.a.id] = withChat(plans[c.a.id], c.a, c.from, end, anchor);
+    plans[c.b.id] = withChat(plans[c.b.id], c.b, c.from, end, anchor);
+  }
+  return plans;
+}
+
+/** The plan with its moment replaced by rest at home, the chat, and rest at home. A rest shorter than LIFE_FILLER_MIN
+ *  joins the activity beside it (the drink before, the activity after), never the chat, whose times both plans share. */
+function withChat(plan: LifeBlock[], r: ResidentRoutine, from: number, end: number, anchor: string): LifeBlock[] {
+  const out = plan.map(b => ({ ...b })), i = out.findIndex(b => b.kind === 'moment'), m = out[i];
+  const rest = (s: number, e: number): LifeBlock => ({ kind: 'rest', start: s, end: e, anchor: r.anchors.seat });
+  const mid: LifeBlock[] = [];
+  if (from > m.start) mid.push(rest(m.start, from));
+  mid.push({ kind: 'moment', start: from, end, anchor });
+  if (end < m.end) mid.push(rest(end, m.end));
+  out.splice(i, 1, ...mid);
+  let c = out.findIndex(b => b.anchor === anchor);
+  const same = (x: LifeBlock | undefined, y: LifeBlock) => !!x && x.kind === y.kind && x.anchor === y.anchor && !x.from && !y.from;
+  const before = out[c - 1];
+  if (from > m.start && before) {                                 // the rest before the chat
+    const prev = out[c - 2];
+    if (prev && (same(prev, before) || before.end - before.start < B.LIFE_FILLER_MIN && prev.kind !== 'walk')) { prev.end = before.end; out.splice(c - 1, 1); c--; }
+  }
+  const after = out[c + 1];
+  if (end < m.end && after) {                                     // the rest after the chat
+    const next = out[c + 2];
+    if (next && (same(next, after) || after.end - after.start < B.LIFE_FILLER_MIN && next.kind !== 'walk')) { next.start = after.start; out.splice(c + 1, 1); }
+  }
+  return out;
+}
+
+/** The town's plans for each day, made once per (seed, day, conditions) and shared by every resident's driver, so the
+ *  two partners of a chat always read the same pairing. A cache only: everything is rebuilt from the clock and seed. */
+export class TownPlanner {
+  private cache = new Map<string, Record<string, LifeBlock[]>>();
+  constructor(readonly rs: ResidentRoutine[]) {}
+  plans(seed: number, day: number, cond: LifeCond): Record<string, LifeBlock[]> {
+    const key = `${seed}:${day}:${+cond.wet}${+cond.shelter}`;
+    let p = this.cache.get(key);
+    if (!p) { p = townPlans(this.rs, seed, day, cond); this.cache.set(key, p); if (this.cache.size > 8) this.cache.delete(this.cache.keys().next().value!); }
+    return p;
+  }
 }
 
 /** The block at a given minute, found from the clock alone (the reload checkpoint). `cond` gives each day's conditions. */

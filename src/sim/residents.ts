@@ -32,8 +32,9 @@ export interface ResidentRoutine {
   /** Work at home that fills the morning before leaving; without one the resident sits at the table. */
   homework?: string;
   anchors: { bed: string; seat: string; privy: string; wash: string; door: string };
-  /** The optional life moment: outdoors on dry days, indoors when it rains or the town shelters. */
-  moments: { dry: string; wet: string };
+  /** The optional life moment: outdoors on dry days, indoors when it rains or the town shelters. `extra` lists other
+   *  dry-day moments that suit the resident (a bench nap); the day's choice among `dry` and these is seeded (P11). */
+  moments: { dry: string; wet: string; extra?: string[] };
   /** Quest stages that pin the resident to the exact source schedule while active (P08 pins). */
   pins: [quest: string, stage: number][];
   /** A night trade: on duty at 02:00 instead of in bed. */
@@ -61,14 +62,14 @@ export const BRAM: ResidentRoutine = {
 };
 
 /** Build a template: `meals` are [time, where] with 'home' meaning the resident's own seat. */
-function resident(id: string, household: string, t: { wake: number; bed: number; meals: [number, string][]; drinks?: [number, string][]; work: WorkWindow[]; walkHome: number; homework?: string; pins?: [string, number][]; nightRole?: string }): ResidentRoutine {
+function resident(id: string, household: string, t: { wake: number; bed: number; meals: [number, string][]; drinks?: [number, string][]; work: WorkWindow[]; walkHome: number; homework?: string; pins?: [string, number][]; nightRole?: string; extra?: string[] }): ResidentRoutine {
   const h = home(household, id), where = (w: string) => (w === 'home' ? h.anchors.seat : w);
   return {
     id, household, wake: t.wake, bed: t.bed,
     meals: t.meals.map(([at, w]) => ({ at, where: where(w) })) as ResidentRoutine['meals'],
     drinks: (t.drinks ?? []).map(([at, w]) => ({ at, where: where(w) })),
     work: t.work, walkHome: t.walkHome, ...(t.homework ? { homework: t.homework } : {}),
-    ...h, pins: t.pins ?? [], ...(t.nightRole ? { nightRole: t.nightRole } : {}),
+    ...h, ...(t.extra ? { moments: { ...h.moments, extra: t.extra } } : {}), pins: t.pins ?? [], ...(t.nightRole ? { nightRole: t.nightRole } : {}),
   };
 }
 const W = (from: number, to: number, anchor: string, cls: ProtectClass, walk: number): WorkWindow => ({ from, to, anchor, cls, walk });
@@ -93,6 +94,7 @@ export const DORRAN = resident('dorran', 'hh_smith_cottage', {
 export const PETCH = resident('petch', 'hh_petch_cottage', {
   wake: hh(4, 35), bed: hh(21), meals: [[hh(5, 5), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 30), 'home']],
   work: [W(hh(6), hh(18), 'stop:0', 'spot', 14)], walkHome: 14, pins: [['mq1', 0]],
+  extra: ['public.bench.w'],   // P11: an old man's evening nap on the bench by the square, 7 m from his door
 });
 export const FENN = resident('fenn', 'hh_fenn_cottage', {
   wake: hh(7, 20), bed: hh(24, 30), meals: [[hh(7, 50), 'home'], [hh(13), 'stop:0'], [hh(20), 'stop:0']], drinks: [[hh(17), 'stop:0']],
@@ -101,6 +103,7 @@ export const FENN = resident('fenn', 'hh_fenn_cottage', {
 export const YARA = resident('yara', 'hh_herb_cottage', {
   wake: hh(4, 45), bed: hh(21, 30), meals: [[hh(5, 15), 'home'], [hh(12, 30), 'stop:1'], [hh(18, 45), 'home']],
   work: [W(hh(6), hh(12), 'stop:0', 'available', 3), W(hh(12), hh(18), 'stop:1', 'available', 13)], walkHome: 14,
+  extra: ['public.bench.e'],   // P11: sitting out on the same bench after a day on her feet, 14 m from her door
 });
 export const RENN = resident('renn', 'hh_watch_barracks', {
   wake: hh(4, 40), bed: hh(24), meals: [[hh(5, 10), 'home'], [hh(12), 'stop:1'], [hh(19), 'stop:2']], drinks: [[hh(16), 'stop:2']],
@@ -115,3 +118,13 @@ export const VOLE = resident('vole', 'hh_watch_barracks', {
 export const ROUTINES: Record<string, ResidentRoutine> = { bram: BRAM, sera: SERA, cael: CAEL, maren: MAREN, dorran: DORRAN, petch: PETCH, fenn: FENN, yara: YARA, renn: RENN, vole: VOLE };
 /** Residents with an approved home (P08). Pip (O1), Garth (O3) and the upper-floor households (O2) keep their source schedules. */
 export const APPROVED = Object.keys(ROUTINES);
+
+/** Households whose doors (the outside approach points) are within 25 m of each other, with open ground on the line
+ *  between them to meet on: the residents who may meet for a chat on a dry evening (P11). Measured from the home layouts
+ *  in tests/homes.test.ts. Maren's cell and Yara's cottage are 11.8 m apart but the line between them runs through the
+ *  chapel (her doorway opens into it) and along the front wall of Yara's cottage, so they are not paired. */
+export const NEIGHBOURS: [string, string][] = [
+  ['hh_bakery', 'hh_cael'], ['hh_bakery', 'hh_smith_cottage'], ['hh_bakery', 'hh_petch_cottage'], ['hh_bakery', 'hh_watch_barracks'],
+  ['hh_cael', 'hh_smith_cottage'], ['hh_chapel_cell', 'hh_petch_cottage'], ['hh_chapel_cell', 'hh_fenn_cottage'],
+  ['hh_petch_cottage', 'hh_herb_cottage'],
+];

@@ -20,11 +20,19 @@ const helpers = () => {
     snap: id => { const d = L(id), t = d.t, q = d.seq, home = g.world.homes[d.r.household];
       return { m: +g.s.minutes.toFixed(3), phase: d.phase, step: q ? q.steps[q.i]?.name ?? null : null, act: d.act, loop: d.loopClip, kind: d.block?.kind, anchor: d.block?.anchor,
         x: +t.root.position.x.toFixed(3), y: +t.root.position.y.toFixed(3), z: +t.root.position.z.toFixed(3), hidden: !!t.hidden, door: home.privyDoor.closed,
-        cover: Object.values(home.covers).some(c => c.visible), robe: t.h.robe ? t.h.robe.visible : null, prop: d.propName, posed: !!t.pose }; },
+        cover: Object.values(home.covers).some(c => c.visible), robe: t.h.robe ? t.h.robe.visible : null, prop: d.propName, posed: !!t.pose,
+        yaw: +t.root.rotation.y.toFixed(4), chat: d.chat ? d.chat.state : null, role: d.chatRole, spot: d.spot ? d.spot.id : null }; },
     /** run n ticks (1/30 s each), sampling one resident every tick */
     ticks: (id, n, until) => { const out = []; for (let k = 0; k < n; k++) { g.step(1 / 30); V.advance(1000 / 30); const s = window.__a.snap(id); out.push(s); if (until && until(s)) break; } return out; },
     /** talk to a resident through the game's own talk action, then close the dialogue (the game pauses while it is open) */
     talk: id => { window.__game.talkTo(id); const open = window.__game.modalOpen(); while (window.__game.modalOpen()) window.__game.closeModal(); return open; },
+    /** the first day with a chat for one of `ids` (from the shared town plans) */
+    chatDay: (ids, from = 2) => { for (let day = from; day < 80; day++) for (const id of ids) { const blk = L(id).plan(day).find(x => x.anchor.startsWith('chat:')); if (blk) return { day, blk, ids: blk.anchor.slice(5).split('+') }; } return null; },
+    /** run n ticks sampling two residents together */
+    ticks2: (a, b, n) => { const out = []; for (let k = 0; k < n; k++) { g.step(1 / 30); V.advance(1000 / 30); out.push([window.__a.snap(a), window.__a.snap(b)]); } return out; },
+    /** run in 0.1-minute steps until `until` (game minutes) or `stop` says so, sampling residents */
+    tenths: (ids, until, stop) => { const out = []; while (g.s.minutes < until) { g.step(0.1); V.advance(100); const s = ids.map(id => window.__a.snap(id)); out.push(s); if (stop && stop(s)) break; } return out; },
+    held: () => [...g.reservations.held.entries()].filter(([, v]) => v.until > g.s.minutes).map(([k, v]) => [k, v.who]),
     minutes: n => { for (let m = 0; m < n; m++) { if (m % 30 === 0) window.__a.feed(); for (let i = 0; i < 10; i++) { g.step(0.1); V.advance(100); } } },
   };
 };
@@ -150,7 +158,8 @@ const T = {
     await ev(p, () => { window.__game.nav.setDoor('door:hh_bakery', 'locked'); window.__a.minutes(10); window.__game.nav.setDoor('door:hh_bakery', 'open'); window.__a.minutes(5); });
     const audit = () => { const g = window.__game, held = [...g.reservations.held.entries()], bad = [];
       for (const [k, v] of held) { if (v.until <= g.s.minutes) continue; const d = g.life.find(l => l.r.id === v.who);
-        const ok = d && (d.spot && (d.spot.id === k) || k.startsWith('door:') && d.phase === 'travel' || k.startsWith('chat:')); if (!ok) bad.push([k, v.who, d && d.spot && d.spot.id, d && d.phase]); }
+        const chat = k.startsWith('chatting:') && v.who.startsWith('chat:') && v.who.slice(5).split('+').includes(k.slice(9)) && v.who.slice(5).split('+').every(id => { const q = g.life.find(l => l.r.id === id); return q && q.block && q.block.anchor === v.who && q.chat; });
+        const ok = d && (d.spot && (d.spot.id === k) || k.startsWith('door:') && d.phase === 'travel') || chat; if (!ok) bad.push([k, v.who, d && d.spot && d.spot.id, d && d.phase]); }
       return { held: held.filter(([, v]) => v.until > g.s.minutes).length, bad }; };
     // and an interruption: the player talks to Bram (he keeps his spot while he answers)
     await ev(p, () => { window.__a.talk('bram'); window.__a.ticks('bram', 60); });
@@ -244,6 +253,108 @@ const T = {
     const awake = await ev(p, () => window.__game.prompt());
     await p.close();
     return { pass: !/Bram/.test(asleep || '') && /Bram/.test(allowed || '') && /Bram/.test(awake || ''), detail: { asleep, allowed, awake }, errors: errs };
+  },
+  // ---- P11 Task 5: bench naps and neighbour chats ----
+  // a napper sits down on the town bench, nods, wakes and stands; the root stays over the seat at a fixed height
+  async benchNap(b) {
+    const { p, errs } = await page(b);
+    const c = await ev(p, () => { for (let day = 2; day < 80; day++) for (const id of ['petch', 'yara']) { const blk = window.__a.L(id).plan(day).find(x => x.kind === 'moment' && x.anchor.startsWith('public.')); if (blk) return { day, id, blk }; } return null; });
+    if (!c) { await p.close(); return { pass: false, detail: 'no bench day', errors: errs }; }
+    await ev(p, ([pl, m]) => { window.__a.place(...pl); window.__a.clock(m); }, [SQUARE, c.blk.start - 1]);
+    const into = await ev(p, ([id]) => window.__a.ticks(id, 900 * 30, s => s.phase === 'loop' && s.act === 'nap'), [c.id]);
+    const loop = await ev(p, ([id]) => window.__a.ticks(id, 15 * 30), [c.id]);
+    const heldIn = await ev(p, () => window.__a.held());
+    await ev(p, ([m]) => { while (window.__game.s.minutes < m) { window.__game.step(0.1); window.__vclock.advance(100); } }, [c.blk.end - 0.5]);
+    const out = await ev(p, ([id]) => window.__a.ticks(id, 120 * 30, s => s.phase === 'travel' && s.kind !== 'moment'), [c.id]);
+    const heldOut = await ev(p, () => window.__a.held());
+    await p.close();
+    const enter = runs(into.filter(s => s.phase === 'enter'), 'step').map(x => x[0]), exit = runs(out.filter(s => s.phase === 'exit'), 'step').map(x => x[0]);
+    const seat = { minX: 2, maxX: 4, minZ: -8.25, maxZ: -7.75 }, over = s => s.x > seat.minX && s.x < seat.maxX && s.z > seat.minZ && s.z < seat.maxZ;
+    const sitting = [...loop, ...out.filter(s => s.phase === 'loop')];
+    const all = [...into, ...loop, ...out];
+    const pass = enter.join() === 'turn,sitDown' && exit.join() === 'wake,stand' && loop.every(s => s.loop === 'nap' && s.act === 'nap' && s.posed) && sitting.every(over)
+      && all.every(s => s.y === 0) && !jumps(all).length && heldIn.some(([k, w]) => k === c.blk.anchor && w === c.id) && !heldOut.some(([k]) => k === c.blk.anchor);
+    return { pass, detail: { who: c.id, day: c.day, anchor: c.blk.anchor, enter, exit, loopTicks: loop.length, notOver: sitting.filter(s => !over(s)).slice(0, 2), ys: [...new Set(all.map(s => s.y))].slice(0, 4), jumps: jumps(all).slice(0, 4), heldIn, heldOut }, errors: errs };
+  },
+  // a seeded day with a pair: both come out, face each other, take turns talking and listening, wave and go home
+  async neighbourChat(b) {
+    const { p, errs } = await page(b);
+    const c = await ev(p, () => window.__a.chatDay(['petch', 'cael']));
+    if (!c) { await p.close(); return { pass: false, detail: 'no chat day', errors: errs }; }
+    const [A, Bn] = c.ids;
+    await ev(p, ([pl, m]) => { window.__a.place(...pl); window.__a.clock(m); }, [SQUARE, c.blk.start - 1]);
+    const meet = await ev(p, ([a, b, u]) => window.__a.tenths([a, b], u, s => s.every(x => x.chat === 'on')), [A, Bn, c.blk.end - 2]);
+    const met = meet[meet.length - 1].every(x => x.chat === 'on');
+    const talk = await ev(p, ([a, b]) => window.__a.ticks2(a, b, 8 * 30), [A, Bn]);   // one 8 s chat cycle (8 game minutes)
+    const during = await ev(p, () => window.__a.held());
+    await ev(p, ([m]) => { while (window.__game.s.minutes < m) { window.__game.step(0.1); window.__vclock.advance(100); } }, [c.blk.end - 0.5]);
+    const end = await ev(p, ([a, b]) => window.__a.ticks2(a, b, 3 * 30), [A, Bn]);
+    await ev(p, () => window.__a.minutes(3));
+    const after = await ev(p, () => window.__a.held());
+    const evs = await ev(p, ([a, b, an]) => [a, b].map(id => window.__a.L(id).events.filter(e => e.anchor === an && e.ok).length), [A, Bn, c.blk.anchor]);
+    const next = await ev(p, ([a, b]) => [a, b].map(id => { const d = window.__a.L(id); return [d.block.kind, d.block.anchor, d.phase]; }), [A, Bn]);
+    await p.close();
+    const facing = talk.map(([a, b]) => { const f = s => [-Math.sin(s.yaw), -Math.cos(s.yaw)], d = (s, o) => { const v = [o.x - s.x, o.z - s.z], L = Math.hypot(...v), q = f(s); return Math.acos(Math.max(-1, Math.min(1, (q[0] * v[0] + q[1] * v[1]) / L))) * 180 / Math.PI; }; return Math.max(d(a, b), d(b, a)); });
+    const apart = talk.map(([a, b]) => Math.hypot(a.x - b.x, a.z - b.z));
+    const opposite = talk.filter(([a, b]) => a.role && b.role && a.role !== b.role).length / talk.length;
+    const roles = [0, 1].map(i => [...new Set(talk.map(x => x[i].role))].sort().join());
+    const waved = [0, 1].map(i => end.some(x => x[i].step === 'wave'));
+    const home = next.every(([k, an], i) => k !== 'moment' && an.startsWith(i ? 'hh_' : 'hh_'));
+    const chatKeys = after.filter(([k]) => /^chat/.test(k));
+    const pass = met && talk.every(x => x[0].chat === 'on' && x[1].chat === 'on') && Math.max(...facing) < 15 && apart.every(d => Math.abs(d - 1.2) < 0.05)
+      && opposite > 0.8 && roles.every(r => r === 'listen,talk') && waved.every(Boolean) && home && !chatKeys.length && evs.every(n => n === 1)
+      && during.filter(([k, w]) => k.startsWith(c.blk.anchor) || w === c.blk.anchor).length === 4 && !jumps(talk.map(x => x[0])).length && !jumps(talk.map(x => x[1])).length;
+    return { pass, detail: { day: c.day, anchor: c.blk.anchor, met, meetAt: meet.length / 10, facingMax: +Math.max(...facing).toFixed(2), apart: [Math.min(...apart), Math.max(...apart)].map(v => +v.toFixed(3)), opposite: +opposite.toFixed(2), roles, waved, next, during, chatKeysAfter: chatKeys, completions: evs }, errors: errs };
+  },
+  // Review Focus 4: the partner never comes (FIXTURE, labelled: pinned by a quest stage); the other waits at most five
+  // minutes, then has their own doorstep moment, and nothing is held after
+  async chatPartnerAbsent(b) {
+    // each partner in turn is the one who never comes: the near one waits at the place, the far one gives up on the way
+    const one = async w => {
+      const { p, errs } = await page(b);
+      const c = await ev(p, () => window.__a.chatDay(['petch', 'cael']));
+      if (!c) { await p.close(); return { pass: false, detail: 'no chat day', errors: errs }; }
+      const A = c.ids[w], Bn = c.ids[1 - w];
+      await ev(p, ([b]) => { window.__a.L(b).env.pinned = () => true; }, [Bn]);   // FIXTURE (labelled): the partner is pinned
+      await ev(p, ([pl, m]) => { window.__a.place(...pl); window.__a.clock(m); }, [SQUARE, c.blk.start - 1]);
+      const doorstep = await ev(p, ([a]) => { const d = window.__a.L(a), s = d.home.spots[d.r.moments.dry]; return { id: d.r.moments.dry, x: s.x, z: s.z }; }, [A]);
+      const ss = await ev(p, ([a, u, door]) => window.__a.tenths([a], u, s => s[0].spot === door && s[0].phase === 'loop'), [A, c.blk.end, doorstep.id]);
+      const held = await ev(p, () => window.__a.held());
+      const evs = await ev(p, ([a, an]) => window.__a.L(a).events.filter(e => e.anchor === an), [A, c.blk.anchor]);
+      await p.close();
+      const s = ss.map(x => x[0]), began = s.findIndex(x => x.chat !== null), off = began < 0 ? null : s.find((x, i) => i > began && x.chat === null);
+      const gaveUp = off ? +(off.m - c.blk.start).toFixed(1) : null, last = s[s.length - 1], waitedThere = s.filter(x => x.chat === 'wait').length / 10;
+      const atDoor = Math.hypot(last.x - doorstep.x, last.z - doorstep.z) < 0.6 && last.spot === doorstep.id && last.phase === 'loop' && last.m < c.blk.end;
+      const ok = evs.filter(e => e.ok);
+      const pass = gaveUp !== null && gaveUp <= 5.1 && gaveUp >= 4.9 && !s.some(x => x.chat === 'on') && atDoor && !held.some(([k]) => /^chat/.test(k))
+        && ok.length === 1 && evs.length === 1 && Math.hypot(ok[0].x - doorstep.x, ok[0].z - doorstep.z) < 0.6;
+      return { pass, detail: { day: c.day, anchor: c.blk.anchor, waiter: A, gaveUp, waitedThere, atDoor, last: [last.phase, last.spot, last.x, last.z], held, events: evs }, errors: errs };
+    };
+    const r = [await one(0), await one(1)];
+    return { pass: r.every(x => x.pass) && r.some(x => x.detail.waitedThere > 1), detail: r.map(x => x.detail), errors: r.flatMap(x => x.errors) };
+  },
+  // talking to one of them ends the chat for both: everything released, each goes to their own doorstep
+  async chatInterrupted(b) {
+    const { p, errs } = await page(b);
+    const c = await ev(p, () => window.__a.chatDay(['petch', 'cael']));
+    if (!c) { await p.close(); return { pass: false, detail: 'no chat day', errors: errs }; }
+    const [A, Bn] = c.ids;
+    await ev(p, ([pl, m]) => { window.__a.place(...pl); window.__a.clock(m); }, [SQUARE, c.blk.start - 1]);
+    const meet = await ev(p, ([a, b, u]) => window.__a.tenths([a, b], u, s => s.every(x => x.chat === 'on')), [A, Bn, c.blk.end - 4]);
+    const met = meet[meet.length - 1].every(x => x.chat === 'on');
+    await ev(p, ([a]) => { const d = window.__a.L(a); window.__a.place(d.t.pos.x + 1.5, d.t.pos.z + 1.5); window.__game.step(0.1); }, [A]);
+    const opened = await ev(p, ([a]) => window.__a.talk(a), [A]);
+    const right = await ev(p, ([a, b]) => window.__a.ticks2(a, b, 3), [A, Bn]);
+    const heldNow = await ev(p, () => window.__a.held());
+    await ev(p, () => window.__a.minutes(4));
+    const later = await ev(p, ([a, b]) => [window.__a.snap(a), window.__a.snap(b)], [A, Bn]);
+    const heldLater = await ev(p, () => window.__a.held());
+    const steps = await ev(p, ([a, b]) => [a, b].map(id => { const d = window.__a.L(id); return { door: d.r.moments.dry, evs: d.events.filter(e => e.anchor === d.block.anchor && e.ok).length }; }), [A, Bn]);
+    await p.close();
+    const [ra, rb] = right[right.length - 1];
+    const pass = met && opened && ra.chat === null && rb.chat === null && !heldNow.some(([k]) => /^chat/.test(k))
+      && later[0].spot === steps[0].door && later[1].spot === steps[1].door && !heldLater.some(([k]) => /^chat/.test(k)) && steps.every(x => x.evs === 1);
+    return { pass, detail: { day: c.day, anchor: c.blk.anchor, met, opened, right: [ra.chat, rb.chat, ra.spot, rb.spot], heldNow, later: later.map(x => [x.phase, x.spot]), steps }, errors: errs };
   },
 };
 

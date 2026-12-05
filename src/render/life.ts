@@ -16,9 +16,11 @@ import type { Townsfolk, Stop } from './npcs';
 import type { HomeLayout, HomeSpot, Pt } from './homekit';
 import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
-import { planDay, wakeAt, type LifeBlock, type LifeCond } from '../sim/routine';
+import { planDay, wakeAt, type LifeBlock, type LifeCond, type TownPlanner } from '../sim/routine';
+import * as B from '../sim/balance';
 import type { Reservations } from '../sim/reserve';
-import { nearestFit, type NavWorld } from '../sim/nav';
+import { nearestFit, fits, type NavWorld } from '../sim/nav';
+import { PUBLIC_SPOTS, chatPlaces, type StandPlace } from './town-homes';
 
 /** travel: walking there; wait: at the approach, the spot held by someone else; enter, loop, exit: the activity. */
 export type LifePhase = 'travel' | 'wait' | 'enter' | 'loop' | 'exit';
@@ -38,7 +40,18 @@ export interface LifeEnv {
   covers?: Record<string, THREE.Object3D>;
   /** A quiet sound at a place; `id` names the one occurrence, so a cue never repeats frame after frame (P11). */
   cue?: (kind: 'creak' | 'latch' | 'splash' | 'snore' | 'clink', x: number, z: number, id: string) => void;
+  /** The town's shared day plans (P11), so both partners of a chat read the same pairing; without it, planDay alone. */
+  town?: TownPlanner;
+  /** Another resident's driver, read only: whether a chat partner is on the way, waiting or talking (P11). */
+  peer?: (id: string) => LifeDriver | undefined;
+  /** A resident's home: where a chat partner's door is (P11). */
+  homeOf?: (id: string) => HomeLayout | undefined;
+  /** Open ground, outside every building: chat places stand there (P11). */
+  outdoors?: (x: number, z: number) => boolean;
 }
+/** A neighbour chat in progress (P11): heading for my place, waiting there for the partner, or talking. */
+export interface ChatState { anchor: string; partner: string; place: string; state: 'go' | 'wait' | 'on'; absent: number; offset: number }
+const CHAT_CYCLE = 8;   // the 'chat' clip talks for half of an 8 s cycle and listens for the other; partners run 4 s apart
 const AT_WORK: Partial<Record<string, ClipName>> = { meal: 'eat', drink: 'drink' };
 const SEATED = new Set<string>(['sit', 'sitGround', 'drinkMug', 'write']);
 const KEEP_EVENTS = 300;
@@ -66,6 +79,15 @@ export class LifeDriver {
   // conversation (P11): asked for when the walker's talk timer rises; started at the next safe boundary (no entry or
   // exit chain playing); 'hold' keeps a walker where they stand, 'seq' plays sit-up/talk/return in the spot
   talking: 'hold' | 'seq' | null = null; private wantTalk = false; private lastTalkT = 0; private talkBack = false;
+  /** A neighbour chat (P11), or null: no chat this block, or it broke off (the rest of the block is the resident's own
+   *  doorstep moment). Both partners are taken together (Reservations.claimAll) only once both have arrived. */
+  chat: ChatState | null = null;
+  /** While chatting: talking or listening (the partners alternate). */
+  get chatRole(): 'talk' | 'listen' | null {
+    if (this.chat?.state !== 'on') return null;
+    const u = ((((this.loopT + this.chat.offset) % CHAT_CYCLE) + CHAT_CYCLE) % CHAT_CYCLE) / CHAT_CYCLE;
+    return (1 - Math.cos(2 * Math.PI * u)) / 2 > 0.5 ? 'talk' : 'listen';
+  }
   /** Asleep in bed (for the sleepy-trade policy): lying down or getting into bed, not already sitting up to talk. */
   get asleep() { return this.act === 'bed' && (this.phase === 'loop' || this.phase === 'enter') && !this.talking; }
   // doorway and progress bookkeeping for the current walk
@@ -85,7 +107,7 @@ export class LifeDriver {
   plan(day: number): LifeBlock[] {
     const c = this.cond(day), key = `${this.seed}:${day}:${+c.wet}${+c.shelter}`;
     let p = this.plans.get(key);
-    if (!p) { p = planDay(this.r, this.seed, day, c); this.plans.set(key, p); if (this.plans.size > 6) this.plans.delete(this.plans.keys().next().value!); }
+    if (!p) { p = this.env.town?.plans(this.seed, day, c)[this.r.id] ?? planDay(this.r, this.seed, day, c); this.plans.set(key, p); if (this.plans.size > 6) this.plans.delete(this.plans.keys().next().value!); }
     return p;
   }
   private blockAt(minute: number): LifeBlock {
@@ -139,6 +161,9 @@ export class LifeDriver {
       const fit = this.standable(b.anchor, w.x, w.z), posed = Math.hypot(fit[0] - w.x, fit[1] - w.z) > 0.05;
       return { id: `${this.r.id}:${b.anchor}`, x: w.x, z: w.z, yaw: w.face, clip, outdoors: true, posed, ...(posed ? { approach: fit } : {}) };
     }
+    if (b.anchor.startsWith('chat:')) return this.chatSpot(b.anchor) ?? this.spotOf({ ...b, anchor: this.r.moments.dry });
+    const pub = PUBLIC_SPOTS[b.anchor];
+    if (pub) return { ...pub, id: b.anchor, posed: !!pub.approach };
     const s = this.home.spots[b.anchor];
     if (!s) throw new Error(`life: no spot ${b.anchor}`);
     const clip = b.kind === 'meal' && s.clip === 'sit' ? 'spoon' : b.kind === 'drink' && s.clip === 'sit' ? 'drinkMug' : s.clip;   // a meal at the table is eaten with a spoon
@@ -172,6 +197,77 @@ export class LifeDriver {
     if (via) this.standAt(s, via, [x, z]);
     else { this.t.lifeStop = { x, z, from: 0, to: 32, clip: 'idle', via: [] }; this.crossesDoor = false; this.releaseDoor(); this.mark = [x, z]; this.still = 0; }
   }
+  // ------------------------------------------------------------------ neighbour chats (P11)
+  private static chatGeom = new Map<string, [StandPlace, StandPlace] | null>();
+  /** My standing place for a chat: on the line between the two doors, facing the partner's place (town-homes.ts). */
+  private chatSpot(anchor: string): Spot | null {
+    const ids = anchor.slice(5).split('+'), k = ids.indexOf(this.r.id);
+    let g = LifeDriver.chatGeom.get(anchor);
+    if (g === undefined) {
+      const a = this.env.homeOf?.(ids[0]), b = this.env.homeOf?.(ids[1]), grid = this.env.nav.grid('town'), out = this.env.outdoors ?? (() => true);
+      g = a && b ? chatPlaces(a, b, (x, z) => fits(grid, x, z) && out(x, z)) : null;
+      LifeDriver.chatGeom.set(anchor, g);
+    }
+    if (!g || k < 0) return null;
+    return { id: `${anchor}@${this.r.id}`, x: g[k].x, z: g[k].z, yaw: g[k].yaw, clip: 'idle', outdoors: true, posed: false };
+  }
+  private chatKeys(c: ChatState) { return c.anchor.slice(5).split('+').map(id => `chatting:${id}`); }
+  /** At my place: step onto it facing the partner's place (or be put there, after a reload) and wait. */
+  private chatArrive(m: number, settle: boolean) {
+    const c = this.chat!, s = this.spot!, t = this.t, to: Place = { x: s.x, z: s.z, y: 0, yaw: s.yaw };
+    c.state = 'wait'; this.phase = 'wait'; t.lifeStop = null; this.loopT = 0;
+    this.reserve.claim(s.id, this.r.id, m, this.block!.end);
+    if (settle) this.startSeq([{ name: 'face', dur: 0.5, pose: u => clip('idle', u), from: { x: t.pos.x, z: t.pos.z, y: 0, yaw: t.yaw }, to }]);
+    else { this.seq = null; this.here = to; this.chatPose(0); }
+  }
+  /** Give up on the partner? They ended it (in this chat's block without the chat), or for LIFE_CHAT_WAIT minutes since
+   *  the chat began they have not been on the way or waiting (pinned by a quest, held up, gone elsewhere). */
+  private partnerGone(m: number): boolean {
+    const c = this.chat!, p = this.env.peer?.(c.partner), pc = p?.chat?.anchor === c.anchor ? p.chat : null;
+    if (p && p.block?.anchor === c.anchor && !pc) return true;
+    if (pc && !p!.talking && p!.stuckFor < REROUTE_S) c.absent = m;
+    return m - c.absent >= B.LIFE_CHAT_WAIT;
+  }
+  /** Waiting: both partners are taken together once both are at their places, unless the partner is gone. Talking:
+   *  until the block ends (a wave, in begin) or either partner leaves, which frees both. */
+  private chatStep(m: number, dt: number) {
+    const c = this.chat!;
+    if (this.seq && !this.tickSeq(dt)) return;                                 // still stepping onto the place
+    if (c.state === 'wait') {
+      const p = this.env.peer?.(c.partner), pc = p?.chat?.anchor === c.anchor ? p.chat : null;
+      if (pc && pc.state !== 'go' && this.reserve.claimAll(this.chatKeys(c), c.anchor, m, this.block!.end)) {
+        c.state = 'on'; this.phase = 'loop'; this.loopT = 0; this.log(m, true);
+      } else {
+        if (this.partnerGone(m)) { this.chatAlone(); return; }
+        this.chatPose(dt); return;
+      }
+    }
+    if (this.reserve.holder(`chatting:${this.r.id}`, m) !== c.anchor) { this.chatAlone(); return; }
+    this.chatPose(dt);
+  }
+  /** Standing at the place: idle while waiting, the chat clip (partners half a cycle apart) while talking. */
+  private chatPose(dt: number) {
+    const c = this.chat!, on = c.state === 'on'; this.loopT += dt;
+    const pose = on ? clip('chat', this.loopT + c.offset) : clip('idle', this.loopT); this.shown = pose;
+    this.t.pose = { ...this.here, clip: 'idle', pose, key: on ? 'chat' : 'act', look: !on };
+  }
+  /** The chat is off (the partner never came, left or was interrupted): let both partners go and have the resident's
+   *  own doorstep moment for the rest of the block. */
+  private chatAlone() {
+    const c = this.chat!, t = this.t, d = this.spotOf({ ...this.block!, anchor: this.r.moments.dry });
+    this.reserve.release(c.place, this.r.id); this.reserve.releaseAll(c.anchor); this.chat = null;
+    if (t.pose) {
+      const at = { ...this.here }, shown = this.shown ?? clip('idle', 0);
+      this.next = d; this.phase = 'exit';
+      this.startSeq([{ name: 'calm', dur: 0.3, pose: u => blendPose(shown, clip('idle', u), ease.inOut(u / 0.3)), from: at, to: at }]);
+    } else { this.clearAct(); this.spot = d; this.phase = 'travel'; this.go(d, t.pos.x, t.pos.z); }
+    this.props(d);
+  }
+  private waveStep(): Step {
+    const at = { ...this.here }, shown = this.shown ?? clip('idle', 0);
+    return { name: 'wave', dur: 1.5, pose: u => blendPose(shown, clip('wave', u), ease.inOut(u / 0.3)), from: at, to: at };
+  }
+
   // ------------------------------------------------------------------ conversation (P11)
   private talkPose(kind: ActKind): (t: number) => Pose {
     return kind === 'bed' || kind === 'seat' || kind === 'nap' ? t => layerSeated(clip('talk', t), t) : t => clip('talk', t);
@@ -180,7 +276,13 @@ export class LifeDriver {
    *  in a spot the resident turns to talk there: sitting up on the bed's edge, upright on a stool, standing at the
    *  basin. The spot stays claimed: the activity resumes afterwards. */
   private startTalk() {
-    const t = this.t, s = this.spot;
+    const t = this.t;
+    if (this.chat) {                                                         // a chat breaks off for both partners
+      const c = this.chat, d = this.spotOf({ ...this.block!, anchor: this.r.moments.dry });
+      this.reserve.release(c.place, this.r.id); this.reserve.releaseAll(c.anchor); this.chat = null;
+      this.seq = null; t.pose = null; this.shown = null; this.spot = d; this.phase = 'travel'; this.go(d, t.pos.x, t.pos.z); this.props(d);
+    }
+    const s = this.spot;
     if (this.phase !== 'loop' || !t.pose || !s?.posed || this.act === 'stand' || this.act === 'privy') {
       this.releaseDoor(); t.holdAt = [t.pos.x, t.pos.z]; this.talking = 'hold'; return;
     }
@@ -309,10 +411,15 @@ export class LifeDriver {
 
   /** A new block starts: finish the old one (step out of its spot, or record it as missed), then head for the new spot. */
   private begin(b: LifeBlock, m: number) {
-    const prev = this.spot, prevBlock = this.block;
-    if (prevBlock && prevBlock.kind !== 'walk' && !prevBlock.anchor.startsWith('pin:') && !this.entered) this.log(m, false, this.phase === 'wait' ? 'occupied' : 'not reached');
+    const prev = this.spot, prevBlock = this.block, wasChat = this.chat;
+    if (wasChat) { this.reserve.releaseAll(wasChat.anchor); this.chat = null; }        // the partner's chat ends with it
+    if (prevBlock && prevBlock.kind !== 'walk' && !prevBlock.anchor.startsWith('pin:') && !this.entered) this.log(m, false, wasChat ? 'no partner' : this.phase === 'wait' ? 'occupied' : 'not reached');
     this.block = b; this.entered = false;
     const s = b.kind === 'walk' ? this.spotOf({ ...b, kind: 'rest' }) : this.spotOf(b);
+    if (b.kind !== 'walk' && s.id.startsWith('chat:')) {
+      const ids = b.anchor.slice(5).split('+'), me = ids.indexOf(this.r.id);
+      this.chat = { anchor: b.anchor, partner: ids[1 - me], place: s.id, state: 'go', absent: m, offset: me ? CHAT_CYCLE / 2 : 0 };
+    }
     if (prev && prev.id === s.id && b.kind !== 'walk' && this.phase !== 'travel' && this.phase !== 'exit') {   // same spot: carry on there
       this.spot = s;
       if (this.phase === 'loop') {                                                            // change the activity in place
@@ -324,6 +431,7 @@ export class LifeDriver {
       this.props(s); return;
     }
     if (prev) this.reserve.release(prev.id, this.r.id);
+    if (wasChat?.state === 'on' && this.t.pose) { this.spot = prev; this.next = s; this.phase = 'exit'; this.startSeq([this.waveStep()]); return; }   // a chat ends with a wave
     if (prev && this.t.pose && (this.phase === 'enter' || this.phase === 'loop')) {          // step out of the activity, from the pose on screen
       const steps = exitSteps(this.act, this.geomOf(prev), this.shown ?? loopPose(this.act, this.loopClip, this.loopT, this.turnSeed), this.loopClip);
       if (steps.length) steps[0] = { ...steps[0], from: { ...this.here } };
@@ -345,16 +453,19 @@ export class LifeDriver {
       return;
     }
     if (this.phase === 'travel') {
+      if (this.chat && this.partnerGone(m)) { this.chatAlone(); return; }     // no point walking on to meet nobody
       this.doorway(m);
       this.progress(m, dt);
       if (this.block!.kind === 'walk') return;                           // a walk block only travels; the next block steps in
       const a = s.posed ? s.approach! : [s.x, s.z] as Pt;
       if (Math.hypot(t.pos.x - a[0], t.pos.z - a[1]) < 0.35) {
         this.releaseDoor(); this.still = 0; this.stuckFor = 0;
-        if (s.posed) this.phase = 'wait';                                   // at the approach: claim the spot (below)
+        if (this.chat) this.chatArrive(m, true);                            // at my chat place: wait for the partner
+        else if (s.posed) this.phase = 'wait';                              // at the approach: claim the spot (below)
         else { this.phase = 'loop'; if (!this.block!.anchor.startsWith('pin:')) this.log(m, true); else this.entered = true; this.props(s); return; }
       } else return;
     }
+    if (this.chat) { this.chatStep(m, dt); return; }
     if (this.phase === 'wait') {
       if (s.hidden && this.playerInCubicle()) return;                        // never shut the privy door on the player
       if (!this.reserve.claim(s.id, this.r.id, m, this.block!.end)) return;  // someone else is there: wait at the approach
@@ -404,6 +515,7 @@ export class LifeDriver {
   /** After a load or a clock jump: put the resident where the plan says, without walking there. */
   private rebuild(b: LifeBlock, minutes: number) {
     const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.talking = null; this.wantTalk = false; t.holdAt = null; this.reserve.releaseAll(this.r.id); this.releaseDoor();
+    if (this.chat) { this.reserve.releaseAll(this.chat.anchor); this.chat = null; }
     this.still = 0; this.stuckFor = 0;
     if (b.kind === 'walk') {
       const from = this.spotOf({ ...b, anchor: b.from ?? this.r.anchors.door, kind: 'rest' }), to = this.spotOf({ ...b, kind: 'rest' });
@@ -415,6 +527,11 @@ export class LifeDriver {
       this.props(to); return;
     }
     const s = this.spotOf(b); this.spot = s; this.phase = 'loop';
+    if (s.id.startsWith('chat:')) {                                            // at the chat place, waiting (or talking, once both are there)
+      const ids = b.anchor.slice(5).split('+'), me = ids.indexOf(this.r.id);
+      this.chat = { anchor: b.anchor, partner: ids[1 - me], place: s.id, state: 'go', absent: minutes, offset: me ? CHAT_CYCLE / 2 : 0 };
+      t.pos.set(s.x, 0, s.z); this.chatArrive(minutes, false); this.props(s); return;
+    }
     if (s.posed && !this.reserve.claim(s.id, this.r.id, minutes, b.end)) {          // held by someone else: wait at its approach
       t.pose = null; t.pos.set(s.approach![0], 0, s.approach![1]); this.standAt(s, [], s.approach!); this.phase = 'wait'; this.entered = false; this.props(s); return;
     }

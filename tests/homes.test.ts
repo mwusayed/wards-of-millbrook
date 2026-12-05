@@ -2,8 +2,8 @@
 // Run: npm run test:routine
 import assert from 'node:assert/strict';
 import { BAKERY } from '../src/render/bakery';
-import { BRAM, ROUTINES, APPROVED } from '../src/sim/residents';
-import { HOMES, townColliders } from '../src/render/town-homes';
+import { BRAM, ROUTINES, APPROVED, NEIGHBOURS } from '../src/sim/residents';
+import { HOMES, townColliders, PUBLIC_SPOTS, chatPlaces } from '../src/render/town-homes';
 import { homeWalls, privyWidth, isAlongX, type HomeLayout, type HomeBox } from '../src/render/homekit';
 import { buildGrid, findPath, fits, nearestFit, type NavBox } from '../src/sim/nav';
 import * as Bal from '../src/sim/balance';
@@ -112,6 +112,7 @@ t("every home anchor in every approved routine has a spot in that resident's own
     const r = ROUTINES[id], L = HOMES[r.household];
     const ids = [...Object.values(r.anchors), r.moments.dry, r.moments.wet, ...r.meals.map(m => m.where).filter(w => w.startsWith(r.household)), ...(r.homework ? [r.homework] : [])];
     for (const a of ids) assert.ok(L.spots[a], `${id}: missing spot ${a}`);
+    for (const a of r.moments.extra ?? []) assert.ok(PUBLIC_SPOTS[a], `${id}: missing public spot ${a}`);   // P11: optional moments out in the town
   }
 });
 
@@ -201,5 +202,59 @@ t("walking minutes cover the routes at 1.6 m per game minute: door to first stop
     leg(at(r.work[r.work.length - 1].anchor), L.door.approach, r.walkHome, 'home');
   }
 });
+
+// ---- P11: neighbours, chat places and the public bench ----
+const BUILDINGS = [...(WORLD.buildings as { minX: number; maxX: number; minZ: number; maxZ: number }[]).filter(b => b.minX < 60 && b.maxX > -60), ...ALL.map(L => L.shell)];
+const outdoors = (x: number, z: number) => !BUILDINGS.some(b => inBox(b, x, z, 0.5));
+const free = (x: number, z: number) => fits(grid, x, z) && outdoors(x, z);
+const yawTo = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.atan2(-(b.x - a.x), -(b.z - a.z));
+const turn = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+t('NEIGHBOURS are exactly the households whose doors are within 25 m of each other with somewhere to meet between them', () => {
+  const want: string[] = [], within: string[] = [];
+  for (let i = 0; i < ALL.length; i++) for (let j = i + 1; j < ALL.length; j++) {
+    const a = ALL[i].door.approach, b = ALL[j].door.approach, k = [ALL[i].id, ALL[j].id].sort().join('|');
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 25) continue;
+    within.push(k); if (chatPlaces(ALL[i], ALL[j], free)) want.push(k);
+  }
+  assert.deepEqual(NEIGHBOURS.map(p => [...p].sort().join('|')).sort(), want.sort());
+  assert.deepEqual(within.filter(k => !want.includes(k)), ['hh_chapel_cell|hh_herb_cottage'], 'the only pair left out: its line runs through the chapel');
+});
+
+t('every neighbour pair has chat places: outdoors, 1.2 m apart on the line between the doors, facing each other', () => {
+  for (const [ha, hb] of NEIGHBOURS) {
+    const A = HOMES[ha], Bh = HOMES[hb], pl = chatPlaces(A, Bh, free), tag = `${ha}+${hb}`;
+    assert.ok(pl, `${tag}: no chat places`);
+    const [p, q] = pl!, da = A.door.approach, db = Bh.door.approach;
+    assert.ok(free(p.x, p.z) && free(q.x, q.z), `${tag}: not free`);
+    assert.ok(Math.abs(Math.hypot(p.x - q.x, p.z - q.z) - 1.2) < 1e-6, `${tag}: ${Math.hypot(p.x - q.x, p.z - q.z)} m apart`);
+    for (const c of [p, q]) assert.ok(segDist([c.x, c.z], da, db) < 1e-6, `${tag}: off the door line`);
+    assert.ok(Math.hypot(p.x - da[0], p.z - da[1]) < Math.hypot(q.x - da[0], q.z - da[1]), `${tag}: the first place is on the first door's side`);
+    assert.ok(turn(p.yaw, yawTo(p, q)) < 1e-6 && turn(q.yaw, yawTo(q, p)) < 1e-6, `${tag}: not facing each other`);
+    assert.ok(findPath(grid, da, [p.x, p.z]).ok && findPath(grid, db, [q.x, q.z]).ok, `${tag}: a place cannot be reached from its door`);
+  }
+});
+
+t('the public bench seats: over the bench at (3, -8), facing the square, each stepped onto from a standable point', () => {
+  const bench = P08_BOXES.find(b => Math.abs((b.minX + b.maxX) / 2 - 3) < 0.01 && Math.abs((b.minZ + b.maxZ) / 2 + 8) < 0.01 && b.h < 0.6);
+  assert.ok(bench, 'the bench collider');
+  const ids = Object.keys(PUBLIC_SPOTS);
+  assert.equal(ids.length, 2);
+  for (const id of ids) {
+    const s = PUBLIC_SPOTS[id];
+    assert.ok(inBox(bench!, s.x, s.z), `${id}: root over the seat`); assert.equal(s.y ?? 0, 0);
+    assert.equal(s.clip, 'nap'); assert.ok(s.outdoors);
+    assert.ok(turn(s.yaw, Math.PI) < 1e-6, `${id}: faces +z (the square)`);
+    assert.ok(s.approach && fits(grid, ...s.approach), `${id}: approach standable`);
+    assert.ok(s.approach![1] > bench!.maxZ, `${id}: approached from the square side`);
+  }
+  const [a, b] = ids.map(i => PUBLIC_SPOTS[i]);
+  assert.ok(Math.abs(a.x - b.x) >= 0.9, 'two seats side by side');
+});
+
+function segDist(p: [number, number], a: [number, number], b: [number, number]) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], L = dx * dx + dz * dz, k = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / L)) : 0;
+  return Math.hypot(a[0] + k * dx - p[0], a[1] + k * dz - p[1]);
+}
 
 console.log(`\n${passed} home layout tests passed`);

@@ -44,4 +44,20 @@ t('releasing everything a holder has frees only that holder\'s spots', () => {
   assert.equal(r.holder('bed', 1), null); assert.equal(r.holder('seat', 1), null); assert.equal(r.holder('privy', 1), 'sera');
 });
 
+t('claimAll is all or none', () => {
+  const r = new Reservations();
+  // a chat takes both partners together: each partner is one key, held by the chat
+  assert.equal(r.claimAll(['chatting:a', 'chatting:b'], 'chat:a+b', 100, 120), true);
+  assert.equal(r.holder('chatting:a', 101), 'chat:a+b'); assert.equal(r.holder('chatting:b', 101), 'chat:a+b');
+  assert.equal(r.claimAll(['chatting:a', 'chatting:b'], 'chat:a+b', 102, 120), true, 'already held by the same claimant');
+  // one partner already taken by another chat: nothing is taken, the free partner stays free
+  r.claim('chatting:c', 'chat:b+c', 100, 120);
+  assert.equal(r.claimAll(['chatting:c', 'chatting:d'], 'chat:c+d', 105, 120), false);
+  assert.equal(r.holder('chatting:d', 105), null); assert.equal(r.holder('chatting:c', 105), 'chat:b+c');
+  // a lapsed claim does not block, and releasing the claimant frees every key at once
+  assert.equal(r.claimAll(['chatting:c', 'chatting:d'], 'chat:c+d', 121, 130), true);
+  r.releaseAll('chat:a+b');
+  assert.equal(r.holder('chatting:a', 103), null); assert.equal(r.holder('chatting:b', 103), null); assert.equal(r.holder('chatting:c', 122), 'chat:c+d');
+});
+
 console.log(`\n${passed} reservation tests passed`);

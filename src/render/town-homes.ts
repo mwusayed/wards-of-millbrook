@@ -3,7 +3,7 @@
 // Not here, and so still on their source schedules: Pip (owner choice O1), Tomlin, Tolan, Brannic, the man with no
 // name, Aldric and Lira (O2, upper floors or ground-floor alternatives) and Garth (O3).
 import { BAKERY } from './bakery';
-import { cottage, homeWalls, WALL, type HomeLayout, type HomeBox } from './homekit';
+import { cottage, homeWalls, WALL, type HomeLayout, type HomeBox, type HomeSpot } from './homekit';
 
 export const HOMES: Record<string, HomeLayout> = {
   hh_bakery: BAKERY,
@@ -20,6 +20,32 @@ export const HOMES: Record<string, HomeLayout> = {
   hh_herb_cottage: cottage({ id: 'hh_herb_cottage', name: "Yara's herb cottage", kind: 'new', shell: { minX: -9, maxX: -3, minZ: -22.5, maxZ: -17.5, h: 3.0 }, door: { side: 's', at: -6 }, residents: ['yara'] }),
   hh_watch_barracks: cottage({ id: 'hh_watch_barracks', name: 'Watch barracks', kind: 'new', shell: { minX: 1.75, maxX: 6.75, minZ: 15.5, maxZ: 23.5, h: 3.2 }, door: { side: 's', at: 4.25 }, residents: ['renn', 'vole'] }),
 };
+
+/** Public seats for optional moments (P11): the two seats of the source's bench south of the square (world.ts, a
+ *  2 x 0.5 m block 0.45 m high centred on (3, -8)). Sitters face the square (+z) with the hips just ahead of the middle,
+ *  as the source seats its bench sitters (npcs.ts alignStops), and step onto the seat from the square side. */
+export const PUBLIC_SPOTS: Record<string, HomeSpot> = {
+  'public.bench.w': { x: 2.5, z: -7.94, yaw: Math.PI, clip: 'nap', approach: [2.5, -7.1], outdoors: true },
+  'public.bench.e': { x: 3.5, z: -7.94, yaw: Math.PI, clip: 'nap', approach: [3.5, -7.1], outdoors: true },
+};
+
+/** Where two neighbours stand to chat (P11), CHAT_APART metres apart. */
+export const CHAT_APART = 1.2;
+export interface StandPlace { x: number; z: number; yaw: number }
+/** Two standing places CHAT_APART apart on the line between the homes' doorways (their outside approach points), facing
+ *  each other, the first on `a`'s side: at the middle of the line when both are `free`, else at the free point nearest
+ *  the middle (a line between two doors can cross a house). Null when the line has no such point. */
+export function chatPlaces(a: HomeLayout, b: HomeLayout, free: (x: number, z: number) => boolean): [StandPlace, StandPlace] | null {
+  const [ax, az] = a.door.approach, [bx, bz] = b.door.approach, L = Math.hypot(bx - ax, bz - az);
+  if (L < CHAT_APART) return null;
+  const dx = (bx - ax) / L, dz = (bz - az) / L, h = CHAT_APART / 2;
+  for (let k = 0; k <= L / 2 - h + 1e-9; k += 0.25) for (const sgn of k ? [-1, 1] : [1]) {
+    const c = L / 2 + sgn * k, p = { x: ax + dx * (c - h), z: az + dz * (c - h) }, q = { x: ax + dx * (c + h), z: az + dz * (c + h) };
+    if (!free(p.x, p.z) || !free(q.x, q.z) || !free((p.x + q.x) / 2, (p.z + q.z) / 2)) continue;
+    return [{ x: p.x, z: p.z, yaw: Math.atan2(-dx, -dz) }, { x: q.x, z: q.z, yaw: Math.atan2(dx, dz) }];
+  }
+  return null;
+}
 
 /** Which existing wall an annex's doorway is cut through: the parent building's wall on the annex's door side. */
 export const ANNEX_PARENT: Record<string, string> = { hh_chapel_cell: 'Chapel of the Quiet Flame' };
