@@ -358,6 +358,41 @@ const T = {
     const pass = results.every(r => r.loaded && !r.diffs.length && !r.twice.length && !r.rebuilt.length) && !extraKeys.length && newKeys.length === oldKeys.length;
     return { pass, detail: { mids: { bram: [hm(mids.sup[0]), hm(mids.sup[1])], vole: [hm(mids.priv[0]), hm(mids.priv[1])] }, cases: results.map(r => ({ label: r.label, T: r.T, loaded: r.loaded, loadedAt: r.at, pinned: r.pinned, marks: [r.marksA, r.marksB], diffs: r.diffs.length, first: r.diffs.slice(0, 12), twice: r.twice, rebuilt: r.rebuilt })), saveKeys: { p11: oldKeys, p12: newKeys, extra: extraKeys } }, errors };
   },
+  // P12 Task 7: the P02 gate night on two pages with the same seed, the bot playing; on page B every resident is far
+  // for the whole fight (folkEye). Combat randomness, the fight, the residents' plans and their completions must match.
+  async nearFarRng(b) {
+    const run = async far => {
+      const { p, errs } = await page(b);
+      await ev(p, far => { const g = window.__game, s = g.s;
+        if (far) g.folkEye([500, 500]);          // TEST HOOK: townsfolk measure near and far from (500, 500): all far
+        // FIXTURE (labelled, as P02 fixtures.cjs gate): mq0-mq3 done, mq4 at stage 1, a kit, the evening; the bot on
+        for (const q of ['mq0', 'mq1', 'mq2', 'mq3']) s.quests[q] = { stage: 9, state: 'done', startDay: 1, doneDay: 1 }; s.flags.millCleared = true; s.story.ember = 'tower'; s.story.censer = 'tower'; g.S.setFlag(s, 'chapelCleared');
+        g.S.updateQuests(s); s.quests.mq4.stage = 1; Object.assign(s.inventory, { bandage: 4, bread: 5, ammo: 8, draught: 2 }); s.crowns = 200; s.minutes += 13.5 * 60; s.nextDueDay = 999;
+        g.teleport(1, 28); window.__autoplay.start(); window.__autoplay.fast = true; }, far);
+      const out = await ev(p, () => {
+        const g = window.__game, seq = []; let held = null, m0 = g.s.minutes;
+        for (let k = 0; k < 1440 && (held === null || g.s.minutes < held + 10); k++) {
+          for (let i = 0; i < 10; i++) window.__one();
+          const c = g.sim.canonical();
+          seq.push([Math.round(g.s.minutes - m0), c.rng, +g.s.hp.toFixed(3), c.e.length, c.e.map(e => `${e[0]}:${(+e[4]).toFixed(2)}`).join(' ')]);
+          if (held === null && g.S.flag(g.s, 'gateHeld') > 0) held = g.s.minutes;
+        }
+        const plans = Object.fromEntries(g.life.map(L => [L.r.id, [2, 3, 4, 5, 6, 7, 8, 9].map(d => L.plan(d))]));
+        const done = g.life.flatMap(L => L.events.filter(e => e.ok).map(e => `${L.r.id}|${e.kind}|${e.anchor}|${e.start ?? e.minute}`)).sort();
+        const far = g.life.filter(L => !L.t.root.visible && L.t.present && !L.t.hidden).length;
+        return { seq, held: held === null ? null : +(held - m0).toFixed(1), heldAt: held, plans, done, bot: window.__autoplay.on, notDrawn: far };
+      });
+      await p.close();
+      return { ...out, errs };
+    };
+    const A = await run(false), B = await run(true);
+    const firstDiff = A.seq.findIndex((r, i) => JSON.stringify(r) !== JSON.stringify(B.seq[i]));
+    const plansSame = JSON.stringify(A.plans) === JSON.stringify(B.plans), doneSame = JSON.stringify(A.done) === JSON.stringify(B.done);
+    const pass = A.held !== null && A.held === B.held && A.seq.length === B.seq.length && firstDiff < 0 && plansSame && doneSame && B.notDrawn === 10;
+    return { pass, detail: { minutes: [A.seq.length, B.seq.length], gateHeld: [A.held, B.held], firstDiff: firstDiff < 0 ? null : { at: firstDiff, near: A.seq[firstDiff], far: B.seq[firstDiff] }, plansSame, doneSame, completions: [A.done.length, B.done.length],
+      onlyNear: A.done.filter(x => !B.done.includes(x)).slice(0, 4), onlyFar: B.done.filter(x => !A.done.includes(x)).slice(0, 4), rngEnd: [A.seq.at(-1)?.[1], B.seq.at(-1)?.[1]],
+      rngStates: new Set(A.seq.map(r => r[1])).size, maxEnemies: Math.max(...A.seq.map(r => r[3])), lowestHp: Math.min(...A.seq.map(r => r[2])), residentsNotDrawn: [A.notDrawn, B.notDrawn] }, errors: [...A.errs, ...B.errs] };
+  },
 };
 
 /** Occupied furniture: a labelled reservation holds Bram's `what` from the start of the block `pick` finds, for each of
