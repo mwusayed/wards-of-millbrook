@@ -508,8 +508,11 @@ export const ENEMY_ALERT_S = 0.4;
 /** Out of sight, an enemy goes to where it last saw (or heard) you; within LASTSEEN_REACHED_M it searches SEARCH_POINTS
  *  points within SEARCH_RADIUS_M for at most SEARCH_S, then goes back to its idle. */
 export const SEARCH_S = 8, SEARCH_RADIUS_M = 4, SEARCH_POINTS = 3, LASTSEEN_REACHED_M = 1.5;
-/** The enemy kinds that sense (hear, keep a last-known position, search). Empty: every enemy perceives exactly as P13. */
-export const ENEMY_SENSE_KINDS: readonly EnemyKind[] = [];
+/** The enemy kinds that sense (hear, keep a last-known position, search); any kind not listed perceives exactly as P13.
+ *  P14 ruling (playcanvas/audit/P14_SENSES.md): every kind but the imp. With the chapel's imps hearing, every shot in
+ *  the sanctum brings them to the Cinder Wraith's fight, and Story seed 101 failed the Wraith for 80 days (with imps as
+ *  P13: the true ending on day 7). Turning them on is the owner's call on the chapel's difficulty. */
+export const ENEMY_SENSE_KINDS: readonly EnemyKind[] = ['hound', 'raider', 'shade', 'drowned', 'wolf', 'boar', 'bandit', 'hollow', 'wight', 'wisp', 'crab', 'smuggler', 'pistoleer'];
 /** The enemy kinds that walk by the navigation agent (any kind not listed moves exactly as before P13). P13 ruling, from
  *  matched encounters per kind (playcanvas/audit/P13_ENEMIES.md section 6): with navigation, no kind behind cover
  *  threatens the player more than the same kind in open ground, and in open ground the straight chasers are unchanged.

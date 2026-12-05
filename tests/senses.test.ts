@@ -88,7 +88,10 @@ t('caps: every kind hears; only the drowned, hollows and wights do not investiga
     assert.equal(ENEMY_CAPS[k].hears, true, k);
     assert.equal(ENEMY_CAPS[k].investigates, !['drowned', 'hollow', 'wight'].includes(k), k);
   }
-  assert.deepEqual([...B.ENEMY_SENSE_KINDS], []);
+});
+
+t('ENEMY_SENSE_KINDS matches the P14 ruling: every kind but the imp (playcanvas/audit/P14_SENSES.md)', () => {
+  assert.deepEqual([...B.ENEMY_SENSE_KINDS].sort(), (Object.keys(ENEMY_NAMES) as EnemyKind[]).filter(k => k !== 'imp').sort());
 });
 
 console.log(`${passed} passed`);

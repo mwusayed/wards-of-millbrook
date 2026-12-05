@@ -111,6 +111,52 @@ const F = {
   }),
 };
 
+// D13, P14: matched encounters per kind with senses off and on (navigation as shipped), on P13's pairs. Each run starts
+// from the same save. The damage the enemy deals is counted at the combat hook; only the encounter's own enemy is kept.
+//  - openSeen: the enemy idle 12 m off in open ground; it sees the player, who never fires (60 s): the tell's cost.
+//  - hideAfterContact: as openSeen, but at 3 s the player is gone (a hidden move) 25 m further off, away from the enemy,
+//    and keeps still (60 s): what losing omniscience costs the enemy.
+//  - shotBehindCover: the pair behind tall cover; the enemy idle, out of sight; the player fires one shot at 1 s, then
+//    keeps still (60 s): what hearing adds.
+const PAIRS = JSON.parse(fs.readFileSync(path.join(__dirname, '../../tests/fixtures/p13-matched-pairs.json'), 'utf8')).pairs;
+const KINDS = Object.keys(PAIRS);
+F.matchedSense = async p => {
+  await p.evaluate(() => { const g = window.__game, P = window.__p14; P.clear(); g.teleport(31.5, 16); P.keep(); g.save(); });
+  const out = {};
+  for (const kind of KINDS) {
+    const pr = PAIRS[kind]; out[kind] = {};
+    for (const sc of ['openSeen', 'hideAfterContact', 'shotBehindCover']) for (const on of [false, true]) {
+      out[kind][`${sc}-${on ? 'on' : 'off'}`] = await p.evaluate(([kind, pr, sc, on]) => {
+        const g = window.__game, P = window.__p14, V = window.__vclock;
+        g.load(); for (let i = 0; i < 3; i++) { g.step(0.1); V.advance(100); }
+        P.clear(); g.enemySense(on ? [kind] : []);
+        const pair = sc === 'shotBehindCover' ? pr.hard : pr.open, Pp = pair.P;
+        // the hiding place: 25 m beyond the player, away from the enemy (37 m from where it started, inside its 48 m
+        // leash, so the source's chase can follow)
+        const ux = (Pp[0] - pair.S[0]) / 12, uz = (Pp[1] - pair.S[1]) / 12, hide = [Pp[0] + ux * 25, Pp[1] + uz * 25];
+        g.teleport(Pp[0], Pp[1]); P.keep();
+        const e = P.spawn(kind, pair.S[0], pair.S[1]);
+        let dealt = 0; const H = g.enemies.hooks, hp = H.hurtPlayer; H.hurtPlayer = (a, src) => { dealt += a; return hp(a, src); };
+        let contact = 0, windups = 0, reached = false, searched = false; const states = new Set();
+        for (let k = 0; k < 600; k++) {
+          const at = sc === 'hideAfterContact' && k >= 30 ? hide : Pp;
+          g.teleport(at[0], at[1]); P.keep();
+          for (const x of [...g.enemies.list]) if (x !== e) g.enemies.remove(x);
+          if (sc === 'shotBehindCover' && k === 10) g.fire();
+          g.step(0.1); V.advance(100); while (g.modalOpen()) g.closeModal();
+          if (!e.alive) break;
+          states.add(e.state); if (e.los) contact++; if (e.state === 'windup' && e.t < 0.11) windups++; if (e.state === 'search') searched = true;
+          if (Math.hypot(e.pos.x - at[0], e.pos.z - at[1]) < e.def.reach + 0.5) reached = true;
+        }
+        H.hurtPlayer = hp; P.clear(); g.enemySense(null);
+        return { dealt: Math.round(dealt), contactS: +(contact / 10).toFixed(1), windups, reached, searched, states: [...states] };
+      }, [kind, pr, sc, on]);
+    }
+  }
+  const rows = KINDS.map(k => { const x = out[k], f = n => `${x[n + '-off'].dealt}/${x[n + '-on'].dealt}`; return `${k.padEnd(9)} openSeen ${f('openSeen')}  hideAfterContact ${f('hideAfterContact')}  shotBehindCover ${f('shotBehindCover')}`; });
+  return { ok: true, table: rows, out };
+};
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(F);
@@ -122,7 +168,7 @@ const F = {
     const r = await F[n](p);
     fs.writeFileSync(path.join(OUT, `${n}.json`), JSON.stringify(r, null, 1));
     if (!r.ok) fails++;
-    console.log(`${r.ok ? 'PASS' : 'FAIL'} ${n} ${JSON.stringify(r).slice(0, 600)}`);
+    console.log(`${r.ok ? 'PASS' : 'FAIL'} ${n} ${r.table ? '\n  ' + r.table.join('\n  ') : JSON.stringify(r).slice(0, 600)}`);
   }
   if (errs.length) { console.log('page errors:', errs); fails++; }
   console.log(`${names.length - fails} passed, ${fails} failed`);
