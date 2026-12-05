@@ -119,6 +119,8 @@ const shieldMesh = new THREE.Mesh(new THREE.SphereGeometry(1.0, 16, 12), new THR
 shieldMesh.scale.set(0.9, 1.15, 0.9); world.scene.add(shieldMesh);
 
 // ---------------- enemies, npcs ----------------
+/** TEST HOOK (P12, see __game.folkEye): where townsfolk measure near and far from, when not the player. */
+let folkEye: THREE.Vector3 | null = null;
 let now = 0;
 const enemies = new EnemyManager(world.scene, world.colliders, {
   hurtPlayer: (amt, src) => hurtPlayer(amt, src),
@@ -2152,7 +2154,7 @@ function stepSim(inp: InputFrame): boolean {
   now += TICK_S;
   if (!hud.modalOpen && !s.gameover && !busyCollapse) update(TICK_S);
   for (const l of life) l.update(s.minutes, s.seed, lifeCond, TICK_S);
-  const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, player.pos);
+  const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, folkEye ?? player.pos);
   updateEwe(TICK_S);
   d.push(...tq.run(simTick));
   if (simTick % 15 === 0) storyTick();
@@ -2615,6 +2617,9 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
   R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
+  /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
+   *  every resident far while the player fights, to show presentation never reaches combat randomness. */
+  folkEye: (pt: [number, number] | null) => { folkEye = pt ? new THREE.Vector3(pt[0], 0, pt[1]) : null; },
   talkTo: (id: string) => { const t = folk.find(f => f.def.id === id)!; player.pos.set(t.pos.x + 1, 0, t.pos.z + 0.5); openTalk(t); },
   key: (code: string, ms = 300) => new Promise<void>(r => { keys.add(code); setTimeout(() => { keys.delete(code); r(); }, ms); }),
   press: (code: string) => { dispatchEvent(new KeyboardEvent('keydown', { code })); dispatchEvent(new KeyboardEvent('keyup', { code })); },
@@ -2627,7 +2632,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */
   /** CPU cost of one game frame without the GPU (update + visuals + HUD), for before/after measurement. */
-  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { for (const l of life) l.update(s.minutes, s.seed, lifeCond, 1 / 60); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
+  bench: (frames = 300) => { const t: number[] = []; for (let i = 0; i < frames; i++) { const a = performance.now(); now += 1 / 60; player.yaw += 0.05; update(1 / 60); updatePlayerVisual(1 / 60); { for (const l of life) l.update(s.minutes, s.seed, lifeCond, 1 / 60); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(1 / 60, hh, folkEye ?? player.pos); world.updateRegions(player.pos); world.east.animate(1 / 60, now, player.pos); world.updateLights(1 / 60, player.pos, now); } if (i % 6 === 0) updateHud(); t.push(performance.now() - a); } t.sort((x, y) => x - y); const avg = t.reduce((x, y) => x + y, 0) / t.length; return { avg: +avg.toFixed(3), p50: +t[Math.floor(t.length / 2)].toFixed(3), p99: +t[Math.floor(t.length * 0.99)].toFixed(3), worst: +t[t.length - 1].toFixed(3) }; },
   /** P1: advance whole 1/30 s ticks through the same stepSim the game uses (paused while a menu is open). */
   step: (seconds: number) => { const n = Math.round(seconds * 30); for (let i = 0; i < n; i++) { const inp = sampleInput(); if (inp) stepSim(inp); updatePlayerVisual(TICK_S); } },
   sim: simHooks(),
