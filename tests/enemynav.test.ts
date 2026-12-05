@@ -269,8 +269,8 @@ t('the agent never reads Math.random or gameplayRng', () => {
 });
 
 // ---- P13 Task 6: the switch ----
-t('ENEMY_NAV_KINDS matches the P13 ruling: every kind, after matched encounters (playcanvas/audit/P13_ENEMIES.md section 6)', () => {
-  assert.deepEqual([...B.ENEMY_NAV_KINDS].sort(), [...KINDS].sort());
+t('ENEMY_NAV_KINDS matches the P13 ruling: every kind but the drowned (playcanvas/audit/P13_ENEMIES.md section 6)', () => {
+  assert.deepEqual([...B.ENEMY_NAV_KINDS].sort(), KINDS.filter(k => k !== 'drowned').sort());
 });
 
 console.log(`${passed} passed`);

@@ -493,8 +493,11 @@ export const ENEMY_NAV_REPLAN_M = 2, ENEMY_NAV_REPLAN_S = 1, ENEMY_NAV_WAYPOINT_
 export const ENEMY_NAV_PROGRESS_M = 0.3, ENEMY_NAV_STALL_S = 2, ENEMY_NAV_BACKOFF_S = 1, ENEMY_NAV_GIVEUP_S = 20;
 /** The enemy kinds that walk by the navigation agent (any kind not listed moves exactly as before P13). P13 ruling, from
  *  matched encounters per kind (playcanvas/audit/P13_ENEMIES.md section 6): with navigation, no kind behind cover
- *  threatens the player more than the same kind in open ground, and in open ground the straight chasers are unchanged. */
-export const ENEMY_NAV_KINDS: readonly EnemyKind[] = ['hound', 'raider', 'shade', 'drowned', 'imp', 'wolf', 'boar', 'bandit', 'hollow', 'wight', 'wisp', 'crab', 'smuggler', 'pistoleer'];
+ *  threatens the player more than the same kind in open ground, and in open ground the straight chasers are unchanged.
+ *  The drowned stay as before: navigating, the chapel's drowned reach a player at the drain valves who was safe from
+ *  them before, and the game's own chapel walkthrough (scripts/smoke2.cjs) collapses there. Turning them on is the
+ *  owner's call on the chapel's difficulty. */
+export const ENEMY_NAV_KINDS: readonly EnemyKind[] = ['hound', 'raider', 'shade', 'imp', 'wolf', 'boar', 'bandit', 'hollow', 'wight', 'wisp', 'crab', 'smuggler', 'pistoleer'];
 
 // ---- Stage B (P11): resident activities ----
 /** D17 default, not yet confirmed by the owner: a resident asleep in bed can be woken to talk (and trade). When false,
