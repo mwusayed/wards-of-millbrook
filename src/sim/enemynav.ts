@@ -4,7 +4,7 @@
 // render/enemies.ts DEFS, guarded by tests/enemynav.test.ts, because sim must not import render.
 import type { EnemyKind } from './contracts';
 import * as B from './balance';
-import { buildGrid, findPath, clearLine, blockedAt, nearestFree, type NavArea, type NavBox, type NavGrid, type NavResult } from './nav';
+import { buildGrid, findPath, clearLine, blockedAt, nearestFree, components, type NavArea, type NavBox, type NavGrid, type NavResult } from './nav';
 
 export type EnemyMove = 'walk' | 'float';
 export type Terrain = 'water' | 'deepWater';
@@ -58,6 +58,7 @@ export class AreaMaps {
       const t = this.terrain(area.x0 + (i + 0.5) * g.cell, area.z0 + (j + 0.5) * g.cell);
       if (t && c.avoids.includes(t)) g.blocked[j * g.w + i] = 1;
     }
+    components(g);   // labelled now, with the build, so no route search ever pays for it
     this.builds++;
     this.cache.set(key, g);
     while (this.cache.size > B.ENEMY_NAV_MAX_GRIDS) this.cache.delete(this.cache.keys().next().value!);
@@ -200,5 +201,16 @@ export class NavAgent {
       this.reset(); return out(null, 'giveup', 'stalled');
     }
     return out(res.dir, res.mode, res.reason);
+  }
+}
+
+/** Run the grid, labelling and search code once on a small grid at load, so the first real build and search in play
+ *  run warm (a cold first labelling of a 512 x 512 grid measured 10-15 ms in the browser, a warm one about 2.5 ms). */
+export function warmUp(): void {
+  const boxes: NavBox[] = [];
+  for (let k = 0; k < 12; k++) boxes.push({ minX: -30 + k * 5, maxX: -29 + k * 5, minZ: k % 2 ? -20 : -10, maxZ: k % 2 ? 10 : 20, h: 2 });
+  for (let k = 0; k < 3; k++) {
+    const g = buildGrid(boxes, { x0: -32, x1: 32, z0: -32, z1: 32 }, 0.3 + k * 0.1);
+    components(g); findPath(g, [-31, 0], [31, 0], B.ENEMY_NAV_MAX_EXPAND);
   }
 }

@@ -213,11 +213,11 @@ t('the queue never runs more than ENEMY_NAV_SEARCHES_PER_TICK searches a tick, w
   const g = buildGrid(L_WALL, AREA40, 0.3), q2 = new RouteQueue(), agents = Array.from({ length: 30 }, (_, k) => new NavAgent(k + 1));
   const routedAt: number[] = [];
   for (let k = 0; k < 40; k++) {
-    let ran = q2.tick(); assert.ok(ran <= B.ENEMY_NAV_SEARCHES_PER_TICK);
+    const ran = q2.tick(); assert.ok(ran <= B.ENEMY_NAV_SEARCHES_PER_TICK);
     agents.forEach((a, i) => { const s = a.steer([-4 + i * 0.25, 0], [2, 9], k / 30, { grid: g, queue: q2 }); if (s.mode === 'route' && routedAt[i] === undefined) routedAt[i] = k; });
   }
   assert.equal(routedAt.filter(x => x !== undefined).length, 30);
-  assert.ok(Math.max(...routedAt) <= 16, `last routed at tick ${Math.max(...routedAt)}`);
+  assert.ok(Math.max(...routedAt) <= Math.ceil(30 / B.ENEMY_NAV_SEARCHES_PER_TICK) + 1, `last routed at tick ${Math.max(...routedAt)}`);
 });
 
 t('a newer request from the same agent replaces the older', () => {
@@ -226,7 +226,7 @@ t('a newer request from the same agent replaces the older', () => {
   q.request(5, () => { ran.push('first'); return res('a'); });
   q.request(6, () => { ran.push('other'); return res('a'); });
   q.request(5, () => { ran.push('second'); return res('b'); });
-  q.tick();
+  while (q.waiting) q.tick();
   assert.deepEqual(ran, ['second', 'other'], 'the replacement keeps the first request\'s place');
   assert.deepEqual(q.result(5), res('b'));
 });

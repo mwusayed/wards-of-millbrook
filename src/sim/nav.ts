@@ -214,13 +214,17 @@ function search(g: NavGrid, s: number, e: number, maxExpand: number): { cells: n
 export function findPath(g: NavGrid, from: [number, number], to: [number, number], maxExpand = Infinity): NavResult {
   expanded = 0;
   if (!inArea(g, from[0], from[1]) || !inArea(g, to[0], to[1])) return { ok: false, reason: 'out-of-region' };
-  if (!fits(g, to[0], to[1])) return { ok: false, reason: 'goal-blocked' };
+  // P13: the exact checks at each end only ever look within NAV_SNAP of it, so only the boxes near it can matter (a
+  // 128 m enemy window holds thousands; the answers are the same)
+  const reach = B.NAV_SNAP + g.radius + 1, nearTo = g.solid.filter(b => pointBoxDist(to[0], to[1], b) < reach);
+  if (!nearTo.every(b => pointBoxDist(to[0], to[1], b) >= g.radius && !insideBox(to[0], to[1], b))) return { ok: false, reason: 'goal-blocked' };
   const goalIn = !blockedAt(g, to[0], to[1]);
-  const gEnd = goalIn ? to : snap(g, to[0], to[1], c => g.solid.every(b => segBoxDist(c, to, b) >= g.radius));
+  const gEnd = goalIn ? to : snap(g, to[0], to[1], c => nearTo.every(b => segBoxDist(c, to, b) >= g.radius));
   if (!gEnd) return { ok: false, reason: 'goal-blocked' };
-  if (g.solid.some(b => insideBox(from[0], from[1], b))) return { ok: false, reason: 'start-blocked' };
+  const nearFrom = g.solid.filter(b => pointBoxDist(from[0], from[1], b) < reach);
+  if (nearFrom.some(b => insideBox(from[0], from[1], b))) return { ok: false, reason: 'start-blocked' };
   const startIn = !blockedAt(g, from[0], from[1]);
-  const sEnd = startIn ? from : snap(g, from[0], from[1], c => !g.solid.some(b => segHitsBox(from, c, b)));
+  const sEnd = startIn ? from : snap(g, from[0], from[1], c => !nearFrom.some(b => segHitsBox(from, c, b)));
   if (!sEnd) return { ok: false, reason: 'start-blocked' };
   const [si, sj] = cellOf(g, sEnd[0], sEnd[1]), [ei, ej] = cellOf(g, gEnd[0], gEnd[1]);
   const sk = sj * g.w + si, ek = ej * g.w + ei, comp = components(g);

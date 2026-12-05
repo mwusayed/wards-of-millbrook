@@ -473,8 +473,10 @@ export const ENEMY_NAV_AREA = 128, ENEMY_NAV_AREA_SNAP = 32, ENEMY_NAV_MAX_GRIDS
 /** An enemy grid is built for its radius less this slack (half a cell), so a cell counts as free when its centre keeps
  *  the full radius: a gap the body fits through is not refused for the cell lines. Collision stays exact. */
 export const ENEMY_NAV_RADIUS_SLACK = 0.125;
-/** One route search expands at most ENEMY_NAV_MAX_EXPAND cells; at most ENEMY_NAV_SEARCHES_PER_TICK run in a tick. */
-export const ENEMY_NAV_MAX_EXPAND = 40000, ENEMY_NAV_SEARCHES_PER_TICK = 2;
+/** One route search expands at most ENEMY_NAV_MAX_EXPAND cells; at most ENEMY_NAV_SEARCHES_PER_TICK run in a tick. One a
+ *  tick: in the town a search measured up to 6.4 ms in the browser, so two in one tick reached 11 ms (P13 fixtures);
+ *  thirty waiting enemies are all served within a second. */
+export const ENEMY_NAV_MAX_EXPAND = 40000, ENEMY_NAV_SEARCHES_PER_TICK = 1;
 /** A goal an enemy cannot stand on (the player against a wall or on a ledge) is reached at the nearest free cell within
  *  this distance. */
 export const ENEMY_NAV_GOAL_SNAP = 3;

@@ -29,8 +29,8 @@ import { setChapelGate } from './render/chapel';
 import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './sim/days';
 import { LifeDriver } from './render/life';
 import { CueGate, cueVolume, type CueKind } from './render/cues';
-import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia } from './sim/nav';
-import { AreaMaps, RouteQueue } from './sim/enemynav';
+import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia, findPath, lastExpanded } from './sim/nav';
+import { AreaMaps, RouteQueue, warmUp as warmEnemyNav } from './sim/enemynav';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
 import { TownPlanner, type LifeCond } from './sim/routine';
@@ -167,6 +167,7 @@ const enemyBlocked = [
   ...Object.values(world.homes).map(h => h.privyDoor.box),
 ];
 enemies.nav = { maps: new AreaMaps(() => world.colliders, () => enemyBlocked, () => null), queue: new RouteQueue(), kinds: new Set(B.ENEMY_NAV_KINDS) };
+warmEnemyNav();
 /** P12: source-schedule townsfolk (no life driver) whose straight walk to a new stop meets a wall go round by the town
  *  navigation's route (sim/nav detourVia); a clear line is walked exactly as before. Off the town floor nothing changes. */
 Townsfolk.router = (a, b) => detourVia(nav, 'town', a, b);
@@ -2633,7 +2634,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },
-  S, T, P, ui, folk, life, reservations, nav, cues: cuesPlayed, navLib: { clearLine, blockedAt, fits, nearestFit }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
+  S, T, P, ui, folk, life, reservations, nav, cues: cuesPlayed, navLib: { clearLine, blockedAt, fits, nearestFit, findPath, lastExpanded }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
   R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
