@@ -253,6 +253,21 @@ FIXTURES.matched = async p => {
   }
   return out;
 };
+// Final review finding: a late campaign has wanderers at every site; with navigation for every enemy everywhere, the
+// grids of more than ENEMY_NAV_MAX_GRIDS windows evicted each other every tick (960 builds a second, 47 s of real time
+// per 10 s of play). Now only enemies near the player navigate, and at most one grid is built a tick.
+FIXTURES.spread = async p => {
+  return p.evaluate(() => {
+    const g = window.__game, V = window.__vclock, RT = V.RT, P = window.__p13;
+    P.clear(); g.enemyNav(null); g.teleport(0, 2);
+    const b0 = g.enemyNavStats().builds, sites = Object.values(g.world.sites);
+    for (const v of sites) for (const k of ['hound', 'raider']) g.enemies.spawn(k, v.clone(), 'p13');
+    const wall = [];
+    for (let s = 0; s < 3; s++) { const t0 = RT.now(); for (let k = 0; k < 100; k++) { g.teleport(0, 2); P.keep(); g.step(0.1); V.advance(100); while (g.modalOpen()) g.closeModal(); } wall.push(Math.round(RT.now() - t0)); }
+    const st = g.enemyNavStats(); P.clear();
+    return { sites: sites.length, builds: st.builds - b0, grids: st.grids, wallMsPer10s: wall };
+  });
+};
 FIXTURES.reloadMidChase = async p => {
   return p.evaluate(() => {
     const g = window.__game, P = window.__p13;
@@ -279,6 +294,7 @@ const CHECKS = {
   gateWave: r => [r.on.cost.searchesMax <= 1 /* ENEMY_NAV_SEARCHES_PER_TICK */, worst(r.on, 'grindMax') <= 30, worst(r.on, 'jumps') === 0, worst(r.on, 'inside') === 0, any(r.on, 'reached')],
   millGateShut: r => [worst(r.on, 'crossed') === 0, worst(r.on, 'grindMax') <= 30, r.on.after?.rebuilt === true, worst(r.on, 'inside') === 0],
   reloadMidChase: r => [r.sameKeys, !r.navWords, r.after.grindMax <= 30],
+  spread: r => [r.builds <= 8, Math.max(...r.wallMsPer10s) < 5000],
   // every kind had both encounters; in open ground navigation changes nothing; behind an obstacle it never grinds
   matched: r => Object.entries(r).filter(([k]) => k !== 'verdict').flatMap(([k, x]) => [!!x.open && !!x.hard,
     !x.open ? false : STRAFERS.has(k) ? x.open['passive-on'].dealt <= MATCH_CAP * Math.max(1, x.open['passive-off'].dealt) && x.open['passive-on'].grindMax <= 30
@@ -324,6 +340,7 @@ for (const name of Object.keys(AREAS)) CHECKS[name] = r => Object.values(r.pairs
       console.log('     verdict', JSON.stringify(verdict, null, 1).replace(/\n/g, '\n     '));
       r.verdict = verdict;
     }
+    if (name === 'spread') console.log('     ', JSON.stringify(r));
     if (name === 'reloadMidChase') console.log('     ', JSON.stringify({ sameKeys: r.sameKeys, navWords: r.navWords, left: r.left, mid: r.mid.grindMax, after: r.after }));
   }
   if (errs.length) { console.log('page errors:', errs); fails++; }

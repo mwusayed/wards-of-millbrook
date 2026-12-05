@@ -8,6 +8,7 @@ import type { EnemyKind } from '../sim/contracts';
 import { NavAgent, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
 
 import { gameplayRng } from '../sim/rng';
+import * as B from '../sim/balance';
 export interface EnemyDef { hp: number; speed: number; sight: number; reach: number; windup: number; dmg: number; recover: number; radius: number; height: number }
 export const DEFS: Record<EnemyKind, EnemyDef> = {
   hound: { hp: 55, speed: 6.2, sight: 24, reach: 1.7, windup: 0.45, dmg: 12, recover: 0.7, radius: 0.5, height: 0.9 },
@@ -177,6 +178,8 @@ export class EnemyManager {
   navMsLast = 0; navMsMax = 0; navBuildMsMax = 0;
   /** P13: the collider count the grids were built for; a gate or a slab that comes or goes changes it. */
   private navColliders = -1;
+  /** P13: grids built so far this tick (at most ENEMY_NAV_BUILDS_PER_TICK). */
+  private navBuildsTick = 0;
   constructor(private scene: THREE.Scene, private colliders: Box[], private hooks: CombatHooks) {}
 
   spawn(kind: EnemyKind, home: THREE.Vector3, tag: string | null, elite = false, rise = false): Enemy {
@@ -242,6 +245,7 @@ export class EnemyManager {
   update(dt: number, now: number, player: THREE.Vector3, playerAlive: boolean, onPlayerProjectileHit: (p: Projectile, e: Enemy | null, at: THREE.Vector3) => void) {
     // P13: the route searches asked for last tick, within the per-tick budget
     if (this.nav && this.colliders.length !== this.navColliders) { if (this.navColliders >= 0) this.nav.maps.invalidate(); this.navColliders = this.colliders.length; }
+    this.navBuildsTick = 0;
     if (this.nav) { const t0 = performance.now(); this.nav.queue.tick(); this.navMsLast = performance.now() - t0; this.navMsMax = Math.max(this.navMsMax, this.navMsLast); }
     // ---- enemies ----
     for (const e of [...this.list]) {
@@ -279,13 +283,19 @@ export class EnemyManager {
       };
       // P13: walk toward `goal` by the navigation agent where it is on for this kind. `straight` is the source's own
       // movement vector: it is used unchanged whenever the agent goes direct, so a clear line moves exactly as before.
-      const nav = this.nav && this.nav.kinds.has(e.kind) ? this.nav : null;
+      // Only near the player (an encounter, not a wanderer out in the fog): see ENEMY_NAV_ACTIVE_M.
+      const nav = this.nav && this.nav.kinds.has(e.kind) && Math.abs(e.pos.x - player.x) <= B.ENEMY_NAV_ACTIVE_M && Math.abs(e.pos.z - player.z) <= B.ENEMY_NAV_ACTIVE_M
+        && Math.hypot(e.pos.x - player.x, e.pos.z - player.z) <= B.ENEMY_NAV_ACTIVE_M ? this.nav : null;
       const go = (goal: THREE.Vector3, key: string, straight: THREE.Vector3, speed: number): 'moved' | 'hold' | 'giveup' => {
-        if (!nav) { move(straight, speed); return 'moved'; }
+        if (!nav) { if (e.navKey) { e.agent?.reset(); e.navKey = ''; e.navReason = null; } move(straight, speed); return 'moved'; }
         if (e.navKey !== key) { e.agent?.reset(); e.navKey = key; }
         e.agent ??= new NavAgent(e.id);
-        const b0 = nav.maps.builds, t0 = performance.now(), grid = nav.maps.grid([e.home.x, e.home.z], e.kind);
-        if (nav.maps.builds !== b0) this.navBuildMsMax = Math.max(this.navBuildMsMax, performance.now() - t0);
+        let grid = nav.maps.peek([e.home.x, e.home.z], e.kind);
+        if (!grid && this.navBuildsTick < B.ENEMY_NAV_BUILDS_PER_TICK) {
+          this.navBuildsTick++; const t0 = performance.now(); grid = nav.maps.grid([e.home.x, e.home.z], e.kind);
+          this.navBuildMsMax = Math.max(this.navBuildMsMax, performance.now() - t0);
+        }
+        if (!grid) { e.navReason = 'queued'; move(straight, speed); return 'moved'; }  // its grid is built on a later tick
         const st = e.agent.steer([e.pos.x, e.pos.z], [goal.x, goal.z], now, { grid, queue: nav.queue });
         e.navReason = st.reason;
         if (st.mode === 'giveup') return 'giveup';

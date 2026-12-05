@@ -181,4 +181,35 @@ t('a ranged enemy without sight finds a place to shoot from, instead of ditherin
   sound(on, 'on');
 });
 
+// ---- final review: the whole world's wanderers (a late campaign has enemies at every site) ----
+const manager = (boxes: Box[], kinds: EnemyKind[]) => {
+  const maps = new AreaMaps(() => boxes, () => [], () => null);
+  const m = new EnemyManager(new THREE.Scene(), boxes, { hurtPlayer: () => {}, killed: () => {}, sound: () => {}, playerShielded: () => false });
+  m.nav = { maps, queue: new RouteQueue(), kinds: new Set(kinds) };
+  return { m, maps };
+};
+t('only enemies near the player navigate: far wanderers move as the source and build no grid', () => {
+  const boxes = [box(196, 204, 4.9, 5.1)];
+  const { m, maps } = manager(boxes, ['hound']), plain = manager(boxes, []);
+  gameplayRng.state = 777; const a = m.spawn('hound', new THREE.Vector3(200, 0, 0), null);
+  gameplayRng.state = 777; const b = plain.m.spawn('hound', new THREE.Vector3(200, 0, 0), null);
+  const player = new THREE.Vector3(0, 0, 0);
+  for (let k = 0; k < 30 * 30; k++) {
+    const st = gameplayRng.state; m.update(DT, k * DT, player, true, () => {});
+    gameplayRng.state = st; plain.m.update(DT, k * DT, player, true, () => {});
+  }
+  assert.equal(maps.builds, 0, 'no grid for an enemy 200 m away');
+  assert.deepEqual([a.pos.x, a.pos.z, a.state], [b.pos.x, b.pos.z, b.state]);
+});
+
+t('at most ENEMY_NAV_BUILDS_PER_TICK grids are built in a tick; an enemy whose grid is not built yet goes straight meanwhile', () => {
+  // three kinds of three radii near the player: three grids to build
+  const { m, maps } = manager([box(-6, 6, 4.9, 5.1)], ['imp', 'raider', 'boar']);
+  for (const [k, x] of [['imp', -3], ['raider', 0], ['boar', 3]] as [EnemyKind, number][]) { const e = m.spawn(k, new THREE.Vector3(x, 0, 0), null); e.pos.set(x, 0, 0); e.state = 'chase'; }
+  const player = new THREE.Vector3(0, 0, 12), seen: number[] = [];
+  for (let k = 0; k < 6; k++) { m.update(DT, k * DT, player, true, () => {}); seen.push(maps.builds); }
+  assert.deepEqual(seen.slice(0, 3), [1, 2, 3].map(n => Math.min(n * B.ENEMY_NAV_BUILDS_PER_TICK, 3)));
+  assert.equal(seen[5], 3);
+});
+
 console.log(`${passed} passed`);

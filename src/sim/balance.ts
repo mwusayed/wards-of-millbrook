@@ -473,6 +473,10 @@ export const ENEMY_NAV_AREA = 128, ENEMY_NAV_AREA_SNAP = 32, ENEMY_NAV_MAX_GRIDS
 /** An enemy grid is built for its radius less this slack (half a cell), so a cell counts as free when its centre keeps
  *  the full radius: a gap the body fits through is not refused for the cell lines. Collision stays exact. */
 export const ENEMY_NAV_RADIUS_SLACK = 0.125;
+/** Only enemies within ENEMY_NAV_ACTIVE_M of the player navigate; farther ones (out of sight in the fog) move as before
+ *  P13, so a late campaign's wanderers at every site never ask for a grid. At most ENEMY_NAV_BUILDS_PER_TICK grids are
+ *  built in one tick (an enemy whose grid is not built yet goes straight meanwhile). */
+export const ENEMY_NAV_ACTIVE_M = 64, ENEMY_NAV_BUILDS_PER_TICK = 1;
 /** One route search expands at most ENEMY_NAV_MAX_EXPAND cells; at most ENEMY_NAV_SEARCHES_PER_TICK run in a tick. One a
  *  tick: in the town a search measured up to 6.4 ms in the browser, so two in one tick reached 11 ms (P13 fixtures);
  *  thirty waiting enemies are all served within a second. */

@@ -48,11 +48,20 @@ export class AreaMaps {
     const cx = Math.round(home[0] / sn) * sn, cz = Math.round(home[1] / sn) * sn;
     return { x0: cx - half, x1: cx + half, z0: cz - half, z1: cz + half };
   }
-  grid(home: [number, number], kind: EnemyKind): NavGrid {
+  private key(home: [number, number], kind: EnemyKind) {
     const c = this.caps[kind], area = this.window(home);
-    const radius = c.radius - B.ENEMY_NAV_RADIUS_SLACK, key = `${area.x0},${area.z0}:${radius}:${c.avoids.join('+')}`;
-    const hit = this.cache.get(key);
-    if (hit) { this.cache.delete(key); this.cache.set(key, hit); return hit; }
+    return `${area.x0},${area.z0}:${c.radius - B.ENEMY_NAV_RADIUS_SLACK}:${c.avoids.join('+')}`;
+  }
+  /** The grid if it is already built (marked as used), or null: never builds. */
+  peek(home: [number, number], kind: EnemyKind): NavGrid | null {
+    const key = this.key(home, kind), hit = this.cache.get(key);
+    if (!hit) return null;
+    this.cache.delete(key); this.cache.set(key, hit);
+    return hit;
+  }
+  grid(home: [number, number], kind: EnemyKind): NavGrid {
+    const hit = this.peek(home, kind); if (hit) return hit;
+    const c = this.caps[kind], area = this.window(home), radius = c.radius - B.ENEMY_NAV_RADIUS_SLACK, key = this.key(home, kind);
     const g = buildGrid(this.boxes().concat(this.blocked().map(fullHeight)), area, radius, B.NAV_MIN_HEIGHT, this.version);
     if (c.avoids.length) for (let j = 0; j < g.h; j++) for (let i = 0; i < g.w; i++) {
       const t = this.terrain(area.x0 + (i + 0.5) * g.cell, area.z0 + (j + 0.5) * g.cell);
