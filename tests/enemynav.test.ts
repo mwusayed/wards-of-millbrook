@@ -3,8 +3,10 @@
 // changes no stat. Run: npm run test:enemies
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ENEMY_CAPS, BOSSES, AreaMaps, type EnemyCaps } from '../src/sim/enemynav';
-import { findPath, type NavBox } from '../src/sim/nav';
+import { ENEMY_CAPS, BOSSES, AreaMaps, RouteQueue, NavAgent, type EnemyCaps, type NavMode, type NavReason } from '../src/sim/enemynav';
+import { findPath, buildGrid, blockedAt, type NavBox, type NavGrid, type NavResult } from '../src/sim/nav';
+import { collide } from '../src/render/world';
+import { gameplayRng } from '../src/sim/rng';
 import * as B from '../src/sim/balance';
 import { ENEMY_NAMES, type EnemyKind } from '../src/sim/contracts';
 import { DEFS, RESIST } from '../src/render/enemies';
@@ -111,6 +113,159 @@ t('a topology change rebuilds the area grid', () => {
   assert.notEqual(b, a);
   assert.equal(m.builds, 2);
   assert.deepEqual(findPath(b, [-5, 0], [5, 0]), { ok: false, reason: 'no-route' });
+});
+
+// ---- P13 Task 3: the route queue and the navigation agent ----
+const AREA40 = { x0: -20, x1: 20, z0: -20, z1: 20 };
+type Step = { t: number; p: [number, number]; mode: NavMode; reason: NavReason; dir: [number, number] | null };
+/** Walk one agent at `speed` m/s with 1/30 s ticks, colliding as a circle of `r` against `boxes` (the game's own collide). */
+function walk(boxes: NavBox[], start: [number, number], goal: [number, number] | ((t: number) => [number, number]), secs: number, o: { speed?: number; r?: number; q?: RouteQueue; agent?: NavAgent; g?: NavGrid; stopAt?: number } = {}): Step[] {
+  const r = o.r ?? 0.3, g = o.g ?? buildGrid(boxes, AREA40, r), q = o.q ?? new RouteQueue(), a = o.agent ?? new NavAgent(1), sp = o.speed ?? 4;
+  let p = start; const out: Step[] = [];
+  for (let k = 0; k < secs * 30; k++) {
+    const t = k / 30, gl = typeof goal === 'function' ? goal(t) : goal;
+    q.tick();
+    const s = a.steer(p, gl, t, { grid: g, queue: q });
+    out.push({ t, p, ...s });
+    if (s.dir) {
+      const L = Math.hypot(s.dir[0], s.dir[1]);
+      if (L > 1e-6) p = collide(boxes as any, p[0] + (s.dir[0] / L) * sp / 30, p[1] + (s.dir[1] / L) * sp / 30, r) as [number, number];
+    }
+    if (o.stopAt !== undefined && Math.hypot(p[0] - gl[0], p[1] - gl[1]) < o.stopAt) break;
+  }
+  return out;
+}
+const last = (s: Step[]) => s[s.length - 1];
+
+t('a clear line goes direct, identical to the straight direction', () => {
+  const g = buildGrid([box(10, 12, 10, 12)], AREA40, 0.3), a = new NavAgent(1), q = new RouteQueue();
+  const s = a.steer([0, 0], [5, 3], 0, { grid: g, queue: q });
+  assert.deepEqual(s, { dir: [5, 3], mode: 'direct', reason: 'clear' });
+  assert.equal(q.tick(), 0, 'a clear line asks for no route');
+  assert.deepEqual(a.steer([0, 0], [30, 3], 0.1, { grid: g, queue: q }), { dir: [30, 3], mode: 'direct', reason: 'out-of-area' });
+  assert.deepEqual(a.steer([0, 0], [5, 3], 0.2, null), { dir: [5, 3], mode: 'direct', reason: 'out-of-area' });
+});
+
+// an L-shaped wall between the agent and the goal: a long wall across and a return along the goal's side
+const L_WALL = [box(-6, 6, 4.9, 5.1), box(5.9, 6.1, 5, 9)];
+t('a blocked line queues, then follows the route round an L-shaped wall', () => {
+  const steps = walk(L_WALL, [2, 0], [2, 9], 20, { stopAt: 0.5 });
+  assert.equal(steps[0].reason, 'queued');
+  assert.ok(steps.some(s => s.mode === 'route' && s.reason === 'routed'));
+  const end = last(steps);
+  assert.ok(Math.hypot(end.p[0] - 2, end.p[1] - 9) < 0.5 + 0.2, `ended at ${end.p} after ${end.t}s`);
+  assert.ok(end.t < 8, `took ${end.t}s`);
+  // every route waypoint lies in a free cell
+  const g = buildGrid(L_WALL, AREA40, 0.3), r = findPath(g, [2, 0], [2, 9]);
+  assert.ok(r.ok && r.points.slice(1, -1).every(([x, z]) => !blockedAt(g, x, z)));
+});
+
+// a closed 4 m room: its inside is another component
+const BOX_ROOM = [box(-2.1, 2.1, 7.9, 8.1), box(-2.1, 2.1, 11.9, 12.1), box(-2.1, -1.9, 8, 12), box(1.9, 2.1, 8, 12)];
+t('a goal in another component holds (intentional), then gives up after ENEMY_NAV_GIVEUP_S', () => {
+  const q = new RouteQueue(), ranAt: number[] = []; let k = 0; const tick = q.tick.bind(q); q.tick = () => { const n = tick(); for (let i = 0; i < n; i++) ranAt.push(k / 30); k++; return n; };
+  const steps = walk(BOX_ROOM, [0, 0], [0, 10], B.ENEMY_NAV_GIVEUP_S + 3, { q });
+  const firstHold = steps.find(s => s.mode === 'hold')!, give = steps.find(s => s.mode === 'giveup')!;
+  assert.ok(firstHold && firstHold.reason === 'unreachable' && firstHold.dir === null);
+  assert.ok(give && give.reason === 'unreachable', 'gives up');
+  const held = give.t - firstHold.t;
+  assert.ok(held >= B.ENEMY_NAV_GIVEUP_S - 1e-9 && held <= B.ENEMY_NAV_GIVEUP_S + 0.1, `held ${held}s`);
+  assert.ok(steps.filter(s => s.t >= firstHold.t && s.t < give.t).every(s => s.mode === 'hold' && s.dir === null), 'nothing but holding');
+  const runs = ranAt.filter(t => t <= give.t).length;  // searches until it gave up (after that it starts afresh)
+  assert.ok(runs <= Math.ceil(B.ENEMY_NAV_GIVEUP_S / B.ENEMY_NAV_REPLAN_S) + 2, `replans ${runs}`);
+});
+
+t('no progress replans, backs off, then gives up as stalled, and progress resets the stage', () => {
+  const g = buildGrid([], AREA40, 0.3), q = new RouteQueue(), a = new NavAgent(1), seen: [number, NavMode, NavReason][] = [];
+  let backoffDir: [number, number] | null = null;
+  for (let k = 0; k < 30 * 12; k++) {
+    const t = k / 30; q.tick(); const s = a.steer([0, 0], [10, 0], t, { grid: g, queue: q });  // never moves: a stuck actor
+    if (!seen.length || seen[seen.length - 1][2] !== s.reason) seen.push([+t.toFixed(2), s.mode, s.reason]);
+    if (s.mode === 'backoff') backoffDir = s.dir;
+    if (s.mode === 'giveup') break;
+  }
+  const at = (r: NavReason) => seen.find(x => x[2] === r);
+  assert.ok(at('replan') && Math.abs(at('replan')![0] - B.ENEMY_NAV_STALL_S) < 0.05, JSON.stringify(seen));
+  assert.ok(at('backoff') && Math.abs(at('backoff')![0] - 2 * B.ENEMY_NAV_STALL_S) < 0.05, JSON.stringify(seen));
+  assert.ok(backoffDir && backoffDir[0] < 0, 'backs away from the goal');
+  const g2 = at('stalled')!;
+  assert.ok(g2 && g2[1] === 'giveup' && Math.abs(g2[0] - (3 * B.ENEMY_NAV_STALL_S + B.ENEMY_NAV_BACKOFF_S)) < 0.05, JSON.stringify(seen));
+  // progress resets the stage: stuck to the first replan, then 0.5 m of progress, then stuck again: a replan, not a back-off
+  const b = new NavAgent(2); let p: [number, number] = [0, 0]; const rs: NavReason[] = [];
+  for (let k = 0; k < 30 * 5; k++) {
+    const t = k / 30; if (k === 30 * 2 + 15) p = [0.5, 0];
+    const s = b.steer(p, [10, 0], t, { grid: g, queue: q }); q.tick(); rs.push(s.reason);
+  }
+  assert.equal(rs.filter(r => r === 'replan').length >= 2, true, 'replanned twice');
+  assert.equal(rs.includes('backoff'), false);
+});
+
+t('the queue never runs more than ENEMY_NAV_SEARCHES_PER_TICK searches a tick, with 30 agents waiting, and serves the oldest request first', () => {
+  const q = new RouteQueue(), order: number[] = [];
+  const ok: NavResult = { ok: true, points: [[0, 0], [1, 1]], length: 1.4, cost: 1.4 };
+  for (const id of [17, 3, 29, 1, ...Array.from({ length: 26 }, (_, k) => 100 + k)]) q.request(id, () => { order.push(id); return ok; });
+  let ticks = 0;
+  while (order.length < 30) { const n = q.tick(); assert.ok(n <= B.ENEMY_NAV_SEARCHES_PER_TICK, `ran ${n}`); ticks++; assert.ok(ticks < 100); }
+  assert.deepEqual(order.slice(0, 4), [17, 3, 29, 1]);
+  assert.equal(ticks, Math.ceil(30 / B.ENEMY_NAV_SEARCHES_PER_TICK));
+  assert.deepEqual(q.result(29), ok); assert.equal(q.result(29), undefined, 'taken once');
+  // thirty agents blocked by one wall: every one gets its route, none waits more than the queue's length
+  const g = buildGrid(L_WALL, AREA40, 0.3), q2 = new RouteQueue(), agents = Array.from({ length: 30 }, (_, k) => new NavAgent(k + 1));
+  const routedAt: number[] = [];
+  for (let k = 0; k < 40; k++) {
+    let ran = q2.tick(); assert.ok(ran <= B.ENEMY_NAV_SEARCHES_PER_TICK);
+    agents.forEach((a, i) => { const s = a.steer([-4 + i * 0.25, 0], [2, 9], k / 30, { grid: g, queue: q2 }); if (s.mode === 'route' && routedAt[i] === undefined) routedAt[i] = k; });
+  }
+  assert.equal(routedAt.filter(x => x !== undefined).length, 30);
+  assert.ok(Math.max(...routedAt) <= 16, `last routed at tick ${Math.max(...routedAt)}`);
+});
+
+t('a newer request from the same agent replaces the older', () => {
+  const q = new RouteQueue(), ran: string[] = [];
+  const res = (tag: string): NavResult => ({ ok: true, points: [[0, 0], [tag === 'a' ? 1 : 2, 0]], length: 1, cost: 1 });
+  q.request(5, () => { ran.push('first'); return res('a'); });
+  q.request(6, () => { ran.push('other'); return res('a'); });
+  q.request(5, () => { ran.push('second'); return res('b'); });
+  q.tick();
+  assert.deepEqual(ran, ['second', 'other'], 'the replacement keeps the first request\'s place');
+  assert.deepEqual(q.result(5), res('b'));
+});
+
+t('a goal on a blocked cell routes to the nearest free cell, and none within ENEMY_NAV_GOAL_SNAP holds as unreachable', () => {
+  // the goal stands on a 2 m crate behind a wall
+  const crate = [box(-6, 6, 4.9, 5.1), box(-1, 1, 7, 9, 1)];
+  const steps = walk(crate, [0, 0], [0, 8], 15);
+  assert.ok(steps.some(s => s.mode === 'route'));
+  const near = steps.find(s => s.mode === 'hold');
+  assert.ok(near && near.reason === 'unreachable', 'once as close as it can get, it waits');
+  assert.ok(Math.hypot(near!.p[0], near!.p[1] - 8) <= 1 + 0.3 + B.ENEMY_NAV_GOAL_SNAP, `${near!.p}`);
+  // a goal in the middle of a 10 m block: nothing free within ENEMY_NAV_GOAL_SNAP
+  const block = [box(-6, 6, 4.9, 5.1), box(-5, 5, 6, 16, 1)];
+  const st = walk(block, [0, 0], [0, 11], 3);
+  const h = st.find(s => s.mode === 'hold');
+  assert.ok(h && h.reason === 'unreachable' && h.t < 0.5, JSON.stringify(st.slice(0, 3)));
+});
+
+t('a route that arrives late skips waypoints already behind the agent', () => {
+  // a zigzag: right of the first wall, then left of the second
+  const zig = [box(-10, 2, 4.9, 5.1), box(-2, 10, 9.9, 10.1)];
+  const g = buildGrid(zig, AREA40, 0.3), q = new RouteQueue(), a = new NavAgent(1);
+  assert.equal(a.steer([0, 0], [0, 14], 0, { grid: g, queue: q }).reason, 'queued');
+  q.tick();  // the route is found from (0, 0) ...
+  const s = a.steer([1, 7.5], [0, 14], 0.3, { grid: g, queue: q });  // ... but the agent is already past the first corner
+  assert.equal(s.mode, 'route');
+  assert.ok(s.dir![0] < 0, `heads for the second corner, not back to the first: ${s.dir}`);
+});
+
+t('the agent never reads Math.random or gameplayRng', () => {
+  const mr = Math.random, gn = gameplayRng.next;
+  Math.random = () => { throw new Error('Math.random'); };
+  gameplayRng.next = () => { throw new Error('gameplayRng'); };
+  try {
+    walk(L_WALL, [2, 0], [2, 9], 8);
+    walk(BOX_ROOM, [0, 0], [0, 10], 3);
+    walk([], [0, 0], (t: number) => [10 + Math.sin(t), 0], 3);
+  } finally { Math.random = mr; gameplayRng.next = gn; }
 });
 
 console.log(`${passed} passed`);

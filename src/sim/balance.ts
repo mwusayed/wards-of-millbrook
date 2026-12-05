@@ -478,6 +478,13 @@ export const ENEMY_NAV_MAX_EXPAND = 40000, ENEMY_NAV_SEARCHES_PER_TICK = 2;
 /** A goal an enemy cannot stand on (the player against a wall or on a ledge) is reached at the nearest free cell within
  *  this distance. */
 export const ENEMY_NAV_GOAL_SNAP = 3;
+/** The agent replans when its route ends more than ENEMY_NAV_REPLAN_M from the goal or is older than ENEMY_NAV_REPLAN_S,
+ *  and a holding agent re-asks once every ENEMY_NAV_REPLAN_S. A waypoint within ENEMY_NAV_WAYPOINT_M is reached. */
+export const ENEMY_NAV_REPLAN_M = 2, ENEMY_NAV_REPLAN_S = 1, ENEMY_NAV_WAYPOINT_M = 0.5;
+/** A stall: less than ENEMY_NAV_PROGRESS_M of movement in ENEMY_NAV_STALL_S while it means to move. The first stall
+ *  replans, the second backs off for ENEMY_NAV_BACKOFF_S, the third gives up. Holding for a target it cannot reach is
+ *  waiting, not a stall; after ENEMY_NAV_GIVEUP_S of it, it gives up. */
+export const ENEMY_NAV_PROGRESS_M = 0.3, ENEMY_NAV_STALL_S = 2, ENEMY_NAV_BACKOFF_S = 1, ENEMY_NAV_GIVEUP_S = 20;
 /** The enemy kinds that walk by the navigation agent. Empty: every enemy moves exactly as before P13. */
 export const ENEMY_NAV_KINDS: readonly EnemyKind[] = [];
 
