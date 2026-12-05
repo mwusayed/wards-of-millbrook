@@ -18,7 +18,7 @@ import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
 import { planDay, wakeAt, type LifeBlock, type LifeCond, type TownPlanner } from '../sim/routine';
 import * as B from '../sim/balance';
-import type { Reservations } from '../sim/reserve';
+import { queuePlace, type Reservations } from '../sim/reserve';
 import { nearestFit, fits, type NavWorld } from '../sim/nav';
 import { PUBLIC_SPOTS, chatPlaces, type StandPlace } from './town-homes';
 import { snorePeriod } from './cues';
@@ -96,6 +96,8 @@ export class LifeDriver {
   get asleep() { return this.act === 'bed' && (this.phase === 'loop' || this.phase === 'enter') && !this.talking; }
   // doorway and progress bookkeeping for the current walk
   private crossesDoor = false; private nearDoor = false; private holdingDoor = false;
+  /** P12: the queue place held while waiting for a held spot (`queue:<spot>:<k>`), if any; transient, never saved. */
+  private queueKey: string | null = null;
   private mark: Pt = [0, 0]; private still = 0; private rerouted = false; private stuckLogged = false;
   private readonly cubicle: { minX: number; maxX: number; minZ: number; maxZ: number } | null;
 
@@ -418,10 +420,26 @@ export class LifeDriver {
   }
   private get doorKey() { return `door:${this.home.id}`; }
   private releaseDoor() { if (this.holdingDoor) this.reserve.release(this.doorKey, this.r.id); this.holdingDoor = false; this.t.holdAt = null; }
+  /** P12: someone else holds the spot: stand at the first free queue place (LIFE_QUEUE_STEP × (k + 1) back from the
+   *  approach, away from the spot, snapped to the walk grid), facing the spot. With every place taken, stay put. */
+  private queueUp(s: Spot, m: number) {
+    if (this.queueKey && this.reserve.holder(this.queueKey, m) === this.r.id) return;
+    this.queueKey = null;
+    for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) {
+      const key = `queue:${s.id}:${k}`;
+      if (!this.reserve.claim(key, this.r.id, m, this.block!.end)) continue;
+      this.queueKey = key;
+      const raw = queuePlace([s.x, s.z], s.approach!, k), at = nearestFit(this.env.nav.grid('town'), raw[0], raw[1], 1.5) ?? s.approach!;
+      this.t.lifeStop = { x: at[0], z: at[1], from: 0, to: 32, clip: 'idle', face: Math.atan2(-(s.x - at[0]), -(s.z - at[1])), via: [] };
+      return;
+    }
+  }
+  private leaveQueue() { if (this.queueKey) this.reserve.release(this.queueKey, this.r.id); this.queueKey = null; }
 
   /** A new block starts: finish the old one (step out of its spot, or record it as missed), then head for the new spot. */
   private begin(b: LifeBlock, m: number) {
     const prev = this.spot, prevBlock = this.block, wasChat = this.chat;
+    this.leaveQueue();
     if (wasChat) { this.reserve.releaseAll(wasChat.anchor); this.chat = null; }        // the partner's chat ends with it
     if (prevBlock && prevBlock.kind !== 'walk' && !prevBlock.anchor.startsWith('pin:') && !this.entered) this.log(m, false, wasChat ? 'no partner' : this.phase === 'wait' ? 'occupied' : 'not reached');
     this.block = b; this.entered = false;
@@ -478,7 +496,11 @@ export class LifeDriver {
     if (this.chat) { this.chatStep(m, dt); return; }
     if (this.phase === 'wait') {
       if (s.hidden && this.playerInCubicle()) return;                        // never shut the privy door on the player
-      if (!this.reserve.claim(s.id, this.r.id, m, this.block!.end)) return;  // someone else is there: wait at the approach
+      if (!this.reserve.claim(s.id, this.r.id, m, this.block!.end)) { this.queueUp(s, m); return; }  // someone else is there: queue
+      if (this.queueKey) {                                                   // ours now: give the queue place back, step up first
+        this.leaveQueue();
+        if (Math.hypot(t.pos.x - s.approach![0], t.pos.z - s.approach![1]) > 0.35) { this.standAt(s, [], [t.pos.x, t.pos.z]); this.phase = 'travel'; return; }
+      }
       this.act = this.kindOf(s); this.loopClip = this.loopOf(s, this.act); this.loopT = 0;
       this.phase = 'enter'; t.lifeStop = null;
       this.startSeq(enterSteps(this.act, this.geomOf(s), { x: t.pos.x, z: t.pos.z, y: 0, yaw: t.yaw }, this.loopClip));
@@ -524,7 +546,7 @@ export class LifeDriver {
 
   /** After a load or a clock jump: put the resident where the plan says, without walking there. */
   private rebuild(b: LifeBlock, minutes: number) {
-    const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.talking = null; this.wantTalk = false; t.holdAt = null; this.reserve.releaseAll(this.r.id); this.releaseDoor();
+    const t = this.t; this.block = b; this.entered = true; this.next = null; this.clearAct(); this.act = 'stand'; this.talking = null; this.wantTalk = false; t.holdAt = null; this.reserve.releaseAll(this.r.id); this.queueKey = null; this.releaseDoor();
     if (this.chat) { this.reserve.releaseAll(this.chat.anchor); this.chat = null; }
     this.still = 0; this.stuckFor = 0;
     if (b.kind === 'walk') {

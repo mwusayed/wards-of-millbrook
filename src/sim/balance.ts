@@ -438,6 +438,9 @@ export const LIFE_PRIVY_MIN = 8, LIFE_WASH_MIN = 8, LIFE_MEAL_HOME_MIN = 20, LIF
 export const LIFE_DRINK_WORK_MIN = 3, LIFE_DRINK_HOME_MIN = 5, LIFE_MOMENT_MIN = 25, LIFE_MOMENT_SHORTEST = 10;
 /** A filler (work at home, rest) shorter than this extends the activity before it instead: no walking across the room for a minute. */
 export const LIFE_FILLER_MIN = 5;
+/** P12: residents waiting for a held seat, bed or privy queue at places this far apart, back from its approach (keys
+ *  queue:<spot>:<k>, k < LIFE_QUEUE_PLACES), so nobody stands on the way in or on another waiter. */
+export const LIFE_QUEUE_STEP = 0.7, LIFE_QUEUE_PLACES = 4;
 /** Arrive this many minutes before a protected work window opens. */
 export const LIFE_DEPART_MARGIN = 5;
 /** Seeded privy visits per ordinary day (inclusive), placed only outside protected windows. */

@@ -1,6 +1,7 @@
 // Stage B: furniture reservations (pure TS). One holder per spot; every claim carries an end time (the activity's
 // planned end), so a holder that is stuck or interrupted can never keep a spot past its slot. Transient: nothing here
 // is saved; after a load each resident claims its current spot again (guide D12).
+import * as B from './balance';
 export class Reservations {
   private held = new Map<string, { who: string; until: number }>();
 
@@ -27,4 +28,14 @@ export class Reservations {
   release(spot: string, who: string) { if (this.held.get(spot)?.who === who) this.held.delete(spot); }
   /** Give back every spot `who` holds (a resident rebuilt after a load or a clock jump). */
   releaseAll(who: string) { for (const [k, h] of this.held) if (h.who === who) this.held.delete(k); }
+}
+
+/** P12: where waiter k (0..) stands for a held spot: LIFE_QUEUE_STEP × (k + 1) back from the approach, on the line from
+ *  the spot through the approach (straight back, when the spot has no separate approach). Callers snap it to the walk
+ *  grid. */
+export function queuePlace(spot: [number, number], approach: [number, number], k: number, step = B.LIFE_QUEUE_STEP): [number, number] {
+  let dx = approach[0] - spot[0], dz = approach[1] - spot[1], n = Math.hypot(dx, dz);
+  if (n < 1e-6) { dx = 0; dz = 1; n = 1; }
+  const d = step * (k + 1);
+  return [approach[0] + (dx / n) * d, approach[1] + (dz / n) * d];
 }

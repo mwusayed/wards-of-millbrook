@@ -15,7 +15,7 @@ const OUT = process.env.P12_SLICES || '/home/claude/evidence/p12/slices';
 
 const SQUARE = [2, 6];
 const D = 1440, DAY = 3;
-const hm = m => `${String(Math.floor((m % D) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const hm = m => { m = Math.floor(m); return `${String(Math.floor((m % D) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 
 const helpers = () => {
   const g = window.__game, V = window.__vclock;
@@ -30,7 +30,13 @@ const helpers = () => {
     /** where the resident is, and their source stop for this hour (the game's stops, after alignStops) */
     at: id => { const L = window.__w.life(id), t = L.t, hour = (g.s.minutes % 1440) / 60, st = t.stopAt(hour);
       return { minute: g.s.minutes, x: +t.pos.x.toFixed(3), z: +t.pos.z.toFixed(3), stop: [st.x, st.z], si: t.def.stops.indexOf(st), d: +Math.hypot(st.x - t.pos.x, st.z - t.pos.z).toFixed(2),
-        pinned: L.env.pinned(), kind: L.block?.kind ?? null, anchor: L.block?.anchor ?? null, phase: L.phase, hidden: !!t.hidden }; },
+        pinned: L.env.pinned(), kind: L.block?.kind ?? null, anchor: L.block?.anchor ?? null, phase: L.phase, hidden: !!t.hidden, posed: !!t.pose, stuck: +(L.stuckMax || 0).toFixed(2) }; },
+    /** a walking resident inside a solid box (one posed on a bed or stool is placed on purpose) */
+    inWall: id => { const t = window.__w.life(id).t; return !t.pose && g.world.colliders.some(b => b.h > 0.05 && t.pos.x > b.minX + 0.02 && t.pos.x < b.maxX - 0.02 && t.pos.z > b.minZ + 0.02 && t.pos.z < b.maxZ - 0.02); },
+    /** what a resident holds in the reservations right now */
+    holds: id => [...g.reservations.held.entries()].filter(([, h]) => h.who === id && h.until > g.s.minutes).map(([k]) => k),
+    /** the recorder's stall rule, per tick: wants to move (not posed, hidden or holding; target over 0.5 m) and moved < 5 cm */
+    wants: t => { if (!t.present || t.pose || t.hidden || t.holdAt) return false; const q = t.viaQ && t.viaQ.length ? { x: t.viaQ[0][0], z: t.viaQ[0][1] } : (t.lifeStop || t.stopAt((g.s.minutes % 1440) / 60)); return Math.hypot(q.x - t.pos.x, q.z - t.pos.z) > 0.5; },
     /** route length on the town floor from where the resident is to the stop; a resident posed on a bed or stool starts
      *  from the nearest point they can stand (as the driver does). No route at all: NaN, so the case fails visibly. */
     routeLen: (id, stop) => { const L = window.__w.life(id), t = L.t, grid = g.nav.grid('town'), N = g.navLib;
@@ -166,7 +172,145 @@ const T = {
     return { pass: !problems.length && a.ok && whole && nights.every(n => n.kind === 'work' && n.off <= 1.2),
       detail: { nights, days, failures: a.rep?.failures.slice(0, 6), err: a.err, problems }, errors: [] };
   },
+  // P12 Task 5: Bram's stool is held when breakfast starts, for six minutes and then for the whole block (labelled)
+  async occupiedStool(b) { return occupied(b, 'stool', L => L.plan(DAY).find(x => x.kind === 'meal' && x.anchor === L.r.meals[0].where), [6, null]); },
+  // P12 Task 5: Bram's bed is held at bedtime for ten minutes (labelled); in bed and asleep by 02:00
+  async occupiedBed(b) { return occupied(b, 'bed', L => L.plan(DAY).find(x => x.kind === 'sleep' && x.start > DAY * 1440 + 1080), [10]); },
+  // P12 Task 5: the barracks door is locked 09:50-10:40, across Vole's walk home after his shift (labelled)
+  async refusedRoute(b) {
+    const { p, errs } = await page(b), t0 = (DAY + 1) * D + 590, lockFrom = t0, lockTo = (DAY + 1) * D + 640, end = (DAY + 1) * D + 1020;
+    await ev(p, ([pl, m]) => { window.__game.teleport(...pl); window.__w.feed(); window.__w.clock(m - 10); for (let i = 0; i < 10; i++) window.__w.minute(); }, [SQUARE, t0]);
+    const out = await ev(p, ([lockFrom, lockTo, end]) => {
+      const g = window.__game, W = window.__w, L = W.life('vole'), t = L.t, V = window.__vclock, home = L.home.shell;
+      const res = { claimsWhileLocked: [], inWall: [], monitorMax: 0, stuckMax: 0, homeBy: null, rows: [] };
+      let run = 0, mark = [t.pos.x, t.pos.z];
+      L.navFails.length = 0; L.events.length = 0;
+      // FIXTURE (labelled door lock): the barracks doorway is locked for navigation
+      g.nav.setDoor('door:hh_watch_barracks', 'locked');
+      for (let m = lockFrom; m < end; m++) {
+        if (m === lockTo) g.nav.setDoor('door:hh_watch_barracks', 'open');                  // FIXTURE: unlocked again
+        if (m % 30 === 0) W.feed();
+        for (let i = 0; i < 10; i++) { g.step(0.1); V.advance(100); }
+        while (g.modalOpen()) g.closeModal();
+        const moved = Math.hypot(t.pos.x - mark[0], t.pos.z - mark[1]); run = W.wants(t) && moved < 0.05 ? run + 1 : 0; res.monitorMax = Math.max(res.monitorMax, run); mark = [t.pos.x, t.pos.z];
+        res.stuckMax = Math.max(res.stuckMax, L.stuckMax || 0);
+        if (m < lockTo) { const h = W.holds('vole'); if (h.length) res.claimsWhileLocked.push([m, h]); }
+        if (W.inWall('vole')) res.inWall.push([m, +t.pos.x.toFixed(2), +t.pos.z.toFixed(2)]);
+        if (res.homeBy === null && m >= lockTo && t.pos.x > home.minX && t.pos.x < home.maxX && t.pos.z > home.minZ && t.pos.z < home.maxZ) res.homeBy = m;
+        if ((m - lockFrom) % 10 === 0) res.rows.push([m % 1440, L.block?.kind, L.phase, +t.pos.x.toFixed(1), +t.pos.z.toFixed(1)]);
+      }
+      res.navFails = L.navFails.slice(0, 5); res.events = L.events.map(e => ({ kind: e.kind, ok: e.ok, why: e.why, at: e.start ?? e.minute }));
+      return res;
+    }, [lockFrom, lockTo, end]);
+    await p.close();
+    const noRoute = out.navFails.some(f => f.reason === 'no-route' && f.minute >= lockFrom && f.minute < lockTo);
+    const missed = out.events.filter(e => !e.ok), washed = out.events.some(e => e.kind === 'wash' && e.ok && e.at >= lockTo);
+    const pass = noRoute && !out.claimsWhileLocked.length && !out.inWall.length && out.monitorMax <= 10 && out.stuckMax <= 10 && out.homeBy !== null && washed && missed.length > 0 && missed.every(e => !!e.why);
+    return { pass, detail: { noRoute, navFails: out.navFails, claimsWhileLocked: out.claimsWhileLocked.slice(0, 3), inWall: out.inWall.slice(0, 3), monitorMax: out.monitorMax, stuckMax: +out.stuckMax.toFixed(2), homeBy: out.homeBy === null ? null : hm(out.homeBy), washed, missed, rows: out.rows.slice(0, 8) }, errors: errs };
+  },
+  // P12 Task 5: Petch, Yara, Maren and Cael all get the same moment on public.bench.w at the same minutes (labelled,
+  // through the shared town planner as in P10's twoWayDoorway): one sits, the rest queue apart and off the way in
+  async crowdQueue(b) {
+    const { p, errs } = await page(b), a = DAY * D + 1210, z = DAY * D + 1235, BENCH = 'public.bench.w', WHO = ['petch', 'yara', 'maren', 'cael'];
+    await ev(p, ([pl, m]) => { window.__game.teleport(...pl); window.__w.feed(); window.__w.clock(m); window.__w.minute(); }, [SQUARE, a - 10]);
+    await ev(p, ([a, z, day, bench, who]) => {
+      // FIXTURE (labelled plan change, through the shared planner): the four residents' plans for the day get one moment
+      // at the west bench from a to z; whatever they had then is cut around it
+      const g = window.__game, L0 = window.__w.life(who[0]), T = L0.env.town, plans = T.plans(L0.seed, day, L0.cond(day), L0.cond(day + 1));
+      // FIXTURE (labelled): the four residents' quest pins off, so they live the changed plan (as the week recorder does)
+      for (const id of who) window.__w.life(id).env.pinned = () => false;
+      for (const id of who) {
+        const out = [];
+        for (const x of plans[id]) {
+          if (x.end <= a || x.start >= z) { out.push(x); continue; }
+          if (x.start < a) out.push({ ...x, end: a });
+          if (x.end > z) out.push({ ...x, start: z });
+        }
+        out.push({ kind: 'moment', start: a, end: z, anchor: bench });
+        out.sort((u, v) => u.start - v.start);
+        plans[id].splice(0, plans[id].length, ...out);
+        window.__w.life(id).plans.clear();
+      }
+    }, [a, z, DAY, BENCH, WHO]);
+    const out = await ev(p, ([a, z, bench, who]) => {
+      const g = window.__game, W = window.__w, V = window.__vclock, R = g.reservations, Ls = who.map(id => W.life(id));
+      const spot = Ls[0].spotOf({ kind: 'moment', anchor: bench, start: a, end: z }), ap = spot.approach;
+      // the walking line: the way in to the bench, from its approach to the seat; a waiter keeps a walker's radius off it
+      const offLine = (x, zz) => { const vx = spot.x - ap[0], vz = spot.z - ap[1], L2 = vx * vx + vz * vz, u = Math.max(0, Math.min(1, ((x - ap[0]) * vx + (zz - ap[1]) * vz) / L2)); return Math.hypot(x - (ap[0] + u * vx), zz - (ap[1] + u * vz)); };
+      const res = { maxSitting: 0, tooClose: [], onApproach: [], waited: new Set(), monitorMax: 0, stuckMax: 0, afterEnd: null, queueKeys: new Set(), samples: [], settled: [] };
+      const mon = Ls.map(L => ({ x: L.t.pos.x, z: L.t.pos.z, run: 0 }));
+      for (const L of Ls) { L.events.length = 0; L.stuckMax = 0; }
+      for (let k = 0; k < (z - a + 13) * 10; k++) {
+        g.step(0.1); V.advance(100); while (g.modalOpen()) g.closeModal();
+        const m = g.s.minutes;
+        if (k % 300 === 0) W.feed();
+        let sitting = 0; const settled = [];
+        Ls.forEach((L, i) => {
+          const t = L.t, atBench = L.block?.anchor === bench;
+          if (atBench && t.pose && (L.phase === 'enter' || L.phase === 'loop')) sitting++;
+          if (atBench && L.phase === 'wait') { res.waited.add(L.r.id); const st = t.lifeStop; if (st && Math.hypot(st.x - t.pos.x, st.z - t.pos.z) <= 0.35) settled.push([L.r.id, t.pos.x, t.pos.z]); }   // standing where it was sent (the walker stops within 0.3 m)
+          if (k % 10 === 9) { const q = mon[i], moved = Math.hypot(t.pos.x - q.x, t.pos.z - q.z); q.run = W.wants(t) && moved < 0.05 ? q.run + 1 : 0; res.monitorMax = Math.max(res.monitorMax, q.run); q.x = t.pos.x; q.z = t.pos.z; }
+          res.stuckMax = Math.max(res.stuckMax, L.stuckMax || 0);
+        });
+        for (const k2 of R.held.keys()) if (k2.startsWith('queue:')) res.queueKeys.add(k2);
+        res.maxSitting = Math.max(res.maxSitting, sitting);
+        for (let i = 0; i < settled.length; i++) {
+          const [id, x, zz] = settled[i];
+          if (offLine(x, zz) < 0.3) res.onApproach.push([+(m % 1440).toFixed(1), id, +offLine(x, zz).toFixed(2)]);
+          for (let j = i + 1; j < settled.length; j++) { const d = Math.hypot(x - settled[j][1], zz - settled[j][2]); if (d < 0.6) res.tooClose.push([+(m % 1440).toFixed(1), id, settled[j][0], +d.toFixed(2)]); }
+        }
+        if (settled.length) res.settled.push([+(m % 1440).toFixed(1), ...settled.map(([id, x, zz]) => `${id}@${x.toFixed(2)},${zz.toFixed(2)}`)]);
+        if (k % 50 === 0) res.samples.push([+(m % 1440).toFixed(1), ...Ls.map(L => `${L.r.id}:${L.phase}${L.t.pose ? '*' : ''}@${L.t.pos.x.toFixed(1)},${L.t.pos.z.toFixed(1)}`)]);
+        if (res.afterEnd === null && m >= z + 3) res.afterEnd = { still: Ls.filter(L => L.block?.anchor === bench).map(L => L.r.id), bench: R.holder(bench, m), queue: [...R.held.entries()].filter(([q, h]) => q.startsWith('queue:') && h.until > m).map(([q]) => q) };
+      }
+      return { ...res, waited: [...res.waited], queueKeys: [...res.queueKeys], events: Object.fromEntries(Ls.map(L => [L.r.id, L.events.filter(e => e.kind === 'moment').map(e => ({ ok: e.ok, why: e.why, anchor: e.anchor }))])), approach: ap, seat: [spot.x, spot.z] };
+    }, [a, z, BENCH, WHO]);
+    await p.close();
+    const oneEach = WHO.every(id => out.events[id].length === 1 && (out.events[id][0].ok || out.events[id][0].why === 'occupied'));
+    const after = out.afterEnd, pass = out.maxSitting === 1 && out.waited.length >= 2 && !out.tooClose.length && !out.onApproach.length && out.monitorMax <= 10 && out.stuckMax <= 10
+      && after && !after.still.length && !WHO.includes(after.bench) && !after.queue.length && oneEach;
+    return { pass, detail: { approach: out.approach, seat: out.seat, settled: out.settled.filter((r, i) => i % 40 === 0).slice(0, 6), maxSitting: out.maxSitting, waited: out.waited, tooClose: out.tooClose.slice(0, 4), onApproach: out.onApproach.slice(0, 4), monitorMax: out.monitorMax, stuckMax: +out.stuckMax.toFixed(2), afterEnd: after, events: out.events, queueKeys: out.queueKeys, samples: out.samples.slice(0, 6) }, errors: errs };
+  },
 };
+
+/** Occupied furniture: a labelled reservation holds Bram's `what` from the start of the block `pick` finds, for each of
+ *  `holds` minutes (null: the whole block). He waits at the approach (never a stall) and steps in once it is free, with
+ *  exactly one completion; held all block, one `occupied` miss and nothing of his held afterwards. */
+async function occupied(b, what, pick, holds) {
+  const cases = [], errors = [];
+  for (const hold of holds) {
+    const { p, errs } = await page(b);
+    const blk = await ev(p, src => (0, eval)(src)(window.__w.life('bram')), `(${String(pick).replace(/\bDAY\b/g, DAY)})`);
+    await ev(p, ([pl, m]) => { window.__game.teleport(...pl); window.__w.feed(); window.__w.clock(m); }, [SQUARE, blk.start - 4]);
+    // FIXTURE (labelled reservation): someone else holds Bram's spot from the start of the block
+    await ev(p, ([blk, hold]) => window.__game.reservations.claim(blk.anchor, 'fixture:hold', blk.start - 4, hold === null ? blk.end + 1 : blk.start + hold), [blk, hold]);
+    const until = what === 'bed' ? (DAY + 1) * D + 121 : blk.end + 3;
+    const out = await ev(p, ([blk, until]) => {
+      const g = window.__game, W = window.__w, L = W.life('bram'), t = L.t, V = window.__vclock, rows = [];
+      let run = 0, mon = 0, mark = [t.pos.x, t.pos.z];
+      L.events.length = 0; L.stuckMax = 0;
+      for (let m = blk.start - 4; m < until; m++) {
+        if (m % 30 === 0) W.feed();
+        for (let i = 0; i < 10; i++) { g.step(0.1); V.advance(100); const moved = Math.hypot(t.pos.x - mark[0], t.pos.z - mark[1]); if (i === 9) { run = W.wants(t) && moved < 0.05 ? run + 1 : 0; mon = Math.max(mon, run); mark = [t.pos.x, t.pos.z]; } }
+        while (g.modalOpen()) g.closeModal();
+        const s = W.at('bram'); if (m < blk.end + 3) rows.push(`${String(m % 1440)} ${s.kind}/${s.phase}${s.posed ? '*' : ''}`);
+      }
+      const last = W.at('bram');
+      return { rows, last, monitor: mon, stuck: L.stuckMax, events: L.events.filter(e => e.anchor === blk.anchor && (e.start ?? e.minute) >= blk.start - 1 && (e.start ?? e.minute) <= blk.start + 1).map(e => ({ ok: e.ok, why: e.why, kind: e.kind })),
+        held: W.holds('bram'), cur: L.block?.anchor };
+    }, [blk, until]);
+    await p.close(); errors.push(...errs);
+    const waited = out.rows.some(r => r.includes('/wait')), sat = out.rows.some(r => r.includes(`${blk.kind}/loop*`));
+    const heldStale = out.held.filter(k => k === blk.anchor ? out.cur !== blk.anchor : !k.startsWith('door:') && k !== out.cur);
+    let pass;
+    if (hold === null) pass = out.events.length === 1 && !out.events[0].ok && out.events[0].why === 'occupied' && !heldStale.length && waited;
+    else pass = waited && sat && out.events.length === 1 && out.events[0].ok && out.monitor <= 10 && out.stuck <= 10;
+    if (what === 'bed') pass = pass && out.last.kind === 'sleep' && out.last.posed && out.last.phase === 'loop' && out.last.anchor === blk.anchor;
+    cases.push({ pass, detail: { what, hold: hold === null ? 'all block' : `${hold} min`, block: `${hm(blk.start)}-${hm(blk.end)} ${blk.kind} ${blk.anchor}`, waited, sat, events: out.events, monitor: out.monitor, stuck: +out.stuck.toFixed(2), heldAfter: out.held, last: what === 'bed' ? [hm(out.last.minute), out.last.kind, out.last.phase, out.last.posed] : undefined, rows: out.rows.slice(0, 14) } });
+  }
+  return { pass: cases.every(c => c.pass), detail: cases.map(c => ({ pass: c.pass, ...c.detail })), errors };
+}
+
 
 
 if (require.main === module) (async () => {

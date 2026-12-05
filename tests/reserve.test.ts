@@ -1,7 +1,8 @@
 // Headless tests for furniture reservations (Stage B, P09): one holder per spot, bounded in time, released by its
 // holder only. Run: npm run test:routine
 import assert from 'node:assert/strict';
-import { Reservations } from '../src/sim/reserve';
+import { Reservations, queuePlace } from '../src/sim/reserve';
+import * as B from '../src/sim/balance';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
@@ -58,6 +59,21 @@ t('claimAll is all or none', () => {
   assert.equal(r.claimAll(['chatting:c', 'chatting:d'], 'chat:c+d', 121, 130), true);
   r.releaseAll('chat:a+b');
   assert.equal(r.holder('chatting:a', 103), null); assert.equal(r.holder('chatting:b', 103), null); assert.equal(r.holder('chatting:c', 122), 'chat:c+d');
+});
+
+t('queue places (P12): k = 0.. stand LIFE_QUEUE_STEP apart, back from the approach, away from the spot', () => {
+  const spot: [number, number] = [0, 0], ap: [number, number] = [0, 1], d = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  assert.equal(B.LIFE_QUEUE_STEP, 0.7); assert.equal(B.LIFE_QUEUE_PLACES, 4);
+  for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) {
+    const q = queuePlace(spot, ap, k);
+    assert.ok(Math.abs(d(q, ap) - 0.7 * (k + 1)) < 1e-9, `place ${k} is ${d(q, ap)} m back`);
+    assert.ok(d(q, spot) > d(ap, spot), `place ${k} is further from the spot than the approach`);
+    if (k) assert.ok(Math.abs(d(q, queuePlace(spot, ap, k - 1)) - 0.7) < 1e-9, 'consecutive places 0.7 m apart');
+  }
+  const diag = queuePlace([1, 1], [2, 2], 0);
+  assert.ok(Math.abs(diag[0] - (2 + 0.7 / Math.SQRT2)) < 1e-9 && Math.abs(diag[1] - (2 + 0.7 / Math.SQRT2)) < 1e-9, JSON.stringify(diag));
+  const same = queuePlace([3, 3], [3, 3], 1);
+  assert.ok(Math.abs(d(same, [3, 3]) - 1.4) < 1e-9, 'a spot without an approach still queues back');
 });
 
 console.log(`\n${passed} reservation tests passed`);
