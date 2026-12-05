@@ -48,7 +48,7 @@ export function body(g: any, ctx: PlanCtx): Decision {
   if (s.needs.hydration < 500 && ready('drink')) { const p = g.player.pos, home = Math.hypot(p.x + 28.5, p.z + 13), well = Math.hypot(p.x, p.z - 1.6); return useTask(g, 'Parched: drinking', home < well ? 'cistern' : 'well', undefined, undefined, 'drink', 6); }
   if (s.needs.calories < 400) { if ((s.inventory.bread ?? 0) > 0) { if (ready('eat') && !g.player.action) { tap(bind(g, 'quickEat')); bot.cooldown.eat = bot.bt + 4; say('Starving: eating'); } return null; } if (s.crowns >= 4 && ready('market')) { const t = shopTask(g, ['bread', 'bread', 'bread'], 'Starving: buying bread'); if (t) return t; } }
   if (s.wounds.length && (s.inventory.bandage ?? 0) > 0 && ready('medical')) return useTask(g, `Wounded (${s.wounds.length}): dressing wounds at home`, 'medical', undefined, undefined, 'medical', 3);
-  if (s.wounds.length && (s.inventory.bandage ?? 0) <= 0 && ready('market')) { const t = shopTask(g, Array(Math.min(6, s.wounds.length + 1)).fill('bandage'), 'Wounded and out of bandages: shopping'); if (t) return t; }
+  if (s.wounds.length && (s.inventory.bandage ?? 0) <= 0 && ready('market')) { const t = shopTask(g, Array(Math.min(6, s.wounds.length + 1)).fill('bandage'), 'Wounded and out of bandages: shopping', ctx.spare); if (t) return t; }   // P14: never with this week's instalment (only starving may dip into it)
   const hurt = s.hp < 45 && s.hp < g.GS.maxHp(s) - 5;
   if (hurt && ready('bed') && !(nightStage && night(h))) return useTask(g, 'Hurt: resting at home to heal', 'bed', undefined, undefined, 'bed', 25);
   // ---- the body ----

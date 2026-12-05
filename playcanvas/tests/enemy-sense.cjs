@@ -31,7 +31,8 @@ const F = {
   // a real shot in the open, 25 m from an idle raider that cannot see that far (sight 22): it goes to the shot
   shotHeard: p => p.evaluate(() => {
     const g = window.__game, P = window.__p14; P.clear(); g.enemySense(['raider']);
-    const [x, z] = P.openSpot(); g.teleport(x, z, 0); P.keep(); const e = P.spawn('raider', x, z - 25);
+    // the player faces away (yaw pi: toward +z), so the shot itself never hits the raider 25 m behind
+    const [x, z] = P.openSpot(); g.teleport(x, z, Math.PI); P.keep(); const e = P.spawn('raider', x, z - 25);
     P.step(3); g.fire(); const shotAt = [+g.player.pos.x.toFixed(2), +g.player.pos.z.toFixed(2)];
     const seen = []; P.step(4, () => seen.push(P.trace(e)));
     P.clear(); g.enemySense(null);
@@ -74,7 +75,7 @@ const F = {
   // one shot: six raiders 25 m round the player hear it, two at 32 m do not
   manyListeners: p => p.evaluate(() => {
     const g = window.__game, P = window.__p14; P.clear(); g.enemySense(['raider']);
-    const [x, z] = P.openSpot(); g.teleport(x, z, 0); P.keep();
+    const [x, z] = P.openSpot(); g.teleport(x, z, 0); P.keep(); g.player.pitch = 1.2;   // the shot goes into the sky
     const near = [0, 1, 2, 3, 4, 5].map(k => P.spawn('raider', x + Math.cos(k * 1.047) * 25, z + Math.sin(k * 1.047) * 25));
     const far = [0, 1].map(k => P.spawn('raider', x + Math.cos(0.5 + k * 3.14) * 32, z + Math.sin(0.5 + k * 3.14) * 32));
     P.step(1); g.fire(); P.step(3);
