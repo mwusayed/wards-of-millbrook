@@ -4,6 +4,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clip, blendPose, layerSeated, Humanoid, type ClipName, type Pose, type Joint } from '../src/render/rig';
+import { loopPose } from '../src/render/acts';
+import { HOMES } from '../src/render/town-homes';
+import { ROUTINES, APPROVED } from '../src/sim/residents';
+import { NPCS } from '../src/render/npcs';
+import * as THREE from 'three';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 const FX = JSON.parse(readFileSync(new URL('./fixtures/clips-p10.json', import.meta.url), 'utf8')) as { names: ClipName[]; out: Record<string, Pose> };
@@ -32,7 +37,7 @@ t('lying clips keep the body flat on the bed with the arms down by it (no raised
   for (const n of ['lie', 'lieSide'] as ClipName[]) for (const tt of [0, 1, 4, 9]) {
     const p = clip(n, tt);
     assert.ok(Math.abs(rot(p, 'hips')[0] - Math.PI / 2) < 1e-9, `${n} hips`);
-    assert.ok((p.hy ?? 0) >= -0.5 && (p.hy ?? 0) <= -0.45, `${n} hy ${p.hy}`);
+    assert.ok((p.hy ?? 0) >= (n === 'lieSide' ? -0.62 : -0.5) && (p.hy ?? 0) <= -0.45, `${n} hy ${p.hy}`);   // turned over, a sleeper settles deeper into the mattress
     for (const j of ['shoulderL', 'shoulderR'] as Joint[]) assert.ok(Math.abs(rot(p, j)[0]) <= 0.35, `${n} ${j} raised ${rot(p, j)[0]}`);
   }
 });
@@ -58,6 +63,49 @@ t('a robed character keeps its robe as its own mesh; others have none', () => {
   assert.ok(robed.robe, 'robe found'); assert.equal(plain.robe, null);
   let attached = false; robed.root.traverse(o => { if (o === robed.robe) attached = true; });
   assert.ok(attached, 'the robe is still in the character after baking');
+});
+
+t('asleep in bed, no part of any resident rises through the cover: on the back, turned over, or anywhere between', () => {
+  // the cover runs from the foot of the bed to 0.55 m short of its head, its top at 0.88 m (homes.ts bedCover); every
+  // vertex of each resident's own skinned body (their look: bulk, scale, robe) is checked where the cover is
+  const high: string[] = [];
+  for (const id of APPROVED) {
+    const r = ROUTINES[id], L = HOMES[r.household], s = L.spots[r.anchors.bed], bed = L.furniture.find(f => f.id === s.on)!, look = NPCS.find(n => n.id === id)!.look;
+    const alongX = bed.maxX - bed.minX > bed.maxZ - bed.minZ, back = [Math.sin(s.yaw), Math.cos(s.yaw)];
+    const sign = alongX ? Math.sign(back[0]) : Math.sign(back[1]), headEnd = alongX ? (sign > 0 ? bed.maxX : bed.minX) : (sign > 0 ? bed.maxZ : bed.minZ);
+    for (const w of [0, 0.25, 0.5, 0.75, 1]) {
+      const h = new Humanoid(look);
+      h.root.position.set(s.x, s.y ?? 0, s.z); h.root.rotation.y = s.yaw; h.apply(blendPose(clip('lie', 0), clip('lieSide', 0), w), 0.05, 10, 'act'); h.root.updateMatrixWorld(true);
+      let top = 0;
+      h.root.traverse(o => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !m.visible) return; m.skeleton.update(); const pos = m.geometry.attributes.position, v = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld);
+          if (sign * (headEnd - (alongX ? v.x : v.z)) > 0.58) top = Math.max(top, v.y); } });
+      if (top > 0.875) high.push(`${id} turned ${w}: ${top.toFixed(3)} m`);
+    }
+  }
+  assert.deepEqual(high.slice(0, 6), []);
+});
+
+t("every resident sleeps inside their own bed: head on the pillow end the cover leaves open, boots inside the foot end", () => {
+  // the cover runs from the foot to 0.55 m short of the head end (homes.ts bedCover)
+  const bad: string[] = [];
+  for (const id of APPROVED) {
+    const r = ROUTINES[id], L = HOMES[r.household], s = L.spots[r.anchors.bed], bed = L.furniture.find(f => f.id === s.on)!;
+    const alongX = bed.maxX - bed.minX > bed.maxZ - bed.minZ, back = [Math.sin(s.yaw), Math.cos(s.yaw)];
+    const sign = alongX ? Math.sign(back[0]) : Math.sign(back[1]), headEnd = alongX ? (sign > 0 ? bed.maxX : bed.minX) : (sign > 0 ? bed.maxZ : bed.minZ);
+    const len = alongX ? bed.maxX - bed.minX : bed.maxZ - bed.minZ, fromHead = (v: THREE.Vector3) => sign * (headEnd - (alongX ? v.x : v.z));
+    for (const tt of [0, 30, 75]) {
+      const h = new Humanoid({ skin: 0xc8a080, shirt: 0x445566, pants: 0x333333, boots: 0x222222 });
+      h.root.position.set(s.x, s.y ?? 0, s.z); h.root.rotation.y = s.yaw; h.apply(loopPose('bed', 'lie', tt, 7), 0.05, 10, 'act'); h.root.updateMatrixWorld(true);
+      const J = (h as unknown as { j: Record<string, THREE.Object3D> }).j, at = (o: THREE.Object3D) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return fromHead(v); };
+      const head = at(J.head), feet = Math.max(at(J.footL), at(J.footR));
+      const hv = new THREE.Vector3(); J.head.getWorldPosition(hv); const across = alongX ? hv.z - (bed.minZ + bed.maxZ) / 2 : hv.x - (bed.minX + bed.maxX) / 2;
+      if (head < 0.1 || head > 0.5) bad.push(`${id}: head ${head.toFixed(2)} m from the head end (t ${tt})`);
+      if (Math.abs(across) > 0.15) bad.push(`${id}: head ${across.toFixed(2)} m off the middle of the pillow (t ${tt})`);   // a turnover rolls the body, it does not lay it across the bed
+      if (feet > len - 0.15) bad.push(`${id}: feet ${feet.toFixed(2)} m along a ${len.toFixed(2)} m bed (t ${tt})`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 4), []);
 });
 
 console.log(`${passed} rig tests passed`);

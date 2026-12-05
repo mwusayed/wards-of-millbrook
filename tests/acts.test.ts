@@ -91,7 +91,7 @@ t('the bed edge is on the mattress edge nearest the approach, facing it, at sitt
 t('sleepers turn over now and then: 5 to 10 times in 10 minutes, smoothly', () => {
   let turns = 0, side = false, prev = loopPose('bed', 'lie', 0, 3);
   for (let k = 1; k <= 600 * 30; k++) {
-    const p = loopPose('bed', 'lie', k / 30, 3), now = rot(p, 'hips')[2] > 0.4;
+    const p = loopPose('bed', 'lie', k / 30, 3), now = rot(p, 'hips')[1] > 0.4;   // rolled about the body's length (hips y)
     if (now && !side) turns++; side = now;
     assert.ok(gap(p, prev) <= 0.12, `turnover snaps at ${(k / 30).toFixed(1)} s`); prev = p;
   }

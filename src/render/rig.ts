@@ -312,6 +312,9 @@ export function airPose(vy: number, t: number): Pose {
 }
 
 // ---------------- Animation clips ----------------
+/** Lying in bed, the body moves this far towards the head of the bed from the bed spot: the head rests on the pillow the
+ *  cover leaves open and the boots stay inside the foot end (beds are 2.1 m, spots 1.35 m from the head end). */
+const LIE_BACK = 0.35;
 export type ClipName =
   | 'idle' | 'walk' | 'run' | 'jump' | 'interact' | 'eat' | 'drink' | 'wash' | 'sit' | 'write' | 'sleep'
   | 'aim' | 'shoot' | 'reload' | 'cast' | 'staffIdle' | 'melee' | 'windup' | 'hit' | 'die' | 'float' | 'castOrb' | 'wave'
@@ -581,15 +584,18 @@ export function clip(name: ClipName, t: number, v = 0): Pose {
     }
     // ---- Stage B (P11): resident activities. Built from the existing angles: the lying base is 'sleep', the seated
     // base is 'sit', the arm work comes from 'eat', 'wash' and 'talk'.
-    case 'lie': { // on the back in bed, hands resting on the belly, slow breathing (the player keeps 'sleep')
+    case 'lie': { // on the back in bed, hands resting on the belly, slow breathing (the player keeps 'sleep'); the upper
+      // arms turn in so the bent forearms lie across the belly instead of standing up through the cover
       const br = S(t * 0.9) * 0.02;
-      return { r: { hips: [PI / 2, 0, 0], chest: [br, 0, 0], head: [-0.18 + br * 0.5, 0.12, 0], shoulderL: [0.25, 0, -0.1], shoulderR: [0.25, 0, 0.1],
-        elbowL: [1.05, 0, 0], elbowR: [1.05, 0, 0], handL: [0, 0, -0.2], handR: [0, 0, 0.2], thighL: [0.02, 0, -0.04], thighR: [0.02, 0, 0.04], kneeL: [-0.08, 0, 0], kneeR: [-0.06, 0, 0] }, hy: -0.48 };
+      return { r: { hips: [PI / 2, 0, 0], chest: [br, 0, 0], head: [-0.18 + br * 0.5, 0.12, 0], shoulderL: [-0.05, -1.15, 0], shoulderR: [-0.05, 1.15, 0],
+        elbowL: [1.5, 0, 0], elbowR: [1.5, 0, 0], handL: [0, 0, -0.2], handR: [0, 0, 0.2], thighL: [0.02, 0, -0.04], thighR: [0.02, 0, 0.04], kneeL: [-0.08, 0, 0], kneeR: [-0.06, 0, 0] }, hy: -0.48, hz: LIE_BACK };
     }
-    case 'lieSide': { // turned onto the side, knees drawn up a little, hands in front
+    case 'lieSide': { // rolled towards the side about the body's own length (the head stays on the middle of the pillow),
+      // settled deeper into the mattress, knees bent a little, forearms folded in front: no part rises through the cover
+      // (its top is 0.88 m) for any resident's build, turned or halfway (tests/rig.test.ts checks every skinned vertex)
       const br = S(t * 0.9) * 0.02;
-      return { r: { hips: [PI / 2, 0, 0.85], chest: [br, 0, 0], head: [-0.1, 0, 0.25], shoulderL: [0.3, 0, -0.05], shoulderR: [0.3, 0, 0.05],
-        elbowL: [1.2, 0, 0], elbowR: [1.0, 0, 0], thighL: [0.55, 0, 0], thighR: [0.75, 0, 0], kneeL: [-0.9, 0, 0], kneeR: [-1.1, 0, 0] }, hy: -0.47, hx: 0.05 };
+      return { r: { hips: [PI / 2, 0.65, 0], chest: [br, 0, 0], head: [-0.1, 0, 0.15], shoulderL: [-0.25, -1.1, 0], shoulderR: [-0.25, 1.1, 0],
+        elbowL: [1.6, 0, 0], elbowR: [1.6, 0, 0], thighL: [0.15, 0, 0], thighR: [0.25, 0, 0], kneeL: [-0.4, 0, 0], kneeR: [-0.5, 0, 0] }, hy: -0.6, hx: 0.05, hz: LIE_BACK };
     }
     case 'spoon': { // seated at a table: spoon from the bowl to the mouth and back, every 3.5 s
       const u = (t % 3.5) / 3.5, lift = bump(u) ** 2, br = S(t * 1.6) * 0.015;
