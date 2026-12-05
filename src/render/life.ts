@@ -107,11 +107,12 @@ export class LifeDriver {
   get reserve() { return this.env.reserve; }
   get privy() { return this.env.privy; }
 
-  /** The day plan (from waking on `day` to the next waking), cached per seed, day and conditions. */
+  /** The day plan (from waking on `day` to the next waking), cached per seed, day and conditions (that day's and the next
+   *  day's, which a block after midnight uses). */
   plan(day: number): LifeBlock[] {
-    const c = this.cond(day), key = `${this.seed}:${day}:${+c.wet}${+c.shelter}`;
+    const c = this.cond(day), n = this.cond(day + 1), key = `${this.seed}:${day}:${+c.wet}${+c.shelter}${+n.wet}${+n.shelter}`;
     let p = this.plans.get(key);
-    if (!p) { p = this.env.town?.plans(this.seed, day, c)[this.r.id] ?? planDay(this.r, this.seed, day, c); this.plans.set(key, p); if (this.plans.size > 6) this.plans.delete(this.plans.keys().next().value!); }
+    if (!p) { p = this.env.town?.plans(this.seed, day, c, n)[this.r.id] ?? planDay(this.r, this.seed, day, c, n); this.plans.set(key, p); if (this.plans.size > 6) this.plans.delete(this.plans.keys().next().value!); }
     return p;
   }
   private blockAt(minute: number): LifeBlock {

@@ -268,6 +268,42 @@ t('bench naps: chosen by the daily seed from role lists; residents without a lis
   for (const r of ALL_RS) for (const cond of [WET, GATE]) assert.equal(planDay(r, 7, 4, cond).find(b => b.kind === 'moment')!.anchor, r.moments.wet, `${r.id}: indoors when wet`);
 });
 
+t("a moment after midnight takes the next day's conditions (the night role); before midnight it keeps the day's", () => {
+  const vole = ROUTINES.vole;
+  each((seed, day) => {
+    const m = (c: LifeCond, n?: LifeCond) => planDay(vole, seed, day, c, n).find(b => b.kind === 'moment')!, mo = m(DRY, WET);
+    assert.ok(mo.start >= (day + 1) * 1440, `Vole's moment is after midnight (${hhmm(mo.start)})`);
+    assert.equal(mo.anchor, vole.moments.wet, `dry day, wet next morning: indoors (seed ${seed} day ${day})`);
+    assert.notEqual(m(WET, DRY).anchor, vole.moments.wet, `wet day, dry next morning: the dry-day moment (seed ${seed} day ${day})`);
+    assert.equal(m(DRY, GATE).anchor, vole.moments.wet, 'sheltering next morning: indoors');
+    assert.deepEqual(planDay(vole, seed, day, DRY), planDay(vole, seed, day, DRY, DRY), 'no next: the same day\'s conditions');
+  });
+  each((seed, day) => {
+    assert.deepEqual(planDay(BRAM, seed, day, DRY, WET), planDay(BRAM, seed, day, DRY), 'a moment before midnight ignores tomorrow');
+  });
+});
+
+t('a moment that runs past midnight into a wet or sheltering day is indoors', () => {
+  const fenn = ROUTINES.fenn; let crossing = 0;
+  for (let seed = 1; seed <= 400; seed++) for (const day of [3, 4]) {
+    const m = (c: LifeCond, n?: LifeCond) => planDay(fenn, seed, day, c, n).find(b => b.kind === 'moment')!, dry = m(DRY, DRY);
+    if (dry.start < (day + 1) * 1440 && dry.end > (day + 1) * 1440) {
+      crossing++;
+      assert.equal(m(DRY, WET).anchor, fenn.moments.wet, `seed ${seed} day ${day}: ${hhmm(dry.start)}-${hhmm(dry.end)} into a wet day`);
+      assert.equal(m(DRY, GATE).anchor, fenn.moments.wet, 'into a sheltering day');
+    } else if (dry.end <= (day + 1) * 1440) assert.deepEqual(planDay(fenn, seed, day, DRY, WET), planDay(fenn, seed, day, DRY), `seed ${seed} day ${day}: ends before midnight`);
+  }
+  assert.ok(crossing > 0, 'some seed has Fenn\'s moment crossing midnight');
+});
+
+t("blockAt plans each day with the next day's conditions", () => {
+  const vole = ROUTINES.vole, cond = (d: number) => (d === 4 ? WET : DRY);
+  for (const seed of SEEDS) {
+    const m = planDay(vole, seed, 3, DRY, WET).find(b => b.kind === 'moment')!, b = blockAt(vole, seed, m.start + 1, cond);
+    assert.equal(b.kind, 'moment'); assert.equal(b.anchor, vole.moments.wet, `seed ${seed}: ${hhmm(m.start)} on wet day 4`);
+  }
+});
+
 t('town planning never touches Math.random', () => {
   const real = Math.random; Math.random = () => { throw new Error('Math.random called'); };
   try { townPlans(ALL_RS, 3, 9, DRY); } finally { Math.random = real; }

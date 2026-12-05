@@ -23,12 +23,18 @@ export interface Trace {
   slice?: 'rain' | 'gate' | 'pinned';
   /** every walker's source stops as the game ran them (after alignStops), for the quest-access check */
   stops?: Record<string, SourceStop[]>;
+  /** a gate slice: the minute the gate attack began (moments after it must be indoors) */
+  gateFrom?: number;
+  /** a fixture's live quest pins: the minute each resident's pin took hold (they keep the source schedule from then) */
+  pinFrom?: Record<string, number>;
 }
+/** The fixture slice kinds the analyser files under their own denominators. */
+export const SLICES = ['rain', 'gate', 'pinned'] as const;
 export interface SourceStop { x: number; z: number; from: number; to: number }
 export type DayKind = 'ordinary' | 'rain' | 'gate' | 'pinned' | 'no-home';
 export interface Row {
   id: string; day: number; kind: DayKind; from: number; to: number;
-  meals: number; privy: number; wash: number; moment: number; missed: number;
+  meals: number; privy: number; wash: number; moment: number; sleep: number; missed: number;
   bed0200: boolean | null; spotsOk: boolean; privateOk: boolean; washMorning: boolean | null; maxStall: number; notes: string[];
   /** minutes of lost quest access in this day (access()) */
   lost: number;
@@ -78,9 +84,11 @@ const near = (x: number, z: number, p: [number, number] | { x: number; z: number
   Math.hypot(x - (Array.isArray(p) ? p[0] : p.x), z - (Array.isArray(p) ? p[1] : p.z)) <= tol;
 const inShell = (s: { x: number; z: number }, sh: { minX: number; maxX: number; minZ: number; maxZ: number }) => s.x > sh.minX && s.x < sh.maxX && s.z > sh.minZ && s.z < sh.maxZ;
 
-/** The anchors a resident may complete each kind of activity at. */
-function allowed(r: ResidentRoutine, kind: string, anchor: string): boolean {
+/** The anchors a resident may complete each kind of activity at. A resident pinned by a quest (`stops`: their source
+ *  stops) also works at `pin:N`, their own source stop N. */
+function allowed(r: ResidentRoutine, kind: string, anchor: string, stops?: SourceStop[]): boolean {
   const work = r.work.map(w => w.anchor);
+  if (stops && anchor.startsWith('pin:')) { const n = +anchor.slice(4); return kind === 'work' && Number.isInteger(n) && n >= 0 && n < stops.length; }
   switch (kind) {
     case 'sleep': return anchor === r.anchors.bed;
     case 'privy': return anchor === r.anchors.privy;
@@ -157,6 +165,8 @@ export function access(t: Trace): Access {
   for (const id of t.ids) {
     const k = col(id), life = t.life.includes(id), stops = t.stops[id], r = ROUTINES[id];
     out.checked[id] = 0; out.asleep[id] = 0; out.absent[id] = 0;
+    // who follows the source schedule, from when: source-schedule walkers all along; a pinned resident from the pin
+    const src = !life ? { from: t.start, near: SOURCE_NEAR, tag: '' } : t.pinFrom?.[id] !== undefined ? { from: t.pinFrom[id], near: WINDOW_NEAR, tag: ' while pinned' } : null;
     let hiddenRun = 0, stopIdx = -1, changed = t.start, allow = 0;
     for (let m = t.start; m < t.end; m++) {
       const s = t.samples[m - t.start][k], x = s[0], z = s[1], hidden = !!s[3], present = !!s[4];
@@ -167,11 +177,11 @@ export function access(t: Trace): Access {
       hiddenRun = hidden ? hiddenRun + 1 : 0;
       if (hiddenRun > HIDE_LIMIT) lose(`hidden ${hiddenRun} min in a row`);
       if (!hidden && !reachable(x, z)) lose(`unreachable at ${x.toFixed(1)}, ${z.toFixed(1)}`);
-      if (!life && stops) {
+      if (src && stops && m >= src.from) {
         const st = stopAt(stops, (m % D) / 60), i = stops.indexOf(st);
         if (i !== stopIdx) { stopIdx = i; changed = m; allow = walkAllowance([x, z], [st.x, st.z]); }
         const d = Math.hypot(st.x - x, st.z - z);
-        if (d > SOURCE_NEAR && m >= changed + allow) lose(`off source stop ${i} by ${d.toFixed(2)} m (walk allowance ${allow} min)`);
+        if (d > src.near && m >= changed + allow) lose(`off source stop ${i} by ${d.toFixed(2)} m${src.tag} (walk allowance ${allow} min)`);
       }
     }
     if (!life || !r) continue;
@@ -182,7 +192,7 @@ export function access(t: Trace): Access {
       for (let m = a; m < b; m += 15) set.add(m);
       for (let n = Math.ceil(a / D); n * D < b; n++) if (n * D > a) { set.add(n * D - 1); set.add(n * D); set.add(n * D + 1); }
       for (const m of [...set].sort((p, q) => p - q)) {
-        if (m < t.start || m >= t.end || m < a || m >= b) continue;
+        if (m < t.start || m >= t.end || m < a || m >= b || (src && m >= src.from)) continue;
         mins.push(m);
         const s = t.samples[m - t.start][k], st = stopAt(stops, (m % D) / 60), d = Math.hypot(st.x - s[0], st.z - s[1]);
         if (d > WINDOW_NEAR && !(wi > 0 && m < a + w.walk)) out.lost.push({ id, minute: m, why: `off ${w.anchor} by ${d.toFixed(2)} m in the ${w.cls} window ${hhmm(a)}-${hhmm(b)}` });
@@ -195,6 +205,7 @@ export function access(t: Trace): Access {
 }
 
 export function analyse(t: Trace): Report {
+  if (t.slice !== undefined && !(SLICES as readonly string[]).includes(t.slice)) throw new Error(`unknown fixture slice kind: ${t.slice}`);
   const rows: Row[] = [], failures: string[] = [], exceptions: Report['exceptions'] = [];
   const col = (id: string) => t.ids.indexOf(id);
   const at = (id: string, minute: number) => { const s = t.samples[minute - t.start]; return s ? s[col(id)] : null; };
@@ -208,7 +219,7 @@ export function analyse(t: Trace): Report {
   for (const id of t.life) {
     const r = ROUTINES[id], home = HOMES[r.household];
     for (const pd of planDays(r, t.gameSeed, t.start, t.end)) {
-      const info = dayInfo(pd.day), pinned = t.slice === 'pinned' && t.pinned.includes(id);
+      const info = dayInfo(pd.day), pinned = t.slice !== undefined && t.pinned.includes(id);
       const kind: DayKind = pinned ? 'pinned' : t.slice === 'gate' || info?.gate ? 'gate' : t.slice === 'rain' || info?.wet ? 'rain' : 'ordinary';
       const evs = (t.events[id] ?? []).filter(e => (e.start ?? e.minute) >= pd.from && (e.start ?? e.minute) < pd.to), ok = evs.filter(e => e.ok);
       const count = (k: string) => ok.filter(e => e.kind === k).length;
@@ -216,7 +227,7 @@ export function analyse(t: Trace): Report {
       // spots: each completion at an anchor the resident is assigned, and where that spot is
       let spotsOk = true;
       for (const e of ok) {
-        if (!allowed(r, e.kind, e.anchor)) { spotsOk = false; notes.push(`${e.kind} at ${e.anchor}, not one of ${id}'s`); continue; }
+        if (!allowed(r, e.kind, e.anchor, pinned ? t.stops?.[id] : undefined)) { spotsOk = false; notes.push(`${e.kind} at ${e.anchor}, not one of ${id}'s`); continue; }
         const s = spotOf(r, e.anchor);
         if (s && !near(e.x, e.z, s, 0.6) && !(s.approach && near(e.x, e.z, s.approach, 0.6))) { spotsOk = false; notes.push(`${e.kind} logged at ${e.x}, ${e.z}, not at ${e.anchor}`); }
       }
@@ -245,9 +256,15 @@ export function analyse(t: Trace): Report {
         washMorning = washes.every(e => { const s = e.start ?? e.minute; return s >= pd.from && s < first; });
         if (!washMorning) notes.push(`washed at ${washes.map(e => hhmm(e.start ?? e.minute)).join(', ')}`);
       }
+      // moments indoors whenever the moment falls on a wet calendar day (the night role's after midnight too) or after the
+      // gate attack began
+      for (const e of ok.filter(e => e.kind === 'moment' && e.anchor !== r.moments.wet)) {
+        const at = e.start ?? e.minute, why = dayInfo(Math.floor(at / D))?.wet ? 'outdoors on a wet day' : t.slice === 'gate' && t.gateFrom !== undefined && at >= t.gateFrom ? 'outdoors after the gate attack began' : null;
+        if (why) { notes.push(`moment ${why}: ${e.anchor} at ${hhmm(at)}`); failures.push(`${id} day ${pd.day} (${kind}): moment ${why} (${e.anchor} at day ${Math.floor(at / D)} ${hhmm(at)})`); }
+      }
       const missed = evs.filter(e => !e.ok);
       for (const e of missed) notes.push(`missed ${e.kind} at ${e.anchor} (${e.why ?? 'no reason'}) ${hhmm(e.start ?? e.minute)}`);
-      const row: Row = { id, day: pd.day, kind, from: pd.from, to: pd.to, meals: count('meal'), privy: count('privy'), wash: count('wash'), moment: count('moment'),
+      const row: Row = { id, day: pd.day, kind, from: pd.from, to: pd.to, meals: count('meal'), privy: count('privy'), wash: count('wash'), moment: count('moment'), sleep: count('sleep'),
         missed: missed.length, bed0200, spotsOk, privateOk, washMorning, maxStall: stallIn(id, pd.from, pd.to), notes, lost: lostIn(id, pd.from, pd.to) };
       rows.push(row);
       const tag = `${id} day ${pd.day} (${kind})`;
@@ -256,6 +273,7 @@ export function analyse(t: Trace): Report {
         if (row.privy < 2) failures.push(`${tag}: ${row.privy} privy visits`);
         if (row.wash < 1) failures.push(`${tag}: no wash`);
         if (row.moment < 1) failures.push(`${tag}: no optional moment`);
+        if (row.sleep < 1) failures.push(`${tag}: no sleep`);
         if (bed0200 === false) failures.push(`${tag}: not in bed at 02:00 (${notes.find(n => n.startsWith('02:00'))})`);
         if (missed.length) failures.push(`${tag}: ${missed.length} missed (${missed.map(e => `${e.kind}: ${e.why ?? 'no reason'}`).join('; ')})`);
       }
@@ -268,10 +286,22 @@ export function analyse(t: Trace): Report {
   for (const id of t.ids.filter(i => !t.life.includes(i))) {
     for (let day = Math.ceil(t.start / D); (day + 1) * D <= t.end; day++) {
       let present = 0; for (let m = day * D; m < (day + 1) * D; m++) { const s = at(id, m); if (s && s[4]) present++; }
-      rows.push({ id, day, kind: 'no-home', from: day * D, to: (day + 1) * D, meals: 0, privy: 0, wash: 0, moment: 0, missed: 0, bed0200: null, spotsOk: true, privateOk: true, washMorning: null,
+      rows.push({ id, day, kind: 'no-home', from: day * D, to: (day + 1) * D, meals: 0, privy: 0, wash: 0, moment: 0, sleep: 0, missed: 0, bed0200: null, spotsOk: true, privateOk: true, washMorning: null,
         maxStall: stallIn(id, day * D, (day + 1) * D), notes: present ? [] : ['not present (source presence rule)'], lost: lostIn(id, day * D, (day + 1) * D) });
     }
     exceptions.push({ id, what: 'beds, meals, privy, wash and moments', why: NO_HOME[id] ?? 'no home assigned' });
+  }
+  // sheltering (a wet calendar day, or the gate attack under way): no resident at an outdoor moment, minute by minute, so
+  // a moment that began before the town started sheltering must have moved indoors
+  for (const id of t.life) {
+    const k = col(id), wet = ROUTINES[id].moments.wet; let run: { from: number; to: number; anchor: string } | null = null;
+    const flush = () => { if (run) failures.push(`${id}: still outdoors at a moment while sheltering, ${run.to - run.from + 1} min from day ${Math.floor(run.from / D)} ${hhmm(run.from)} (${run.anchor})`); run = null; };
+    for (let m = t.start; m < t.end; m++) {
+      const s = t.samples[m - t.start][k], kindNow = t.codes.kind[s[5]], anchor = t.codes.anchor[s[6]];
+      const shelter = !!dayInfo(Math.floor(m / D))?.wet || (t.slice === 'gate' && t.gateFrom !== undefined && m >= t.gateFrom);
+      if (shelter && kindNow === 'moment' && anchor && anchor !== wet) { if (run && run.to === m - 1) run.to = m; else { flush(); run = { from: m, to: m, anchor }; } }
+    }
+    flush();
   }
   // lost quest access, anywhere in the trace (whole days or not), as runs of consecutive minutes
   if (acc) {
@@ -292,11 +322,11 @@ export function hhmm(m: number): string { const x = ((m % D) + D) % D; return `$
 export function markdown(rep: Report, title = 'Coverage'): string {
   const yes = (v: boolean | null) => (v === null ? '—' : v ? 'yes' : '**no**');
   const lines = [`## ${title}`, '', `Denominators (resident-days): ${Object.entries(rep.denominators).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '',
-    '| Resident | Day | Kind | Meals | Privy | Wash | Moment | Missed | 02:00 bed | Spots | Private | Washed after waking | Longest stall (s) | Lost access (min) | Notes |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
+    '| Resident | Day | Kind | Meals | Privy | Wash | Moment | Sleep | Missed | 02:00 bed | Spots | Private | Washed after waking | Longest stall (s) | Lost access (min) | Notes |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
   for (const r of rep.rows) {
     const life = r.kind !== 'no-home';
-    lines.push(`| ${r.id} | ${r.day} | ${r.kind} | ${life ? r.meals : '—'} | ${life ? r.privy : '—'} | ${life ? r.wash : '—'} | ${life ? r.moment : '—'} | ${life ? r.missed : '—'} | ${yes(r.bed0200)} | ${life ? yes(r.spotsOk) : '—'} | ${life ? yes(r.privateOk) : '—'} | ${yes(r.washMorning)} | ${r.maxStall} | ${r.lost} | ${r.notes.join('; ').replace(/\|/g, '/')} |`);
+    lines.push(`| ${r.id} | ${r.day} | ${r.kind} | ${life ? r.meals : '—'} | ${life ? r.privy : '—'} | ${life ? r.wash : '—'} | ${life ? r.moment : '—'} | ${life ? r.sleep : '—'} | ${life ? r.missed : '—'} | ${yes(r.bed0200)} | ${life ? yes(r.spotsOk) : '—'} | ${life ? yes(r.privateOk) : '—'} | ${yes(r.washMorning)} | ${r.maxStall} | ${r.lost} | ${r.notes.join('; ').replace(/\|/g, '/')} |`);
   }
   lines.push('', '### Permitted exceptions', '', ...rep.exceptions.map(e => `- **${e.id}**: ${e.what} not applicable: ${e.why}.`));
   lines.push('', `### Failures (${rep.failures.length})`, '', ...(rep.failures.length ? rep.failures.map(f => `- ${f}`) : ['None.']));

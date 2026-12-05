@@ -17,14 +17,16 @@ const STOPS = Object.fromEntries(NPCS.map(d => [d.id, d.stops.map(s => ({ x: s.x
 const where = (id: string, anchor: string) => anchor.startsWith('stop:') ? STOPS[id][+anchor.slice(5)] : anchor === 'market.stall.bram' ? STOPS[id][0]
   : HOMES[ROUTINES[id].household].spots[anchor] ?? PUBLIC_SPOTS[anchor] ?? { x: 0, z: 0 };
 /** A trace of `ids` doing exactly their plans from `start` to `end`: at each spot, hidden in the privy, events logged. */
-function synthetic(ids: string[], start: number, end: number): Trace {
+/** `wet` lists calendar days with wet weather; each plan day is planned with its own and the next day's conditions. */
+function synthetic(ids: string[], start: number, end: number, wet: number[] = []): Trace {
+  const cond = (d: number) => ({ wet: wet.includes(d), shelter: false });
   const codes = { kind: [] as string[], anchor: [] as string[], phase: [] as string[] };
   const code = (book: 'kind' | 'anchor' | 'phase', v: string) => { let i = codes[book].indexOf(v); if (i < 0) { codes[book].push(v); i = codes[book].length - 1; } return i; };
   const events: Record<string, LifeEvent[]> = {};
   const plans = new Map<string, ReturnType<typeof planDay>>();
   for (const id of ids) {
     const r = ROUTINES[id], all = [];
-    for (let day = Math.floor(start / 1440) - 1; day <= Math.ceil(end / 1440); day++) all.push(...planDay(r, SEED, day, DRY));
+    for (let day = Math.floor(start / 1440) - 1; day <= Math.ceil(end / 1440); day++) all.push(...planDay(r, SEED, day, cond(day), cond(day + 1)));
     plans.set(id, all);
     events[id] = all.filter(b => b.kind !== 'walk' && b.start >= start && b.start < end).map(b => {
       const s = where(id, b.anchor);
@@ -36,17 +38,20 @@ function synthetic(ids: string[], start: number, end: number): Trace {
     const b = plans.get(id)!.find(x => x.start <= m && m < x.end)!, s = where(id, b.anchor);
     return [s.x, s.z, 1, b.kind === 'privy' ? 1 : 0, 1, code('kind', b.kind), code('anchor', b.anchor), code('phase', 'loop')];
   }));
-  const days = []; for (let d = Math.floor(start / 1440) - 1; d <= Math.ceil(end / 1440); d++) days.push({ day: d, weather: 'clear', wet: false, gate: false });
+  const days = []; for (let d = Math.floor(start / 1440) - 1; d <= Math.ceil(end / 1440); d++) days.push({ day: d, weather: wet.includes(d) ? 'rain' : 'clear', wet: wet.includes(d), gate: false });
   return { seed: 61, gameSeed: SEED, start, end, days, ids: [...ids], life: [...ids], samples, codes, stalls: [], events, navFails: {}, pinned: [], errors: [], stops: Object.fromEntries(ids.map(id => [id, STOPS[id]])) };
 }
-/** Adds a source-schedule walker (no home) who stands at stopAt and, when the stop changes, walks the straight line to the
- *  next stop at 1.6 m per game minute. */
-function withSource(tr: Trace, id: string): Trace {
+/** A walker following the source schedule from minute `from`: standing at stopAt and, when the stop changes, walking the
+ *  straight line to the next stop at 1.6 m per game minute. Writes column k (appending it when k is the next column). */
+function sourceWalk(tr: Trace, id: string, k: number, from: number) {
   const st = STOPS[id], at = (m: number) => { const h = (m % 1440) / 60, hh = h < 6 ? h + 24 : h; return st.find(s => hh >= s.from && hh < s.to) ?? st[0]; };
-  let pos = { x: at(tr.start).x, z: at(tr.start).z };
-  tr.samples.forEach((row, i) => { const s = at(tr.start + i), d = Math.hypot(s.x - pos.x, s.z - pos.z), k = Math.min(1, 1.6 / Math.max(d, 1e-9));
-    pos = { x: pos.x + (s.x - pos.x) * k, z: pos.z + (s.z - pos.z) * k }; row.push([pos.x, pos.z, 0, 0, 1, -1, -1, -1]); });
-  tr.ids.push(id); tr.stops![id] = st;
+  let pos = k < tr.samples[0].length ? { x: tr.samples[from - tr.start][k][0], z: tr.samples[from - tr.start][k][1] } : { x: at(from).x, z: at(from).z };
+  tr.samples.forEach((row, i) => { if (tr.start + i < from) return; const s = at(tr.start + i), d = Math.hypot(s.x - pos.x, s.z - pos.z), q = Math.min(1, 1.6 / Math.max(d, 1e-9));
+    pos = { x: pos.x + (s.x - pos.x) * q, z: pos.z + (s.z - pos.z) * q }; row[k] = [pos.x, pos.z, 0, 0, 1, -1, -1, -1]; });
+}
+/** Adds a source-schedule walker (no home). */
+function withSource(tr: Trace, id: string): Trace {
+  sourceWalk(tr, id, tr.ids.length, tr.start); tr.ids.push(id); tr.stops![id] = STOPS[id];
   return tr;
 }
 const W = (d: number, h: number, m = 0) => d * 1440 + h * 60 + m;
@@ -178,6 +183,71 @@ t('a missed activity is a gap, with its reason', () => {
   const tr = synthetic(['bram'], W(2, 3), W(3, 17));
   tr.events.bram.push({ minute: W(2, 12), kind: 'drink', anchor: 'hh_bakery.seat.bram', ok: false, x: 0, z: 0, why: 'occupied', start: W(2, 12) });
   assert.ok(analyse(tr).failures.some(f => f.includes('1 missed (drink: occupied)')), analyse(tr).failures.join('\n'));
+});
+
+t('an unknown fixture slice kind is refused', () => {
+  const tr = synthetic(['bram'], W(2, 3), W(3, 17)) as Trace & { slice: string };
+  tr.slice = 'snow';
+  assert.throws(() => analyse(tr), /unknown fixture slice kind: snow/);
+});
+
+t('a dry moment on a wet calendar day fails; planned wet, it passes', () => {
+  const tr = synthetic(['bram'], W(2, 3), W(3, 17));
+  tr.days.find(d => d.day === 2)!.wet = true;
+  assert.ok(analyse(tr).failures.some(f => f.includes('outdoors on a wet day')), analyse(tr).failures.join('\n'));
+  assert.deepEqual(analyse(synthetic(['bram'], W(2, 3), W(3, 17), [2])).failures, []);
+});
+
+t("the night role's moment after midnight follows that morning's weather", () => {
+  const tr = synthetic(['vole'], W(3, 3), W(5, 17), [4]);
+  const m = tr.events.vole.find(e => e.kind === 'moment' && Math.floor(e.start! / 1440) === 4)!;
+  assert.equal(m.anchor, ROUTINES.vole.moments.wet, `moment at ${hhmm(m.start!)} on wet day 4`);
+  assert.deepEqual(analyse(tr).failures, []);
+});
+
+t('a moment outdoors after the gate starts fails, and the day counts under gate', () => {
+  const tr = synthetic(['bram'], W(2, 3), W(3, 17));
+  tr.slice = 'gate'; tr.gateFrom = W(2, 12);
+  const rep = analyse(tr);
+  assert.equal(rep.rows[0].kind, 'gate');
+  assert.ok(rep.failures.some(f => f.includes('outdoors after the gate')), rep.failures.join('\n'));
+});
+
+t('a live pin counts the day as pinned in any slice; the pinned resident keeps the source schedule', () => {
+  const tr = synthetic(['petch'], W(3, 3), W(4, 17));
+  tr.slice = 'gate'; tr.gateFrom = W(4, 23); tr.pinned = ['petch']; tr.pinFrom = { petch: W(3, 3) };
+  let rep = analyse(tr);
+  assert.equal(rep.rows[0].kind, 'pinned');
+  assert.ok(rep.failures.some(f => f.startsWith('petch: lost access') && f.includes('pinned')), rep.failures.join('\n'));
+  sourceWalk(tr, 'petch', 0, W(3, 3));
+  rep = analyse(tr);
+  assert.deepEqual(rep.failures, []);
+});
+
+t("a pinned resident's work at a source stop (pin:N) is theirs; without a live pin it is not", () => {
+  const tr = synthetic(['petch'], W(3, 3), W(4, 17)), st = STOPS.petch[0];
+  tr.slice = 'pinned'; tr.pinned = ['petch']; tr.pinFrom = { petch: W(3, 3) };
+  sourceWalk(tr, 'petch', 0, W(3, 3));
+  tr.events.petch.push({ minute: W(3, 9), kind: 'work', anchor: 'pin:0', ok: true, x: st.x, z: st.z, start: W(3, 8) });
+  assert.deepEqual(analyse(tr).failures, []);
+  const plain = synthetic(['petch'], W(3, 3), W(4, 17));
+  plain.events.petch.push({ minute: W(3, 9), kind: 'work', anchor: 'pin:0', ok: true, x: st.x, z: st.z, start: W(3, 8) });
+  assert.ok(analyse(plain).failures.some(f => f.includes("work at pin:0, not one of petch's")), analyse(plain).failures.join('\n'));
+  tr.events.petch.push({ minute: W(3, 10), kind: 'work', anchor: 'pin:7', ok: true, x: st.x, z: st.z, start: W(3, 9) });
+  assert.ok(analyse(tr).failures.some(f => f.includes('pin:7')), 'a stop the resident does not have');
+});
+
+t('a moment still outdoors once the town shelters fails, even one that began before', () => {
+  const tr = synthetic(['bram'], W(2, 3), W(3, 17)), m = tr.events.bram.find(e => e.kind === 'moment')!;
+  tr.slice = 'gate'; tr.gateFrom = m.start! + 5;
+  const f = analyse(tr).failures;
+  assert.ok(f.some(x => x.includes('still outdoors at a moment')), f.join('\n'));
+});
+
+t('a full day without a completed sleep fails', () => {
+  const tr = synthetic(['bram'], W(2, 3), W(3, 17));
+  tr.events.bram = tr.events.bram.filter(e => e.kind !== 'sleep');
+  assert.ok(analyse(tr).failures.some(f => f.includes('no sleep')), analyse(tr).failures.join('\n'));
 });
 
 t('rain days are a separate denominator', () => {

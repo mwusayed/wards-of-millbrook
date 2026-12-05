@@ -24,7 +24,10 @@ export const wakeAt = (r: ResidentRoutine, seed: number, day: number) => day * 1
 
 /** The plan from waking on `day` to waking on `day + 1`: back-to-back blocks, every work window held for its whole
  *  length. Between consecutive windows the resident walks at the boundary, as the source walker does. */
-export function planDay(r: ResidentRoutine, seed: number, day: number, cond: LifeCond): LifeBlock[] {
+/** `next` is the following day's conditions (default: this day's). The optional moment is indoors when any part of it
+ *  falls on a wet or sheltering day, so the night role's moment the morning after his shift, and a late moment running
+ *  past midnight, stay indoors when the next day is wet (P12). */
+export function planDay(r: ResidentRoutine, seed: number, day: number, cond: LifeCond, next: LifeCond = cond): LifeBlock[] {
   const D = day * 1440, out: LifeBlock[] = [], j = (key: string) => jitter(seed, day, r.id, key);
   const W = r.work, first = W[0], last = W[W.length - 1];
   const wake = wakeAt(r, seed, day), nextWake = wakeAt(r, seed, day + 1), bed = D + r.bed + j('bed');
@@ -80,7 +83,10 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   });
   add('drink', t + B.LIFE_DRINK_HOME_MIN, r.anchors.seat);
   const third = visits >= 3 && bed - t >= B.LIFE_MOMENT_SHORTEST + B.LIFE_PRIVY_MIN;
-  add('moment', Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), cond.wet || cond.shelter ? r.moments.wet : dryMoment(r, seed, day));
+  // indoors when any part of the moment falls on a wet or sheltering day: this day's before midnight, the next day's after
+  const mEnd = Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), midnight = D + 1440;
+  const indoors = (t < midnight && (cond.wet || cond.shelter)) || (mEnd > midnight && (next.wet || next.shelter));
+  add('moment', mEnd, indoors ? r.moments.wet : dryMoment(r, seed, day));
   fill('rest', bed - (third ? B.LIFE_PRIVY_MIN : 0), r.anchors.seat);
   if (third) add('privy', bed, r.anchors.privy);
 
@@ -108,9 +114,9 @@ function dryMoment(r: ResidentRoutine, seed: number, day: number): string {
  *  by LIFE_CHAT_MIN or more are paired with chance LIFE_CHAT_CHANCE, in a seeded order, each resident in one pair at
  *  most. The chat takes the start of the overlap for at most LIFE_CHAT_MAX minutes, at anchor `chat:<a>+<b>` (ids
  *  sorted), with the same times in both plans; the rest of each moment is rest at home. Pure in (seed, day, cond). */
-export function townPlans(rs: ResidentRoutine[], seed: number, day: number, cond: LifeCond): Record<string, LifeBlock[]> {
+export function townPlans(rs: ResidentRoutine[], seed: number, day: number, cond: LifeCond, next: LifeCond = cond): Record<string, LifeBlock[]> {
   const plans: Record<string, LifeBlock[]> = {};
-  for (const r of rs) plans[r.id] = planDay(r, seed, day, cond);
+  for (const r of rs) plans[r.id] = planDay(r, seed, day, cond, next);
   if (cond.wet || cond.shelter) return plans;
   const near = new Set(NEIGHBOURS.map(([a, b]) => [a, b].sort().join('|')));
   const moment = (id: string) => plans[id].find(b => b.kind === 'moment')!;
@@ -166,17 +172,18 @@ function withChat(plan: LifeBlock[], r: ResidentRoutine, from: number, end: numb
 export class TownPlanner {
   private cache = new Map<string, Record<string, LifeBlock[]>>();
   constructor(readonly rs: ResidentRoutine[]) {}
-  plans(seed: number, day: number, cond: LifeCond): Record<string, LifeBlock[]> {
-    const key = `${seed}:${day}:${+cond.wet}${+cond.shelter}`;
+  plans(seed: number, day: number, cond: LifeCond, next: LifeCond = cond): Record<string, LifeBlock[]> {
+    const key = `${seed}:${day}:${+cond.wet}${+cond.shelter}${+next.wet}${+next.shelter}`;
     let p = this.cache.get(key);
-    if (!p) { p = townPlans(this.rs, seed, day, cond); this.cache.set(key, p); if (this.cache.size > 8) this.cache.delete(this.cache.keys().next().value!); }
+    if (!p) { p = townPlans(this.rs, seed, day, cond, next); this.cache.set(key, p); if (this.cache.size > 8) this.cache.delete(this.cache.keys().next().value!); }
     return p;
   }
 }
 
-/** The block at a given minute, found from the clock alone (the reload checkpoint). `cond` gives each day's conditions. */
+/** The block at a given minute, found from the clock alone (the reload checkpoint). `cond` gives each day's conditions;
+ *  each day is planned with its own and the next day's. */
 export function blockAt(r: ResidentRoutine, seed: number, minutes: number, cond: (day: number) => LifeCond): LifeBlock {
   const today = Math.floor(minutes / 1440), day = minutes < wakeAt(r, seed, today) ? today - 1 : today;
-  const plan = planDay(r, seed, day, cond(day));
+  const plan = planDay(r, seed, day, cond(day), cond(day + 1));
   return plan.find(b => b.start <= minutes && minutes < b.end) ?? plan[plan.length - 1];
 }
