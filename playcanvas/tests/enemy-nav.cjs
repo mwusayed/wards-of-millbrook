@@ -14,6 +14,9 @@ const OUT = process.env.P13_OUT || '/home/claude/evidence/p13/fixtures';
 
 const helpers = () => {
   const g = window.__game, V = window.__vclock, RT = V.RT;
+  // P14: these fixtures measure navigation with the source's perception (a chase that knows where you are), so enemy
+  // senses (P14, playcanvas/tests/enemy-sense.cjs) are switched off for them through the labelled hook
+  if (g.enemySense) g.enemySense([]);
   const DEF = { hound: 6.2, raider: 4.4, shade: 3.0, drowned: 2.5, imp: 5.0, wolf: 6.9, boar: 11.5, bandit: 4.0, hollow: 2.4, wight: 2.7, wisp: 3.6, crab: 4.8, smuggler: 4.3, pistoleer: 4.0 };
   // real-time instrumentation of route work and grid builds (the page clock is virtual)
   const cost = { routeMsMax: 0, routeTicks: 0, searchesMax: 0, buildMs: [], builds0: 0 };

@@ -144,7 +144,10 @@ const GT = typeof document !== 'undefined' ? glowTex() : null;
 const PGLOW: Record<string, THREE.SpriteMaterial> = { fire: new THREE.SpriteMaterial({ map: GT, color: 0xff7a2a, blending: THREE.AdditiveBlending, depthWrite: false }), frost: new THREE.SpriteMaterial({ map: GT, color: 0x8fe0ff, blending: THREE.AdditiveBlending, depthWrite: false }), orb: new THREE.SpriteMaterial({ map: GT, color: 0xb48cff, blending: THREE.AdditiveBlending, depthWrite: false }) };
 /** P14: the tell marks ('!' alert, '?' heard), drawn once; none in a headless test. */
 function markTex(ch: string, col: string): THREE.Texture { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,.75)'; g.strokeText(ch, 32, 34); g.fillStyle = col; g.fillText(ch, 32, 34); return new THREE.CanvasTexture(c); }
-const TELL_MAT = typeof document !== 'undefined' ? { alert: new THREE.SpriteMaterial({ map: markTex('!', '#ffcf3a'), depthTest: false, transparent: true }), heard: new THREE.SpriteMaterial({ map: markTex('?', '#e6e6f2'), depthTest: false, transparent: true }) } : null;
+/** Made on first use, not at load: every new three.js object takes a random id, and draws at load would change which
+ *  game seed a deterministic page's seeded stream gives (the harness's seed mapping, see det.cjs). */
+let TELL: { alert: THREE.SpriteMaterial; heard: THREE.SpriteMaterial } | null = null;
+const tellMat = () => typeof document === 'undefined' ? null : (TELL ??= { alert: new THREE.SpriteMaterial({ map: markTex('!', '#ffcf3a'), depthTest: false, transparent: true }), heard: new THREE.SpriteMaterial({ map: markTex('?', '#e6e6f2'), depthTest: false, transparent: true }) });
 export interface Projectile { mesh: THREE.Mesh; vel: THREE.Vector3; life: number; owner: 'player' | 'enemy'; dmg: number; kind: 'fire' | 'frost' | 'orb' | 'bolt' | 'shot'; light?: THREE.PointLight; src?: EnemyKind | string }
 
 /** v0.8: a grave-light: a cold core, a halo and three motes that orbit it. Not a body: it bobs, weaves and swells. */
@@ -526,7 +529,8 @@ export class EnemyManager {
 
   private pose(e: Enemy, dt: number) {
     // P14: the tell over its head: '!' (it has seen you and is about to come) and '?' (it heard something, or is searching)
-    if (TELL_MAT && (e.tell || e.tellMark)) {
+    const TELL_MAT = e.tell || e.tellMark ? tellMat() : null;
+    if (TELL_MAT) {
       if (!e.tellMark) { e.tellMark = new THREE.Sprite(TELL_MAT.alert); e.tellMark.scale.setScalar(0.45); e.tellMark.position.y = e.def.height + 0.45; e.root.add(e.tellMark); }
       e.tellMark.visible = !!e.tell && e.alive; if (e.tell) e.tellMark.material = TELL_MAT[e.tell];
     }
