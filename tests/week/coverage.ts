@@ -1,10 +1,13 @@
 // Stage B (P12): reads a seven-day trace from playcanvas/tests/week.cjs (or a fixture's day slice) and checks what town
 // life actually did, against the game's own data: completed activities and the spots they used, beds at 02:00, private
 // acts in private spots, washing only after waking, and stalls. Pure: no browser, no three.js scene.
+import { readFileSync } from 'node:fs';
 import { ROUTINES, type ResidentRoutine } from '../../src/sim/residents';
 import { wakeAt } from '../../src/sim/routine';
-import { HOMES, PUBLIC_SPOTS } from '../../src/render/town-homes';
+import { HOMES, PUBLIC_SPOTS, townColliders } from '../../src/render/town-homes';
 import type { HomeSpot } from '../../src/render/homekit';
+import { buildGrid, findPath, type NavBox, type NavGrid } from '../../src/sim/nav';
+import * as Bal from '../../src/sim/balance';
 
 export interface LifeEvent { minute: number; kind: string; anchor: string; ok: boolean; x: number; z: number; why?: string; start?: number }
 export interface Trace {
@@ -18,12 +21,17 @@ export interface Trace {
   pinned: string[]; errors: string[];
   /** a fixture's slice: every plan day in it counts under this kind instead of the weather's */
   slice?: 'rain' | 'gate' | 'pinned';
+  /** every walker's source stops as the game ran them (after alignStops), for the quest-access check */
+  stops?: Record<string, SourceStop[]>;
 }
+export interface SourceStop { x: number; z: number; from: number; to: number }
 export type DayKind = 'ordinary' | 'rain' | 'gate' | 'pinned' | 'no-home';
 export interface Row {
   id: string; day: number; kind: DayKind; from: number; to: number;
   meals: number; privy: number; wash: number; moment: number; missed: number;
   bed0200: boolean | null; spotsOk: boolean; privateOk: boolean; washMorning: boolean | null; maxStall: number; notes: string[];
+  /** minutes of lost quest access in this day (access()) */
+  lost: number;
 }
 export interface Report {
   rows: Row[]; denominators: Record<DayKind, number>; failures: string[];
@@ -91,6 +99,101 @@ function spotOf(r: ResidentRoutine, anchor: string): HomeSpot | null {
   return HOMES[r.household]?.spots[anchor] ?? PUBLIC_SPOTS[anchor] ?? null;
 }
 
+// ------------------------------------------------------------------ quest access (P12 Task 3)
+/** A work window sample further than this from the source stop is lost access (P08 spot: 1 m, plus sampling slack). */
+export const WINDOW_NEAR = 1.2;
+/** A source-schedule resident further than this from their source stop, once the walk there is over, is lost access. */
+export const SOURCE_NEAR = 0.75;
+/** Hidden longer than this in a row (a privy visit is at most about 10 minutes) is lost access. */
+export const HIDE_LIMIT = 12;
+/** Talkable: within this of a walk-grid cell reachable from the square. */
+export const REACH = 2.4;
+const SQUARE: [number, number] = [2, 6];
+export interface Lost { id: string; minute: number; why: string }
+export interface Access {
+  lost: Lost[];
+  /** the window sample minutes, per life resident */
+  sampled: Record<string, number[]>;
+  /** minutes checked, minutes asleep in bed among them, minutes absent by the story's presence rule */
+  checked: Record<string, number>; asleep: Record<string, number>; absent: Record<string, number>;
+}
+/** The source walker's stop for an hour of the day: the game's stopAt rule (hours before 06:00 count as 24+). */
+export function stopAt(stops: SourceStop[], hour: number): SourceStop {
+  const h = hour < 6 ? hour + 24 : hour;
+  return stops.find(s => h >= s.from && h < s.to) ?? stops[0];
+}
+let townCache: { grid: NavGrid; near: Uint8Array } | null = null;
+/** The town walk grid as built (the P08 colliders plus every home, tests/homes.test.ts) and which cells lie within REACH
+ *  of a cell reachable from the square. */
+export function town() {
+  if (townCache) return townCache;
+  const world = JSON.parse(readFileSync(new URL('../../playcanvas/audit/p08/world.json', import.meta.url), 'utf8'));
+  const boxes: NavBox[] = world.colliders.map(([minX, maxX, minZ, maxZ, h]: number[]) => ({ minX, maxX, minZ, maxZ, h }));
+  const grid = buildGrid(townColliders(boxes), Bal.TOWN_AREA, Bal.NAV_NPC_RADIUS), { w, h, cell, area } = grid;
+  const seen = new Uint8Array(w * h), q: number[] = [];
+  const si = Math.floor((SQUARE[0] - area.x0) / cell), sj = Math.floor((SQUARE[1] - area.z0) / cell);
+  seen[sj * w + si] = 1; q.push(sj * w + si);
+  while (q.length) { const k = q.pop()!, i = k % w, j = (k - i) / w;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj, n = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && !seen[n] && !grid.blocked[n]) { seen[n] = 1; q.push(n); } } }
+  const near = new Uint8Array(w * h), r = Math.ceil(REACH / cell);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (seen[j * w + i])
+    for (let b = Math.max(0, j - r); b <= Math.min(h - 1, j + r); b++) for (let a = Math.max(0, i - r); a <= Math.min(w - 1, i + r); a++) if ((a - i) ** 2 + (b - j) ** 2 <= r * r) near[b * w + a] = 1;
+  return (townCache = { grid, near });
+}
+const reachable = (x: number, z: number) => { const { grid: g, near } = town(), i = Math.floor((x - g.area.x0) / g.cell), j = Math.floor((z - g.area.z0) / g.cell); return i >= 0 && j >= 0 && i < g.w && j < g.h && near[j * g.w + i] === 1; };
+/** Walking minutes at 1.6 m per game minute along the town route (the straight line when there is none) plus 5. */
+const walkAllowance = (a: [number, number], b: [number, number]) => { const r = findPath(town().grid, a, b); return Math.ceil((r.ok ? r.length : Math.hypot(b[0] - a[0], b[1] - a[1])) / 1.6) + 5; };
+
+/** Quest access against the old working windows. Life residents: every protected work window sampled at its start, the
+ *  minute after, its last minute, every 15 minutes inside and at 23:59, 00:00 and 00:01 of any midnight it crosses; each
+ *  sample within WINDOW_NEAR of the source stop for that hour, or on the planned walk into a second or later window.
+ *  Every minute, every resident: present (or absent by the story's own presence rule, counted apart), hidden no longer
+ *  than HIDE_LIMIT in a row, and within REACH of the walk grid reachable from the square. Source-schedule residents: within
+ *  SOURCE_NEAR of their source stop, or walking there for at most the route at 1.6 m/min plus 5 minutes. */
+export function access(t: Trace): Access {
+  if (!t.stops) throw new Error('trace has no source stops (recorder older than P12 Task 3)');
+  const out: Access = { lost: [], sampled: {}, checked: {}, asleep: {}, absent: {} };
+  const col = (id: string) => t.ids.indexOf(id);
+  for (const id of t.ids) {
+    const k = col(id), life = t.life.includes(id), stops = t.stops[id], r = ROUTINES[id];
+    out.checked[id] = 0; out.asleep[id] = 0; out.absent[id] = 0;
+    let hiddenRun = 0, stopIdx = -1, changed = t.start, allow = 0;
+    for (let m = t.start; m < t.end; m++) {
+      const s = t.samples[m - t.start][k], x = s[0], z = s[1], hidden = !!s[3], present = !!s[4];
+      const lose = (why: string) => out.lost.push({ id, minute: m, why });
+      if (!present) { if (life) lose('not present'); else out.absent[id]++; hiddenRun = 0; continue; }
+      out.checked[id]++;
+      if (life && t.codes.kind[s[5]] === 'sleep' && s[2]) out.asleep[id]++;
+      hiddenRun = hidden ? hiddenRun + 1 : 0;
+      if (hiddenRun > HIDE_LIMIT) lose(`hidden ${hiddenRun} min in a row`);
+      if (!hidden && !reachable(x, z)) lose(`unreachable at ${x.toFixed(1)}, ${z.toFixed(1)}`);
+      if (!life && stops) {
+        const st = stopAt(stops, (m % D) / 60), i = stops.indexOf(st);
+        if (i !== stopIdx) { stopIdx = i; changed = m; allow = walkAllowance([x, z], [st.x, st.z]); }
+        const d = Math.hypot(st.x - x, st.z - z);
+        if (d > SOURCE_NEAR && m >= changed + allow) lose(`off source stop ${i} by ${d.toFixed(2)} m (walk allowance ${allow} min)`);
+      }
+    }
+    if (!life || !r) continue;
+    // the protected windows of every plan day that touches the trace
+    const mins: number[] = [];
+    for (let day = dayOf(r, t.gameSeed, t.start) - 1; day <= dayOf(r, t.gameSeed, t.end) + 1; day++) r.work.forEach((w, wi) => {
+      const a = day * D + w.from, b = day * D + w.to, set = new Set<number>([a, a + 1, b - 1]);
+      for (let m = a; m < b; m += 15) set.add(m);
+      for (let n = Math.ceil(a / D); n * D < b; n++) if (n * D > a) { set.add(n * D - 1); set.add(n * D); set.add(n * D + 1); }
+      for (const m of [...set].sort((p, q) => p - q)) {
+        if (m < t.start || m >= t.end || m < a || m >= b) continue;
+        mins.push(m);
+        const s = t.samples[m - t.start][k], st = stopAt(stops, (m % D) / 60), d = Math.hypot(st.x - s[0], st.z - s[1]);
+        if (d > WINDOW_NEAR && !(wi > 0 && m < a + w.walk)) out.lost.push({ id, minute: m, why: `off ${w.anchor} by ${d.toFixed(2)} m in the ${w.cls} window ${hhmm(a)}-${hhmm(b)}` });
+      }
+    });
+    out.sampled[id] = mins;
+  }
+  out.lost.sort((a, b) => a.minute - b.minute || a.id.localeCompare(b.id));
+  return out;
+}
+
 export function analyse(t: Trace): Report {
   const rows: Row[] = [], failures: string[] = [], exceptions: Report['exceptions'] = [];
   const col = (id: string) => t.ids.indexOf(id);
@@ -98,6 +201,9 @@ export function analyse(t: Trace): Report {
   const decode = (s: number[]) => ({ x: s[0], z: s[1], posed: !!s[2], hidden: !!s[3], present: !!s[4], kind: t.codes.kind[s[5]] ?? null, anchor: t.codes.anchor[s[6]] ?? null, phase: t.codes.phase[s[7]] ?? null });
   const stallIn = (id: string, from: number, to: number) => Math.max(0, ...t.stalls.filter(s => s.id === id && s.hour * 60 > from && s.hour * 60 - 60 < to).map(s => s.seconds));
   const dayInfo = (day: number) => t.days.find(d => d.day === day);
+  const acc = t.stops ? access(t) : null;
+  if (!acc) failures.push('quest access not checked: the trace has no source stops');
+  const lostIn = (id: string, from: number, to: number) => acc ? new Set(acc.lost.filter(l => l.id === id && l.minute >= from && l.minute < to).map(l => l.minute)).size : 0;
 
   for (const id of t.life) {
     const r = ROUTINES[id], home = HOMES[r.household];
@@ -142,7 +248,7 @@ export function analyse(t: Trace): Report {
       const missed = evs.filter(e => !e.ok);
       for (const e of missed) notes.push(`missed ${e.kind} at ${e.anchor} (${e.why ?? 'no reason'}) ${hhmm(e.start ?? e.minute)}`);
       const row: Row = { id, day: pd.day, kind, from: pd.from, to: pd.to, meals: count('meal'), privy: count('privy'), wash: count('wash'), moment: count('moment'),
-        missed: missed.length, bed0200, spotsOk, privateOk, washMorning, maxStall: stallIn(id, pd.from, pd.to), notes };
+        missed: missed.length, bed0200, spotsOk, privateOk, washMorning, maxStall: stallIn(id, pd.from, pd.to), notes, lost: lostIn(id, pd.from, pd.to) };
       rows.push(row);
       const tag = `${id} day ${pd.day} (${kind})`;
       if (kind !== 'pinned') {
@@ -163,9 +269,15 @@ export function analyse(t: Trace): Report {
     for (let day = Math.ceil(t.start / D); (day + 1) * D <= t.end; day++) {
       let present = 0; for (let m = day * D; m < (day + 1) * D; m++) { const s = at(id, m); if (s && s[4]) present++; }
       rows.push({ id, day, kind: 'no-home', from: day * D, to: (day + 1) * D, meals: 0, privy: 0, wash: 0, moment: 0, missed: 0, bed0200: null, spotsOk: true, privateOk: true, washMorning: null,
-        maxStall: stallIn(id, day * D, (day + 1) * D), notes: present ? [] : ['not present (source presence rule)'] });
+        maxStall: stallIn(id, day * D, (day + 1) * D), notes: present ? [] : ['not present (source presence rule)'], lost: lostIn(id, day * D, (day + 1) * D) });
     }
     exceptions.push({ id, what: 'beds, meals, privy, wash and moments', why: NO_HOME[id] ?? 'no home assigned' });
+  }
+  // lost quest access, anywhere in the trace (whole days or not), as runs of consecutive minutes
+  if (acc) {
+    const runs: { id: string; from: number; to: number; why: string }[] = [];
+    for (const l of acc.lost) { const last = runs.findLast(r => r.id === l.id); if (last && l.minute <= last.to + 1) last.to = l.minute; else runs.push({ id: l.id, from: l.minute, to: l.minute, why: l.why }); }
+    for (const r of runs) failures.push(`${r.id}: lost access ${r.to - r.from + 1} min from day ${Math.floor(r.from / D)} ${hhmm(r.from)} (${r.why})`);
   }
   // stalls, for every walker over the whole trace
   for (const s of t.stalls) if (s.seconds > STALL_LIMIT) failures.push(`${s.id}: stuck ${s.seconds} s (hour ending ${hhmm(s.hour * 60)} day ${Math.floor(s.hour / 24)})`);
@@ -180,11 +292,11 @@ export function hhmm(m: number): string { const x = ((m % D) + D) % D; return `$
 export function markdown(rep: Report, title = 'Coverage'): string {
   const yes = (v: boolean | null) => (v === null ? '—' : v ? 'yes' : '**no**');
   const lines = [`## ${title}`, '', `Denominators (resident-days): ${Object.entries(rep.denominators).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '',
-    '| Resident | Day | Kind | Meals | Privy | Wash | Moment | Missed | 02:00 bed | Spots | Private | Washed after waking | Longest stall (s) | Notes |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
+    '| Resident | Day | Kind | Meals | Privy | Wash | Moment | Missed | 02:00 bed | Spots | Private | Washed after waking | Longest stall (s) | Lost access (min) | Notes |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'];
   for (const r of rep.rows) {
     const life = r.kind !== 'no-home';
-    lines.push(`| ${r.id} | ${r.day} | ${r.kind} | ${life ? r.meals : '—'} | ${life ? r.privy : '—'} | ${life ? r.wash : '—'} | ${life ? r.moment : '—'} | ${life ? r.missed : '—'} | ${yes(r.bed0200)} | ${life ? yes(r.spotsOk) : '—'} | ${life ? yes(r.privateOk) : '—'} | ${yes(r.washMorning)} | ${r.maxStall} | ${r.notes.join('; ').replace(/\|/g, '/')} |`);
+    lines.push(`| ${r.id} | ${r.day} | ${r.kind} | ${life ? r.meals : '—'} | ${life ? r.privy : '—'} | ${life ? r.wash : '—'} | ${life ? r.moment : '—'} | ${life ? r.missed : '—'} | ${yes(r.bed0200)} | ${life ? yes(r.spotsOk) : '—'} | ${life ? yes(r.privateOk) : '—'} | ${yes(r.washMorning)} | ${r.maxStall} | ${r.lost} | ${r.notes.join('; ').replace(/\|/g, '/')} |`);
   }
   lines.push('', '### Permitted exceptions', '', ...rep.exceptions.map(e => `- **${e.id}**: ${e.what} not applicable: ${e.why}.`));
   lines.push('', `### Failures (${rep.failures.length})`, '', ...(rep.failures.length ? rep.failures.map(f => `- ${f}`) : ['None.']));

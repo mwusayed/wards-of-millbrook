@@ -67,7 +67,9 @@ const recorder = (ids) => {
     const pinned = g.life.filter(L => L.env.pinned()).map(L => L.r.id); for (const L of g.life) L.env.pinned = () => false;
     g.s.nextDueDay = 999; g.s.gameover = null;
     g.teleport(square[0], square[1]); g.s.minutes = start;
-    return { missing, pinned, gameSeed: g.s.seed, life: g.life.map(L => L.r.id), hook: typeof g.folkEye };
+    // the source stops as the game runs them (after alignStops), for the analyser's quest-access check
+    const stops = Object.fromEntries(g.folk.filter(f => ids.includes(f.def.id)).map(f => [f.def.id, f.def.stops.map(st => ({ x: st.x, z: st.z, from: st.from, to: st.to }))]));
+    return { missing, pinned, gameSeed: g.s.seed, life: g.life.map(L => L.r.id), hook: typeof g.folkEye, stops };
   }, [MILLBROOK, start, SQUARE]);
   await p.evaluate(recorder, MILLBROOK);
   const t0 = Date.now();
@@ -82,13 +84,14 @@ const recorder = (ids) => {
   }, [first, days]);
   await b.close();
   const trace = { seed: +SEED, gameSeed: setup.gameSeed, start, end, firstDay: first, nDays: days, days: R.days, ids: MILLBROOK, life: setup.life, samples: R.samples, codes: R.codes,
-    stalls: R.stalls, events: R.events, navFails: R.navFails, pinned: setup.pinned, windowsClosed: R.closed, errors: errs };
+    stalls: R.stalls, events: R.events, navFails: R.navFails, pinned: setup.pinned, windowsClosed: R.closed, errors: errs, stops: setup.stops };
   fs.writeFileSync(OUT, JSON.stringify(trace));
   // self-check (Review Focus 2): every minute sampled, every walker present, no event log ever near its cap, no page errors
   const problems = [];
   if (R.samples.length !== end - start) problems.push(`samples ${R.samples.length}, expected ${end - start}`);
   if (setup.missing.length) problems.push(`walkers missing: ${setup.missing.join(', ')}`);
   if (setup.hook !== 'function') problems.push('no folkEye test hook on __game');
+  if (MILLBROOK.some(id => !setup.stops[id]?.length)) problems.push('source stops missing for some walkers');
   if (R.overflow.length) problems.push(`event log reached its cap: ${JSON.stringify(R.overflow.slice(0, 3))}`);
   if (errs.length) problems.push(`page errors: ${errs.slice(0, 3).join(' | ')}`);
   if (problems.length) { console.log(`FAIL recorder self-check: ${problems.join('; ')}`); process.exit(1); }
