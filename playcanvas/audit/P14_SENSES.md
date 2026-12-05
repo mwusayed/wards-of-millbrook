@@ -151,3 +151,74 @@ On the P13 bundle the fixture file fails (the hooks do not exist), which is the 
 | The imp | True ending on day 7, 2 collapses |
 
 The chapel's imps hearing every shot in the sanctum join the Wraith's fight. `ENEMY_SENSE_KINDS` therefore lists every kind but the imp. Turning imps on is the owner's call on the chapel's difficulty.
+
+## 5. Regression matrix (the final build)
+
+**The build.** The final bundle is `port/baseline/p14-game.js`, sha256 `0e52d397d269e1a27b8ce8b05b389a42b65e3d3b8b1ae38a10a83e129691f3b3`, from commit `c1c8830`. Logs and scripts are in `evidence/p14/matrix/`.
+
+| Check | P13 | P14 |
+| --- | --- | --- |
+| Rules | 111 | 111 |
+| `test:routine` | 145 | 145 |
+| `test:enemies` | 23 + 13 | 23 + 11 + 22 (the senses tests and the new fixtures) |
+| Legal audit | passed | passed |
+| `life`, `town-life`, `life-anim`, `town-week` | 11, 11, 19, 11 | 11, 11, 19, 11 |
+| `enemy-nav` (P13; run with senses off, ruling) | 12/12 | 12/12 |
+| `enemy-sense` (new) | | 8/8 |
+| P02 `fixtures`, `control`, `modes`, `planners` | 5, 11, 7, 9 | 5, 11, 7, 9 |
+| The game's suites | 184/185 (smoke7, flaky) | 166/185 in the matrix: smoke2 failed (5.1) |
+| Real time | pass | pass |
+| Story 101–104 (`RESEED=1`) | 4/4 true endings | 4/4 true endings |
+
+### 5.1 smoke2 in the matrix
+
+**What failed.** In the matrix run, smoke2's "Wraith defeated: flag, Censer" failed (Wraith hp −20, phase 3), followed by a page error.
+
+**Reruns.** smoke2 alone passed 19/19 four times out of four on the same build (`evidence/p14/smoke2-reruns.log` and the session log). The suites run on real time.
+
+**The candidate build.** The earlier candidate, with every kind sensing, passed it 19/19 in its run.
+
+**Status.** Unverified, and not explained; the failing run's log is kept.
+
+### 5.2 Story campaigns
+
+| Seed | P13: day, collapses, fights | P14: day, collapses, fights |
+| --- | --- | --- |
+| 101 | 9, 3, 177 | 12, 7, 253 |
+| 102 | 10, 6, 194 | 38, 7, 475 |
+| 103 | 20, 5, 378 | 17, 9, 336 |
+| 104 | 48, 10, 418 | 8, 2, 134 |
+
+**Totals.** All eight runs reach the true ending with no missed payments and 0 page errors. Collapses go from 24 to 25 in all. Days go from 87 to 75.
+
+**Seeds 102 and 104.**
+- Seed 102 took 28 days longer: 475 fights, with enemies coming to the bot's shots and footsteps.
+- Seed 104, P13's long campaign, finished on day 8.
+
+The campaigns' length now depends more on where the bot is heard than on where enemies stick.
+
+## 6. Rulings, known issues and owner decisions
+
+**Rulings.** They are in the ledger with what each costs if wrong. The main ones:
+1. **The player's sounds** are the spec's three. Spells, melee and doors are silent.
+2. **The wall rule:** one wall taller than 1.5 m halves the radius. No other occlusion.
+3. **Gate attackers and summons** keep the source's knowing chase.
+4. **A search that finds nothing** ends in idle with no heal. The source's return would have healed 20.
+5. **Unseen strikes.** Out of sight, a melee kind within reach still strikes, as the source does.
+6. **Posts.** The drowned, hollows and wights turn to a sound and stay where they are.
+7. **The D13 gate.** Senses go on unless the game's suites or an ending fail. The imp is left off (section 4).
+8. **P13's navigation fixtures** run with senses off.
+9. **Tell materials** are made on first use, so load draws, and with them the deterministic pages' seed mapping, are unchanged.
+10. **The bot's wound shopping** keeps the week's instalment, as the planner check requires. A wounded bot that owes money waits for spare crowns.
+
+**Known issues.**
+1. **Two flaky checks.** smoke2's Wraith check failed once in five runs (5.1). smoke7 check 5 was flaky in P13 and passed in this matrix.
+2. **Hiding works.** Breaking line of sight now shakes off most melee kinds. This is intended by the spec, but it is a large difficulty change (section 3).
+3. **Shots bring enemies.** A shot brings every hearing kind within 30 m; smugglers, crabs, pistoleers and boars come from behind cover.
+4. **Campaign length** varies more (5.2).
+
+**Owner decisions.**
+- **D-P14a:** whether imps should hear (the chapel's difficulty).
+- **D-P14b:** whether spells, melee and doors should make sounds.
+- **D-P14c:** whether gate attackers and summons should also lose a hidden player.
+- **D-P14d:** whether the bot may spend the week's instalment on bandages when wounded. The planner check says no.
