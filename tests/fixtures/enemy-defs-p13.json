@@ -1,0 +1,265 @@
+{
+ "DEFS": {
+  "hound": {
+   "hp": 55,
+   "speed": 6.2,
+   "sight": 24,
+   "reach": 1.7,
+   "windup": 0.45,
+   "dmg": 12,
+   "recover": 0.7,
+   "radius": 0.5,
+   "height": 0.9
+  },
+  "raider": {
+   "hp": 80,
+   "speed": 4.4,
+   "sight": 22,
+   "reach": 2,
+   "windup": 0.6,
+   "dmg": 18,
+   "recover": 0.8,
+   "radius": 0.4,
+   "height": 1.7
+  },
+  "shade": {
+   "hp": 60,
+   "speed": 3,
+   "sight": 28,
+   "reach": 13,
+   "windup": 0.85,
+   "dmg": 14,
+   "recover": 1.6,
+   "radius": 0.4,
+   "height": 1.9
+  },
+  "drowned": {
+   "hp": 120,
+   "speed": 2.5,
+   "sight": 20,
+   "reach": 2.1,
+   "windup": 0.75,
+   "dmg": 17,
+   "recover": 1.1,
+   "radius": 0.42,
+   "height": 1.8
+  },
+  "imp": {
+   "hp": 38,
+   "speed": 5,
+   "sight": 26,
+   "reach": 12,
+   "windup": 0.5,
+   "dmg": 9,
+   "recover": 0.9,
+   "radius": 0.3,
+   "height": 1.1
+  },
+  "wolf": {
+   "hp": 46,
+   "speed": 6.9,
+   "sight": 26,
+   "reach": 1.6,
+   "windup": 0.36,
+   "dmg": 10,
+   "recover": 0.55,
+   "radius": 0.45,
+   "height": 0.85
+  },
+  "boar": {
+   "hp": 135,
+   "speed": 4.6,
+   "sight": 18,
+   "reach": 9,
+   "windup": 0.95,
+   "dmg": 24,
+   "recover": 1.3,
+   "radius": 0.55,
+   "height": 0.85
+  },
+  "bandit": {
+   "hp": 72,
+   "speed": 4,
+   "sight": 30,
+   "reach": 24,
+   "windup": 0.95,
+   "dmg": 15,
+   "recover": 1.7,
+   "radius": 0.4,
+   "height": 1.75
+  },
+  "hollow": {
+   "hp": 105,
+   "speed": 2.4,
+   "sight": 17,
+   "reach": 2.3,
+   "windup": 0.85,
+   "dmg": 20,
+   "recover": 1.15,
+   "radius": 0.42,
+   "height": 1.75
+  },
+  "wight": {
+   "hp": 150,
+   "speed": 2.7,
+   "sight": 20,
+   "reach": 2.3,
+   "windup": 0.9,
+   "dmg": 22,
+   "recover": 1.2,
+   "radius": 0.42,
+   "height": 1.85
+  },
+  "wisp": {
+   "hp": 26,
+   "speed": 3.6,
+   "sight": 24,
+   "reach": 1.8,
+   "windup": 0.7,
+   "dmg": 16,
+   "recover": 0.5,
+   "radius": 0.3,
+   "height": 2.2
+  },
+  "crab": {
+   "hp": 40,
+   "speed": 4.8,
+   "sight": 16,
+   "reach": 1.3,
+   "windup": 0.4,
+   "dmg": 9,
+   "recover": 0.7,
+   "radius": 0.45,
+   "height": 0.55
+  },
+  "smuggler": {
+   "hp": 85,
+   "speed": 4.3,
+   "sight": 22,
+   "reach": 2,
+   "windup": 0.6,
+   "dmg": 17,
+   "recover": 0.8,
+   "radius": 0.4,
+   "height": 1.75
+  },
+  "pistoleer": {
+   "hp": 60,
+   "speed": 4,
+   "sight": 30,
+   "reach": 22,
+   "windup": 1.1,
+   "dmg": 18,
+   "recover": 3,
+   "radius": 0.4,
+   "height": 1.75
+  }
+ },
+ "RESIST": {
+  "shade": {
+   "fire": 1.2
+  },
+  "drowned": {
+   "frost": 0.5,
+   "fire": 1.25,
+   "spark": 1.3
+  },
+  "imp": {
+   "fire": 0.25,
+   "frost": 1.6
+  },
+  "wolf": {
+   "fire": 1.2
+  },
+  "boar": {
+   "bullet": 0.85,
+   "melee": 0.8,
+   "frost": 1.3
+  },
+  "bandit": {},
+  "hollow": {
+   "frost": 0.7,
+   "bullet": 0.85,
+   "spark": 1.6,
+   "fire": 1.1
+  },
+  "wight": {
+   "bullet": 0.75,
+   "fire": 1.5,
+   "frost": 0.4,
+   "melee": 1.1
+  },
+  "wisp": {
+   "bullet": 0.7,
+   "fire": 0.5,
+   "frost": 1.3,
+   "spark": 2,
+   "melee": 1.3
+  },
+  "crab": {
+   "bullet": 0.6,
+   "frost": 1.5,
+   "melee": 0.8,
+   "spark": 1.2
+  },
+  "smuggler": {},
+  "pistoleer": {}
+ },
+ "bosses": {
+  "PATRIARCH": {
+   "hp": 640,
+   "speed": 2.2,
+   "sight": 40,
+   "reach": 3.2,
+   "windup": 0.9,
+   "dmg": 22,
+   "recover": 1.2,
+   "radius": 0.9,
+   "height": 3.3
+  },
+  "WRAITH": {
+   "hp": 820,
+   "speed": 3.4,
+   "sight": 40,
+   "reach": 2.8,
+   "windup": 0.8,
+   "dmg": 20,
+   "recover": 1,
+   "radius": 0.7,
+   "height": 2.8
+  },
+  "ENGINE": {
+   "hp": 1250,
+   "speed": 2.4,
+   "sight": 40,
+   "reach": 3.4,
+   "windup": 1,
+   "dmg": 26,
+   "recover": 1.4,
+   "radius": 1.1,
+   "height": 3.6
+  },
+  "ORM": {
+   "hp": 1100,
+   "speed": 2.2,
+   "sight": 40,
+   "reach": 3.6,
+   "windup": 0.8,
+   "dmg": 24,
+   "recover": 1.2,
+   "radius": 0.9,
+   "height": 2.8
+  },
+  "MOTHER": {
+   "hp": 1300,
+   "speed": 2.6,
+   "sight": 40,
+   "reach": 4.2,
+   "windup": 0.7,
+   "dmg": 22,
+   "recover": 1,
+   "radius": 1.8,
+   "height": 2
+  }
+ }
+}
