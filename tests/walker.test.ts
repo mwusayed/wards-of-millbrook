@@ -173,4 +173,13 @@ t('every queue place a waiter is sent to is reached from the approach along its 
   } finally { Townsfolk.colliders = []; }
 });
 
+t("a queue place straight back from its approach is a straight step, not a detour (the bakery privy's first place)", () => {
+  const W = JSON.parse(readFileSync(new URL('../playcanvas/audit/p08/world.json', import.meta.url), 'utf8'));
+  const g = buildGrid(townColliders(W.colliders.map(([minX, maxX, minZ, maxZ, h]: number[]) => ({ minX, maxX, minZ, maxZ, h }))), Bal.TOWN_AREA, Bal.NAV_NPC_RADIUS);
+  const s = HOMES.hh_bakery.spots['hh_bakery.privy'], q = queueStand(g, [s.x, s.z], s.approach!, 0);
+  assert.ok(q, 'a place');
+  assert.deepEqual(q!.via, [], `walks straight back, not round: ${JSON.stringify(q)}`);
+  assert.ok(Math.abs(Math.hypot(q!.at[0] - s.approach![0], q!.at[1] - s.approach![1]) - Bal.LIFE_QUEUE_STEP) < 0.05, JSON.stringify(q));
+});
+
 console.log(`\nwalker: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

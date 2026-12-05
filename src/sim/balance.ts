@@ -444,6 +444,9 @@ export const LIFE_QUEUE_STEP = 0.7, LIFE_QUEUE_PLACES = 4;
 /** A queue place whose walk from the approach is longer than the straight line by more than this lies round a wall or
  *  a bed: it is not used. */
 export const LIFE_QUEUE_DETOUR = 1.0;
+/** A queue place is walked to in a straight step when that line keeps this far from every collider (the walker slides the
+ *  rest of its 0.3 m radius along it); otherwise along the walk grid's route. */
+export const LIFE_QUEUE_STRAIGHT_R = 0.2;
 /** Arrive this many minutes before a protected work window opens. */
 export const LIFE_DEPART_MARGIN = 5;
 /** Seeded privy visits per ordinary day (inclusive), placed only outside protected windows. */

@@ -2,7 +2,7 @@
 // planned end), so a holder that is stuck or interrupted can never keep a spot past its slot. Transient: nothing here
 // is saved; after a load each resident claims its current spot again (guide D12).
 import * as B from './balance';
-import { findPath, nearestFit, type NavGrid } from './nav';
+import { findPath, nearestFit, segmentClear, type NavGrid } from './nav';
 export class Reservations {
   private held = new Map<string, { who: string; until: number }>();
 
@@ -41,12 +41,14 @@ export function queuePlace(spot: [number, number], approach: [number, number], k
   return [approach[0] + (dx / n) * d, approach[1] + (dz / n) * d];
 }
 
-/** P12: queue place k for a held spot as a waiter will use it: queuePlace snapped to the walk grid, with the route from
- *  the approach (waypoints between the ends). Null when there is no route, or the route is longer than the straight line
- *  by more than LIFE_QUEUE_DETOUR (the place lies round a wall or a bed): the waiter tries the next place instead. */
+/** P12: queue place k for a held spot as a waiter will use it: queuePlace snapped to the walk grid, reached by a straight
+ *  step when that line is clear (LIFE_QUEUE_STRAIGHT_R), otherwise by the route from the approach (waypoints between the
+ *  ends). Null when there is no route, or the route is longer than the straight line by more than LIFE_QUEUE_DETOUR (the
+ *  place lies round a wall or a bed): the waiter tries the next place instead. */
 export function queueStand(g: NavGrid, spot: [number, number], approach: [number, number], k: number): { at: [number, number]; via: [number, number][] } | null {
   const raw = queuePlace(spot, approach, k), at = nearestFit(g, raw[0], raw[1], 1.5);
   if (!at) return null;
+  if (segmentClear(g, approach, at, B.LIFE_QUEUE_STRAIGHT_R)) return { at, via: [] };      // a straight step back
   const r = findPath(g, approach, at);
   if (!r.ok || r.length > Math.hypot(at[0] - approach[0], at[1] - approach[1]) + B.LIFE_QUEUE_DETOUR) return null;
   return { at, via: r.points.slice(1, -1) };

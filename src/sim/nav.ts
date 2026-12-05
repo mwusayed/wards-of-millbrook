@@ -101,6 +101,9 @@ function segBoxDist(a: [number, number], b: [number, number], box: NavBox): numb
   for (const [x, z] of [[box.minX, box.minZ], [box.maxX, box.minZ], [box.minX, box.maxZ], [box.maxX, box.maxZ]]) d = Math.min(d, pointSegDist(x, z, a, b));
   return d;
 }
+/** P12: the straight segment a-b keeps at least `r` from every collider of the grid, measured exactly (not by cells, which
+ *  near a wall are blocked a little early). */
+export const segmentClear = (g: NavGrid, a: [number, number], b: [number, number], r: number) => g.solid.every(box => segBoxDist(a, b, box) >= r);
 /** An actor of the grid's radius can stand at (x, z). */
 export const fits = (g: NavGrid, x: number, z: number) => g.solid.every(b => pointBoxDist(x, z, b) >= g.radius && !insideBox(x, z, b));
 
