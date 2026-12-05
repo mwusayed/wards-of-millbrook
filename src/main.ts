@@ -29,7 +29,7 @@ import { setChapelGate } from './render/chapel';
 import { isWet, weatherSpellMult, WEATHER_TEXT, EVENT_TEXT, dayInfo } from './sim/days';
 import { LifeDriver } from './render/life';
 import { CueGate, cueVolume, type CueKind } from './render/cues';
-import { NavWorld, clearLine, blockedAt, fits, nearestFit } from './sim/nav';
+import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia } from './sim/nav';
 import { HOMES } from './render/town-homes';
 import { ROUTINES, APPROVED } from './sim/residents';
 import { TownPlanner, type LifeCond } from './sim/routine';
@@ -157,6 +157,9 @@ const nav = (() => {
     box: { minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 } }));
   return new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes: world.colliders.filter(b => !moving.has(b)) }], [], doors);
 })();
+/** P12: source-schedule townsfolk (no life driver) whose straight walk to a new stop meets a wall go round by the town
+ *  navigation's route (sim/nav detourVia); a clear line is walked exactly as before. Off the town floor nothing changes. */
+Townsfolk.router = (a, b) => detourVia(nav, 'town', a, b);
 /** Stage B (P11): every resident's day plans from one town-level planner, so neighbours paired for a chat read the same
  *  pairing; chat places stand on open ground, outside every building. */
 const townPlanner = new TownPlanner(APPROVED.map(id => ROUTINES[id]));

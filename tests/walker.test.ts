@@ -1,0 +1,100 @@
+// P12: source-schedule walkers (no Stage B life driver) and the game's navigation. The source walker heads straight for
+// its stop and slides along walls; when the straight line runs into a wall away from the door it can slide back and
+// forth there for hours (Brannic at the Counting House, the man with no name on his way west, P12 week trace). These
+// tests pin the rule that replaces that: a source stop whose straight line is blocked is walked along the navigation
+// route; a clear line, the source's own `via` waypoints and Stage B life stops are left exactly as they were.
+// Run: npm run test:routine
+import assert from 'node:assert/strict';
+import { NavWorld, clearLine, detourVia, type NavBox } from '../src/sim/nav';
+import { Townsfolk, NPCS, type NpcDef } from '../src/render/npcs';
+import * as THREE from 'three';
+
+let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
+
+const box = (minX: number, maxX: number, minZ: number, maxZ: number, h = 3): NavBox => ({ minX, maxX, minZ, maxZ, h });
+// A counting house like Millbrook's: x 8..20, z -14..-5, 0.3 m walls, its one door in the south wall at x 12.2..13.6.
+const HOUSE = [box(8, 20, -14, -13.7), box(8, 8.3, -14, -5), box(19.7, 20, -14, -5), box(8, 12.2, -5.3, -5), box(13.6, 20, -5.3, -5)];
+const AREA = { x0: -10, x1: 30, z0: -20, z1: 10 };
+const world = (boxes: NavBox[]) => new NavWorld([{ id: 'town', area: AREA, boxes }], [], []);
+const DESK: [number, number] = [9.4, -11], HOME: [number, number] = [13.3, -2];
+
+const brannic = NPCS.find(d => d.id === 'brannic')!;
+const walker = (stops: NpcDef['stops'], at: [number, number]) => { const w = new Townsfolk({ ...brannic, stops }); w.pos.set(at[0], 0, at[1]); return w; };
+/** Run at normal speed (1/30 s ticks) with the viewer standing beside the walker, so it walks with collisions.
+ *  Returns the longest run of whole seconds in which it wanted to move (over 0.5 m from its stop) but moved under 5 cm. */
+function run(w: Townsfolk, hour: number, seconds: number, stop: [number, number]) {
+  let longest = 0, runS = 0, mark: [number, number] = [w.pos.x, w.pos.z];
+  const eye = new THREE.Vector3();
+  for (let s = 0; s < seconds; s++) {
+    for (let k = 0; k < 30; k++) { eye.set(w.pos.x + 1, 0, w.pos.z); w.update(1 / 30, hour, eye); }
+    const far = Math.hypot(stop[0] - w.pos.x, stop[1] - w.pos.z) > 0.5, moved = Math.hypot(w.pos.x - mark[0], w.pos.z - mark[1]);
+    runS = far && moved < 0.05 ? runS + 1 : 0; longest = Math.max(longest, runS); mark = [w.pos.x, w.pos.z];
+  }
+  return longest;
+}
+const DAY: NpcDef['stops'] = [{ x: DESK[0], z: DESK[1], from: 8, to: 17, clip: 'write' }, { x: HOME[0], z: HOME[1], from: 17, to: 32, clip: 'idle' }];
+
+t('detourVia keeps the straight walk when the line is clear', () => {
+  const w = world(HOUSE);
+  assert.equal(detourVia(w, 'town', [0, 0], [5, 5]), null);
+  assert.equal(detourVia(w, 'town', [10, -8], DESK), null, 'inside the house, desk in sight');
+});
+
+t('detourVia goes round by the door when a wall is in the way', () => {
+  const w = world(HOUSE), g = w.grid('town');
+  assert.equal(clearLine(g, HOME, DESK), false, 'the fixture really blocks the straight line');
+  const via = detourVia(w, 'town', HOME, DESK);
+  assert.ok(via && via.length > 0, JSON.stringify(via));
+  const pts = [HOME, ...via!, DESK];
+  for (let i = 1; i < pts.length; i++) assert.ok(clearLine(g, pts[i - 1], pts[i]), `leg ${i} blocked: ${JSON.stringify(pts)}`);
+  const cross = pts.findIndex((p, i) => i > 0 && (pts[i - 1][1] + 5.15) * (p[1] + 5.15) <= 0), [a, b] = [pts[cross - 1], pts[cross]];
+  const x = a[0] + (b[0] - a[0]) * (-5.15 - a[1]) / (b[1] - a[1]);
+  assert.ok(cross > 0 && x > 12.2 && x < 13.6, `crosses the south wall line at x ${x.toFixed(2)}, not in the door: ${JSON.stringify(pts)}`);
+});
+
+t('detourVia gives null when navigation refuses (keep the source walk)', () => {
+  const w = world([...HOUSE, box(-1, 1, -1, 1)]);
+  assert.equal(detourVia(w, 'town', [5, 5], [0, 0]), null, 'goal inside a box');
+  assert.equal(detourVia(w, 'town', [5, 5], [100, 100]), null, 'goal off the floor');
+  assert.equal(detourVia(w, 'nowhere', [5, 5], [6, 6]), null, 'unknown floor');
+});
+
+t('a source walker blocked by a wall reaches its desk by the door, never stuck 10 s', () => {
+  const w = world(HOUSE);
+  Townsfolk.colliders = HOUSE; Townsfolk.router = (a, b) => detourVia(w, 'town', a, b);
+  try {
+    const f = walker(DAY, HOME);
+    const longest = run(f, 8.5, 90, DESK);
+    assert.ok(longest <= 10, `stuck ${longest} s`);
+    assert.ok(Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `ended at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
+    const back = run(f, 18, 90, HOME);
+    assert.ok(back <= 10 && Math.hypot(f.pos.x - HOME[0], f.pos.z - HOME[1]) < 0.5, `home: stuck ${back} s at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
+  } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
+});
+
+t('a clear walk is the same tick for tick with or without the router', () => {
+  const w = world(HOUSE), open: NpcDef['stops'] = [{ x: 0, z: 4, from: 8, to: 17, clip: 'idle' }, { x: -6, z: -8, from: 17, to: 32, clip: 'idle' }];
+  const trace = () => { const f = walker(open, [-6, -8]), out: number[] = []; const eye = new THREE.Vector3(-6, 0, -8); for (let i = 0; i < 900; i++) { f.update(1 / 30, 9, eye); out.push(f.pos.x, f.pos.z); } return out; };
+  Townsfolk.colliders = HOUSE;
+  try {
+    const plain = trace();
+    Townsfolk.router = (a, b) => detourVia(w, 'town', a, b);
+    assert.deepEqual(trace(), plain);
+  } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
+});
+
+t('the source\'s own via waypoints and Stage B life stops never ask the router', () => {
+  let calls = 0;
+  Townsfolk.colliders = HOUSE; Townsfolk.router = () => { calls++; return [[0, 0]]; };
+  try {
+    const own: NpcDef['stops'] = [{ x: DESK[0], z: DESK[1], from: 8, to: 17, clip: 'write', via: [[12.9, -4], [12.9, -6.5]] }, { x: HOME[0], z: HOME[1], from: 17, to: 32, clip: 'idle', via: [[12.9, -6.5], [12.9, -4]] }];
+    const a = walker(own, HOME); run(a, 8.5, 2, DESK); run(a, 18, 2, HOME);
+    assert.equal(calls, 0, 'own via');
+    const b = walker(DAY, HOME); b.lifeStop = { x: DESK[0], z: DESK[1], from: 0, to: 32, clip: 'idle', via: [] }; run(b, 8.5, 2, DESK);
+    assert.equal(calls, 0, 'life stop');
+    const c = walker(DAY, HOME); run(c, 8.5, 1, DESK);
+    assert.equal(calls, 1, 'a source stop without its own via asks once, when it begins');
+  } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
+});
+
+console.log(`\nwalker: ${passed} passed${process.exitCode ? ', some FAILED' : ''}`);

@@ -109,6 +109,10 @@ export class Townsfolk {
    *  waypoints are taken closer (viaReach), a stuck walker never pushes through a wall (noGhost: the driver re-routes
    *  instead), and holdAt makes the walker step aside and wait (a doorway someone else is using). */
   viaReach = 0.7; noGhost = false; holdAt: [number, number] | null = null;
+  /** P12: waypoints for a source stop with no `via` of its own, asked once when the stop begins (null: walk straight, as
+   *  the source walker always has). The game sets it to its navigation (sim/nav detourVia), so a walk whose straight
+   *  line meets a wall goes round by the door instead of sliding along the wall. Never asked for Stage B life stops. */
+  static router: ((from: [number, number], to: [number, number]) => [number, number][] | null) | null = null;
   constructor(public def: NpcDef) {
     this.h = new Humanoid(def.look); this.root = this.h.root;
     if (def.id === 'bram') this.h.handLSlot.add(makeLoaf());
@@ -149,7 +153,10 @@ export class Townsfolk {
       return;
     }
     const s = this.lifeStop ?? this.stopAt(hour);
-    if (s !== this.curStop) { this.curStop = s; this.viaQ = s.via ? s.via.map(v => [v[0], v[1]] as [number, number]) : []; }
+    if (s !== this.curStop) {
+      this.curStop = s;
+      this.viaQ = s.via ? s.via.map(v => [v[0], v[1]] as [number, number]) : (!this.lifeStop && Townsfolk.router?.([this.pos.x, this.pos.z], [s.x, s.z])) || [];
+    }
     while (this.viaQ.length && Math.hypot(this.viaQ[0][0] - this.pos.x, this.viaQ[0][1] - this.pos.z) < this.viaReach) this.viaQ.shift();
     const hold = this.holdAt;
     const target = hold ? new THREE.Vector3(hold[0], 0, hold[1]) : this.viaQ.length ? new THREE.Vector3(this.viaQ[0][0], 0, this.viaQ[0][1]) : new THREE.Vector3(s.x, 0, s.z);

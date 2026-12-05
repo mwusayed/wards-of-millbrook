@@ -212,6 +212,7 @@ export class NavWorld {
     for (const d of doors) this.doors.set(d.id, { ...d });
   }
   door(id: string): NavDoor | undefined { return this.doors.get(id); }
+  hasFloor(id: string): boolean { return this.floors.has(id); }
   /** Opening or closing never changes the topology; locking or unlocking bumps the floor's version once. */
   setDoor(id: string, s: DoorState): void {
     const d = this.doors.get(id); if (!d || d.state === s) return;
@@ -275,6 +276,15 @@ export class NavWorld {
     }
     return { ok: true, legs, length: dist[1] };
   }
+}
+
+/** P12: waypoints (ends excluded) for a walker with no route of its own, from `from` to `to` on one floor. Null when
+ *  the straight line is clear, so the walk is exactly the source walk, and null when navigation refuses, so the source
+ *  walk is kept. Used for source-schedule townsfolk, whose straight walk can otherwise slide along a wall for hours. */
+export function detourVia(w: NavWorld, floor: string, from: [number, number], to: [number, number]): [number, number][] | null {
+  if (!w.hasFloor(floor) || clearLine(w.grid(floor), from, to)) return null;
+  const r = w.route({ floor, x: from[0], z: from[1] }, { floor, x: to[0], z: to[1] });
+  return r.ok ? r.legs[0].points.slice(1, -1) : null;
 }
 
 /** The nearest point within `maxR` where an actor of the grid's radius can stand, reached by a straight line that enters
