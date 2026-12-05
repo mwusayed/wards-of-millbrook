@@ -2,7 +2,7 @@
 // A cell is free only when an actor of the grid's radius fits anywhere inside it, so paths through free cells keep
 // their clearance after smoothing. Run: npm run test:routine
 import assert from 'node:assert/strict';
-import { buildGrid, findPath, clearLine, blockedAt, navBuilds, nearestFit, NavWorld, type NavBox, type NavGrid, type NavDoor } from '../src/sim/nav';
+import { buildGrid, findPath, clearLine, blockedAt, navBuilds, nearestFit, NavWorld, lastExpanded, scratchSets, nearestFree, components, type NavBox, type NavGrid, type NavDoor } from '../src/sim/nav';
 import { mulberry32 } from '../src/sim/rng';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -196,6 +196,47 @@ t('nearestFit: a point the actor fits at is kept; one inside a bench moves to th
   assert.ok(Math.abs(p[0] - 5) < 0.06 && Math.abs(p[1] - 4.8) < 0.06, `moved to ${p}`);
   const pinch = buildGrid([box(3, 7, 3, 3.1, 3), box(3, 7, 2.3, 2.75, 0.45)], AREA, 0.3);
   assert.equal(nearestFit(pinch, 5, 2.85, 1), null, 'standable ground is only beyond the wall');
+});
+
+// ---- P13: bounded searches, components, shared scratch ----
+t('a goal in another component is no-route without expanding a node', () => {
+  const g = buildGrid([box(0, 10, 4.9, 5.1)], AREA, 0.3);
+  const r = findPath(g, [5, 2], [5, 8]);
+  assert.deepEqual(r, { ok: false, reason: 'no-route' });
+  assert.equal(lastExpanded(), 0);
+  const c = components(g);
+  assert.equal(c[Math.floor(2 / 0.25) * g.w + 20] === c[Math.floor(8 / 0.25) * g.w + 20], false);
+  assert.equal(c[Math.floor(5 / 0.25) * g.w + 20], -1, 'a blocked cell has no component');
+});
+
+t('the expansion cap returns search-cap', () => {
+  // a serpentine: walls at x = 2, 4, 6, 8 with the gap alternating top and bottom
+  const walls = [box(1.9, 2.1, 0, 8.5), box(3.9, 4.1, 1.5, 10), box(5.9, 6.1, 0, 8.5), box(7.9, 8.1, 1.5, 10)];
+  const g = buildGrid(walls, AREA, 0.3);
+  const full = findPath(g, [1, 1], [9, 1]);
+  assert.ok(full.ok, JSON.stringify(full));
+  assert.ok(lastExpanded() > 100, `expanded ${lastExpanded()}`);
+  assert.deepEqual(findPath(g, [1, 1], [9, 1], 100), { ok: false, reason: 'search-cap' });
+  assert.ok(lastExpanded() <= 100);
+});
+
+t('two grids of one size share scratch, and routes stay correct', () => {
+  const ga = buildGrid([box(2, 8, 4.9, 5.1)], AREA, 0.3), gb = buildGrid([box(4.9, 5.1, 2, 8)], AREA, 0.3);
+  const a0 = findPath(ga, [5, 3], [5, 8]), b0 = findPath(gb, [3, 5], [8, 5]);
+  const before = scratchSets();
+  for (let k = 0; k < 4; k++) {
+    assert.deepEqual(findPath(buildGrid([box(2, 8, 4.9, 5.1)], AREA, 0.3), [5, 3], [5, 8]), a0);
+    assert.deepEqual(findPath(gb, [3, 5], [8, 5]), b0);
+  }
+  assert.equal(scratchSets(), before, 'no new scratch for grids of a size already seen');
+});
+
+t('nearestFree: a free cell is its own answer; a blocked one snaps to the nearest free centre within maxR', () => {
+  const g = buildGrid([box(4, 6, 4, 6)], AREA, 0.3);
+  assert.deepEqual(nearestFree(g, 2, 2, 1), [2, 2]);
+  const p = nearestFree(g, 5, 4.2, 1.5)!;
+  assert.ok(p && !blockedAt(g, p[0], p[1]) && Math.hypot(p[0] - 5, p[1] - 4.2) <= 1.5, JSON.stringify(p));
+  assert.equal(nearestFree(g, 5, 5, 0.5), null);
 });
 
 console.log(`${passed} passed`);

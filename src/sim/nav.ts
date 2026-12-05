@@ -12,7 +12,7 @@ export interface NavGrid {
   /** The colliders that block this grid, kept for exact checks at the two ends of a route. */
   solid: NavBox[];
 }
-export type NavFail = 'start-blocked' | 'goal-blocked' | 'no-route' | 'out-of-region';
+export type NavFail = 'start-blocked' | 'goal-blocked' | 'no-route' | 'out-of-region' | 'search-cap';
 export type NavResult =
   | { ok: true; points: [number, number][]; length: number; cost: number }
   | { ok: false; reason: NavFail };
@@ -119,15 +119,57 @@ function snap(g: NavGrid, x: number, z: number, ok: (c: [number, number]) => boo
   return best;
 }
 
-// ---- A* with reusable scratch buffers (one set per grid) ----
+/** P13: the nearest free cell centre within `maxR` of (x, z), or (x, z) itself when its own cell is free; null when
+ *  none. Cells only, no exact box checks: for goals an actor cannot stand on (against a wall, on a ledge). */
+export function nearestFree(g: NavGrid, x: number, z: number, maxR: number): [number, number] | null {
+  if (!blockedAt(g, x, z)) return [x, z];
+  const [i0, j0] = cellOf(g, x, z), R = Math.ceil(maxR / g.cell) + 1;
+  let best: [number, number] | null = null, bd = maxR;
+  for (let j = j0 - R; j <= j0 + R; j++) for (let i = i0 - R; i <= i0 + R; i++) {
+    if (isBlocked(g, i, j)) continue;
+    const c = centre(g, i, j), d = Math.hypot(c[0] - x, c[1] - z);
+    if (d <= bd) { best = c; bd = d; }
+  }
+  return best;
+}
+
+// ---- P13: connected components (4-connected free cells, the same reachability as the search, which never cuts a
+// corner), labelled once per grid on first use, so an unreachable goal is answered without a search ----
+const comps = new WeakMap<NavGrid, Int32Array>();
+export function components(g: NavGrid): Int32Array {
+  let c = comps.get(g); if (c) return c;
+  const n = g.w * g.h, w = g.w; c = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n); let label = 0;
+  for (let k0 = 0; k0 < n; k0++) {
+    if (g.blocked[k0] || c[k0] >= 0) continue;
+    let top = 0; stack[top++] = k0; c[k0] = label;
+    while (top) {
+      const k = stack[--top], i = k % w;
+      if (i > 0 && !g.blocked[k - 1] && c[k - 1] < 0) { c[k - 1] = label; stack[top++] = k - 1; }
+      if (i < w - 1 && !g.blocked[k + 1] && c[k + 1] < 0) { c[k + 1] = label; stack[top++] = k + 1; }
+      if (k >= w && !g.blocked[k - w] && c[k - w] < 0) { c[k - w] = label; stack[top++] = k - w; }
+      if (k + w < n && !g.blocked[k + w] && c[k + w] < 0) { c[k + w] = label; stack[top++] = k + w; }
+    }
+    label++;
+  }
+  comps.set(g, c);
+  return c;
+}
+
+// ---- A* with reusable scratch buffers (P13: one set per grid size, shared by every grid of that size) ----
 interface Scratch { gs: Float64Array; came: Int32Array; stamp: Uint32Array; closed: Uint32Array; gen: number }
-const scratch = new WeakMap<NavGrid, Scratch>();
+const scratch = new Map<number, Scratch>();
+/** How many scratch sets exist (tests use it to prove grids of one size share one). */
+export const scratchSets = () => scratch.size;
+let expanded = 0;
+/** Nodes the last findPath expanded (0 when it answered without a search). */
+export const lastExpanded = () => expanded;
 const DIRS: [number, number, number][] = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
 
-function search(g: NavGrid, s: number, e: number): { cells: number[]; cost: number } | null {
+function search(g: NavGrid, s: number, e: number, maxExpand: number): { cells: number[]; cost: number } | null | 'cap' {
   const n = g.w * g.h;
-  let S = scratch.get(g);
-  if (!S) { S = { gs: new Float64Array(n), came: new Int32Array(n), stamp: new Uint32Array(n), closed: new Uint32Array(n), gen: 0 }; scratch.set(g, S); }
+  let S = scratch.get(n);
+  if (!S) { S = { gs: new Float64Array(n), came: new Int32Array(n), stamp: new Uint32Array(n), closed: new Uint32Array(n), gen: 0 }; scratch.set(n, S); }
   const gen = ++S.gen, { gs, came, stamp, closed } = S, w = g.w, c = g.cell;
   const ei = e % w, ej = (e - ei) / w;
   const hcost = (k: number) => { const i = k % w, dx = Math.abs(i - ei), dz = Math.abs((k - i) / w - ej); return c * (Math.max(dx, dz) + (Math.SQRT2 - 1) * Math.min(dx, dz)); };
@@ -150,6 +192,7 @@ function search(g: NavGrid, s: number, e: number): { cells: number[]; cost: numb
   stamp[s] = gen; gs[s] = 0; came[s] = -1; push(hcost(s), s);
   while (hf.length) {
     const u = pop(); if (closed[u] === gen) continue; closed[u] = gen;
+    if (u !== e && ++expanded > maxExpand) { expanded = maxExpand; return 'cap'; }
     if (u === e) {
       const cells: number[] = []; for (let k = e; k >= 0; k = came[k]) cells.push(k);
       return { cells: cells.reverse(), cost: gs[e] };
@@ -168,7 +211,8 @@ function search(g: NavGrid, s: number, e: number): { cells: number[]; cost: numb
 
 /** Route for an actor of the grid's radius from `from` to `to`. The route starts at the actor's real position and ends
  *  exactly at the goal; only ends whose own cell is not fully free join the grid through NAV_SNAP, along a clear line. */
-export function findPath(g: NavGrid, from: [number, number], to: [number, number]): NavResult {
+export function findPath(g: NavGrid, from: [number, number], to: [number, number], maxExpand = Infinity): NavResult {
+  expanded = 0;
   if (!inArea(g, from[0], from[1]) || !inArea(g, to[0], to[1])) return { ok: false, reason: 'out-of-region' };
   if (!fits(g, to[0], to[1])) return { ok: false, reason: 'goal-blocked' };
   const goalIn = !blockedAt(g, to[0], to[1]);
@@ -179,7 +223,10 @@ export function findPath(g: NavGrid, from: [number, number], to: [number, number
   const sEnd = startIn ? from : snap(g, from[0], from[1], c => !g.solid.some(b => segHitsBox(from, c, b)));
   if (!sEnd) return { ok: false, reason: 'start-blocked' };
   const [si, sj] = cellOf(g, sEnd[0], sEnd[1]), [ei, ej] = cellOf(g, gEnd[0], gEnd[1]);
-  const found = search(g, sj * g.w + si, ej * g.w + ei);
+  const sk = sj * g.w + si, ek = ej * g.w + ei, comp = components(g);
+  if (comp[sk] !== comp[ek]) return { ok: false, reason: 'no-route' };
+  const found = search(g, sk, ek, maxExpand);
+  if (found === 'cap') return { ok: false, reason: 'search-cap' };
   if (!found) return { ok: false, reason: 'no-route' };
   const raw: [number, number][] = found.cells.map(k => centre(g, k % g.w, Math.floor(k / g.w)));
   raw[0] = sEnd; raw[raw.length - 1] = gEnd;

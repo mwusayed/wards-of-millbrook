@@ -1,4 +1,5 @@
 // All tuning numbers in one place. Donor noted on each block.
+import type { EnemyKind } from './contracts';
 
 // ---- Time (MM: 1 real second = 1 game minute) ----
 export const GAME_MINUTES_PER_REAL_SECOND = 1;
@@ -464,6 +465,21 @@ export const NAV_SNAP = 0.75;
 /** Millbrook's walk-grid region: the walled town (west gate x -43, east gate x 46, south wall z -31, south gate z 33) plus
  *  a margin. 376 x 272 cells. Other regions get their own grids when an actor there needs one (P13). */
 export const TOWN_AREA = { x0: -46, x1: 48, z0: -32, z1: 36 };
+
+// ---- Enemy navigation (P13). Metres, seconds ----
+/** Each encounter area has one walk grid per enemy radius: a square window of ENEMY_NAV_AREA centred on the enemy's home
+ *  snapped to ENEMY_NAV_AREA_SNAP, so the 48 m leash always lies inside it. At most ENEMY_NAV_MAX_GRIDS are kept. */
+export const ENEMY_NAV_AREA = 128, ENEMY_NAV_AREA_SNAP = 32, ENEMY_NAV_MAX_GRIDS = 8;
+/** An enemy grid is built for its radius less this slack (half a cell), so a cell counts as free when its centre keeps
+ *  the full radius: a gap the body fits through is not refused for the cell lines. Collision stays exact. */
+export const ENEMY_NAV_RADIUS_SLACK = 0.125;
+/** One route search expands at most ENEMY_NAV_MAX_EXPAND cells; at most ENEMY_NAV_SEARCHES_PER_TICK run in a tick. */
+export const ENEMY_NAV_MAX_EXPAND = 40000, ENEMY_NAV_SEARCHES_PER_TICK = 2;
+/** A goal an enemy cannot stand on (the player against a wall or on a ledge) is reached at the nearest free cell within
+ *  this distance. */
+export const ENEMY_NAV_GOAL_SNAP = 3;
+/** The enemy kinds that walk by the navigation agent. Empty: every enemy moves exactly as before P13. */
+export const ENEMY_NAV_KINDS: readonly EnemyKind[] = [];
 
 // ---- Stage B (P11): resident activities ----
 /** D17 default, not yet confirmed by the owner: a resident asleep in bed can be woken to talk (and trade). When false,
