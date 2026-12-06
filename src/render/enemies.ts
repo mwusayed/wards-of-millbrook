@@ -7,6 +7,8 @@ import { Crab } from './crab';
 import type { EnemyKind } from '../sim/contracts';
 import { NavAgent, ENEMY_CAPS, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
 import { searchPoint, type SoundBus, type SoundEvent } from '../sim/senses';
+import { CallBus } from '../sim/calls';
+import { updateFear, RewardLedger, chooseCover, type FearState, type CoverPoint } from '../sim/cover';
 
 import { gameplayRng } from '../sim/rng';
 import * as B from '../sim/balance';
@@ -87,6 +89,8 @@ export class Enemy {
   lastSeen: THREE.Vector3 | null = null; seenAt = -1; heard: THREE.Vector3 | null = null; heardAt = -1; goal: THREE.Vector3 | null = null;
   searchC = new THREE.Vector3(); searchTick = 0; searchK = 0; searchT = 0; tell: 'alert' | 'heard' | null = null; tellMark: THREE.Sprite | null = null;
   pendingHeard: SoundEvent | null = null;
+  /** P16: fear (fleeing = home-bound, no attacks, no healing once retreated); the cover point it holds, until coverUntil. */
+  fear: FearState = { fleeing: false, since: 0 }; retreated = false; coverPt: THREE.Vector3 | null = null; coverUntil = -1;
   constructor(public kind: EnemyKind, public home: THREE.Vector3, public tag: string | null, public elite = false) {
     if (tag?.startsWith('elite')) this.elite = true;
     this.hp = DEFS[kind].hp;
@@ -205,6 +209,47 @@ export class EnemyManager {
     return rayBoxes(tall, new THREE.Vector3(ax, 1, az), new THREE.Vector3((bx - ax) / L, 0, (bz - az) / L), L) < L;
   };
   private senseT = 0; sensePasses = 0;
+  /** P15/P16 switches, independent for comparison. Defaults come from balance; a fixture may set them per run. */
+  opts = { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED };
+  region = 'default';
+  calls = new CallBus();
+  rewards = new RewardLedger();
+  private callable = (k: EnemyKind) => k === 'hound' || k === 'wolf' || k === 'raider' || k === 'bandit';
+  /** P15: an alerting enemy calls its kind within CALL_RANGE_M, when its alert starts (the tell comes first). */
+  private alertCall(e: Enemy, now: number, player: THREE.Vector3) {
+    if (!this.opts.calls || !this.callable(e.kind)) return;
+    this.calls.emit({ encounterId: e.tag ?? `solo${e.id}`, callerId: e.id, region: this.region, x: e.pos.x, z: e.pos.z, t: now, target: { x: player.x, z: player.z } });
+  }
+  /** P15: calls are delivered in the sense pass. A listener at rest goes to the call's target to investigate; a call never
+   *  makes it chase, attack or leave a fleeing enemy's retreat. */
+  private deliverCalls(now: number) {
+    this.calls.expire(now);
+    if (!this.opts.calls || this.calls.size === 0) return;
+    const ls = this.list.filter(e => e.alive && !e.external && e.rise <= 0 && e.sinkT === 0 && this.callable(e.kind) && e.tag !== 'gate' && (e.state === 'idle' || e.state === 'return') && !e.fear.fleeing);
+    const got = this.calls.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z, region: this.region })), now);
+    for (const e of ls) {
+      const c = got.get(e.id); if (!c || !ENEMY_CAPS[e.kind].investigates) continue;
+      e.heard = new THREE.Vector3(c.target.x, 0, c.target.z); e.heardAt = c.t; e.goal = e.heard;
+      e.state = 'investigate'; e.t = 0; e.tell = 'heard'; e.agent?.reset();
+    }
+  }
+  /** P16: one payout per (encounter, enemy); a retreat, a region reentry or a kill after retreat never pays twice. */
+  private killOnce(e: Enemy) { if (this.rewards.pay(e.tag ?? `solo${e.id}`, e.id)) this.hooks.killed(e); }
+  /** P16: a hidden, reachable point 8 candidates on a ring COVER_RING_M away, from the player's viewpoint. Null if none. */
+  private pickCover(e: Enemy, player: THREE.Vector3): THREE.Vector3 | null {
+    const tall = this.colliders.filter(b => b.h > B.COVER_WALL_H);
+    const pts: CoverPoint[] = [];
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4, x = e.pos.x + Math.cos(a) * B.COVER_RING_M, z = e.pos.z + Math.sin(a) * B.COVER_RING_M;
+      const [cx, cz] = collide(this.colliders, x, z, e.def.radius);
+      const reachable = Math.hypot(cx - x, cz - z) < 0.01;
+      const dx = x - player.x, dz = z - player.z, L = Math.hypot(dx, dz) || 1;
+      const hidden = L > 0 && rayBoxes(tall, new THREE.Vector3(player.x, 1.5, player.z), new THREE.Vector3(dx / L, 0, dz / L), L) < L;
+      pts.push({ x, z, reachable, hidden, routeCost: B.COVER_RING_M });
+    }
+    const best = chooseCover(pts, { x: player.x, z: player.z });
+    return best ? new THREE.Vector3(best.x, 0, best.z) : null;
+  }
   /** P14: senses apply to this enemy: its kind is on, and it is not a gate attacker or a boss's summons (those keep the
    *  source's chase: a wave or an arena must not stall because they lost you). */
   private senses(e: Enemy) { return !!this.sense && this.sense.kinds.has(e.kind) && e.tag !== 'gate' && !(e.tag?.endsWith('_call')); }
@@ -225,13 +270,13 @@ export class EnemyManager {
 
   damage(e: Enemy, amount: number, now: number, status?: 'burn' | 'slow', kind?: DamageKind) {
     if (!e.alive) return;
-    if (e.external) { e.onDamage?.(amount, status, kind); e.flash = 0.15; if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; this.hooks.killed(e); } else this.hooks.sound('hit', 0); return; }
+    if (e.external) { e.onDamage?.(amount, status, kind); e.flash = 0.15; if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; this.killOnce(e); } else this.hooks.sound('hit', 0); return; }
     amount *= (kind && RESIST[e.kind]?.[kind]) || 1;
     if (e.kind === 'imp' && status === 'burn') status = undefined;
     e.hp -= amount; e.flash = 0.15;
     if (status === 'burn') e.burnUntil = now + 3;
     if (status === 'slow') e.slowUntil = now + 3;
-    if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; e.agent?.reset(); this.hooks.killed(e); return; }
+    if (e.hp <= 0) { e.state = 'dead'; e.anim = 0; e.deadT = 0; e.agent?.reset(); this.killOnce(e); return; }
     if (e.state === 'idle' || e.state === 'return' || e.state === 'alert' || e.state === 'investigate' || e.state === 'search') { e.state = 'chase'; e.tell = null; }
     if (e.model instanceof Humanoid) e.model.flinch((Math.random() - 0.5) * 0.6, 1, Math.min(1.6, amount / 22));
     const big = amount >= e.def.hp * 0.3;
@@ -281,6 +326,7 @@ export class EnemyManager {
       const ls = this.list.filter(e => e.alive && !e.external && e.rise <= 0 && e.sinkT === 0 && this.senses(e) && ENEMY_CAPS[e.kind].hears);
       const heard = this.sounds.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z })), now, this.wallBetween);
       for (const e of ls) { const ev = heard.get(e.id); if (ev) e.pendingHeard = ev; }
+      this.deliverCalls(now);   // P15: calls ride the same sense pass
     }
     this.senseT -= dt;
     if (this.nav) { const t0 = performance.now(); this.nav.queue.tick(); this.navMsLast = performance.now() - t0; this.navMsMax = Math.max(this.navMsMax, this.navMsLast); }
@@ -342,11 +388,18 @@ export class EnemyManager {
       };
       e.voiceT -= dt;
       const pan = Math.max(-1, Math.min(1, toP.x / 20));
+      // P16: fear below FEAR_ENTER_HP for the listed kinds: home-bound, no attacks, no healing once retreated
+      if (this.opts.fear && e.alive) {
+        const f = updateFear(e.kind, e.hp / D.hp, now, e.fear, true);
+        if (f.fleeing && !e.fear.fleeing) e.retreated = true;
+        e.fear = f;
+        if (f.fleeing && e.state !== 'return') { e.state = 'return'; e.t = 0; e.tell = null; e.coverUntil = -1; }
+      }
       // P14 senses
       const sensing = this.senses(e);
       const heardNow = sensing ? e.pendingHeard : null; e.pendingHeard = null;
       const startSearch = (c: THREE.Vector3) => { e.state = 'search'; e.t = 0; e.tell = 'heard'; e.searchC.copy(c).setY(0); e.searchTick = Math.round(now * 30); e.searchK = 0; e.searchT = 0; e.agent?.reset(); };
-      const toAlert = () => { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); };
+      const toAlert = () => { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.alertCall(e, now, player); this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); };
       /** a heard sound: an investigating kind goes to it (returns true); a post only turns to it */
       const hearSound = () => {
         if (!heardNow) return false;
@@ -357,7 +410,7 @@ export class EnemyManager {
       };
       switch (e.state) {
         case 'idle': {
-          if (playerAlive && los && sensing) { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
+          if (playerAlive && los && sensing) { e.state = 'alert'; e.t = 0; e.tell = 'alert'; e.lastSeen = player.clone().setY(0); e.seenAt = now; this.alertCall(e, now, player); this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
           if (heardNow && hearSound()) break;
           if (sensing && e.heard && now - e.heardAt < 3) face(e.heard, 4);   // a post: it turns to the sound and stays
           if (playerAlive && los) { e.state = 'chase'; e.t = 0; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
@@ -368,8 +421,8 @@ export class EnemyManager {
         }
         case 'return': {
           const w = e.home.clone().sub(e.pos); face(e.home); move(w, D.speed * 0.8);
-          if (w.length() < 2) { e.state = 'idle'; e.t = 0; e.hp = Math.min(D.hp, e.hp + 20); }
-          if (los && fromHome < 30 && playerAlive) e.state = 'chase';
+          if (w.length() < 2) { e.state = 'idle'; e.t = 0; if (!e.retreated) e.hp = Math.min(D.hp, e.hp + 20); }
+          if (los && fromHome < 30 && playerAlive && !e.fear.fleeing) e.state = 'chase';
           break;
         }
         case 'chase': {
@@ -399,11 +452,18 @@ export class EnemyManager {
             const want = e.kind === 'imp' ? (dist < 5 ? -1 : dist > 10 ? 1 : 0) : e.kind === 'bandit' ? (dist < 9 ? -1 : dist > 18 ? 1 : 0) : e.kind === 'pistoleer' ? (dist < 10 ? -1 : dist > 16 ? 1 : 0) : dist < 8 ? -1 : dist > 13 ? 1 : 0;
             const side = new THREE.Vector3(-toP.z, 0, toP.x).normalize().multiplyScalar(e.strafe * 0.7);
             const v = toP.clone().normalize().multiplyScalar(want).add(side);
+            const holding = this.opts.cover && GUNNER(e.kind) && now < e.coverUntil && e.coverPt;
             // P13: out of sight it finds a way to where it can see you, even inside its back-off distance (backing away
             // blind only dithers at that distance; it steps back once it can see you)
-            if (!los) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed);
+            if (holding) { const cp = e.coverPt!; const dd = Math.hypot(cp.x - e.pos.x, cp.z - e.pos.z); if (dd > 0.6) { face(cp, 6); go(cp, 'cover', cp.clone().sub(e.pos).setY(0), D.speed); } else move(new THREE.Vector3(0, 0, 0), 0); }
+            else if (!los) { if (go(player, 'player', v, D.speed) === 'giveup') giveUp(); } else move(v, D.speed);
             if (gameplayRng.next() < dt * 0.3) e.strafe *= -1;
-            if (los && dist < D.reach && e.t > (e.kind === 'imp' ? 0.8 : e.kind === 'bandit' ? 1.6 : 1.2)) { e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
+            if (los && dist < D.reach && e.t > (e.kind === 'imp' ? 0.8 : e.kind === 'bandit' ? 1.6 : 1.2) && !(this.opts.cover && GUNNER(e.kind) && now < e.coverUntil)) {
+            // P16: a gunner that would fire first takes cover (a hidden point it can reach); it fires only once it comes out
+            const cp = this.opts.cover && GUNNER(e.kind) ? this.pickCover(e, player) : null;
+            if (cp) { e.coverPt = cp; e.coverUntil = now + B.COVER_HOLD_S; }
+            else { e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
+          }
           } else if (e.kind === 'boar') {
             // close to charging distance, then paw the ground and go
             if (dist > 8.5 || !los) { if (go(player, 'player', toP.clone(), D.speed) === 'giveup') giveUp(); }

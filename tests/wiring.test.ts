@@ -1,0 +1,120 @@
+// Headless wiring tests for P15 (help calls) and P16 (fear, cover, single payout) in the real EnemyManager. Each switch
+// is tested on and off. Run: npm run test:enemies
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { EnemyManager, DEFS, type Enemy } from '../src/render/enemies';
+import { SoundBus } from '../src/sim/senses';
+import type { Box } from '../src/render/world';
+import type { EnemyKind } from '../src/sim/contracts';
+
+let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
+const box = (minX: number, maxX: number, minZ: number, maxZ: number, h = 2.5): Box => ({ minX, maxX, minZ, maxZ, h });
+const DT = 1 / 30;
+
+function world(boxes: Box[], onKill: (e: Enemy) => void = () => {}) {
+  const hooks = { hurtPlayer: () => {}, killed: onKill, sound: () => {}, playerShielded: () => false };
+  const m = new EnemyManager(new THREE.Scene(), boxes, hooks);
+  m.sounds = new SoundBus(); m.sense = { kinds: new Set<EnemyKind>(['hound', 'wolf', 'raider', 'bandit', 'pistoleer', 'boar']) };
+  return m;
+}
+function run(m: EnemyManager, secs: number, player: THREE.Vector3, seen: Map<Enemy, string[]>, start = 0) {
+  let now = start;
+  for (let i = 0; i < Math.round(secs / DT); i++) {
+    now += DT;
+    m.update(DT, now, player, true, () => {});
+    for (const e of m.list) { const a = seen.get(e) ?? []; a.push(e.state); seen.set(e, a); }
+  }
+  return now;
+}
+const at = (x: number, z: number) => new THREE.Vector3(x, 0, z);
+const eyePlayer = (x: number, z: number) => new THREE.Vector3(x, 0, z);
+
+t('P15 off: a listening hound at rest does not leave its post for another hound\'s alert', () => {
+  const m = world([box(6, 7, -2, 2)]); m.opts = { calls: false, fear: false, cover: false };
+  m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(10, 0), 'pack');
+  const seen = new Map<Enemy, string[]>(); run(m, 1.5, eyePlayer(3, 0), seen);
+  assert.ok(!(seen.get(B) ?? []).includes('investigate'), 'no call, no investigate');
+});
+
+t('P15 on: the hound 10 m away hears the call and investigates; the one 30 m away does not', () => {
+  const m = world([box(6, 7, -2, 2)]); m.opts = { calls: true, fear: false, cover: false };
+  m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(10, 0), 'pack'); const C = m.spawn('hound', at(30, 0), 'pack');
+  const seen = new Map<Enemy, string[]>(); run(m, 1.5, eyePlayer(3, 0), seen);
+  assert.ok((seen.get(B) ?? []).includes('investigate'), 'B investigates');
+  assert.ok(!(seen.get(C) ?? []).includes('investigate'), 'C, out of range, does not');
+});
+
+t('P15 on: a call never makes a listener chase, and it sends it to where the caller saw the player', () => {
+  const m = world([box(6, 7, -2, 2)]); m.opts = { calls: true, fear: false, cover: false };
+  m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(10, 0), 'pack');
+  const seen = new Map<Enemy, string[]>(); run(m, 0.3, eyePlayer(3, 0), seen);
+  assert.ok(!(seen.get(B) ?? []).includes('chase'), 'no chase from a call');
+  assert.ok(B.heard && Math.abs(B.heard.x - 3) < 0.01, 'heads for the caller\'s target');
+});
+
+t('P15: one encounter cannot flood the bus (the caller makes at most CALL_MAX_PER_ENCOUNTER calls)', () => {
+  const m = world([]); m.opts = { calls: true, fear: false, cover: false };
+  const A = m.spawn('hound', at(0, 0), 'pack');
+  for (let i = 0; i < 6; i++) { m.calls.emit({ encounterId: 'pack', callerId: A.id, region: m.region, x: 0, z: 0, t: 0, target: { x: 0, z: 0 } }); }
+  assert.ok(m.calls.size <= 3);
+});
+
+t('P16 fear on: a raider at 19% goes home and does not attack; it does not heal once it has retreated', () => {
+  const m = world([]); m.opts = { calls: false, fear: true, cover: false };
+  const R = m.spawn('raider', at(0, 0), 'camp');
+  R.hp = DEFS.raider.hp * 0.19;
+  const seen = new Map<Enemy, string[]>(); const hp0 = R.hp;
+  run(m, 6, eyePlayer(2, 0), seen);
+  assert.equal(R.fear.fleeing, true);
+  assert.equal(R.retreated, true);
+  assert.ok(!(seen.get(R) ?? []).some(s => s === 'windup' || s === 'strike'), 'no attack while fleeing');
+  assert.ok(R.hp <= hp0 + 1e-6, 'no heal once retreated');
+});
+
+t('P16 fear off: the same raider fights (no retreat state set)', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: false };
+  const R = m.spawn('raider', at(0, 0), 'camp'); R.hp = DEFS.raider.hp * 0.19;
+  run(m, 0.5, eyePlayer(2, 0), new Map());
+  assert.equal(R.fear.fleeing, false);
+});
+
+t('P16 fear: undead never flee, even at 5% health', () => {
+  const m = world([]); m.opts = { calls: false, fear: true, cover: false };
+  const W = m.spawn('wight', at(0, 0), 'graves'); W.hp = DEFS.wight.hp * 0.05;
+  run(m, 0.5, eyePlayer(2, 0), new Map());
+  assert.equal(W.fear.fleeing, false);
+});
+
+t('P16 kill-after-retreat and a double hit pay once', () => {
+  let kills = 0; const m = world([], () => { kills++; }); m.opts = { calls: false, fear: true, cover: false };
+  const R = m.spawn('raider', at(0, 0), 'camp');
+  R.hp = DEFS.raider.hp * 0.19; run(m, 0.2, eyePlayer(2, 0), new Map());
+  m.damage(R, 9999, 1, undefined, 'bullet'); m.damage(R, 9999, 1.1, undefined, 'bullet');
+  assert.equal(kills, 1);
+});
+
+t('P16 cover off in an open field: a bandit engages in the open as before', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: false };
+  const Bd = m.spawn('bandit', at(0, 0), 'bandits');
+  run(m, 3, eyePlayer(8, 0), new Map());
+  assert.equal(Bd.coverPt, null);
+});
+
+t('P16 cover on: with a wall in front, a bandit takes a hidden point it can reach and holds it', () => {
+  const m = world([box(2, 3, -6, 6)]); m.opts = { calls: false, fear: false, cover: true };
+  const Bd = m.spawn('bandit', at(0, 0), 'bandits');
+  const seen = new Map<Enemy, string[]>();
+  run(m, 2.5, eyePlayer(8, 0), seen);
+  assert.ok(Bd.coverPt, 'picked cover');
+  const hidden = Bd.coverPt!;
+  assert.ok(hidden.x <= 2.1, 'the chosen point is behind the wall from the player');
+});
+
+t('P16 cover on with no valid cover falls back to the open (no stuck state)', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: true };
+  const Bd = m.spawn('bandit', at(0, 0), 'bandits');
+  run(m, 3, eyePlayer(8, 0), new Map());
+  assert.equal(Bd.coverPt, null);
+});
+
+console.log(`${passed} passed`);

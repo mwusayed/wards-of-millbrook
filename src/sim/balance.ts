@@ -550,3 +550,6 @@ export const PACK_ROLES = false;
 export const COVER_ENABLED = false, FEAR_ENABLED = false;
 export const FEAR_ENTER_HP = 0.2, FEAR_EXIT_HP = 0.35, FEAR_COMMIT_S = 3;
 export const FEAR_KINDS: readonly string[] = ['raider', 'bandit', 'smuggler', 'wolf', 'boar'];
+/** P16 cover: a gunner that would fire takes a hidden point COVER_RING_M away (8 candidates), holds it COVER_HOLD_S, then
+ *  comes out to fire, which shows its normal tell. Tall walls for occlusion are above COVER_WALL_H. */
+export const COVER_HOLD_S = 2, COVER_RING_M = 3, COVER_WALL_H = 1.2;
