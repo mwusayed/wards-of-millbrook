@@ -532,3 +532,14 @@ export const LIFE_CHAT_MIN = 10, LIFE_CHAT_CHANCE = 0.5, LIFE_CHAT_MAX = 20, LIF
 /** Residents' quiet sound cues: heard only within these metres (a snore closer than the rest), at most LIFE_CUE_PER_S of
  *  them in any one second, each occurrence once. */
 export const LIFE_CUE_RADIUS = { snore: 4, other: 6 }, LIFE_CUE_PER_S = 4;
+
+/** P15: help calls. A hound, wolf, raider or bandit that alerts calls others within CALL_RANGE_M. A call lives CALL_TTL_S,
+ *  one encounter makes at most CALL_MAX_PER_ENCOUNTER calls, a call is re-broadcast at most CALL_MAX_HOPS times, and a call
+ *  never crosses a region. Behind the flag PACK_CALLS (off until the matched-encounter review passes). */
+export const CALL_RANGE_M = 20, CALL_TTL_S = 2, CALL_MAX_PER_ENCOUNTER = 3, CALL_MAX_HOPS = 1;
+export const PACK_CALLS = false;
+/** P15: pack roles for hounds and wolves. One pressure member; at most PACK_FLANK_SLOTS flank members on reachable points
+ *  PACK_FLANK_M from the target; a role holds for PACK_COMMIT_S unless the member dies, separates beyond PACK_SEPARATION_M
+ *  from the pack or loses its target. Behind the flag PACK_ROLES (off by default). */
+export const PACK_FLANK_SLOTS = 2, PACK_FLANK_M = 3.5, PACK_COMMIT_S = 1.5, PACK_SEPARATION_M = 18;
+export const PACK_ROLES = false;

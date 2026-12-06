@@ -11,7 +11,7 @@
     "playtest": "node scripts/bugwalk.cjs http://localhost:5198/ bugwalk-full 8 --max=1500",
     "typecheck": "tsc --noEmit",
     "bugwalk": "node scripts/bugwalk.cjs",
-    "test:enemies": "tsx tests/enemynav.test.ts && tsx tests/senses.test.ts && tsx tests/enemies.test.ts",
+    "test:enemies": "tsx tests/enemynav.test.ts && tsx tests/senses.test.ts && tsx tests/enemies.test.ts && tsx tests/calls.test.ts",
     "test:routine": "tsx tests/routine.test.ts && tsx tests/homes.test.ts && tsx tests/reserve.test.ts && tsx tests/nav.test.ts && tsx tests/rig.test.ts && tsx tests/acts.test.ts && tsx tests/cues.test.ts && tsx tests/week.test.ts && tsx tests/walker.test.ts"
   },
   "dependencies": {
