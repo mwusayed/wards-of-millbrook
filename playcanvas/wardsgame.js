@@ -1,14 +1,44 @@
 // Wards of Millbrook — PlayCanvas port.
 // Loads the game (the original v0.9.4 TypeScript, compiled with a PlayCanvas renderer in place of three.js's WebGL
 // renderer) and starts it inside this PlayCanvas application. All drawing is done by PlayCanvas.
+// P20: the source is fetched once per boot. A response the transport already decoded (Content-Encoding: gzip) is not
+// decompressed again; a raw gzip body is checked for its magic bytes before decompression; any failure shows a visible,
+// recoverable message instead of failing silently.
+function wardsFetchSource(url, deps) {
+  return deps.fetch(url, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    var enc = (r.headers.get('content-encoding') || '').toLowerCase();
+    if (enc.indexOf('gzip') >= 0) return r.text();
+    return r.arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf);
+      if (b.length < 2 || b[0] !== 0x1f || b[1] !== 0x8b) throw new Error('game.js.gz is not gzip');
+      return new deps.Response(new deps.Blob([buf]).stream().pipeThrough(new deps.DecompressionStream('gzip'))).text();
+    });
+  });
+}
 var WardsGame = pc.createScript('wardsGame');
 WardsGame.prototype.initialize = function () {
   var app = this.app;
+  if (this.started) return;            // one boot: a second initialize never fetches or runs the game again
+  this.started = true;
   // the editor's starter entities are not part of the game
   ['Camera', 'Light', 'Box', 'Plane'].forEach(function (n) { var e = app.root.findByName(n); if (e) e.enabled = false; });
   var a = app.assets.find('game.js.gz', 'binary');
-  if (!a) { console.error('[wards] game.js.gz missing'); return; }
-  fetch(a.getFileUrl()).then(function (r) { return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text(); })
+  var fail = function (msg, e) {
+    console.error('[wards] ' + msg, e || '');
+    if (typeof document !== 'undefined') {
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:16px;bottom:16px;max-width:420px;padding:12px 14px;background:#1d1a16;color:#f2e6c9;font:14px/1.4 sans-serif;border:1px solid #7a6a3a;z-index:9999';
+      d.textContent = 'Wards of Millbrook could not start (' + msg + '). Reload the page to try again.';
+      document.body.appendChild(d);
+    }
+  };
+  if (!a) return fail('game.js.gz missing');
+  wardsFetchSource(a.getFileUrl(), {
+    fetch: function (u, o) { return fetch(u, o); },   // a wrapper: calling the browser fetch with another `this` throws
+    Response: Response, Blob: Blob, DecompressionStream: DecompressionStream
+  })
     .then(function (src) { (0, eval)(src); })
-    .catch(function (e) { console.error('[wards] failed to start', e); });
+    .catch(function (e) { fail('failed to start', e); });
 };
