@@ -543,3 +543,10 @@ export const PACK_CALLS = false;
  *  from the pack or loses its target. Behind the flag PACK_ROLES (off by default). */
 export const PACK_FLANK_SLOTS = 2, PACK_FLANK_M = 3.5, PACK_COMMIT_S = 1.5, PACK_SEPARATION_M = 18;
 export const PACK_ROLES = false;
+
+/** P16: ranged cover (bandits, pistoleers) and fear below FEAR_ENTER_HP. Fear enters at or below FEAR_ENTER_HP, exits only
+ *  at or above FEAR_EXIT_HP, and holds at least FEAR_COMMIT_S (no oscillation). Fear is for raiders, bandits, smugglers,
+ *  wolves and boars only; undead never flee. Both are independently switchable. */
+export const COVER_ENABLED = false, FEAR_ENABLED = false;
+export const FEAR_ENTER_HP = 0.2, FEAR_EXIT_HP = 0.35, FEAR_COMMIT_S = 3;
+export const FEAR_KINDS: readonly string[] = ['raider', 'bandit', 'smuggler', 'wolf', 'boar'];
