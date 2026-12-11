@@ -54,6 +54,25 @@ all     |                       1.48 |    42.20 |           655.40 |        4.00
 - **Cover:** used in 2 of 5 runs; about the same hits taken. Most placements have no hidden point.
 - The "hidden hound" times for fear and cover differ from *none* only because the switches change how many random draws happen; those two switches do not affect hounds.
 
+## Story campaigns, play-test build (switches on)
+
+Sped-up bot campaigns to the true ending (`playcanvas/tests/story-runs.cjs`; a replay is close to, not identical to, the original run). Logs and JSON: `evidence/p15/on/`.
+
+| Seed | Switches on (day, collapses) | Switches off (day, collapses) |
+|---|---|---|
+| 101 | true ending d6, 3 | (P14: true ending) |
+| 102 | **not finished** d36, 21 (2 missed payments); rerun: true ending d41, 11 | true ending d23, 6; rerun d23, 8 |
+| 103 | true ending d13, 7 | (P14: true ending) |
+| 104 | true ending d16, 5 | (P14: true ending) |
+| 105 | true ending d27, 7 | true ending d32, 16 |
+| 106 | true ending d9, 3 | true ending d26, 7 |
+| 107 | true ending d22, 8 | true ending d14, 4 |
+| 108 | true ending d25, 10 | true ending d54, 15 |
+
+- 9 of 10 runs with the switches on reached the true ending. On seeds 105–108 the runs with switches on were faster on average (day 21 vs 32, 7 vs 10.5 collapses).
+- Seed 102 with each switch alone: calls d11, cover d16, fear d37 (10 collapses); a second fear-only run with diagnostics finished on day 9 with 3 collapses. The spread on one seed (day 9 to 37 with the same switch) is as large as any difference between switches.
+- **Ruling:** the seed-102 failure is treated as bot variance, not a switch defect. The evidence does not single out a switch, and the off build also varies widely (day 14–54). **Cost if wrong:** fear makes some campaigns harder for the bot (it was stuck on main quest 3, the Cinder Wraith, for 10+ days in the slow runs), and players may see the same. Recheck with more seeds before the public build.
+
 ## Pack roles (commit 34cc52f, switch `PACK_ROLES` off)
 
 Hounds and wolves of one tag that are fighting form a pack (two or more). In the sense pass one member presses; up to two take flank points 3.5 m to either side of where a member saw the player in the last second (never the live position); a flank point inside a collider is refused and that member waits in reserve, just out of reach. Roles hold 1.5 s; a dead, separated or fleeing member, or a lost target, releases them. `__game.packLog()` shows membership and roles (at most 8 packs of 8). Tests: 4 in `tests/wiring.test.ts`.
