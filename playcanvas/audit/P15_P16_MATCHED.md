@@ -1,6 +1,8 @@
 # P15 calls and P16 fear and cover: wiring, browser checks and matched runs
 
-**Scope.** Branch `playcanvas-port`. Evidence is in `/home/claude/evidence/p15/`. All three switches (`PACK_CALLS`, `FEAR_ENABLED`, `COVER_ENABLED` in `src/sim/balance.ts`) stay **off** in the shipped game. The labelled test hook `__game.enemyAI({calls, fear, cover})` turns them on for a fixture; `null` puts back the shipped flags.
+**Scope.** Branch `playcanvas-port`. Evidence is in `/home/claude/evidence/p15/`.
+
+**Play-test build (commit 3ea5ad8, on the owner's instruction).** `PACK_CALLS`, `FEAR_ENABLED` and `COVER_ENABLED` are now **on**; `PACK_ROLES` stays **off**. With them on, the game's seven browser suites pass 185/185 (`evidence/p15/on/suites.log`). Candidate `game.js.gz` 422,978 B, sha256 `56c8e31b…a942b962`. The sections below were measured with the switches off unless they say otherwise. The labelled test hook `__game.enemyAI({calls, fear, cover})` turns them on for a fixture; `null` puts back the shipped flags.
 
 ## What is wired (`src/render/enemies.ts`)
 
@@ -52,11 +54,26 @@ all     |                       1.48 |    42.20 |           655.40 |        4.00
 - **Cover:** used in 2 of 5 runs; about the same hits taken. Most placements have no hidden point.
 - The "hidden hound" times for fear and cover differ from *none* only because the switches change how many random draws happen; those two switches do not affect hounds.
 
+## Pack roles (commit 34cc52f, switch `PACK_ROLES` off)
+
+Hounds and wolves of one tag that are fighting form a pack (two or more). In the sense pass one member presses; up to two take flank points 3.5 m to either side of where a member saw the player in the last second (never the live position); a flank point inside a collider is refused and that member waits in reserve, just out of reach. Roles hold 1.5 s; a dead, separated or fleeing member, or a lost target, releases them. `__game.packLog()` shows membership and roles (at most 8 packs of 8). Tests: 4 in `tests/wiring.test.ts`.
+
+Headless matched run with roles (`evidence/p15/matched-roles.txt`; "overlap ticks" = ticks with two or more enemies winding up or striking at once):
+
+```
+variant | overlap ticks | hurt/run | windup ticks/run
+none    |        363.60 |    47.20 |           772.20
+roles   |        334.80 |    40.60 |           673.60
+shipped |        353.20 |    43.00 |           668.80   (calls + fear + cover: the play-test build)
+all     |        265.80 |    32.20 |           510.80
+```
+
+Roles make fights about 14% easier here (the reserve waits), so they stay off until a design decision.
+
 ## Not done
 
 - Cover route cost is straight-line distance, not the nav grid. A point behind a long wall may be a long walk.
 - Calls are not relayed to a second hop (the bus supports one hop; nothing uses it).
-- Pack roles (`src/sim/pack.ts`) are tested but not used by the hound/wolf state machine.
 - Bot retreat compatibility, a readability review by a person, and real-GPU timing.
 - The original game's one-tick `return` (bug 2) is left as it was; changing it would change difficulty (returning enemies heal 20 HP).
 
