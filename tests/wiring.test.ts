@@ -61,13 +61,15 @@ t('P15: one encounter cannot flood the bus (the caller makes at most CALL_MAX_PE
 
 t('P16 fear on: a raider at 19% goes home and does not attack; it does not heal once it has retreated', () => {
   const m = world([]); m.opts = { calls: false, fear: true, cover: false };
-  const R = m.spawn('raider', at(0, 0), 'camp');
+  const R = m.spawn('raider', at(0, 0), 'camp'); R.home.set(-20, 0, 0);
   R.hp = DEFS.raider.hp * 0.19;
   const seen = new Map<Enemy, string[]>(); const hp0 = R.hp;
   run(m, 6, eyePlayer(2, 0), seen);
   assert.equal(R.fear.fleeing, true);
   assert.equal(R.retreated, true);
   assert.ok(!(seen.get(R) ?? []).some(s => s === 'windup' || s === 'strike'), 'no attack while fleeing');
+  const st = seen.get(R) ?? [], firstIdle = st.indexOf('idle');
+  assert.ok(firstIdle < 0 || firstIdle > 90, `stays in return while fleeing (first idle at tick ${firstIdle})`);
   assert.ok(R.hp <= hp0 + 1e-6, 'no heal once retreated');
 });
 
@@ -131,6 +133,18 @@ t('P15 on: a call is not heard across a region boundary', () => {
   m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(14, 0), 'pack');
   const seen = new Map<Enemy, string[]>(); run(m, 0.6, eyePlayer(4, 0), seen);
   assert.ok(!(seen.get(B) ?? []).includes('investigate'));
+});
+
+t('P16 cover on: a bandit that took cover comes out and fires (it does not hide forever)', () => {
+  let took = 0;
+  for (const dz of [0, 0.5, 1, 1.5, 2, -0.5, -1]) {
+    const m = world([box(-4.5, -3.5, -14, -10)]); m.opts = { calls: false, fear: false, cover: true };
+    const Bd = m.spawn('bandit', at(-2, -12 + dz), 'bandits');
+    let coveredAt = -1, firedAfter = false, now = 0;
+    for (let i = 0; i < 12 / DT; i++) { now += DT; m.update(DT, now, eyePlayer(0, 0), true, () => {}); if (Bd.coverPt && coveredAt < 0) coveredAt = now; if (coveredAt >= 0 && Bd.state === 'windup') firedAfter = true; }
+    if (coveredAt >= 0) { took++; assert.ok(firedAfter, `dz ${dz}: took cover at ${coveredAt.toFixed(2)} and never fired`); }
+  }
+  assert.ok(took > 0, 'cover was taken in at least one placement');
 });
 
 console.log(`${passed} passed`);

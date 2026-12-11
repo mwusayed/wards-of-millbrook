@@ -90,7 +90,7 @@ export class Enemy {
   searchC = new THREE.Vector3(); searchTick = 0; searchK = 0; searchT = 0; tell: 'alert' | 'heard' | null = null; tellMark: THREE.Sprite | null = null;
   pendingHeard: SoundEvent | null = null;
   /** P16: fear (fleeing = home-bound, no attacks, no healing once retreated); the cover point it holds, until coverUntil. */
-  fear: FearState = { fleeing: false, since: 0 }; retreated = false; coverPt: THREE.Vector3 | null = null; coverUntil = -1;
+  fear: FearState = { fleeing: false, since: 0 }; retreated = false; coverPt: THREE.Vector3 | null = null; coverUntil = -1; fromCover = false;
   constructor(public kind: EnemyKind, public home: THREE.Vector3, public tag: string | null, public elite = false) {
     if (tag?.startsWith('elite')) this.elite = true;
     this.hp = DEFS[kind].hp;
@@ -421,8 +421,10 @@ export class EnemyManager {
           break;
         }
         case 'return': {
-          const w = e.home.clone().sub(e.pos); face(e.home); move(w, D.speed * 0.8);
-          if (w.length() < 2) { e.state = 'idle'; e.t = 0; if (!e.retreated) e.hp = Math.min(D.hp, e.hp + 20); }
+          const w = e.home.clone().sub(e.pos), homeD = w.length(); face(e.home); move(w, D.speed * 0.8);
+          // the source tests w after move() has shrunk it, so a return ends after one tick (kept as the source); a
+          // fleeing enemy (P16) uses the real distance, so it stays in 'return' until it is home
+          if ((e.fear.fleeing ? homeD : w.length()) < 2) { e.state = 'idle'; e.t = 0; if (!e.retreated) e.hp = Math.min(D.hp, e.hp + 20); }
           if (los && fromHome < 30 && playerAlive && !e.fear.fleeing) e.state = 'chase';
           break;
         }
@@ -461,9 +463,10 @@ export class EnemyManager {
             if (gameplayRng.next() < dt * 0.3) e.strafe *= -1;
             if (los && dist < D.reach && e.t > (e.kind === 'imp' ? 0.8 : e.kind === 'bandit' ? 1.6 : 1.2) && !(this.opts.cover && GUNNER(e.kind) && now < e.coverUntil)) {
             // P16: a gunner that would fire first takes cover (a hidden point it can reach); it fires only once it comes out
-            const cp = this.opts.cover && GUNNER(e.kind) ? this.pickCover(e, player) : null;
-            if (cp) { e.coverPt = cp; e.coverUntil = now + B.COVER_HOLD_S; }
-            else { e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
+            // it alternates: cover, then one shot from where it can see you, then cover again
+            const cp = this.opts.cover && GUNNER(e.kind) && !e.fromCover ? this.pickCover(e, player) : null;
+            if (cp) { e.coverPt = cp; e.coverUntil = now + B.COVER_HOLD_S; e.fromCover = true; }
+            else { e.fromCover = false; e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
           }
           } else if (e.kind === 'boar') {
             // close to charging distance, then paw the ground and go
