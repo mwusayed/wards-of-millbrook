@@ -2656,7 +2656,9 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   /** TEST HOOK (labelled, P14): which enemy kinds sense (null: the shipped list in balance.ts), and the sound bus. */
   enemySense: (kinds: EnemyKind[] | null) => { enemies.sense!.kinds = new Set(kinds ?? B.ENEMY_SENSE_KINDS); },
   /** TEST HOOK (labelled, P15/P16): switch help calls, fear and cover (null: the shipped flags in balance.ts). */
-  enemyAI: (o: { calls: boolean; fear: boolean; cover: boolean } | null) => { enemies.opts = o ?? { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED }; },
+  enemyAI: (o: { calls: boolean; fear: boolean; cover: boolean; roles?: boolean } | null) => { enemies.opts = o ? { roles: false, ...o } : { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED, roles: B.PACK_ROLES }; },
+  /** TEST HOOK (labelled, P15): pack membership and roles (bounded). */
+  packLog: () => enemies.packLog(),
   sounds: enemySounds,
   /** TEST HOOK (labelled, P13): enemy navigation diagnostics. */
   enemyNavStats: () => {

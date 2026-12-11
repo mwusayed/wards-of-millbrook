@@ -8,6 +8,7 @@ import type { EnemyKind } from '../sim/contracts';
 import { NavAgent, ENEMY_CAPS, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
 import { searchPoint, type SoundBus, type SoundEvent } from '../sim/senses';
 import { CallBus } from '../sim/calls';
+import { assignPack, type PackAssignment } from '../sim/pack';
 import { updateFear, chooseCover, type FearState, type CoverPoint } from '../sim/cover';
 
 import { gameplayRng } from '../sim/rng';
@@ -91,6 +92,8 @@ export class Enemy {
   pendingHeard: SoundEvent | null = null;
   /** P16: fear (fleeing = home-bound, no attacks, no healing once retreated); the cover point it holds, until coverUntil. */
   fear: FearState = { fleeing: false, since: 0 }; retreated = false; coverPt: THREE.Vector3 | null = null; coverUntil = -1; fromCover = false;
+  /** P15 pack role (hounds and wolves in a pack, while the switch is on): the flank point it takes before closing in. */
+  packRole: PackAssignment['role'] | null = null; packPoint: THREE.Vector3 | null = null;
   constructor(public kind: EnemyKind, public home: THREE.Vector3, public tag: string | null, public elite = false) {
     if (tag?.startsWith('elite')) this.elite = true;
     this.hp = DEFS[kind].hp;
@@ -210,7 +213,37 @@ export class EnemyManager {
   };
   private senseT = 0; sensePasses = 0;
   /** P15/P16 switches, independent for comparison. Defaults come from balance; a fixture may set them per run. */
-  opts = { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED };
+  opts = { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED, roles: B.PACK_ROLES };
+  /** P15: last assignment per pack (by tag), for stable roles and commitment. */
+  private packs = new Map<string, Map<number, PackAssignment>>();
+  /** P15: one pack pass, in the sense pass. A pack is the hounds or wolves of one tag that are fighting. Its target is
+   *  the freshest place a member saw the player in the last second (never the player's live position); no target, no
+   *  roles. Flank points must be collision-free. */
+  private assignPacks(now: number) {
+    for (const e of this.list) if (e.packRole) { e.packRole = null; e.packPoint = null; }
+    if (!this.opts.roles) { this.packs.clear(); return; }
+    const groups = new Map<string, Enemy[]>();
+    for (const e of this.list) {
+      if (!e.alive || e.external || (e.kind !== 'hound' && e.kind !== 'wolf') || !e.tag || e.tag === 'gate' || e.tag.endsWith('_call') || e.fear.fleeing) continue;
+      if (e.state !== 'chase' && e.state !== 'windup' && e.state !== 'strike' && e.state !== 'recover') continue;
+      let g = groups.get(e.tag); if (!g) groups.set(e.tag, g = []); g.push(e);
+    }
+    for (const tag of [...this.packs.keys()]) if (!groups.has(tag)) this.packs.delete(tag);
+    for (const [tag, g] of groups) {
+      if (g.length < 2) { this.packs.delete(tag); continue; }
+      const seer = g.filter(e => e.lastSeen && now - e.seenAt <= 1).sort((a, b) => b.seenAt - a.seenAt)[0];
+      const target = seer ? { x: seer.lastSeen!.x, z: seer.lastSeen!.z } : null;
+      const r = g[0].def.radius;
+      const walkable = (x: number, z: number) => { const [cx, cz] = collide(this.colliders, x, z, r); return Math.hypot(cx - x, cz - z) < 0.01; };
+      const roles = assignPack({ packId: tag, members: g.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z })), target, now, walkable, prev: this.packs.get(tag) ?? new Map() });
+      this.packs.set(tag, roles);
+      for (const e of g) { const a = roles.get(e.id); if (!a) continue; e.packRole = a.role; e.packPoint = a.point ? new THREE.Vector3(a.point.x, 0, a.point.z) : null; }
+    }
+  }
+  /** P15 (diagnostic, bounded): pack membership and roles, at most 8 packs of 8 members. */
+  packLog() {
+    return [...this.packs.entries()].slice(0, 8).map(([tag, m]) => ({ tag, members: [...m.entries()].slice(0, 8).map(([id, a]) => ({ id, role: a.role, point: a.point ? [+a.point.x.toFixed(1), +a.point.z.toFixed(1)] : null })) }));
+  }
   /** P15: the region an enemy stands in (the game sets it from the world); a call is heard only in the caller's region. */
   regionOf: (x: number, z: number) => string = () => 'default';
   calls = new CallBus();
@@ -330,6 +363,7 @@ export class EnemyManager {
       const heard = this.sounds.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z })), now, this.wallBetween);
       for (const e of ls) { const ev = heard.get(e.id); if (ev) e.pendingHeard = ev; }
       this.deliverCalls(now);   // P15: calls ride the same sense pass
+      this.assignPacks(now);
     }
     this.senseT -= dt;
     if (this.nav) { const t0 = performance.now(); this.nav.queue.tick(); this.navMsLast = performance.now() - t0; this.navMsMax = Math.max(this.navMsMax, this.navMsLast); }
@@ -470,6 +504,14 @@ export class EnemyManager {
             if (cp) { e.coverPt = cp; e.coverUntil = now + B.COVER_HOLD_S; e.fromCover = true; }
             else { e.fromCover = false; e.state = 'windup'; e.t = 0; e.anim = 0; if (e.kind === 'pistoleer') this.hooks.sound('shout', pan); }
           }
+          } else if (this.opts.roles && e.packRole === 'flank' && e.packPoint && dist > D.reach * 1.5) {
+            // P15: a flanker goes to its side of you first; at the point (or once it is close) it closes in as usual
+            const fp = e.packPoint;
+            if (Math.hypot(fp.x - e.pos.x, fp.z - e.pos.z) < 1) e.packPoint = null;
+            else if (go(fp, 'flank', fp.clone().sub(e.pos).setY(0), D.speed) === 'giveup') e.packPoint = null;
+          } else if (this.opts.roles && e.packRole === 'reserve' && dist < 5) {
+            // P15: a reserve waits just out of reach, facing you, while the presser and flankers are on you
+            if (dist < 4) move(toP.clone().multiplyScalar(-1), D.speed * 0.5);
           } else if (e.kind === 'boar') {
             // close to charging distance, then paw the ground and go
             if (dist > 8.5 || !los) { if (go(player, 'player', toP.clone(), D.speed) === 'giveup') giveUp(); }

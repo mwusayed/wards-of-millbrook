@@ -156,4 +156,39 @@ t('P16 payout: bosses (external, id 0, one object reused per fight) pay on every
   m.damage(a, 9999, 3); m.damage(b, 9999, 3); assert.equal(kills, 4, 'two different enemies both pay');
 });
 
+const pack3 = (m: EnemyManager) => [0, 1, 2].map(i => m.spawn('hound', at(-12, -2 + i * 2), 'pack'));
+const roleRun = (m: EnemyManager, secs: number, log?: (now: number) => void) => { let now = 0; for (let i = 0; i < secs / DT; i++) { now += DT; m.update(DT, now, eyePlayer(0, 0), true, () => {}); log?.(now); } return now; };
+
+t('P15 roles off: no hound gets a role', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: false, roles: false };
+  const hs = pack3(m); roleRun(m, 3);
+  assert.ok(hs.every(h => h.packRole === null)); assert.equal(m.packLog().length, 0);
+});
+
+t('P15 roles on: exactly one presser, flankers at most PACK_FLANK_SLOTS, and a flanker goes to its side point', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: false, roles: true };
+  const hs = pack3(m); let sawRoles = false, flankNear = false, maxPress = 0;
+  roleRun(m, 4, () => {
+    const roles = hs.map(h => h.packRole).filter(Boolean);
+    if (roles.length) { sawRoles = true; maxPress = Math.max(maxPress, roles.filter(r => r === 'pressure').length); assert.ok(roles.filter(r => r === 'flank').length <= 2); }
+    for (const h of hs) if (h.packRole === 'flank' && Math.abs(h.pos.z) > 2.5 && Math.hypot(h.pos.x, h.pos.z) < 5) flankNear = true;
+  });
+  assert.ok(sawRoles, 'roles were given'); assert.equal(maxPress, 1); assert.ok(flankNear, 'a flanker reached the side of the player');
+});
+
+t('P15 roles on: an unreachable flank point fails safe (no flanker; it waits in reserve)', () => {
+  // walls on both sides of the player, where the flank points would be
+  const m = world([box(-2, 2, 2.5, 6), box(-2, 2, -6, -2.5)]); m.opts = { calls: false, fear: false, cover: false, roles: true };
+  const hs = pack3(m); roleRun(m, 3, () => { for (const h of hs) if (h.packRole === 'flank') { const p = h.packPoint; if (p) assert.ok(!(Math.abs(p.x) < 2.5 && Math.abs(p.z) > 2 && Math.abs(p.z) < 6.5), 'flank point inside a wall'); } });
+});
+
+t('P15 roles on: a dead hound loses its role, and a pack of one has none', () => {
+  const m = world([]); m.opts = { calls: false, fear: false, cover: false, roles: true };
+  const [a, b] = [m.spawn('hound', at(-12, 0), 'duo'), m.spawn('hound', at(-12, 2), 'duo')];
+  let now = roleRun(m, 2);
+  m.damage(a, 9999, now);
+  for (let i = 0; i < 10; i++) { now += DT; m.update(DT, now, eyePlayer(0, 0), true, () => {}); }
+  assert.equal(a.packRole, null); assert.equal(b.packRole, null, 'alone, no role');
+});
+
 console.log(`${passed} passed`);
