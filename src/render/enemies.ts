@@ -211,14 +211,15 @@ export class EnemyManager {
   private senseT = 0; sensePasses = 0;
   /** P15/P16 switches, independent for comparison. Defaults come from balance; a fixture may set them per run. */
   opts = { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED };
-  region = 'default';
+  /** P15: the region an enemy stands in (the game sets it from the world); a call is heard only in the caller's region. */
+  regionOf: (x: number, z: number) => string = () => 'default';
   calls = new CallBus();
   rewards = new RewardLedger();
   private callable = (k: EnemyKind) => k === 'hound' || k === 'wolf' || k === 'raider' || k === 'bandit';
   /** P15: an alerting enemy calls its kind within CALL_RANGE_M, when its alert starts (the tell comes first). */
   private alertCall(e: Enemy, now: number, player: THREE.Vector3) {
     if (!this.opts.calls || !this.callable(e.kind)) return;
-    this.calls.emit({ encounterId: e.tag ?? `solo${e.id}`, callerId: e.id, region: this.region, x: e.pos.x, z: e.pos.z, t: now, target: { x: player.x, z: player.z } });
+    this.calls.emit({ encounterId: e.tag ?? `solo${e.id}`, callerId: e.id, region: this.regionOf(e.pos.x, e.pos.z), x: e.pos.x, z: e.pos.z, t: now, target: { x: player.x, z: player.z } });
   }
   /** P15: calls are delivered in the sense pass. A listener at rest goes to the call's target to investigate; a call never
    *  makes it chase, attack or leave a fleeing enemy's retreat. */
@@ -226,7 +227,7 @@ export class EnemyManager {
     this.calls.expire(now);
     if (!this.opts.calls || this.calls.size === 0) return;
     const ls = this.list.filter(e => e.alive && !e.external && e.rise <= 0 && e.sinkT === 0 && this.callable(e.kind) && e.tag !== 'gate' && (e.state === 'idle' || e.state === 'return') && !e.fear.fleeing);
-    const got = this.calls.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z, region: this.region })), now);
+    const got = this.calls.hear(ls.map(e => ({ id: e.id, x: e.pos.x, z: e.pos.z, region: this.regionOf(e.pos.x, e.pos.z) })), now);
     for (const e of ls) {
       const c = got.get(e.id); if (!c || !ENEMY_CAPS[e.kind].investigates) continue;
       e.heard = new THREE.Vector3(c.target.x, 0, c.target.z); e.heardAt = c.t; e.goal = e.heard;

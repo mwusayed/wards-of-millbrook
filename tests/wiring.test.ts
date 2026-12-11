@@ -55,7 +55,7 @@ t('P15 on: a call never makes a listener chase, and it sends it to where the cal
 t('P15: one encounter cannot flood the bus (the caller makes at most CALL_MAX_PER_ENCOUNTER calls)', () => {
   const m = world([]); m.opts = { calls: true, fear: false, cover: false };
   const A = m.spawn('hound', at(0, 0), 'pack');
-  for (let i = 0; i < 6; i++) { m.calls.emit({ encounterId: 'pack', callerId: A.id, region: m.region, x: 0, z: 0, t: 0, target: { x: 0, z: 0 } }); }
+  for (let i = 0; i < 6; i++) { m.calls.emit({ encounterId: 'pack', callerId: A.id, region: 'default', x: 0, z: 0, t: 0, target: { x: 0, z: 0 } }); }
   assert.ok(m.calls.size <= 3);
 });
 
@@ -115,6 +115,22 @@ t('P16 cover on with no valid cover falls back to the open (no stuck state)', ()
   const Bd = m.spawn('bandit', at(0, 0), 'bandits');
   run(m, 3, eyePlayer(8, 0), new Map());
   assert.equal(Bd.coverPt, null);
+});
+
+t('P15 on: a hound behind a wall that cannot see the player still comes, as investigate, to the caller\'s sighting', () => {
+  const m = world([box(9, 10, -3, 3)]); m.opts = { calls: true, fear: false, cover: false };
+  m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(14, 0), 'pack');
+  const seen = new Map<Enemy, string[]>(); run(m, 0.6, eyePlayer(4, 0), seen);
+  assert.ok(!B.los, 'B cannot see the player');
+  assert.ok((seen.get(B) ?? []).includes('investigate'));
+});
+
+t('P15 on: a call is not heard across a region boundary', () => {
+  const m = world([box(9, 10, -3, 3)]); m.opts = { calls: true, fear: false, cover: false };
+  m.regionOf = (x) => (x < 8 ? 'vale' : 'heath');
+  m.spawn('hound', at(0, 0), 'pack'); const B = m.spawn('hound', at(14, 0), 'pack');
+  const seen = new Map<Enemy, string[]>(); run(m, 0.6, eyePlayer(4, 0), seen);
+  assert.ok(!(seen.get(B) ?? []).includes('investigate'));
 });
 
 console.log(`${passed} passed`);

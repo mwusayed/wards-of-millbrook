@@ -130,6 +130,8 @@ const enemies = new EnemyManager(world.scene, world.colliders, {
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   playerShielded: () => player.shield > 0 && absorb(14),
 });
+// P15: a call is heard only in the caller's region (a dungeon is one region)
+enemies.regionOf = (x, z) => world.regionAt(new THREE.Vector3(x, 0, z)).id;
 Townsfolk.colliders = world.colliders;
 // v0.9.1: seats under every seated stop that has none, and facing toward tables and counters (npcs.ts alignStops)
 {
@@ -2653,6 +2655,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   enemyNav: (kinds: EnemyKind[] | null) => { enemies.nav!.kinds = new Set(kinds ?? B.ENEMY_NAV_KINDS); for (const e of enemies.list) e.agent?.reset(); },
   /** TEST HOOK (labelled, P14): which enemy kinds sense (null: the shipped list in balance.ts), and the sound bus. */
   enemySense: (kinds: EnemyKind[] | null) => { enemies.sense!.kinds = new Set(kinds ?? B.ENEMY_SENSE_KINDS); },
+  /** TEST HOOK (labelled, P15/P16): switch help calls, fear and cover (null: the shipped flags in balance.ts). */
+  enemyAI: (o: { calls: boolean; fear: boolean; cover: boolean } | null) => { enemies.opts = o ?? { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED }; },
   sounds: enemySounds,
   /** TEST HOOK (labelled, P13): enemy navigation diagnostics. */
   enemyNavStats: () => {
