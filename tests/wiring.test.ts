@@ -147,4 +147,13 @@ t('P16 cover on: a bandit that took cover comes out and fires (it does not hide 
   assert.ok(took > 0, 'cover was taken in at least one placement');
 });
 
+t('P16 payout: bosses (external, id 0, one object reused per fight) pay on every fight; two same-tag id-0 enemies both pay', () => {
+  let kills = 0; const m = world([], () => { kills++; });
+  const boss = m.spawn('raider', at(0, 0), 'barrow'); m.remove(boss); boss.id = 0; boss.external = true; boss.onDamage = (a: number) => { boss.hp -= a; }; m.list.push(boss);
+  m.damage(boss, 9999, 1); assert.equal(kills, 1);
+  boss.hp = 100; boss.state = 'idle'; m.damage(boss, 9999, 2); assert.equal(kills, 2, 'a re-fought boss pays again');
+  const a = m.spawn('raider', at(5, 0), 'camp'), b = m.spawn('raider', at(6, 0), 'camp'); a.id = 0; b.id = 0;
+  m.damage(a, 9999, 3); m.damage(b, 9999, 3); assert.equal(kills, 4, 'two different enemies both pay');
+});
+
 console.log(`${passed} passed`);

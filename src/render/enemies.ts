@@ -8,7 +8,7 @@ import type { EnemyKind } from '../sim/contracts';
 import { NavAgent, ENEMY_CAPS, type AreaMaps, type RouteQueue, type NavReason } from '../sim/enemynav';
 import { searchPoint, type SoundBus, type SoundEvent } from '../sim/senses';
 import { CallBus } from '../sim/calls';
-import { updateFear, RewardLedger, chooseCover, type FearState, type CoverPoint } from '../sim/cover';
+import { updateFear, chooseCover, type FearState, type CoverPoint } from '../sim/cover';
 
 import { gameplayRng } from '../sim/rng';
 import * as B from '../sim/balance';
@@ -214,7 +214,8 @@ export class EnemyManager {
   /** P15: the region an enemy stands in (the game sets it from the world); a call is heard only in the caller's region. */
   regionOf: (x: number, z: number) => string = () => 'default';
   calls = new CallBus();
-  rewards = new RewardLedger();
+  /** P16: enemies already paid for. Keyed by the enemy itself (ids are 0 for bosses and repeat across loads). */
+  private paid = new WeakSet<Enemy>();
   private callable = (k: EnemyKind) => k === 'hound' || k === 'wolf' || k === 'raider' || k === 'bandit';
   /** P15: an alerting enemy calls its kind within CALL_RANGE_M, when its alert starts (the tell comes first). */
   private alertCall(e: Enemy, now: number, player: THREE.Vector3) {
@@ -234,8 +235,9 @@ export class EnemyManager {
       e.state = 'investigate'; e.t = 0; e.tell = 'heard'; e.agent?.reset();
     }
   }
-  /** P16: one payout per (encounter, enemy); a retreat, a region reentry or a kill after retreat never pays twice. */
-  private killOnce(e: Enemy) { if (this.rewards.pay(e.tag ?? `solo${e.id}`, e.id)) this.hooks.killed(e); }
+  /** P16: one payout per enemy: a retreat, or a hit landing on an enemy already paid for, never pays twice. Bosses
+   *  (external: one object reused for each fight, with their own reward logic) pay on every fight, as the source. */
+  private killOnce(e: Enemy) { if (e.external) { this.hooks.killed(e); return; } if (this.paid.has(e)) return; this.paid.add(e); this.hooks.killed(e); }
   /** P16: a hidden, reachable point 8 candidates on a ring COVER_RING_M away, from the player's viewpoint. Null if none. */
   private pickCover(e: Enemy, player: THREE.Vector3): THREE.Vector3 | null {
     const tall = this.colliders.filter(b => b.h > B.COVER_WALL_H);

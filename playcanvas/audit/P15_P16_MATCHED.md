@@ -1,31 +1,63 @@
-# P15 calls and P16 fear and cover: wiring and matched run
+# P15 calls and P16 fear and cover: wiring, browser checks and matched runs
 
-**Scope.** Headless only: the real `EnemyManager` in three.js, seeded `Math.random`, 1/30 s ticks, 20 s per run, 5 seeds (11–15). Each switch (`opts.calls`, `opts.fear`, `opts.cover`) is set per variant; everything else is the same. The table is produced by `npx tsx tests/matched.ts`.
+**Scope.** Branch `playcanvas-port`. Evidence is in `/home/claude/evidence/p15/`. All three switches (`PACK_CALLS`, `FEAR_ENABLED`, `COVER_ENABLED` in `src/sim/balance.ts`) stay **off** in the shipped game. The labelled test hook `__game.enemyAI({calls, fear, cover})` turns them on for a fixture; `null` puts back the shipped flags.
 
-**Wired.**
-- **Calls (P15).** An alerting hound, wolf, raider or bandit emits a call when its alert starts (after the tell begins). Calls are delivered in the sense pass: a listening enemy at rest (idle or returning, not fleeing) within 20 m in the same region goes to *investigate* at the call's target. A call never sets chase or attack. Calls are capped per encounter and expire after 2 s.
-- **Fear (P16).** A listed kind (raider, bandit, smuggler, wolf, boar) at or below 20% health goes home and stays there: no attacks, and no healing once it has retreated. Undead never flee.
-- **Cover (P16).** A bandit or pistoleer that would fire picks one of 8 hidden, collision-free points 3 m away, holds it for 2 s, then comes out to fire, with the normal windup tell. With no valid point it fires in the open.
-- **Payout (P16).** Each kill is paid once per encounter and enemy (`RewardLedger`).
+## What is wired (`src/render/enemies.ts`)
 
-**Matched results (5 seeds, averages per run).**
+- **Calls (P15).** An alerting hound, wolf, raider or bandit makes a call when its alert starts, so the `!` tell comes first. Calls are delivered in the existing 5 Hz sense pass.
+  - A listener must be at rest (idle or returning, not fleeing), within 20 m, and in the **same region** as the caller. The game sets the region from `world.regionAt` (a dungeon is one region).
+  - A listener goes to *investigate* the point where the caller saw the player. A call never starts a chase or an attack, and never gives a listener the player's live position.
+  - At most 3 calls per encounter; a call lives 2 s; each listener hears each call once.
+- **Fear (P16).** A raider, bandit, smuggler, wolf or boar at or below 20% health goes home and stays out of the fight. It doesn't attack, and once it has retreated it doesn't heal on reaching home. It leaves fear only at 35% or more and after 3 s. Undead never flee.
+- **Cover (P16).** A bandit or pistoleer that would fire first takes a hidden point it can reach (8 points on a 3 m ring, collision-free, hidden from the player by a wall taller than 1.2 m) and holds it 2 s. Then it comes out to where it can see the player and fires with its normal windup. It alternates cover and one shot. With no valid point it fires in the open.
+- **Single payout (P16).** A kill pays once per encounter and enemy, through any retreat or double hit.
 
-variant | hurt/run | windup ticks/run | engaged/run | retreats/run | cover used/run | kills/run
-none    |    40.60 |           671.00 |        4.00 |         0.00 |           0.00 |      0.00
-calls   |    41.20 |           681.80 |        4.00 |         0.00 |           0.00 |      0.00
-fear    |    32.20 |           523.00 |        4.00 |         1.00 |           0.00 |      0.00
-cover   |    40.40 |           653.20 |        4.00 |         0.00 |           0.40 |      0.00
-all     |    31.60 |           481.40 |        4.00 |         1.00 |           0.40 |      0.00
+## Bugs the browser fixtures found (fixed, each with a test that fails without the fix)
 
-**Reading the table.**
-- *Fear* lowers damage taken (40.6 → 32.2 hits) and windup ticks, because the low-health raider stops attacking. That is the intended effect, and it is also a real difficulty reduction on the player's side. It must be reviewed before any flag goes on.
-- *Cover* is used in 0.4 runs per encounter. Most of the time there is no hidden point, so the bandit fires in the open. Cover cuts windups only slightly (671 → 653).
-- *Calls* show no measurable effect here, because every hound sees the player itself. The call matters only when a listener is out of sight of the caller, and this scenario does not create that case. A scenario with an out-of-sight listener is still needed.
-- *Engaged* is 4 in every variant: the same enemies reach chase/windup in each run.
-- No kills were recorded, so the payout guard is tested in `tests/wiring.test.ts` only.
+1. **A gunner in cover never fired.** Each time its hold ended it picked cover again. It now alternates (`fromCover`). Test: `tests/wiring.test.ts` "a bandit that took cover comes out and fires".
+2. **A fleeing enemy showed as `idle` while running home.** The cause is in the original game: the `return` state tests `w.length() < 2` after `move()` has shrunk `w` in place, so every return ends after one tick. In the original game a returning enemy therefore turns `idle` on its next tick and heals 20 HP each time. **This original behaviour is kept** (faithful port). Only a fleeing enemy now uses the real distance, so it reads as `return` until it is home. Test: "a raider at 19% goes home…" (stays in `return`).
 
-**Not done.**
-- Route cost for cover is straight-line distance (`COVER_RING_M`); the nav grid is not used to validate the route.
-- Relay of calls (hop 1) is not used; calls are heard only from the original caller.
-- No browser run and no real-GPU timing. The game's browser suites (`playcanvas/tests/run-suites.cjs`) were not run in this session.
-- Flags stay off in `src/sim/balance.ts` (`PACK_CALLS`, `FEAR_ENABLED`, `COVER_ENABLED`) until the browser checks and a readability review pass.
+3. **Boss rewards were blocked (found by the game's own `smoke5`).** The first payout guard was keyed on encounter tag and enemy id. The three bosses are added straight to the list with id 0, and each boss is one object reused for every fight, so a second fight (or the hoard after King Orm) paid nothing. The guard is now keyed on the enemy object, and bosses (`external`) keep the source's own reward logic. Test: "bosses … pay on every fight".
+
+## Browser checks (PlayCanvas build, deterministic pages)
+
+- `playcanvas/tests/enemy-ai.cjs`: **5/5 pass**. Each switch is run off (control) and on:
+  - `callOutOfSight`: a walled-off hound that never saw the player investigates the caller's sighting with calls on, and stays idle with them off.
+  - `fearRetreat`: off, the raider fights; on, it goes `return` → home, never winds up, gains no health.
+  - `undeadNoFear`: a wight at 5% does not flee.
+  - `coverBandit`: off, no cover; on, it takes cover and fires 2 times, never starting a windup while hidden.
+  - `killAfterRetreatPaysOnce`: one `killed` call.
+- The game's own browser suites (`playcanvas/tests/run-suites.cjs`): **185/185 pass** (smoke 14, smoke2 19, smoke3 8, smoke4 34, smoke5 40, smoke6 22, smoke7 48). smoke5 and smoke7 were rerun on the final build after fix 3; the others ran on the build before it, which differed only in the payout guard.
+- **The shipped game is unchanged with the switches off.**
+  - P14 `enemy-sense.cjs`: 8/8 pass.
+  - P13 `enemy-nav.cjs`: all pass.
+  - P14's `matchedSense` run (14 kinds × 3 scenarios × senses off/on) gives **identical numbers in all 84 cells** on the P14 build (9f16c78) and on this build, with the fixture run alone on a fresh page. The P14 build gives the same numbers on two runs.
+  - Note: a run with other fixtures before it on the same page differs, because page history moves the seeded stream. Compare like with like.
+
+## Headless matched run (`npx tsx tests/matched.ts`)
+
+5 seeds, 20 s each, navigation on. The pack is three hounds in sight of the player, plus one hound walled off from the player; a bandit; a raider at 18% health. The switches are the only difference.
+
+```
+variant | hidden hound engages at (s) | hurt/run | windup ticks/run | engaged/run | retreats/run | cover used/run
+none    |                       5.87 |    47.20 |           772.20 |        4.00 |         0.00 |           0.00
+calls   |                       1.59 |    49.80 |           804.20 |        4.00 |         0.00 |           0.00
+fear    |                       3.46 |    41.00 |           641.00 |        4.00 |         1.00 |           0.00
+cover   |                       7.46 |    46.00 |           752.00 |        4.00 |         0.00 |           0.40
+all     |                       1.48 |    42.20 |           655.40 |        4.00 |         1.00 |           0.40
+```
+
+- **Calls:** the walled-off hound joins after 1.6 s instead of 5.9 s; hits taken rise about 5%.
+- **Fear:** hits taken fall about 13%, because the low-health raider leaves. That is a real difficulty reduction.
+- **Cover:** used in 2 of 5 runs; about the same hits taken. Most placements have no hidden point.
+- The "hidden hound" times for fear and cover differ from *none* only because the switches change how many random draws happen; those two switches do not affect hounds.
+
+## Not done
+
+- Cover route cost is straight-line distance, not the nav grid. A point behind a long wall may be a long walk.
+- Calls are not relayed to a second hop (the bus supports one hop; nothing uses it).
+- Pack roles (`src/sim/pack.ts`) are tested but not used by the hound/wolf state machine.
+- Bot retreat compatibility, a readability review by a person, and real-GPU timing.
+- The original game's one-tick `return` (bug 2) is left as it was; changing it would change difficulty (returning enemies heal 20 HP).
+
+**Recommendation.** Calls and cover can be turned on after a person has watched them in play. Fear lowers difficulty measurably and should be a design decision.
