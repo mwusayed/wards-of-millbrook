@@ -8,8 +8,8 @@ import * as B from '../src/sim/balance';
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 const M = (id: number, x: number, z = 0, region = 'moor') => ({ id, x, z, region });
 
-t('P15 flags are off by default', () => {
-  assert.equal(B.PACK_CALLS, false); assert.equal(B.PACK_ROLES, false);
+t('P15 shipped flags: calls on (play-test build), pack roles off (not used by the AI yet)', () => {
+  assert.equal(B.PACK_CALLS, true); assert.equal(B.PACK_ROLES, false);
 });
 
 t('a call reaches listeners at 19.9 m and not at 20.1 m', () => {

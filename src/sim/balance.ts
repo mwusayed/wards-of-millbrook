@@ -537,7 +537,7 @@ export const LIFE_CUE_RADIUS = { snore: 4, other: 6 }, LIFE_CUE_PER_S = 4;
  *  one encounter makes at most CALL_MAX_PER_ENCOUNTER calls, a call is re-broadcast at most CALL_MAX_HOPS times, and a call
  *  never crosses a region. Behind the flag PACK_CALLS (off until the matched-encounter review passes). */
 export const CALL_RANGE_M = 20, CALL_TTL_S = 2, CALL_MAX_PER_ENCOUNTER = 3, CALL_MAX_HOPS = 1;
-export const PACK_CALLS = false;
+export const PACK_CALLS = true;
 /** P15: pack roles for hounds and wolves. One pressure member; at most PACK_FLANK_SLOTS flank members on reachable points
  *  PACK_FLANK_M from the target; a role holds for PACK_COMMIT_S unless the member dies, separates beyond PACK_SEPARATION_M
  *  from the pack or loses its target. Behind the flag PACK_ROLES (off by default). */
@@ -547,7 +547,7 @@ export const PACK_ROLES = false;
 /** P16: ranged cover (bandits, pistoleers) and fear below FEAR_ENTER_HP. Fear enters at or below FEAR_ENTER_HP, exits only
  *  at or above FEAR_EXIT_HP, and holds at least FEAR_COMMIT_S (no oscillation). Fear is for raiders, bandits, smugglers,
  *  wolves and boars only; undead never flee. Both are independently switchable. */
-export const COVER_ENABLED = false, FEAR_ENABLED = false;
+export const COVER_ENABLED = true, FEAR_ENABLED = true;
 export const FEAR_ENTER_HP = 0.2, FEAR_EXIT_HP = 0.35, FEAR_COMMIT_S = 3;
 export const FEAR_KINDS: readonly string[] = ['raider', 'bandit', 'smuggler', 'wolf', 'boar'];
 /** P16 cover: a gunner that would fire takes a hidden point COVER_RING_M away (8 candidates), holds it COVER_HOLD_S, then

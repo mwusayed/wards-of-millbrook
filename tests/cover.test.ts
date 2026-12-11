@@ -7,7 +7,7 @@ let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed
 const P = (x: number, z: number, o: Partial<{ reachable: boolean; hidden: boolean; routeCost: number }> = {}) => ({ x, z, reachable: true, hidden: true, routeCost: 2, ...o });
 const threat = { x: 0, z: 0 };
 
-t('P16 cover and fear are off by default', () => { assert.equal(B.COVER_ENABLED, false); assert.equal(B.FEAR_ENABLED, false); });
+t('P16 shipped flags: cover and fear on (play-test build)', () => { assert.equal(B.COVER_ENABLED, true); assert.equal(B.FEAR_ENABLED, true); });
 
 t('unreachable or unoccluded cover is never chosen; no valid cover falls back to null (engage in the open)', () => {
   assert.equal(chooseCover([P(3, 0, { reachable: false }), P(4, 0, { hidden: false })], threat), null);
