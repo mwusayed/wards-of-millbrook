@@ -1,9 +1,13 @@
 // Graphics, audio and control settings, stored per browser. Applied without reloading the page.
 export type Action =
   | 'forward' | 'back' | 'left' | 'right' | 'jump' | 'sprint' | 'dodge' | 'interact' | 'reload' | 'melee' | 'holster' | 'view'
-  | 'quickEat' | 'inventory' | 'journal' | 'map' | 'lantern' | 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6';
+  | 'quickEat' | 'inventory' | 'journal' | 'map' | 'lantern' | 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6'
+  | 'turnLeft' | 'turnRight' | 'lookUp' | 'lookDown' | 'autoWalk';
 export const ACTIONS: { id: Action; label: string }[] = [
   { id: 'forward', label: 'Move forward' }, { id: 'back', label: 'Move back' }, { id: 'left', label: 'Step left' }, { id: 'right', label: 'Step right' },
+  { id: 'autoWalk', label: 'Auto-walk (on / off)' },
+  { id: 'turnLeft', label: 'Turn left (keyboard look)' }, { id: 'turnRight', label: 'Turn right (keyboard look)' },
+  { id: 'lookUp', label: 'Look up (keyboard look)' }, { id: 'lookDown', label: 'Look down (keyboard look)' },
   { id: 'jump', label: 'Jump' }, { id: 'sprint', label: 'Run (hold)' }, { id: 'dodge', label: 'Dodge step' },
   { id: 'interact', label: 'Use / talk / take' }, { id: 'reload', label: 'Reload' }, { id: 'melee', label: 'Melee strike' },
   { id: 'holster', label: 'Holster / draw' }, { id: 'view', label: 'First / third person' }, { id: 'quickEat', label: 'Eat a loaf' },
@@ -14,6 +18,7 @@ export const DEFAULT_BINDINGS: Record<Action, string> = {
   forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', dodge: 'KeyC', interact: 'KeyE', reload: 'KeyR', melee: 'KeyF',
   holster: 'KeyH', view: 'KeyV', quickEat: 'KeyQ', inventory: 'Tab', journal: 'KeyJ', map: 'KeyM', lantern: 'KeyL',
   slot1: 'Digit1', slot2: 'Digit2', slot3: 'Digit3', slot4: 'Digit4', slot5: 'Digit5', slot6: 'Digit6',
+  turnLeft: 'ArrowLeft', turnRight: 'ArrowRight', lookUp: 'ArrowUp', lookDown: 'ArrowDown', autoWalk: 'KeyX',
 };
 /** Human name for a KeyboardEvent.code. */
 export function keyName(code: string): string {

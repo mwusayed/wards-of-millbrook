@@ -740,6 +740,43 @@ export class World {
 }
 
 /** Push a circle out of all boxes. Returns corrected position. */
+/** QoL: the furniture an interactable sits on or beside: low pieces (a well rim, a
+ *  counter, a shrine; up to 1.5 m tall and 4 m across) and narrow pillars (a statue; up to 1 m across), within 1.2 m. Walls and fences,
+ *  which are long, are never a body. Cached per interactable. */
+const bodies = new WeakMap<Interactable, Box[]>();
+export function interactBody(it: Interactable, colliders: Box[]): Box[] {
+  let b = bodies.get(it);
+  if (!b) {
+    b = colliders.filter(c => c.h > 0.2 && Math.max(c.maxX - c.minX, c.maxZ - c.minZ) <= (c.h <= 1.5 ? 4 : 1) &&
+      Math.hypot(Math.max(c.minX - it.pos.x, 0, it.pos.x - c.maxX), Math.max(c.minZ - it.pos.z, 0, it.pos.z - c.maxZ)) <= 1.2);
+    bodies.set(it, b);
+  }
+  return b;
+}
+/** QoL: whether a player at (x, z) can use an interactable: within its radius, or touching its own low body from any side
+ *  (so a well can be used from the far side of its rim). Tall walls are never a body, so nothing is used through a wall. */
+export function inReach(it: Interactable, x: number, z: number, colliders: Box[], playerR = 0.35): boolean {
+  const d = Math.hypot(it.pos.x - x, it.pos.z - z);
+  if (d <= it.radius) return true;
+  if (d > it.radius + 3.5) return false;
+  for (const c of interactBody(it, colliders)) {
+    const px = Math.max(c.minX, Math.min(x, c.maxX)), pz = Math.max(c.minZ, Math.min(z, c.maxZ));
+    if (Math.hypot(px - x, pz - z) > playerR + 0.15) continue;
+    // nothing taller than the body may stand between you and it (a stall partition, a wall)
+    if (!colliders.some(o => o !== c && o.h > 1.5 && segHitsBox(x, z, px, pz, o))) return true;
+  }
+  return false;
+}
+/** 2D: whether the segment (x0,z0)-(x1,z1) passes through box b (slab test). */
+function segHitsBox(x0: number, z0: number, x1: number, z1: number, b: Box): boolean {
+  let t0 = 0, t1 = 1; const dx = x1 - x0, dz = z1 - z0;
+  for (const [p, d, lo, hi] of [[x0, dx, b.minX, b.maxX], [z0, dz, b.minZ, b.maxZ]] as const) {
+    if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) return false; continue; }
+    let a = (lo - p) / d, c = (hi - p) / d; if (a > c) [a, c] = [c, a];
+    t0 = Math.max(t0, a); t1 = Math.min(t1, c); if (t0 > t1) return false;
+  }
+  return true;
+}
 export function collide(colliders: Box[], x: number, z: number, r: number, y = 0, stepUp = 0): [number, number] {
   for (let iter = 0; iter < 2; iter++) {
     for (const b of colliders) {

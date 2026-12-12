@@ -84,3 +84,10 @@ export class Feed {
   /** P1: a load replaces the whole feed gate (cooldowns and the gap); nothing carries over from the session. */
   load(o: any) { this.last = o?.last && typeof o.last === 'object' ? { ...o.last } : {}; this.gapUntil = Number.isFinite(o?.gap) ? o.gap : 0; }
 }
+
+/** QoL: the centre lines to show: the newest two of the last 20 game minutes, newest first; the second is dimmer. */
+export const FEED_SHOW = 2, FEED_FADE_MIN = 20;
+export function feedVisible(lines: { text: string; kind: string; at: number }[], nowMin: number): { text: string; kind: string; opacity: number }[] {
+  return lines.filter(l => nowMin - l.at >= 0 && nowMin - l.at < FEED_FADE_MIN).slice(-FEED_SHOW).reverse()
+    .map((l, i) => ({ text: l.text, kind: l.kind, opacity: Math.max(0.2, 1 - (nowMin - l.at) / FEED_FADE_MIN) * (i === 0 ? 1 : 0.6) }));
+}

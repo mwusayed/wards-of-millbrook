@@ -184,7 +184,8 @@ export class Wisp {
 }
 
 export interface CombatHooks {
-  hurtPlayer(amount: number, source: EnemyKind | string): void;
+  /** from: where the hit came from (QoL: the hit-direction flash); optional. */
+  hurtPlayer(amount: number, source: EnemyKind | string, from?: THREE.Vector3): void;
   killed(e: Enemy): void;
   sound(name: 'growl' | 'shout' | 'hiss' | 'orb' | 'swing' | 'hit', pan: number): void;
   playerShielded(): boolean;
@@ -571,7 +572,7 @@ export class EnemyManager {
             if (dist > 0.9) move(toP.clone(), D.speed * 0.35);
             if (e.t >= D.windup) {
               // it bursts: everything close gets the cold; the light is gone, with nothing to show for it
-              if (playerAlive && dist < WISP_BURST) this.hooks.hurtPlayer(D.dmg * (dist < WISP_BURST * 0.5 ? 1 : 0.6), 'wisp');
+              if (playerAlive && dist < WISP_BURST) this.hooks.hurtPlayer(D.dmg * (dist < WISP_BURST * 0.5 ? 1 : 0.6), 'wisp', e.pos);
               this.hooks.sound('orb', pan); e.burst = true; e.hp = 0; e.state = 'dead'; e.anim = 0; e.deadT = 0;
             }
             break;
@@ -589,7 +590,7 @@ export class EnemyManager {
               if (e.kind === 'hound' || e.kind === 'wolf') { const lunge = toP.clone().normalize().multiplyScalar(1.4); const [x, z] = collide(this.colliders, e.pos.x + lunge.x, e.pos.z + lunge.z, D.radius); e.pos.set(x, 0, z); }
               const d2 = player.clone().setY(0).distanceTo(e.pos);
               const fwd = new THREE.Vector3(-Math.sin(e.yaw), 0, -Math.cos(e.yaw));
-              if (d2 < D.reach + 0.4 && fwd.dot(toP.clone().normalize()) > 0.3 && playerAlive) this.hooks.hurtPlayer(D.dmg, e.kind);
+              if (d2 < D.reach + 0.4 && fwd.dot(toP.clone().normalize()) > 0.3 && playerAlive) this.hooks.hurtPlayer(D.dmg, e.kind, e.pos);
             }
           }
           break;
@@ -601,7 +602,7 @@ export class EnemyManager {
             const [x, z] = collide(this.colliders, nx, nz, D.radius);
             const blocked = Math.hypot(x - nx, z - nz) > 0.05;
             e.pos.set(x, 0, z);
-            if (!e.chargeHit && playerAlive && player.clone().setY(0).distanceTo(e.pos) < 1.5) { e.chargeHit = true; this.hooks.hurtPlayer(D.dmg, e.kind); }
+            if (!e.chargeHit && playerAlive && player.clone().setY(0).distanceTo(e.pos) < 1.5) { e.chargeHit = true; this.hooks.hurtPlayer(D.dmg, e.kind, e.pos); }
             if (blocked || e.t > 0.75) { e.state = 'recover'; e.t = blocked ? -1.4 : 0; if (blocked) this.hooks.sound('hit', pan); }
             break;
           }
@@ -624,7 +625,7 @@ export class EnemyManager {
       }
       if (!done && p.owner === 'enemy') {
         const pp = player.clone().setY(1.1);
-        if (p.mesh.position.distanceTo(pp) < 0.7) { if (!this.hooks.playerShielded()) this.hooks.hurtPlayer(p.dmg, p.src ?? 'shade'); else this.hooks.sound('hit', 0); done = true; }
+        if (p.mesh.position.distanceTo(pp) < 0.7) { if (!this.hooks.playerShielded()) this.hooks.hurtPlayer(p.dmg, p.src ?? 'shade', p.mesh.position.clone().addScaledVector(p.vel, -0.5)); else this.hooks.sound('hit', 0); done = true; }
       }
       if (done) {
         if (p.owner === 'player' && wall < len) onPlayerProjectileHit(p, null, p.mesh.position.clone().add(dir.multiplyScalar(wall)));

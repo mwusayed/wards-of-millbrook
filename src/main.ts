@@ -6,7 +6,8 @@ import * as G from './sim/state';
 import * as B from './sim/balance';
 import { SITES, ENEMY_NAMES, FACTIONS, issuerFaction, type SiteId, type EnemyKind, type FactionId } from './sim/contracts';
 import { ACCOUNTS, ACCOUNT_ORDER, type Account } from './sim/ledger';
-import { World, collide, rayBoxes, nightAmount, type Interactable, type InteractId } from './render/world';
+import { HitLedger, hitBearing } from './sim/recap';
+import { World, collide, rayBoxes, nightAmount, inReach, type Interactable, type InteractId } from './render/world';
 import { Humanoid, clip, layered, makeRevolver, makeStaff, makeCarbine, makeTool, pistolPose, riflePose, gaitPose, airPose, type ClipName } from './render/rig';
 import { EnemyManager, type Enemy } from './render/enemies';
 import { NPCS, Townsfolk, alignStops } from './render/npcs';
@@ -76,7 +77,7 @@ function applySettings(first = false) {
   world.fogFar = Math.min(150, cfg.viewDist * 0.6) * (cfg.effects === 'low' ? 0.8 : 1);
   world.setDetail(cfg.effects === 'high');
   sfx.setVolume(cfg.volume, cfg.sfxVolume); hud.setScale(cfg.hudScale); music?.setVolume(cfg.musicVolume);
-  hud.hint = `${keyName(cfg.bindings.view)} view · ${keyName(cfg.bindings.journal)} journal · ${keyName(cfg.bindings.map)} map · ${keyName(cfg.bindings.inventory)} pack · Esc menu`;
+  hud.hint = `${keyName(cfg.bindings.view)} view · ${keyName(cfg.bindings.journal)} journal · ${keyName(cfg.bindings.map)} map · ${keyName(cfg.bindings.inventory)} pack · ${keyName(cfg.bindings.autoWalk)} auto-walk · Esc menu`;
   hud.slotKeys([cfg.bindings.slot1, cfg.bindings.slot2, cfg.bindings.slot3, cfg.bindings.slot4, cfg.bindings.slot5, cfg.bindings.slot6].map(keyName));
   if (cfg.showPerf !== perfShown) { perf.toggle(); perfShown = cfg.showPerf; }
   resize();
@@ -125,7 +126,7 @@ shieldMesh.scale.set(0.9, 1.15, 0.9); world.scene.add(shieldMesh);
 let folkEye: THREE.Vector3 | null = null;
 let now = 0;
 const enemies = new EnemyManager(world.scene, world.colliders, {
-  hurtPlayer: (amt, src) => hurtPlayer(amt, src),
+  hurtPlayer: (amt, src, from) => hurtPlayer(amt, src, from),
   killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   playerShielded: () => player.shield > 0 && absorb(14),
@@ -214,7 +215,7 @@ function syncFolk() {
 // A gate night shelters tonight's plan, and the plan that began yesterday (it runs past midnight into the same night).
 const lifeCond = (day: number): LifeCond => ({ wet: isWet(dayInfo(day, s.seed).weather), shelter: (day === G.day(s) || day === G.day(s) - 1) && S.flag(s, 'gateStarted') > 0 && !(S.flag(s, 'gateHeld') > 0) });
 const boss = new Patriarch(world.scene, enemies, world.colliders, world.mill.arena.clone().setZ(world.mill.origin.z - 33), world.millDarkness, {
-  hurtPlayer: amt => hurtPlayer(amt, 'shade'),
+  hurtPlayer: amt => hurtPlayer(amt, 'shade', boss.e.pos),
   drainMana: amt => { s.mana = Math.max(0, s.mana - amt); },
   feed: text => { feed.push(s, 'boss:' + text.slice(0, 12), text, 'combat', 3, 3); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
@@ -232,7 +233,7 @@ function spawnMill() {
   for (const e of enemies.list) if (e.tag === 'mill') { e.wanderTarget.copy(e.pos); }
 }
 const wraith = new Wraith(world.scene, enemies, world.colliders, world.chapel.arena.clone(), {
-  hurtPlayer: amt => hurtPlayer(amt, 'wraith'),
+  hurtPlayer: amt => hurtPlayer(amt, 'wraith', wraith.e.pos),
   feed: text => { feed.push(s, 'wraith:' + text.slice(0, 14), text, 'combat', 3, 2); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   defeated: () => { G.defeatWraith(s); sfx.good(); hud.fade('The Cinder Wraith is at rest', 1500); save(); },
@@ -344,8 +345,11 @@ function pressAction(a: Press) {
     case 'holster': toggleHolster(); break;
     case 'lantern': toggleLantern(); break;
     case 'dodge': dodge(); break;
+    case 'autoWalk': autoWalk = !autoWalk; break;
   }
 }
+/** QoL: auto-walk (bound to X by default). Cleared by forward/back, a collapse, or any menu. */
+let autoWalk = false;
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 canvas.addEventListener('mousedown', e => {
@@ -406,18 +410,22 @@ function toggleHolster() {
   G.log(s, holstered ? 'You holster your weapons. Townsfolk relax a little.' : player.slot === 'carbine' ? 'You draw the revolver.' : 'You take the staff from your back.', 'info');
 }
 function absorb(amount: number): boolean { if (player.shield <= 0) return false; player.shield = Math.max(0, player.shield - amount); return true; }
-function hurtPlayer(amount: number, src: EnemyKind | string) {
+function hurtPlayer(amount: number, src: EnemyKind | string, from?: THREE.Vector3) {
   if (s.gameover || busyCollapse || player.dodgeT > 0.1) return;
   player.lastCombat = now;
   if (player.shield > 0) { const a = Math.min(player.shield, amount); player.shield -= a; amount -= a; sfx.hit(); if (amount <= 0) return; }
   amount = Math.round(amount * G.damageTakenMult(s));
-  sfx.hurt(); hud.hurt(amount); player.hitT = 0.3;
+  sfx.hurt(); hud.hurt(amount, hitBearing(player.pos.x, player.pos.z, player.yaw, from?.x, from?.z)); player.hitT = 0.3;
   const k = Math.min(1.6, 0.4 + amount / 18);
   player.model.flinch((Math.random() - 0.5) * 0.8, 1, k); vm.hurt(k); player.trauma = Math.min(1, player.trauma + 0.25 + amount / 60);
+  const hitMin = s.minutes;   // QoL: the time the hit landed (a collapse moves the clock on to dawn inside G.damage)
+  hits.add(hitMin, amount, String(src), world.regionAt(player.pos).name);
   const collapsed = G.damage(s, amount, String(src));
   if ((src === 'wight' || src === 'wisp') && W.graveChill(s)) feed.push(s, 'chill', 'Grave-chill: the cold gets into your bones and your legs go heavy. (Heather tea keeps it out.)', 'combat', 2, 25);
-  if (collapsed) onCollapse();
+  if (collapsed) { const r = hits.recap(hitMin); if (r) G.log(s, r, 'bad'); hits.clear(); onCollapse(); }
 }
+/** QoL: the hits of the last 30 game minutes, named in the log when you collapse. */
+const hits = new HitLedger();
 let busyCollapse = false;
 let runLatched = false, runWasDown = false;
 function onCollapse() {
@@ -645,7 +653,7 @@ function nearestInteractable(): Interactable | null {
   for (const it of world.interactables) {
     if (it.hidden) continue;
     const d = Math.hypot(it.pos.x - player.pos.x, it.pos.z - player.pos.z);
-    if (d > it.radius) continue;
+    if (!inReach(it, player.pos.x, player.pos.z, world.colliders)) continue;   // QoL: touching its furniture from any side counts
     const to = it.pos.clone().sub(player.pos).setY(0);
     const score = d - (to.lengthSq() > 0.01 ? f.dot(to.normalize()) * 0.5 : 0);
     if (score < bd) { bd = score; best = it; }
@@ -941,7 +949,7 @@ const LOOT: Record<string, { items: Partial<Record<B.ItemId, number>>; crowns: n
 // Copper Hollow (the mine), its Warden Engine, and everything you can do out east: the coach, the inn,
 // the bathhouse, the Lodge, fishing, mining, gathering, Bluebell the ewe, the toll, the wolves at the fold.
 const engine = new WardenEngine(world.scene, enemies, world.colliders, world.mine.arena.clone().add(new THREE.Vector3(0, 0, -2)), {
-  hurtPlayer: amt => hurtPlayer(amt, 'engine'),
+  hurtPlayer: amt => hurtPlayer(amt, 'engine', engine.e.pos),
   feed: text => { feed.push(s, 'engine:' + text.slice(0, 14), text, 'combat', 3, 2); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   defeated: () => { S.setFlag(s, 'engineDown'); s.inventory.wardcore++; G.addXp(s, 'marksman', 40); G.addXp(s, 'spellcraft', 40); sfx.good(); hud.fade('The Warden Engine falls silent', 1500); G.log(s, 'The Engine kneels, and the light goes out of its eyes. Its heart, still warm, comes away in your hands. Behind it, the seam glows.', 'good'); save(); },
@@ -1153,7 +1161,7 @@ function reachInteract(it: Interactable): boolean {
 // The West Gate, the heath, the Smeaths' camp, the Barrow Downs and what walks there at night, Fernhollow,
 // the reed marsh, and the Barrow of King Orm with its braziers and its king (docs/gdd/westmarch.md).
 const barrowKing = new BarrowKing(world.scene, enemies, world.colliders, world.barrow.bier.clone().add(new THREE.Vector3(0, 0, 4.5)), world.barrow, {
-  hurtPlayer: amt => hurtPlayer(amt, 'orm'),
+  hurtPlayer: amt => hurtPlayer(amt, 'orm', barrowKing.e.pos),
   feed: text => { feed.push(s, 'orm:' + text.slice(0, 14), text, 'combat', 3, 2); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   defeated: () => {
@@ -1251,7 +1259,7 @@ function westEnemyDown(e: Enemy) { void e; }
 let fuseRemaining = B.BLAST.fuse as number, fuseSpark = 0, tideWarned = -1, coastWading = false, coastWadeK = 1, slowUntil = 0;
 let caveGuards = false, floodTarget = 0, wadeK = 0.62;
 const mother = new WreckMother(world.scene, enemies, world.colliders, world.seacave.grotto.clone(), world.seacave, {
-  hurtPlayer: amt => hurtPlayer(amt, 'mother'),
+  hurtPlayer: amt => hurtPlayer(amt, 'mother', mother.e.pos),
   slowPlayer: secs => { slowUntil = Math.max(slowUntil, now + secs); },
   feed: text => { feed.push(s, 'mother:' + text.slice(0, 14), text, 'combat', 3, 2); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
@@ -2410,10 +2418,15 @@ function update(dt: number) {
   const act = player.action;
   const locked = !!act && !act.upper;
   let mx = 0, mz = 0;
+  if (locked || hud.modalOpen || busyCollapse || s.gameover) autoWalk = false;
   if (!locked) {
     if (down('forward')) mz -= 1; if (down('back')) mz += 1; if (down('left')) mx -= 1; if (down('right')) mx += 1;
-    if (keys.has('ArrowLeft')) player.yaw += dt * 2; if (keys.has('ArrowRight')) player.yaw -= dt * 2;
-    if (keys.has('ArrowUp')) player.pitch = Math.min(1.45, player.pitch + dt * 1.5); if (keys.has('ArrowDown')) player.pitch = Math.max(-1.45, player.pitch - dt * 1.5);
+    // keyboard look: the source's arrow keys, now rebindable actions (QoL)
+    if (down('turnLeft')) player.yaw += dt * 2; if (down('turnRight')) player.yaw -= dt * 2;
+    if (down('lookUp')) player.pitch = Math.min(1.45, player.pitch + dt * 1.5); if (down('lookDown')) player.pitch = Math.max(-1.45, player.pitch - dt * 1.5);
+    // QoL auto-walk: walks forward until you press forward or back again, or something takes over (a menu, a collapse)
+    if (down('forward') || down('back')) autoWalk = false;
+    if (autoWalk && mz === 0) mz = -1;
   }
   player.moving = mx !== 0 || mz !== 0; player.inX = mx; player.inZ = mz;
   const runHeld = down('sprint'); if (cfg.runToggle) { if (runHeld && !runWasDown) runLatched = !runLatched; if (!player.moving) runLatched = false; } runWasDown = runHeld;
@@ -2676,6 +2689,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   faceNearestEnemy: () => { const e = enemies.list.filter(x => x.alive).sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0]; if (!e) return null; const d = e.center().sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); return e; },
   closeModal: () => closeTopModal(), prompt: () => promptText(), lifePolicy, modalOpen: () => hud.modalOpen, save, load,
   saveTo, loadFrom, slotMeta, newGame, openSlots, boss, wraith, gate, feed, openSettings,
+  /** TEST HOOK (labelled, QoL): the HUD, so a fixture can redraw the centre lines without the render loop. */
+  hud,
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */
   /** CPU cost of one game frame without the GPU (update + visuals + HUD), for before/after measurement. */

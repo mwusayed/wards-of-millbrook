@@ -2,6 +2,7 @@
 import * as B from '../sim/balance';
 import * as G from '../sim/state';
 import type { GameState } from '../sim/state';
+import { feedVisible, FEED_SHOW } from '../sim/feed';
 
 const CSS = `
 :root{--ink:#efe6d2;--muted:#b9ad94;--panel:rgba(20,17,13,.72);--line:rgba(239,230,210,.18);--good:#8fc46a;--warn:#e0b14a;--bad:#e0644a;--mana:#5fa8ff;--stam:#d8c06a;--hp:#d0503c;--load:#9a8a6a;--accent:#e9b65c}
@@ -68,6 +69,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #prompt{left:50%;top:58%;transform:translateX(-50%);font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
 #prompt kbd{background:var(--accent);color:#1a1208;border-radius:3px;padding:0 6px;font:700 13px system-ui;margin-right:6px}
 #vignette{inset:0;box-shadow:inset 0 0 180px rgba(160,20,10,0);transition:box-shadow .15s}
+#hitarc{left:50%;top:50%;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .45s}
+#hitarc::before{content:'';position:absolute;left:-17vh;top:-43vh;width:34vh;height:8vh;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:7px solid rgba(225,45,25,.95);filter:drop-shadow(0 0 10px rgba(225,35,15,.9))}
 #fade{inset:0;background:#000;opacity:0;transition:opacity .4s;display:flex;align-items:center;justify-content:center;font:600 20px "Cinzel",Georgia,serif;color:var(--ink)}
 #mode{top:8px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--muted)}
 #warn{top:92px;left:50%;transform:translateX(-50%);font-size:13px;color:#f3c46a;text-shadow:0 1px 2px #000;text-align:center}
@@ -160,7 +163,7 @@ export class Hud {
     const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap'; document.head.appendChild(f);
     const mk = (id: string, cls = 'hud') => { const d = document.createElement('div'); d.id = id; d.className = cls; document.body.appendChild(d); this.el[id] = d; return d; };
     mk('needs', 'hud panel'); mk('vitals', 'hud panel'); mk('rightcol'); mk('clock', 'panel'); mk('quest', 'panel'); mk('contract', 'panel'); mk('compass'); mk('boss'); mk('target');
-    for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel');
+    for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel');
     this.el.fade.style.zIndex = '15'; this.el.perf.style.display = 'none';
     const h = (tag: string, cls = '', parent?: HTMLElement, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent?.appendChild(e); return e; };
     // needs
@@ -178,7 +181,7 @@ export class Hud {
     h('div', 'title', this.el.contract, 'Notice');
     this.contractEls = { title: h('b', '', h('div', '', this.el.contract)), obj: h('div', 'dim', this.el.contract), dist: h('div', '', this.el.contract), pay: h('div', 'dim small', this.el.contract) };
     for (const [id, n] of SLOTS) { const root = h('div', 'slot', this.el.weapons); root.title = id === 'carbine' ? 'Six-shot revolver' : `${B.SPELLS[id as B.SpellId].desc} Costs ${B.SPELLS[id as B.SpellId].mana} mana and ${B.SPELLS[id as B.SpellId].kcal} kcal.`; const nm = h('span', '', root, n); this.slotNames.push(nm); const sub = h('b', '', root); const cd = h('i', 'cd', root); this.slotEl[id] = { root, sub, cd }; }
-    for (let i = 0; i < 4; i++) this.feedEls.push(h('p', '', this.el.feed));
+    for (let i = 0; i < FEED_SHOW; i++) this.feedEls.push(h('p', '', this.el.feed));
     // quest tracker
     h('div', 'title', this.el.quest, 'Quest'); this.questEls = { title: h('b', '', h('div', '', this.el.quest)), lines: [0, 1, 2].map(() => h('div', 'qline', this.el.quest)) };
     this.el.quest.style.display = 'none';
@@ -252,13 +255,13 @@ export class Hud {
   }
   /** Show the newest feed lines; older ones fade by CSS. */
   feed(lines: { text: string; kind: string; at: number }[], nowMin: number) {
-    const last = lines.slice(-4);
+    // QoL: two lines at most, so the centre of the screen stays clear (the log keeps the full story)
+    const shown = feedVisible(lines, nowMin);
     this.feedEls.forEach((e, i) => {
-      const l = last[last.length - 1 - i];
-      const vis = l && nowMin - l.at < 45;
-      this.text(e, vis ? l.text : '');
-      this.put(e, 'col', vis ? FEED_COL[l.kind] ?? '#efe6d2' : '', x => (e.style.color = x));
-      this.put(e, 'op', vis ? String(Math.max(0.25, 1 - (nowMin - l.at) / 45)) : '0', x => (e.style.opacity = x));
+      const l = shown[i];
+      this.text(e, l ? l.text : '');
+      this.put(e, 'col', l ? FEED_COL[l.kind] ?? '#efe6d2' : '', x => (e.style.color = x));
+      this.put(e, 'op', l ? l.opacity.toFixed(2) : '0', x => (e.style.opacity = x));
     });
   }
   /** Quest tracker under the clock. */
@@ -290,9 +293,13 @@ export class Hud {
   }
   setScale(k: number) { document.documentElement.style.setProperty('--hud', String(k)); }
   perf(txt: string | null) { this.show(this.el.perf, !!txt); if (txt) this.text(this.el.perf, txt); }
+  private hitT: ReturnType<typeof setTimeout> | undefined;
   heal(amount: number) { this.el.vignette.style.boxShadow = `inset 0 0 220px rgba(80,220,110,${Math.min(0.6, 0.2 + amount / 50)})`; setTimeout(() => (this.el.vignette.style.boxShadow = 'inset 0 0 180px rgba(160,20,10,0)'), 450); }
   hitmarker() { this.el.cross.classList.add('hit'); setTimeout(() => this.el.cross.classList.remove('hit'), 120); }
-  hurt(amount: number) { const a = Math.min(0.75, amount / 25); this.el.vignette.style.boxShadow = `inset 0 0 200px rgba(170,20,10,${a})`; setTimeout(() => (this.el.vignette.style.boxShadow = 'inset 0 0 180px rgba(160,20,10,0)'), 220); }
+  /** bearing: where the hit came from, degrees clockwise from straight ahead (QoL); null draws no direction. */
+  hurt(amount: number, bearing: number | null = null) {
+    if (bearing !== null) { const h = this.el.hitarc; h.style.transform = `rotate(${bearing.toFixed(0)}deg)`; h.style.transition = 'none'; h.style.opacity = '1'; void h.offsetWidth; h.style.transition = ''; clearTimeout(this.hitT); this.hitT = setTimeout(() => (h.style.opacity = '0'), 450); }
+    const a = Math.min(0.75, amount / 25); this.el.vignette.style.boxShadow = `inset 0 0 200px rgba(170,20,10,${a})`; setTimeout(() => (this.el.vignette.style.boxShadow = 'inset 0 0 180px rgba(160,20,10,0)'), 220); }
   /** P1: show the caption overlay; the game's clock decides when fadeHide is called. */
   fadeShow(text: string) { this.el.fade.textContent = text; this.el.fade.style.opacity = '1'; }
   fadeHide() { setTimeout(() => (this.el.fade.style.opacity = '0'), 120); }
