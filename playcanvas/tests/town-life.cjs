@@ -24,7 +24,7 @@ const helpers = () => {
     all: () => g.life.map(window.__t.one),
     /** where each resident's beds, work anchors and door are, as the game resolved them */
     places: () => Object.fromEntries(g.life.map(L => [L.r.id, { bed: L.home.spots[L.r.anchors.bed], door: L.home.door, home: L.home.id, interior: L.home.interior,
-      work: L.r.work.map(w => ({ ...w, at: L.workAt(w.anchor) })), night: !!L.r.nightRole }])),
+      work: L.r.work.map(w => ({ ...w, at: L.workAt(w.anchor) })), night: !!L.r.nightRole, floor: L.home.floor || 'town' }])),
     /** FIXTURE: quest pins off, so every resident lives an ordinary day (the drivers' pin check is replaced; no game
      *  state changes). pinAtNight tests the pins themselves. Returns who was pinned. */
     unpin: () => { const was = g.life.filter(L => L.env.pinned()).map(L => L.r.id); for (const L of g.life) L.env.pinned = () => false; return was; },
@@ -61,9 +61,12 @@ const T = {
     await ev(p, ([pl]) => { window.__t.place(...pl); window.__t.clock(3 * 1440 + 90); }, [SQUARE]);
     await ev(p, () => window.__t.run(30));
     const all = await ev(p, () => window.__t.all()), places = await ev(p, () => window.__t.places()); await p.close();
+    // Millbrook's 10 as in P10 (the player in the square sees them); P21-P23: the regions' 19 are in bed too, unseen (the
+    // game draws nobody beyond 75 m of the player)
+    const town = all.filter(s => places[s.id].floor === 'town'), away = all.filter(s => places[s.id].floor !== 'town');
     const bad = all.filter(s => { const P = places[s.id];
-      return P.night ? dist(s, P.work[0].at) > 1.0 : !(s.kind === 'sleep' && dist(s, P.bed) < 0.15 && s.visible); });
-    return { pass: all.length === 10 && !bad.length, detail: { residents: all.length, bad }, errors: errs };
+      return P.night ? dist(s, P.work[0].at) > 1.0 : !(s.kind === 'sleep' && dist(s, P.bed) < 0.15 && (s.visible || P.floor !== 'town')); });
+    return { pass: town.length === 10 && away.length === 19 && !bad.length, detail: { residents: all.length, town: town.length, regions: away.length, bad }, errors: errs };
   },
   async windowsKept(b) {
     const D = await day(b), out = [];
@@ -90,7 +93,10 @@ const T = {
       const mine = D.samples.map(a => a.find(x => x.id === id)), stuck = Math.max(...mine.map(s => s.stuck)), walls = mine.filter(s => s.inWall).length;
       const r = { meals: got('meal'), privy: got('privy'), wash: got('wash'), moment: got('moment'), missed: missed.slice(0, 3), stuck, walls, navFails: D.navFails[id].length };
       report[id] = r;
-      if (r.meals < 2 || r.privy < 2 || r.wash !== 1 || r.moment !== 1 || missed.length || stuck >= 10 || walls || r.navFails) ok = false;
+      // the counts are for a 04:00-04:00 window, which fits Millbrook's wake times (04:00 at the earliest); the regions'
+      // earlier risers can wake twice in it, so their counts are checked per day of their own by the region weeks (P21-P23)
+      const counts = D.places[id].floor !== 'town' || (r.meals >= 2 && r.privy >= 2 && r.wash === 1 && r.moment === 1);
+      if (!counts || missed.length || stuck >= 10 || walls || r.navFails) ok = false;
     }
     return { pass: ok && !jumps && !D.errs.length, detail: { minutes: D.samples.length, jumps, pinsSwitchedOff: D.pinned, report }, errors: D.errs };
   },
@@ -114,20 +120,20 @@ const T = {
   async doorAnchorsFree(b) {
     const { p, errs } = await page(b);
     const out = await ev(p, () => {
-      const g = window.__game, grid = g.nav.grid('town'), bad = [];
+      const g = window.__game, bad = [];
       for (const L of g.life) {
-        const H = L.home;
+        const H = L.home, floor = H.floor || 'town', grid = g.nav.grid(floor);   // P21-P23: each home on its own floor
         for (const k of ['approach', 'threshold', 'exit', 'wait']) if (!g.navLib.fits(grid, ...H.door[k])) bad.push(`${H.id} door ${k}`);
         for (const a of [L.r.anchors.bed, L.r.anchors.seat, L.r.anchors.privy, L.r.anchors.wash]) {
           const s = H.spots[a], to = s.approach || [s.x, s.z];
-          const r = g.nav.route({ floor: 'town', x: H.door.approach[0], z: H.door.approach[1] }, { floor: 'town', x: to[0], z: to[1] });
+          const r = g.nav.route({ floor, x: H.door.approach[0], z: H.door.approach[1] }, { floor, x: to[0], z: to[1] });
           if (!r.ok) bad.push(`${a}: ${r.reason}`);
         }
       }
-      return { homes: new Set(g.life.map(L => L.home.id)).size, bad };
+      return { homes: new Set(g.life.map(L => L.home.id)).size, town: new Set(g.life.filter(L => !L.home.floor).map(L => L.home.id)).size, bad };
     });
     await p.close();
-    return { pass: out.homes === 9 && !out.bad.length, detail: out, errors: errs };
+    return { pass: out.town === 9 && out.homes === 22 && !out.bad.length, detail: out, errors: errs };
   },
   // Review Focus 2: Renn walks out of the barracks as Vole walks in. One doorway, one at a time, nobody stuck.
   async twoWayDoorway(b) {

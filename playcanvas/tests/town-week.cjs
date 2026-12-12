@@ -265,7 +265,7 @@ const T = {
         if (k % 50 === 0) res.samples.push([+(m % 1440).toFixed(1), ...Ls.map(L => `${L.r.id}:${L.phase}${L.t.pose ? '*' : ''}@${L.t.pos.x.toFixed(1)},${L.t.pos.z.toFixed(1)}`)]);
         if (res.afterEnd === null && m >= z + 3) res.afterEnd = { still: Ls.filter(L => L.block?.anchor === bench).map(L => L.r.id), bench: R.holder(bench, m), queue: [...R.held.entries()].filter(([q, h]) => q.startsWith('queue:') && h.until > m).map(([q]) => q) };
       }
-      return { ...res, waited: [...res.waited], queueKeys: [...res.queueKeys], events: Object.fromEntries(Ls.map(L => [L.r.id, L.events.filter(e => e.kind === 'moment').map(e => ({ ok: e.ok, why: e.why, anchor: e.anchor }))])), approach: ap, seat: [spot.x, spot.z] };
+      return { ...res, waited: [...res.waited], queueKeys: [...res.queueKeys], events: Object.fromEntries(Ls.map(L => [L.r.id, L.events.filter(e => e.kind === 'moment' && e.anchor === bench /* the bench only: a resident's own moment cut short before it is theirs */).map(e => ({ ok: e.ok, why: e.why, anchor: e.anchor }))])), approach: ap, seat: [spot.x, spot.z] };
     }, [a, z, BENCH, WHO]);
     await p.close();
     const oneEach = WHO.every(id => out.events[id].length === 1 && (out.events[id][0].ok || out.events[id][0].why === 'occupied'));
@@ -379,7 +379,7 @@ const T = {
         }
         const plans = Object.fromEntries(g.life.map(L => [L.r.id, [2, 3, 4, 5, 6, 7, 8, 9].map(d => L.plan(d))]));
         const done = g.life.flatMap(L => L.events.filter(e => e.ok).map(e => `${L.r.id}|${e.kind}|${e.anchor}|${e.start ?? e.minute}`)).sort();
-        const far = g.life.filter(L => !L.t.root.visible && L.t.present && !L.t.hidden).length;
+        const far = g.life.filter(L => !L.home.floor && !L.t.root.visible && L.t.present && !L.t.hidden).length;   // Millbrook's 10 (P21-P23: the regions' residents are on floors of their own)
         return { seq, held: held === null ? null : +(held - m0).toFixed(1), heldAt: held, plans, done, bot: window.__autoplay.on, notDrawn: far };
       });
       await p.close();
