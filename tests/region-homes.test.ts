@@ -119,18 +119,21 @@ t("every resident's day stops are reachable from their door on the same floor", 
   }
 });
 
-t('walking minutes cover the routes at 1.6 m per game minute: door to first stop, stop to stop, last stop home', () => {
+t("walking minutes cover the routes at the resident's own walking speed (m per game minute) with 15% to spare: door to first stop, stop to stop, last stop home", () => {
   for (const R of REGIONS) for (const r of Object.values(R.routines ?? {})) {
     const L = R.homes[r.household], g = grid(L.floor!), n = R.npcs.find(x => x.id === r.id)!;
     const at = (a: string): [number, number] => { const st = n.stops[+a.slice(5)]; return [st.x, st.z]; };
+    const speed = n.speed ?? 1.6, need = (len: number) => (len / speed) * 1.15;
     let prev: [number, number] = L.door.approach;
     for (const w of r.work) {
       const p = findPath(g, prev, at(w.anchor)); assert.ok(p.ok);
-      assert.ok(w.walk * 1.6 >= (p as { length: number }).length, `${r.id} ${w.anchor}: ${w.walk} min for ${(p as { length: number }).length.toFixed(1)} m`);
+      const len = (p as { length: number }).length;
+      assert.ok(w.walk >= need(len), `${r.id} ${w.anchor}: ${w.walk} min for ${len.toFixed(1)} m at ${speed} m/min (needs ${Math.ceil(need(len))})`);
       prev = at(w.anchor);
     }
     const p = findPath(g, prev, L.door.approach); assert.ok(p.ok);
-    assert.ok(r.walkHome * 1.6 >= (p as { length: number }).length, `${r.id} home: ${r.walkHome} min for ${(p as { length: number }).length.toFixed(1)} m`);
+    const len = (p as { length: number }).length;
+    assert.ok(r.walkHome >= need(len), `${r.id} home: ${r.walkHome} min for ${len.toFixed(1)} m at ${speed} m/min (needs ${Math.ceil(need(len))})`);
   }
 });
 

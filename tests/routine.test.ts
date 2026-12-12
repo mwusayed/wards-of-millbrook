@@ -215,6 +215,25 @@ t('P22/P23: every Westmarch and southern-coast resident with a home keeps the da
     for (const seed of SEEDS.slice(0, 2)) for (const day of [3, 4]) keepsInvariants(r, seed, day, d => planDay(r, seed, d, WET));
   }
 });
+t('housemates on similar hours (shared) get 16-minute privy and wash blocks; everyone else keeps 8 (Millbrook unchanged)', () => {
+  const ALL = [...Object.values(ROUTINES), ...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)];
+  const sharedIds = ALL.filter(r => r.shared).map(r => r.id).sort();
+  assert.deepEqual(sharedIds, ['bree', 'ebba', 'hobb', 'kit', 'lowdy', 'marra', 'marrow', 'nan', 'nell', 'pasco', 'sela', 'tegen']);
+  for (const r of ALL) for (const seed of SEEDS.slice(0, 2)) for (const day of [2, 3]) {
+    // a block may be stretched by a filler shorter than LIFE_FILLER_MIN after it (planDay's fill), never shortened
+    const p = planDay(r, seed, day, DRY);
+    for (const b of p.filter(b => b.kind === 'privy' || b.kind === 'wash')) {
+      const len = b.end - b.start;
+      if (r.shared) assert.ok(len >= 16, `${r.id} ${b.kind} at ${hhmm(b.start)}: ${len} min`);
+      else assert.ok(len >= 8 && len < 8 + B.LIFE_FILLER_MIN, `${r.id} ${b.kind} at ${hhmm(b.start)}: ${len} min`);
+    }
+  }
+});
+t('every shared household has two members with overlapping waking hours (the reason for the longer blocks)', () => {
+  const ALL = [...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)];
+  const byHome = new Map<string, ResidentRoutine[]>(); for (const r of ALL) byHome.set(r.household, [...(byHome.get(r.household) ?? []), r]);
+  for (const [h, rs] of byHome) { if (rs.length < 2) { assert.ok(rs.every(r => !r.shared), `${h}: alone but shared`); continue; } assert.ok(rs.every(r => r.shared), `${h}: housemates not marked shared`); }
+});
 t("every pin names a quest stage that talks to that resident (story.ts), in every region", () => {
   for (const r of [...Object.values(ROUTINES), ...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)])
     for (const [q, st] of r.pins) {

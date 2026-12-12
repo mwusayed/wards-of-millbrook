@@ -34,6 +34,8 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   const workFrom = D + first.from, workTo = D + last.to, depart = workFrom - first.walk - B.LIFE_DEPART_MARGIN;
   const [vMin, vMax] = B.LIFE_PRIVY_VISITS, visits = vMin + Math.floor(lifeRand(seed, day, r.id, 'privy') * (vMax - vMin + 1));
   const fillKind: LifeKind = r.homework ? 'homework' : 'rest', fillAt = r.homework ?? r.anchors.seat;
+  // P21-P23: housemates on similar hours get twice the time at the shared privy and basin (one may wait for the other)
+  const PRIVY = r.shared ? 2 * B.LIFE_PRIVY_MIN : B.LIFE_PRIVY_MIN, WASH = r.shared ? 2 * B.LIFE_WASH_MIN : B.LIFE_WASH_MIN;
   let t = wake;
   const add = (kind: LifeKind, end: number, anchor: string, from?: string) => {
     if (end <= t) return;
@@ -47,8 +49,8 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   const windowOf = (at: number) => W.find(w => at >= w.from && at < w.to);
 
   // Morning at home: privy, wash, breakfast, then work at home (or sit at the table) until it is time to leave.
-  add('privy', t + B.LIFE_PRIVY_MIN, r.anchors.privy);
-  add('wash', t + B.LIFE_WASH_MIN, r.anchors.wash);
+  add('privy', t + PRIVY, r.anchors.privy);
+  add('wash', t + WASH, r.anchors.wash);
   const breakfast = clamp(D + r.meals[0].at + j('meal0'), t, depart - B.LIFE_MEAL_HOME_MIN);
   fill(fillKind, breakfast, fillAt);
   add('meal', breakfast + B.LIFE_MEAL_HOME_MIN, r.meals[0].where);
@@ -73,7 +75,7 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
   add('walk', workTo + r.walkHome, r.anchors.door, last.anchor);
 
   // Evening at home: privy, supper (waiting at the table if home early), a drink, the optional moment, bed.
-  add('privy', t + B.LIFE_PRIVY_MIN, r.anchors.privy);
+  add('privy', t + PRIVY, r.anchors.privy);
   const suppers = [1, 2].filter(k => !windowOf(r.meals[k].at));
   suppers.forEach((k, n) => {
     const after = (suppers.length - 1 - n) * B.LIFE_MEAL_HOME_MIN;
@@ -82,22 +84,22 @@ export function planDay(r: ResidentRoutine, seed: number, day: number, cond: Lif
     add('meal', at + B.LIFE_MEAL_HOME_MIN, r.meals[k].where);
   });
   add('drink', t + B.LIFE_DRINK_HOME_MIN, r.anchors.seat);
-  const third = visits >= 3 && bed - t >= B.LIFE_MOMENT_SHORTEST + B.LIFE_PRIVY_MIN;
+  const third = visits >= 3 && bed - t >= B.LIFE_MOMENT_SHORTEST + PRIVY;
   // indoors when any part of the moment falls on a wet or sheltering day: this day's before midnight, the next day's after
-  const mEnd = Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? B.LIFE_PRIVY_MIN : 0)), midnight = D + 1440;
+  const mEnd = Math.min(t + B.LIFE_MOMENT_MIN, bed - (third ? PRIVY : 0)), midnight = D + 1440;
   const indoors = (t < midnight && (cond.wet || cond.shelter)) || (mEnd > midnight && (next.wet || next.shelter));
   add('moment', mEnd, indoors ? r.moments.wet : dryMoment(r, seed, day));
-  fill('rest', bed - (third ? B.LIFE_PRIVY_MIN : 0), r.anchors.seat);
+  fill('rest', bed - (third ? PRIVY : 0), r.anchors.seat);
   if (third) add('privy', bed, r.anchors.privy);
 
   // Night: one seeded privy visit on four-visit days, kept clear of 01:30-02:30 and of bed and waking by an hour.
   if (visits >= 4) {
-    const lo = bed + 60, hi = nextWake - 60 - B.LIFE_PRIVY_MIN, qs = D + 1440 + B.LIFE_NIGHT_QUIET[0] - B.LIFE_PRIVY_MIN, qe = D + 1440 + B.LIFE_NIGHT_QUIET[1];
+    const lo = bed + 60, hi = nextWake - 60 - PRIVY, qs = D + 1440 + B.LIFE_NIGHT_QUIET[0] - PRIVY, qe = D + 1440 + B.LIFE_NIGHT_QUIET[1];
     const a = Math.max(0, Math.min(qs, hi) - lo), b = Math.max(0, hi - Math.max(qe, lo));
     if (a + b > 0) {
       const u = Math.floor(lifeRand(seed, day, r.id, 'nightPrivy') * (a + b)), at = u < a ? lo + u : Math.max(qe, lo) + (u - a);
       add('sleep', at, r.anchors.bed);
-      add('privy', at + B.LIFE_PRIVY_MIN, r.anchors.privy);
+      add('privy', at + PRIVY, r.anchors.privy);
     }
   }
   add('sleep', nextWake, r.anchors.bed);
