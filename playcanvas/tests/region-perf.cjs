@@ -17,6 +17,7 @@ const HOURS = [8, 13, 21];
   await virtualStart(p);
   const out = await p.evaluate(async ([PLACES, HOURS]) => {
     const g = window.__game, res = {};
+    window.__vclock.on = false;                         // the bench times real CPU work: performance.now must be the real clock
     g.s.nextDueDay = 999; g.s.gameover = null;
     const keep = () => { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; n.fatigue = 10; n.bladder = 0; n.bowel = 0; n.stress = 0; };
     for (const [place, [x, z]] of Object.entries(PLACES)) {

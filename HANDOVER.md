@@ -6,6 +6,29 @@ or a human developer can take over. Read this file first, then `docs/STATUS.md`,
 
 ---
 
+## 0. PlayCanvas port: state at P25 (12 Dec 2026)
+
+The port lives on branch `playcanvas-port`; `main` is the v0.9.x three.js game and is untouched. The prompt pack
+P00–P25 has been worked through to the end. The record is in `playcanvas/audit/`:
+
+- **Read first:** `P24_RELEASE.md`. It has the frozen candidate with its hashes, every gate result, the requirement
+  matrix, the open owner decisions, and the launch and rollback steps.
+- **Then:** `P25_MANUAL_PLAY.md`. It has one observed session, follow-ups F1–F7, and the protocol for a five-player
+  study that has not been run.
+- **Regional life:** `P21_EAST.md`, `P22_WEST.md`, `P23_SOUTH.md`. 19 residents live in 13 of the source's own
+  houses, clean over full weeks on two seeds.
+- **Not done:** P17 habits and P18 lights are wired as rules only. P19 needs a real GPU. The real five-player study.
+- **Next action:** upload the candidate `game.js.gz` into PlayCanvas asset 319178817 (`P24_RELEASE.md` section 6). It
+  was not uploaded because the browser was unreachable. After that, settle the owner decisions, then take F5 (walkers
+  stuck on fixed `via` legs), which is the largest remaining gap in the weeks.
+- **Build and test:**
+  - `node playcanvas/build.mjs` writes `playcanvas/dist/game.js(.gz)`;
+  - `npm run test:sim|routine|enemies|qol|regions` runs the rules tests;
+  - the browser fixtures are in `playcanvas/tests/*.cjs` (`BUNDLE=…` tests another build);
+  - `evidence/p24/run-matrix.sh` runs the whole matrix.
+
+---
+
 ## 1. What the game is
 
 A browser 3D survival life-sim RPG with first- and third-person views, built in TypeScript and three.js. It combines

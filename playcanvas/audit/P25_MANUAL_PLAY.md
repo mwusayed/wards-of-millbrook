@@ -6,6 +6,8 @@ P25 asks for real manual play by a small group of new players (about five), obse
 
 What exists is one observed session: Claude playing the launch build by hand in the owner's Chrome while the owner watched (Day 2–3 of the owner's save, 2026-12-12). Claude is not a new player. It knew the game's code, and it played through screenshots and synthetic keys, not a mouse. So the session is evidence about friction a player can hit. It says nothing about how often players hit it, or how they feel.
 
+The build watched was the play-test build (`3ea5ad8`). The release candidate (`64740bd`, `P24_RELEASE.md`) adds homes for the regions' residents and the planner fixes behind them. It has not been played by hand yet. F5 below was refined with the week evidence gathered for P24.
+
 Section 1 records what was observed. Section 2 interprets it, kept apart. Section 3 has the follow-up prompts. Section 4 is the protocol for the five-player study, ready to run.
 
 ## 1. Observations (the watched session, in order)
