@@ -39,9 +39,15 @@ export interface ResidentRoutine {
   pins: [quest: string, stage: number][];
   /** A night trade: on duty at 02:00 instead of in bed. */
   nightRole?: string;
-  /** P21-P23: shares one privy and one basin with someone awake at much the same hours. Their privy and wash blocks are
-   *  twice as long, so a few minutes' wait for the housemate still leaves time to go. */
+  /** P21-P23: shares one privy and one basin with a housemate awake at much the same hours. The town plan (townPlans)
+   *  puts their visits one after the other, never at once. */
   shared?: true;
+  /** P23: walks slower than the usual 1.6 (pace = 1.6 / speed): the short home blocks that start with a few steps across
+   *  the room (the evening drink, a short rest) are stretched by it, so the steps fit. Unset: the usual pace. */
+  pace?: number;
+  /** P21-P23: lives in one of the regions' larger houses (the source's own buildings, `kept`): the walk from the privy or
+   *  basin to the table takes longer than Millbrook's cottages allow for (planDay's fill). */
+  roomy?: true;
 }
 
 const hh = (h: number, m = 0) => h * 60 + m;
@@ -65,7 +71,7 @@ export const BRAM: ResidentRoutine = {
 };
 
 /** Build a template: `meals` are [time, where] with 'home' meaning the resident's own seat. */
-function resident(id: string, household: string, t: { wake: number; bed: number; meals: [number, string][]; drinks?: [number, string][]; work: WorkWindow[]; walkHome: number; homework?: string; pins?: [string, number][]; nightRole?: string; extra?: string[]; shared?: true }): ResidentRoutine {
+function resident(id: string, household: string, t: { wake: number; bed: number; meals: [number, string][]; drinks?: [number, string][]; work: WorkWindow[]; walkHome: number; homework?: string; pins?: [string, number][]; nightRole?: string; extra?: string[]; shared?: true; pace?: number }): ResidentRoutine {
   const h = home(household, id), where = (w: string) => (w === 'home' ? h.anchors.seat : w);
   return {
     id, household, wake: t.wake, bed: t.bed,
@@ -74,9 +80,12 @@ function resident(id: string, household: string, t: { wake: number; bed: number;
     work: t.work, walkHome: t.walkHome, ...(t.homework ? { homework: t.homework } : {}),
     ...h, ...(t.extra ? { moments: { ...h.moments, extra: t.extra } } : {}), pins: t.pins ?? [], ...(t.nightRole ? { nightRole: t.nightRole } : {}),
     ...(t.shared ? { shared: true as const } : {}),
+    ...(t.pace ? { pace: t.pace } : {}),
   };
 }
 const W = (from: number, to: number, anchor: string, cls: ProtectClass, walk: number): WorkWindow => ({ from, to, anchor, cls, walk });
+/** P21-P23: a resident of one of the regions' houses (east-homes.ts, region-homes.ts). */
+const regional = (...a: Parameters<typeof resident>): ResidentRoutine => ({ ...resident(...a), roomy: true });
 
 export const SERA = resident('sera', 'hh_store', {
   wake: hh(4, 30), bed: hh(22, 30), meals: [[hh(5, 15), 'home'], [hh(12), 'stop:1'], [hh(19, 30), 'home']], drinks: [[hh(15), 'stop:2']],
@@ -137,44 +146,44 @@ export const NEIGHBOURS: [string, string][] = [
 // (render/npcs_east.ts) minus the night stop, which home replaces. Walking minutes cover the routes on the resident's
 // floor at their own walking speed with 15% to spare (tests/region-homes.test.ts; most walk 1.6 m per game minute, Jago
 // and Nan 0.8, Marrow 0.9). Pins: the quest stages that name the resident (story.ts).
-export const HOBB = resident('hobb', 'hh_varley', {
+export const HOBB = regional('hobb', 'hh_varley', {
   shared: true,
   wake: hh(4, 20), bed: hh(21, 30), meals: [[hh(5, 5), 'home'], [hh(13), 'stop:1'], [hh(19, 45), 'home']], drinks: [[hh(16), 'stop:2']],
   work: [W(hh(6), hh(12), 'stop:0', 'available', 19), W(hh(12), hh(14), 'stop:1', 'available', 21), W(hh(14), hh(19), 'stop:2', 'available', 18)], walkHome: 16,
   pins: [['eq4', 1]],
 });
 // one privy and one basin between Nell and her father: their longer blocks (shared) leave time to wait for each other
-export const NELL = resident('nell', 'hh_varley', {
+export const NELL = regional('nell', 'hh_varley', {
   shared: true,
   wake: hh(4, 25), bed: hh(21, 15), meals: [[hh(5, 30), 'home'], [hh(12, 30), 'stop:1'], [hh(19, 40), 'home']],
   work: [W(hh(6), hh(10), 'stop:0', 'available', 4), W(hh(10), hh(16), 'stop:1', 'available', 33), W(hh(16), hh(19), 'stop:2', 'available', 24)], walkHome: 20,
   pins: [['eq5', 1]],
 });
-export const ULRIC = resident('ulric', 'hh_woodcutters', {
+export const ULRIC = regional('ulric', 'hh_woodcutters', {
   wake: hh(5, 20), bed: hh(21), meals: [[hh(5, 50), 'home'], [hh(12, 30), 'stop:0'], [hh(18), 'home']],
   work: [W(hh(7), hh(17), 'stop:0', 'available', 8)], walkHome: 8,
 });
-export const GARROW = resident('garrow', 'hh_garrow', {
+export const GARROW = regional('garrow', 'hh_garrow', {
   wake: hh(6, 10), bed: hh(22, 30), meals: [[hh(6, 40), 'home'], [hh(12, 30), 'stop:0'], [hh(20, 30), 'home']], drinks: [[hh(15), 'stop:0']],
   work: [W(hh(8), hh(17), 'stop:0', 'spot', 28), W(hh(17), hh(20), 'stop:1', 'available', 17)], walkHome: 21,
   pins: [['eq1', 1], ['eq2', 6], ['eq6', 2]],
 });
-export const ILSE = resident('ilse', 'hh_ilse', {
+export const ILSE = regional('ilse', 'hh_ilse', {
   wake: hh(5, 10), bed: hh(22), meals: [[hh(5, 40), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 45), 'home']], drinks: [[hh(15, 30), 'stop:0']],
   work: [W(hh(7), hh(19), 'stop:0', 'spot', 27)], walkHome: 27,
   pins: [['eq2', 0]],
 });
-export const CORWIN = resident('corwin', 'hh_hale', {
+export const CORWIN = regional('corwin', 'hh_hale', {
   wake: hh(6, 10), bed: hh(23, 45), meals: [[hh(6, 40), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(20, 45), 'stop:1']],
   work: [W(hh(8), hh(18), 'stop:0', 'available', 12), W(hh(18), hh(22), 'stop:1', 'available', 43)], walkHome: 45,
 });
-export const SELA = resident('sela', 'hh_brask', {
+export const SELA = regional('sela', 'hh_brask', {
   shared: true,
   wake: hh(6, 10), bed: hh(21, 30), meals: [[hh(6, 55), 'home'], [hh(12, 30), 'stop:0'], [hh(18, 45), 'home']],
   work: [W(hh(8), hh(18), 'stop:0', 'spot', 31)], walkHome: 31,
   pins: [['eq3', 0]],
 });
-export const KIT = resident('kit', 'hh_brask', {
+export const KIT = regional('kit', 'hh_brask', {
   shared: true,
   wake: hh(5, 15), bed: hh(22, 30), meals: [[hh(6), 'home'], [hh(12, 30), 'stop:1'], [hh(19, 30), 'stop:3']],
   work: [W(hh(7), hh(11), 'stop:0', 'available', 26), W(hh(11), hh(14), 'stop:1', 'available', 36), W(hh(14), hh(18), 'stop:2', 'available', 42), W(hh(18), hh(21), 'stop:3', 'available', 20)], walkHome: 16,
@@ -182,17 +191,17 @@ export const KIT = resident('kit', 'hh_brask', {
 export const EAST_ROUTINES: Record<string, ResidentRoutine> = { hobb: HOBB, nell: NELL, ulric: ULRIC, garrow: GARROW, ilse: ILSE, corwin: CORWIN, sela: SELA, kit: KIT };
 
 // ---- P22: Westmarch (Fernhollow). Households from render/region-homes.ts; windows are the source stops minus the night stop.
-export const MARRA = resident('marra', 'hh_quill', {
+export const MARRA = regional('marra', 'hh_quill', {
   shared: true,
   wake: hh(5, 20), bed: hh(23, 30), meals: [[hh(6, 5), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(20, 30), 'stop:1']],
   work: [W(hh(7), hh(18), 'stop:0', 'available', 14), W(hh(18), hh(22), 'stop:1', 'available', 16)], walkHome: 18,
 });
-export const EBBA = resident('ebba', 'hh_quill', {
+export const EBBA = regional('ebba', 'hh_quill', {
   shared: true,
   wake: hh(4, 30), bed: hh(24, 20), meals: [[hh(5, 15), 'home'], [hh(12, 30), 'stop:0'], [hh(20), 'stop:1']], drinks: [[hh(21, 30), 'stop:1']],
   work: [W(hh(6), hh(19), 'stop:0', 'available', 11), W(hh(19), hh(23), 'stop:1', 'available', 8)], walkHome: 19,
 });
-export const TOBIN = resident('tobin', 'hh_crake', {
+export const TOBIN = regional('tobin', 'hh_crake', {
   wake: hh(5, 15), bed: hh(24, 30), meals: [[hh(5, 45), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(21), 'stop:1']],
   work: [W(hh(7), hh(18), 'stop:0', 'available', 15), W(hh(18), hh(23), 'stop:1', 'available', 26)], walkHome: 23,
 });
@@ -200,41 +209,45 @@ export const WEST_ROUTINES: Record<string, ResidentRoutine> = { marra: MARRA, eb
 
 // ---- P23: the southern coast (Gullhaven). The source keeps several of them out until 22:00-23:00 (the Anchor and Gull)
 // and Lowdy's mussel beds are a 50-minute walk west: their nights are short, as their source days are long.
-export const BREE = resident('bree', 'hh_calloway', {
+export const BREE = regional('bree', 'hh_calloway', {
   shared: true,
   wake: hh(4, 10), bed: hh(24, 40), meals: [[hh(4, 55), 'home'], [hh(12, 30), 'stop:1'], [hh(21), 'stop:3']], drinks: [[hh(15), 'stop:1']],
   work: [W(hh(6), hh(11), 'stop:0', 'spot', 27), W(hh(11), hh(17), 'stop:1', 'spot', 8), W(hh(17), hh(20), 'stop:2', 'available', 12), W(hh(20), hh(23), 'stop:3', 'available', 14)], walkHome: 31,
   pins: [['sq1', 3], ['sq2', 7]],
 });
-export const LOWDY = resident('lowdy', 'hh_calloway', {
+export const LOWDY = regional('lowdy', 'hh_calloway', {
   shared: true,
   wake: hh(3, 40), bed: hh(24, 15), meals: [[hh(4, 25), 'home'], [hh(12, 30), 'stop:1'], [hh(19, 30), 'stop:2']],
   work: [W(hh(6), hh(10), 'stop:0', 'available', 57), W(hh(10), hh(18), 'stop:1', 'available', 55), W(hh(18), hh(22), 'stop:2', 'available', 62)], walkHome: 62,
 });
-export const JAGO = resident('jago', 'hh_vosper', {
-  wake: hh(6), bed: hh(25), meals: [[hh(6, 30), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(21), 'stop:1']],
+export const JAGO = regional('jago', 'hh_vosper', {
+  pace: 1.6 / 0.8,                 // Captain Jago walks at 0.8 (npcs_south.ts)
+  // bed 01:15: home at 00:08, a slow privy and drink (pace), and still a whole moment on an early night (jitter -30)
+  wake: hh(6), bed: hh(25, 15), meals: [[hh(6, 30), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(21), 'stop:1']],
   work: [W(hh(8), hh(18), 'stop:0', 'available', 62), W(hh(18), hh(23), 'stop:1', 'available', 31)], walkHome: 68,
 });
-export const MORWENNA = resident('morwenna', 'hh_kitto', {
+export const MORWENNA = regional('morwenna', 'hh_kitto', {
   wake: hh(3), bed: hh(23, 40), meals: [[hh(3, 30), 'home'], [hh(12), 'stop:0'], [hh(19, 30), 'stop:2']],
   work: [W(hh(5), hh(13), 'stop:0', 'available', 27), W(hh(13), hh(18), 'stop:1', 'available', 3), W(hh(18), hh(22), 'stop:2', 'available', 17)], walkHome: 36,
 });
-export const MARROW = resident('marrow', 'hh_marrow', {
+export const MARROW = regional('marrow', 'hh_marrow', {
+  pace: 1.6 / 0.9,                 // Collector Marrow walks at 0.9
   shared: true,
   wake: hh(5), bed: hh(25, 20), meals: [[hh(5, 45), 'home'], [hh(12, 30), 'stop:0'], [hh(20), 'stop:1']], drinks: [[hh(21, 30), 'stop:1']],
   work: [W(hh(7), hh(19), 'stop:0', 'available', 55), W(hh(19), hh(23), 'stop:1', 'available', 51)], walkHome: 75,
 });
-export const PASCO = resident('pasco', 'hh_marrow', {
+export const PASCO = regional('pasco', 'hh_marrow', {
   shared: true,
   wake: hh(5), bed: hh(23, 50), meals: [[hh(5, 45), 'home'], [hh(12, 30), 'stop:0'], [hh(20), 'stop:1']],
   work: [W(hh(7), hh(19), 'stop:0', 'available', 27), W(hh(19), hh(22), 'stop:1', 'available', 33)], walkHome: 38,
 });
-export const NAN = resident('nan', 'hh_polgreen', {
+export const NAN = regional('nan', 'hh_polgreen', {
+  pace: 1.6 / 0.8,                 // Nan Polgreen walks at 0.8
   shared: true,
   wake: hh(5), bed: hh(23, 40), meals: [[hh(5, 45), 'home'], [hh(12, 30), 'stop:0'], [hh(19), 'stop:1']],
   work: [W(hh(7), hh(18), 'stop:0', 'available', 50), W(hh(18), hh(21), 'stop:1', 'available', 54)], walkHome: 99,
 });
-export const TEGEN = resident('tegen', 'hh_polgreen', {
+export const TEGEN = regional('tegen', 'hh_polgreen', {
   shared: true,
   wake: hh(5), bed: hh(24), meals: [[hh(5, 45), 'home'], [hh(12, 30), 'stop:0'], [hh(19, 30), 'stop:1']], drinks: [[hh(20, 30), 'stop:1']],
   work: [W(hh(7), hh(18), 'stop:0', 'available', 19), W(hh(18), hh(22), 'stop:1', 'available', 44)], walkHome: 51,

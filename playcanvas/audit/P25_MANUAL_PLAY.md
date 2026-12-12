@@ -78,10 +78,10 @@ The prompts below are still open. Each is narrow and replayable. Balance and sto
 - **Files:** `src/sim/feed.ts` (survival lines), `src/sim/state.ts` (`collapse`), `src/ui/hud.ts`.
 - **Acceptance:** to be written once the owner picks an option. Recommendation: the icons and markers first, since they change no numbers.
 
-### F5. Source walkers stuck in Ashford (routine fix; pre-existing)
-- **Trigger:** an east week (`WEEK_REGION=east node playcanvas/tests/week.cjs 61 7`) on any build.
-- **Current:** Tamsin, Dace, Oskar, Mags and Merrin lose access to their source stops: Tamsin 9,222 minutes in a week, Mags 3,859. The numbers are identical on the build before P21 (`evidence/p21/coverage-east-61-base.json`).
-- **Cause:** their stops use fixed `via` waypoints, and those legs meet walls. P12's detour router covers only Millbrook's floor and never applies to `via` legs.
+### F5. Source walkers stuck on fixed `via` legs (routine fix; pre-existing)
+- **Trigger:** a region week (`WEEK_REGION=east|west|south node playcanvas/tests/week.cjs 61 7`) on any build.
+- **Current:** in the east, Tamsin, Dace, Oskar, Mags and Merrin lose access to their source stops: Tamsin 9,222 minutes in a week, Mags 3,859. On the coast, Old Treloar stands at (79.6, 340.4) on Gullhaven's quay for days. The failures are identical, line for line, on the build before P21 (`evidence/p2x/coverage-*-61-base.json`): 151 in the east, 299 in the west, 194 on the coast.
+- **Cause:** their stops use fixed `via` waypoints, and those legs meet walls. P12's detour router covers only Millbrook's floor and never applies to `via` legs. It only shows while the player is near: within 75 m (`Townsfolk.update`, `far`) a walker steps with collisions, and `walk()` swaps between a side heading and the straight one, so it never returns null, `stuckT` never grows and the walker never steps through. Further away it walks straight through everything. The week harness keeps the player in the region's square all week, so it sees this at its worst. A player standing nearby sees the same.
 - **Expected:** every source stop reached within its walk allowance.
 - **Files:** `src/render/npcs.ts` (`viaQ`, `Townsfolk.router`), `src/sim/nav.ts` (`detourVia`), `src/main.ts` (`Townsfolk.router`).
 - **Constraints:** a clear straight leg is walked exactly as before; only a leg that meets a wall is detoured, on the floor that holds both ends.

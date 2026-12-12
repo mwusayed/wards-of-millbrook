@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { planDay, blockAt, townPlans, wakeAt, type LifeBlock, type LifeCond } from '../src/sim/routine';
 import { BRAM, ROUTINES, APPROVED, NEIGHBOURS, EAST_ROUTINES, WEST_ROUTINES, SOUTH_ROUTINES, type ResidentRoutine } from '../src/sim/residents';
 import { QUESTS } from '../src/sim/story';
+import { NPCS } from '../src/render/npcs';
 import * as B from '../src/sim/balance';
 import { readFileSync } from 'node:fs';
 
@@ -215,21 +216,103 @@ t('P22/P23: every Westmarch and southern-coast resident with a home keeps the da
     for (const seed of SEEDS.slice(0, 2)) for (const day of [3, 4]) keepsInvariants(r, seed, day, d => planDay(r, seed, d, WET));
   }
 });
-t('housemates on similar hours (shared) get 16-minute privy and wash blocks; everyone else keeps 8 (Millbrook unchanged)', () => {
-  const ALL = [...Object.values(ROUTINES), ...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)];
-  const sharedIds = ALL.filter(r => r.shared).map(r => r.id).sort();
-  assert.deepEqual(sharedIds, ['bree', 'ebba', 'hobb', 'kit', 'lowdy', 'marra', 'marrow', 'nan', 'nell', 'pasco', 'sela', 'tegen']);
-  for (const r of ALL) for (const seed of SEEDS.slice(0, 2)) for (const day of [2, 3]) {
-    // a block may be stretched by a filler shorter than LIFE_FILLER_MIN after it (planDay's fill), never shortened
-    const p = planDay(r, seed, day, DRY);
-    for (const b of p.filter(b => b.kind === 'privy' || b.kind === 'wash')) {
+const REGIONS = [EAST_ROUTINES, WEST_ROUTINES, SOUTH_ROUTINES].map(x => Object.values(x));
+const COND3 = [[DRY, DRY], [WET, WET], [DRY, WET], [GATE, DRY]] as const;
+t('housemates never use the privy or the basin at the same time (town plans, every shared household)', () => {
+  const ALL = [...Object.values(ROUTINES), ...REGIONS.flat()];
+  assert.deepEqual(ALL.filter(r => r.shared).map(r => r.id).sort(), ['bree', 'ebba', 'hobb', 'kit', 'lowdy', 'marra', 'marrow', 'nan', 'nell', 'pasco', 'sela', 'tegen']);
+  let pairs = 0;
+  for (const rs of REGIONS) for (const seed of [...SEEDS, 61, 62]) for (const day of DAYS) for (const [c, n] of COND3) {
+    const plans = townPlans(rs, seed, day, c, n), byHome = new Map<string, ResidentRoutine[]>();
+    for (const r of rs) if (r.shared) byHome.set(r.household, [...(byHome.get(r.household) ?? []), r]);
+    for (const [, hs] of byHome) for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) {
+      const uses = (r: ResidentRoutine) => plans[r.id].filter(b => b.kind === 'privy' || b.kind === 'wash');
+      for (const a of uses(hs[i])) for (const b of uses(hs[j])) {
+        pairs++;
+        assert.ok(a.anchor !== b.anchor || a.end <= b.start || b.end <= a.start,
+          `seed ${seed} day ${day}: ${hs[i].id} ${a.kind} ${hhmm(a.start)}-${hhmm(a.end)} and ${hs[j].id} ${b.kind} ${hhmm(b.start)}-${hhmm(b.end)}`);
+      }
+    }
+  }
+  assert.ok(pairs > 1000, `only ${pairs} pairs checked`);
+});
+t('housemates never share the privy or the basin across midnight either (a night visit against the next morning)', () => {
+  let nights = 0;
+  for (const rs of REGIONS) for (const seed of [...SEEDS, 61, 62]) for (let day = 1; day <= 12; day++) {
+    const today = townPlans(rs, seed, day, DRY, DRY), tomorrow = townPlans(rs, seed, day + 1, DRY, DRY);
+    const homes = new Map<string, ResidentRoutine[]>();
+    for (const r of rs) if (r.shared) homes.set(r.household, [...(homes.get(r.household) ?? []), r]);
+    for (const hs of homes.values()) for (const a of hs) for (const b of hs) {
+      if (a === b) continue;
+      const night = today[a.id].filter((x, i, p) => x.kind === 'privy' && p[i - 1]?.kind === 'sleep');
+      const morning = tomorrow[b.id].filter(x => x.kind === 'privy' || x.kind === 'wash');
+      for (const n of night) for (const m of morning) {
+        nights++;
+        assert.ok(n.anchor !== m.anchor || n.end <= m.start || m.end <= n.start, `seed ${seed} day ${day}: ${a.id} night privy ${hhmm(n.start)}-${hhmm(n.end)}, ${b.id} ${m.kind} ${hhmm(m.start)}-${hhmm(m.end)}`);
+      }
+    }
+  }
+  assert.ok(nights > 100, `only ${nights} night visits checked`);
+});
+t('a rest after the moment is long enough to walk back from the doorstep (LIFE_AFTER_MOMENT_MIN x pace), or there is none', () => {
+  for (const r of [...Object.values(ROUTINES), ...REGIONS.flat()]) for (const seed of SEEDS) for (const day of DAYS) for (const [c, n] of COND3) {
+    const p = planDay(r, seed, day, c, n), i = p.findIndex(b => b.kind === 'moment'), after = p[i + 1];
+    if (after?.kind !== 'rest') continue;
+    const need = Math.round(B.LIFE_AFTER_MOMENT_MIN * (r.pace ?? 1));
+    assert.ok(after.end - after.start >= need, `${r.id} seed ${seed} day ${day}: rest ${hhmm(after.start)}-${hhmm(after.end)} after the moment`);
+  }
+});
+t('a slow walker sits down before a third privy visit instead of walking to it from the doorstep', () => {
+  for (const r of REGIONS.flat().filter(x => x.pace)) for (const seed of SEEDS) for (const day of DAYS) {
+    const p = planDay(r, seed, day, DRY), i = p.findIndex(b => b.kind === 'moment');
+    const k = p.findIndex((b, j) => j > i && b.kind === 'privy' && p[j + 1]?.kind === 'sleep' && p[j - 1]?.kind !== 'sleep');
+    if (k < 0) continue;
+    assert.equal(p[k - 1].kind, 'rest', `${r.id} seed ${seed} day ${day}: ${p[k - 1].kind} before the third privy visit`);
+  }
+});
+t('regions: no short rest straight after the privy or the basin (the walk to the table fits; Millbrook keeps its recorded plans)', () => {
+  assert.ok(REGIONS.flat().every(r => r.roomy) && Object.values(ROUTINES).every(r => !r.roomy), 'roomy is the regions, exactly');
+  for (const r of REGIONS.flat()) for (const seed of SEEDS) for (const day of DAYS) for (const [c, n] of COND3) {
+    const p = planDay(r, seed, day, c, n), need = Math.round(B.LIFE_AFTER_MOMENT_MIN * (r.pace ?? 1));
+    p.forEach((b, i) => {
+      const before = p[i - 1];
+      if (b.kind === 'rest' && before && (before.kind === 'privy' || before.kind === 'wash'))
+        assert.ok(b.end - b.start >= need, `${r.id} seed ${seed} day ${day}: ${before.kind} then rest ${hhmm(b.start)}-${hhmm(b.end)}`);
+    });
+  }
+});
+t('a privy visit keeps its own length for everyone, housemates and slow walkers included (nobody hidden past the limit)', () => {
+  // a block may be stretched by a filler shorter than LIFE_FILLER_MIN after it (planDay's fill), never shortened
+  for (const rs of [Object.values(ROUTINES), ...REGIONS]) for (const seed of SEEDS.slice(0, 3)) for (const day of [2, 3, 5]) for (const [c, n] of COND3) {
+    const plans = townPlans(rs, seed, day, c, n);
+    for (const r of rs) for (const b of plans[r.id].filter(b => b.kind === 'privy' || b.kind === 'wash')) {
       const len = b.end - b.start;
-      if (r.shared) assert.ok(len >= 16, `${r.id} ${b.kind} at ${hhmm(b.start)}: ${len} min`);
-      else assert.ok(len >= 8 && len < 8 + B.LIFE_FILLER_MIN, `${r.id} ${b.kind} at ${hhmm(b.start)}: ${len} min`);
+      // a wash in a region's house may run on at the basin (planDay's fill, `roomy`); a privy visit never does
+      const most = b.kind === 'wash' && r.roomy ? 8 + Math.round(B.LIFE_AFTER_MOMENT_MIN * (r.pace ?? 1)) : 8 + B.LIFE_FILLER_MIN;
+      assert.ok(len >= 8 && len < most, `${r.id} ${b.kind} at ${hhmm(b.start)}: ${len} min`);
     }
   }
 });
-t('every shared household has two members with overlapping waking hours (the reason for the longer blocks)', () => {
+t('the household pass keeps every plan whole: invariants hold on the town plans of every region', () => {
+  for (const rs of REGIONS) for (const seed of [SEEDS[0], 61, 62]) for (const day of DAYS.slice(0, 6)) for (const r of rs)
+    keepsInvariants(r, seed, day, d => townPlans(rs, seed, d, DRY)[r.id]);
+});
+t('slow walkers: pace is 1.6 / their speed, and their short home blocks are stretched by it', () => {
+  const slow: Record<string, number> = {};
+  for (const d of NPCS) if (d.speed && d.speed < 1.6) slow[d.id] = 1.6 / d.speed;
+  for (const r of [...Object.values(ROUTINES), ...REGIONS.flat()]) {
+    if (slow[r.id]) assert.ok(Math.abs((r.pace ?? 1) - slow[r.id]) < 0.05, `${r.id}: pace ${r.pace} for speed ${1.6 / slow[r.id]}`);
+    else assert.equal(r.pace, undefined, `${r.id}: pace set but walks at the usual speed`);
+  }
+  for (const id of ['jago', 'marrow', 'nan']) {
+    const r = REGIONS.flat().find(x => x.id === id)!;
+    for (const seed of SEEDS) for (const day of [2, 3]) {
+      const d = planDay(r, seed, day, DRY).find(b => b.kind === 'drink' && b.anchor === r.anchors.seat)!;
+      assert.ok(d.end - d.start >= Math.round(B.LIFE_DRINK_HOME_MIN * r.pace!), `${id}: home drink ${d.end - d.start} min`);
+    }
+  }
+});
+t('every shared household is marked: two or more under one roof share, one alone never does', () => {
   const ALL = [...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)];
   const byHome = new Map<string, ResidentRoutine[]>(); for (const r of ALL) byHome.set(r.household, [...(byHome.get(r.household) ?? []), r]);
   for (const [h, rs] of byHome) { if (rs.length < 2) { assert.ok(rs.every(r => !r.shared), `${h}: alone but shared`); continue; } assert.ok(rs.every(r => r.shared), `${h}: housemates not marked shared`); }

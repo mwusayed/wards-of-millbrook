@@ -34,4 +34,13 @@ Two existing cottages kept exactly as `west.ts` builds them and furnished (`rend
 
 ## 5. Results
 
-(filled in from the browser week below)
+Browser week: seed 61, 7 days, the player in Fernhollow's green all week (`BUNDLE=<candidate> WEEK_REGION=west node playcanvas/tests/week.cjs 61 7 <trace>`). Analysed with `npx tsx tests/week/report.ts <trace> <md> <json>`. Evidence: `evidence/p22/week-west-61f.json` and `coverage-west-61f.md`/`.json`. Baseline: the same week on the QoL build before P21 (`*-61-base.*`).
+
+- **The 3 residents with a home here (Marra, Ebba, Tobin), every day:**
+  - 3 meals, 2–4 privy visits, a wash after waking and one moment;
+  - in bed at 02:00, 7/7, with their own spots and privacy kept;
+  - 0 activities missed, 0 minutes without access, 0 stalls.
+- **All 29 residents with a home, in the same run** (Millbrook's 10 and the regions' 19): 3,782 activities, 0 missed.
+- **Walkers on source schedules:** 299 failures, line for line the baseline's (0 new, 0 gone). The cause and a fix are follow-up F5 (`P25_MANUAL_PLAY.md`).
+- Marra and Ebba share the Quill cottage (`shared`). With the household pass they are never at the privy or the basin together. The baseline's 211 failures for these three, who had no home then, are gone.
+- World building now draws more from the seeded stream, so this build's game seed differs from the pre-P21 build's (493990 against 289741). Weather and the ±30-minute jitter therefore differ from the baseline run. The baseline is compared only for walkers on fixed source schedules, which neither affects.

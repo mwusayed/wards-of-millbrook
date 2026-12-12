@@ -52,11 +52,12 @@ These 14 residents keep their source schedules. That is the P12 rule for Millbro
 ## 4. What was built
 
 - **Engine (shared, no Millbrook change).** A home names its navigation floor (`HomeLayout.floor`, default `'town'`). The life driver routes on its home's floor. The game's `NavWorld` gets three east floors beside the town's: `east-ashford`, `east-farm` and `east-thornwood` (`render/east-homes.ts`). No resident's day crosses floors. The east residents plan with their own `TownPlanner`. No Millbrook neighbour is near enough to chat, so there are no east chat pairs.
-- **Homes.** Six existing east houses are kept exactly as east.ts builds them: footprint, doorway, roof, windows, floor. They are furnished with the shared home kit (new kind `kept`). The Varleys' hearth, which is the player's `farm_hearth`, stays: their table moves beside it (`tableAt`).
-- **Routines** (`src/sim/residents.ts`, `EAST_ROUTINES`). Work windows are each resident's own source stops minus the night stop. Walking minutes are measured on the floor at 1.6 m per game minute. Pins are the quest stages in section 1.
+- **Homes.** Six existing east houses are kept exactly as east.ts builds them: footprint, doorway, roof, windows, floor. They are furnished with the shared home kit (new kind `kept`). In the big houses the kit is laid out within 7.7 m of the door wall (`span`), so bed, privy and basin stay within 8 m of each other. The Varleys' hearth, which is the player's `farm_hearth`, stays: their table moves beside it (`tableAt`).
+- **Routines** (`src/sim/residents.ts`, `EAST_ROUTINES`). Work windows are each resident's own source stops minus the night stop. Walking minutes are measured on the floor at the resident's own speed, with 15% to spare. Pins are the quest stages in section 1.
+- **Households (planner, shared with P22 and P23).** Housemates on similar hours (`shared`: the Varleys, Sela and Kit) never use the privy or the basin at once. `townPlans` puts one visit after the other: the later one waits in bed, at the table or at the door. A night visit is moved around a housemate's next morning, or skipped. In the regions' bigger houses (`roomy`), a gap of under 10 minutes after the privy or basin is spent there or at the door, not as a rest the walker cannot reach. A rest after the evening moment is 10 minutes or more, or the moment runs on. Millbrook's plans are unchanged: no Millbrook resident is `shared` or `roomy`, and Bram's recorded P09 plans still match.
 - **Tests.**
-  - `tests/east-homes.test.ts`, 12 tests: footprints match east.ts; furnished; doorways; one bed each; furniture inside, not overlapping each other or what east.ts placed; spots and source stops reachable from the door; walk minutes; the farm hearth; floors separate.
-  - `tests/routine.test.ts`: the P10 daily invariants over 5 seeds × 8 days, dry and wet, for all 8; windows are source stops.
+  - `tests/region-homes.test.ts` (all three regions): footprints match the region's build; furnished; doorways; one bed each; bed-to-privy and privy-to-basin within 8 m; furniture inside, not overlapping each other or what the region placed; door walkable; spots, day stops and source stops reachable; walk minutes at each resident's own speed; the farm hearth; floors separate.
+  - `tests/routine.test.ts`: the P10 daily invariants over 5 seeds × 8 days, dry and wet, for every region, on `planDay` and on the town plans; windows are source stops; housemates never at the privy or basin together, on the same day or across midnight; privy visits keep their length (nobody hidden past the limit); no unreachable short rests.
 - **Week analyser** (`tests/week/coverage.ts`).
   - It measures east floors against the world as the game builds it.
   - A walker off every floor (Mags on the open road) is unverified, not lost.
@@ -64,4 +65,17 @@ These 14 residents keep their source schedules. That is the P12 rule for Millbro
 
 ## 5. Results
 
-(filled in from the browser week below)
+Browser week: seed 61, 7 days, the player in Ashford's market all week (`BUNDLE=<candidate> WEEK_REGION=east node playcanvas/tests/week.cjs 61 7 <trace>`). Analysed with `npx tsx tests/week/report.ts <trace> <md> <json>`. Evidence: `evidence/p21/week-east-61f.json` and `coverage-east-61f.md`/`.json`. Baseline: the same week on the QoL build before P21 (`*-61-base.*`).
+
+- **The 8 residents with a home here (Hobb, Nell, Ulric, Garrow, Ilse, Corwin, Sela, Kit), every day:**
+  - 3 meals, 2–4 privy visits, a wash after waking and one moment;
+  - in bed at 02:00, 7/7, with their own spots and privacy kept;
+  - 0 activities missed, 0 minutes without access, 0 stalls.
+- **All 29 residents with a home, in the same run** (Millbrook's 10 and the regions' 19): 3,782 activities, 0 missed.
+- **Walkers on source schedules:** 151 failures, line for line the baseline's (0 new, 0 gone). The cause and a fix are follow-up F5 (`P25_MANUAL_PLAY.md`).
+- **How it got there (same seed, each round re-run):**
+  - Garrow's and Ilse's privies were 11 m from their beds in the big houses: fixed with `span`.
+  - The Varleys met at the privy: fixed with the household pass. An earlier fix, doubling housemates' privy time, kept them hidden 13 minutes (over the 12-minute limit) and was withdrawn.
+  - A 5-minute rest after the privy was too short to reach the Varleys' table: fixed with the `roomy` rule.
+  - The baseline had thousands of lost minutes for these 8, who had no home then.
+- World building now draws more from the seeded stream, so this build's game seed differs from the pre-P21 build's (493990 against 289741). Weather and the ±30-minute jitter therefore differ from the baseline run. The baseline is compared only for walkers on fixed source schedules, which neither affects.

@@ -34,7 +34,22 @@ Five existing cottages kept exactly as `south.ts` builds them and furnished. Thr
 
 ## 5. Results
 
-(filled in from the browser week below)
+Browser week: seed 61, 7 days, the player in Gullhaven's quay all week (`BUNDLE=<candidate> WEEK_REGION=south node playcanvas/tests/week.cjs 61 7 <trace>`). Analysed with `npx tsx tests/week/report.ts <trace> <md> <json>`. Evidence: `evidence/p23/week-south-61f.json` and `coverage-south-61f.md`/`.json`. Baseline: the same week on the QoL build before P21 (`*-61-base.*`).
+
+- **The 8 residents with a home here (Bree, Lowdy, Jago, Morwenna, Marrow, Pasco, Nan, Tegen), every day:**
+  - 3 meals, 2–4 privy visits, a wash after waking and one moment;
+  - in bed at 02:00, 7/7, with their own spots and privacy kept;
+  - 0 activities missed, 0 minutes without access, 0 stalls.
+- **All 29 residents with a home, in the same run** (Millbrook's 10 and the regions' 19): 3,782 activities, 0 missed.
+- **Walkers on source schedules:** 194 failures, line for line the baseline's (0 new, 0 gone). The cause and a fix are follow-up F5 (`P25_MANUAL_PLAY.md`).
+- **Slow walkers.** Jago and Nan walk at 0.8 and Marrow at 0.9 (the usual is 1.6).
+  - Their walking minutes are measured at their own speed.
+  - Their evening drink and short rests are stretched by their pace (`pace`, 1.6 ÷ speed).
+  - They sit down before a late privy visit instead of walking to it from the doorstep.
+  - Before this they missed a drink every day.
+- **Households.** Three households share one privy and one basin: Bree and Lowdy (`hh_calloway`), Marrow and Pasco (`hh_marrow`), and Nan and Tegen (`hh_polgreen`). They now take turns, including Bree's night visit against Lowdy's 03:10 morning.
+- **Old Treloar** stands on the quay for days in both builds: F5, not a P23 change.
+- World building now draws more from the seeded stream, so this build's game seed differs from the pre-P21 build's (493990 against 289741). Weather and the ±30-minute jitter therefore differ from the baseline run. The baseline is compared only for walkers on fixed source schedules, which neither affects.
 
 ## 6. Coverage of the documented 67
 
