@@ -5,6 +5,8 @@
 import * as THREE from 'three';
 import { bakeSkinned } from './bake';
 import { World, MAT, M } from './world';
+import { buildHome } from './homes';
+import { WEST_HOMES } from './region-homes';
 import { stepCritters, type Critter, type Region } from './east';
 
 export interface WestRefs {
@@ -420,9 +422,9 @@ export function buildWest(w: World): WestRefs {
       hearth(-259.6, 49.6); w.interact('thrush', -262, 49.8, 'Gammer Thrush\'s shelves', 'interact', 1.4, Math.PI);
       for (let i = 0; i < 3; i++) tree(-268 - i * 2.2, 44 + i * 1.8, 0.8, 'rowan'); }
     // cottages
-    house('A cottage', -252, -246, 22, 28, { doors: [['w', 25, 1.3]], h: 3.0, chimney: true });
+    house('A cottage', -252, -246, 22, 28, { doors: [['w', 25, 1.3]], h: 3.0, chimney: true }); w.homes.hh_crake = buildHome(w, WEST_HOMES.hh_crake, MAT.thatch);   // P22/P23: furnished
     house('A cottage', -258, -252, 34, 40, { doors: [['n', -255, 1.3]], h: 3.0 });
-    house('A cottage', -296, -290, 26, 32, { doors: [['e', 29, 1.3]], h: 3.0, chimney: true });
+    house('A cottage', -296, -290, 26, 32, { doors: [['e', 29, 1.3]], h: 3.0, chimney: true }); w.homes.hh_quill = buildHome(w, WEST_HOMES.hh_quill, MAT.thatch);   // P22/P23: furnished
     house('A cottage', -250, -244, 0, 6, { doors: [['w', 3, 1.3]], h: 3.0 });
     // well, notice post, lamps, a drystone wall round the village
     { w.cyl(-279, 17, 0.9, 0.8, MAT.stone); w.interact('well_west', -279, 18.3, 'Drink from the village well', 'drink', 1.4, 0);

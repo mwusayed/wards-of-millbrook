@@ -2,9 +2,17 @@
 // life actually did, against the game's own data: completed activities and the spots they used, beds at 02:00, private
 // acts in private spots, washing only after waking, and stalls. Pure: no browser, no three.js scene.
 import { readFileSync } from 'node:fs';
-import { ROUTINES, type ResidentRoutine } from '../../src/sim/residents';
+import { ROUTINES as TOWN_ROUTINES, EAST_ROUTINES, WEST_ROUTINES, SOUTH_ROUTINES, type ResidentRoutine } from '../../src/sim/residents';
+import { EAST_HOMES, EAST_FLOORS as EAST_ONLY } from '../../src/render/east-homes';
+import { WEST_HOMES, WEST_FLOORS, SOUTH_HOMES, SOUTH_FLOORS } from '../../src/render/region-homes';
+/** P21-P23: every regional floor (the name kept from P21). */
+const EAST_FLOORS = { ...EAST_ONLY, ...WEST_FLOORS, ...SOUTH_FLOORS };
+import type { HomeLayout } from '../../src/render/homekit';
 import { wakeAt } from '../../src/sim/routine';
-import { HOMES, PUBLIC_SPOTS, townColliders } from '../../src/render/town-homes';
+import { HOMES as TOWN_HOMES, PUBLIC_SPOTS, townColliders } from '../../src/render/town-homes';
+/** P21: every region's residents and homes (Millbrook's and the Eastern Reach's). */
+const ROUTINES: Record<string, ResidentRoutine> = { ...TOWN_ROUTINES, ...EAST_ROUTINES, ...WEST_ROUTINES, ...SOUTH_ROUTINES };
+const HOMES: Record<string, HomeLayout> = { ...TOWN_HOMES, ...EAST_HOMES, ...WEST_HOMES, ...SOUTH_HOMES };
 import type { HomeSpot } from '../../src/render/homekit';
 import { buildGrid, findPath, type NavBox, type NavGrid } from '../../src/sim/nav';
 import * as Bal from '../../src/sim/balance';
@@ -148,9 +156,43 @@ export function town() {
     for (let b = Math.max(0, j - r); b <= Math.min(h - 1, j + r); b++) for (let a = Math.max(0, i - r); a <= Math.min(w - 1, i + r); a++) if ((a - i) ** 2 + (b - j) ** 2 <= r * r) near[b * w + a] = 1;
   return (townCache = { grid, near });
 }
-const reachable = (x: number, z: number) => { const { grid: g, near } = town(), i = Math.floor((x - g.area.x0) / g.cell), j = Math.floor((z - g.area.z0) / g.cell); return i >= 0 && j >= 0 && i < g.w && j < g.h && near[j * g.w + i] === 1; };
+/** P21: the Eastern Reach floors, built from the world as the game builds it (World() runs headless), each flooded from a
+ *  point everyone there can walk to: Ashford's market, the Varley yard, the woodcutters' clearing. */
+const EAST_SEED: Record<string, [number, number]> = { 'east-ashford': [258, 10], 'east-farm': [100, 0], 'east-thornwood': [166, -58], 'west-fernhollow': [-262, 10], 'south-gullhaven': [80, 338] };
+const eastCache = new Map<string, { grid: NavGrid; near: Uint8Array }>();
+let eastBoxes: NavBox[] | null = null;
+export function setEastBoxes(boxes: NavBox[]) { eastBoxes = boxes; eastCache.clear(); }
+function floorGrid(floor: string): { grid: NavGrid; near: Uint8Array } {
+  if (floor === 'town') return town();
+  let c = eastCache.get(floor); if (c) return c;
+  if (!eastBoxes) throw new Error('east colliders not set (setEastBoxes)');
+  const grid = buildGrid(eastBoxes, (EAST_FLOORS as Record<string, { x0: number; x1: number; z0: number; z1: number }>)[floor], Bal.NAV_NPC_RADIUS), { w, h, cell, area } = grid;
+  const seen = new Uint8Array(w * h), q: number[] = [], [sx, sz] = EAST_SEED[floor];
+  const si = Math.floor((sx - area.x0) / cell), sj = Math.floor((sz - area.z0) / cell); seen[sj * w + si] = 1; q.push(sj * w + si);
+  while (q.length) { const k = q.pop()!, i = k % w, j = (k - i) / w;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj, n = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && !seen[n] && !grid.blocked[n]) { seen[n] = 1; q.push(n); } } }
+  const near = new Uint8Array(w * h), r = Math.ceil(REACH / cell);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (seen[j * w + i])
+    for (let b = Math.max(0, j - r); b <= Math.min(h - 1, j + r); b++) for (let a = Math.max(0, i - r); a <= Math.min(w - 1, i + r); a++) if ((a - i) ** 2 + (b - j) ** 2 <= r * r) near[b * w + a] = 1;
+  c = { grid, near }; eastCache.set(floor, c); return c;
+}
+/** The floor a point lies on: Millbrook's, an east one, or null (the open road between them). */
+export function floorAt(x: number, z: number): string | null {
+  const inA = (a: { x0: number; x1: number; z0: number; z1: number }) => x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1;
+  if (inA(Bal.TOWN_AREA)) return 'town';
+  for (const [id, a] of Object.entries(EAST_FLOORS)) if (inA(a)) return id;
+  return null;
+}
+/** Talkable: within REACH of a cell reachable on the floor the point lies on. Off every floor (the open road), there is no
+ *  grid to measure against: null, counted as unverified rather than lost. */
+const reachableOrNull = (x: number, z: number): boolean | null => {
+  const f = floorAt(x, z); if (!f) return null;
+  const { grid: g, near } = floorGrid(f), i = Math.floor((x - g.area.x0) / g.cell), j = Math.floor((z - g.area.z0) / g.cell);
+  return i >= 0 && j >= 0 && i < g.w && j < g.h && near[j * g.w + i] === 1;
+};
+const reachable = (x: number, z: number) => reachableOrNull(x, z) !== false;
 /** Walking minutes at 1.6 m per game minute along the town route (the straight line when there is none) plus 5. */
-const walkAllowance = (a: [number, number], b: [number, number]) => { const r = findPath(town().grid, a, b); return Math.ceil((r.ok ? r.length : Math.hypot(b[0] - a[0], b[1] - a[1])) / 1.6) + 5; };
+const walkAllowance = (a: [number, number], b: [number, number]) => { const f = floorAt(a[0], a[1]); const r = f && f === floorAt(b[0], b[1]) ? findPath(floorGrid(f).grid, a, b) : { ok: false as const }; return Math.ceil((r.ok ? r.length : Math.hypot(b[0] - a[0], b[1] - a[1])) / 1.6) + 5; };
 
 /** Quest access against the old working windows. Life residents: every protected work window sampled at its start, the
  *  minute after, its last minute, every 15 minutes inside and at 23:59, 00:00 and 00:01 of any midnight it crosses; each
@@ -205,6 +247,8 @@ export function access(t: Trace): Access {
 }
 
 export function analyse(t: Trace): Report {
+  // P21: only the walkers this trace sampled (an east week samples the Reach; Millbrook's life residents are elsewhere)
+  t = { ...t, life: t.life.filter(id => t.ids.includes(id)) };
   if (t.slice !== undefined && !(SLICES as readonly string[]).includes(t.slice)) throw new Error(`unknown fixture slice kind: ${t.slice}`);
   const rows: Row[] = [], failures: string[] = [], exceptions: Report['exceptions'] = [];
   const col = (id: string) => t.ids.indexOf(id);

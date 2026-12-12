@@ -13,6 +13,16 @@ const { detPage, virtualStart } = require('./det.cjs');
 const [SEED = '61', DAYS = '7', OUT = `/home/claude/evidence/p12/week-${process.argv[2] || 61}.json`, FIRST = '2'] = process.argv.slice(2);
 const MILLBROOK = ['bram', 'sera', 'brannic', 'tolan', 'vole', 'petch', 'maren', 'dorran', 'tomlin', 'fenn', 'noname', 'renn', 'lira', 'aldric', 'pip', 'yara', 'cael', 'garth'];
 const SQUARE = [2, 6];
+/** P21: the Eastern Reach's 22 walkers (render/npcs_east.ts); the player stands in Ashford's market for an east week. */
+const EAST = ['garrow', 'wenna', 'jory', 'merrin', 'dace', 'ilse', 'corwin', 'tamsin', 'oskar', 'aldous', 'greta', 'joss', 'tam', 'sela', 'harl', 'kit', 'edda', 'pell', 'hobb', 'nell', 'ulric', 'mags'];
+const ASHFORD = [258, 10];
+/** P22/P23: Westmarch's 16 walkers (two of them Gorse Smeath before and after the barrow; Garth guards Millbrook's West Gate)
+ *  with the player in Fernhollow, and the coast's 12 with the player on Gullhaven's quay. */
+const WEST = ['hesk', 'teague', 'liss', 'cadoc', 'thrush', 'marra', 'osric', 'ebba', 'tobin', 'wynn', 'vane', 'sully', 'nettle', 'gorse', 'gorse_lost', 'garth'];
+const FERNHOLLOW = [-262, 10];
+const SOUTH = ['bree', 'jowan', 'trewin', 'marrow', 'morwenna', 'nan', 'tegen', 'elowen', 'jago', 'pasco', 'lowdy', 'treloar'];
+const GULLHAVEN = [80, 338];
+const REGION = process.env.WEEK_REGION || 'town';
 
 const recorder = (ids) => {
   const g = window.__game, V = window.__vclock;
@@ -63,7 +73,7 @@ const recorder = (ids) => {
  *  keepPins: residents whose quest-pin check stays live (everyone else's is switched off);
  *  at: [[minute, fn, arg]] page functions run once the recording reaches that minute (a labelled quest stage, a flag);
  *  before: a page function run after setup, before the first minute. Returns { trace, problems }. */
-async function record(b, { seed = 61, start, end, keepPins = [], at = [], before = null, arg = null, ids = MILLBROOK }) {
+async function record(b, { seed = 61, start, end, keepPins = [], at = [], before = null, arg = null, ids = MILLBROOK, square = SQUARE }) {
   const { p, errs } = await detPage(b, +seed);
   await virtualStart(p);
   const setup = await p.evaluate(([ids, start, square, keep]) => {
@@ -75,7 +85,7 @@ async function record(b, { seed = 61, start, end, keepPins = [], at = [], before
     // the source stops as the game runs them (after alignStops), for the analyser's quest-access check
     const stops = Object.fromEntries(g.folk.filter(f => ids.includes(f.def.id)).map(f => [f.def.id, f.def.stops.map(st => ({ x: st.x, z: st.z, from: st.from, to: st.to }))]));
     return { missing, pinned, gameSeed: g.s.seed, life: g.life.map(L => L.r.id), hook: typeof g.folkEye, stops };
-  }, [ids, start, SQUARE, keepPins]);
+  }, [ids, start, square, keepPins]);
   if (before) await p.evaluate(before, arg);
   await p.evaluate(recorder, ids);
   const marks = [...at].sort((a, c) => a[0] - c[0]);
@@ -107,12 +117,14 @@ async function record(b, { seed = 61, start, end, keepPins = [], at = [], before
 if (require.main === module) (async () => {
   const days = +DAYS, first = +FIRST, start = first * 1440 + 180, end = (first + days) * 1440 + 1020;
   const b = await launch();
-  const { trace, problems, setup, R } = await record(b, { seed: SEED, start, end });
+  const region = REGION === 'east' ? { ids: EAST, square: ASHFORD } : REGION === 'west' ? { ids: WEST, square: FERNHOLLOW } : REGION === 'south' ? { ids: SOUTH, square: GULLHAVEN } : { ids: MILLBROOK, square: SQUARE };
+  const { trace, problems, setup, R } = await record(b, { seed: SEED, start, end, ...region });
+  trace.region = REGION;
   await b.close();
   trace.firstDay = first; trace.nDays = days;
   fs.writeFileSync(OUT, JSON.stringify(trace));
   if (problems.length) { console.log(`FAIL recorder self-check: ${problems.join('; ')}`); process.exit(1); }
-  console.log(`recorder self-check ok: ${R.samples.length} minutes, ${MILLBROOK.length} walkers, ${Object.values(R.events).reduce((a, e) => a + e.length, 0)} events, ${R.stalls.length} stall hours over 2 s, ${R.closed} windows closed, pinned at start: ${setup.pinned.join(', ') || 'none'} -> ${OUT}`);
+  console.log(`recorder self-check ok: ${R.samples.length} minutes, ${region.ids.length} walkers, ${Object.values(R.events).reduce((a, e) => a + e.length, 0)} events, ${R.stalls.length} stall hours over 2 s, ${R.closed} windows closed, pinned at start: ${setup.pinned.join(', ') || 'none'} -> ${OUT}`);
 })();
 
-module.exports = { record, MILLBROOK, SQUARE };
+module.exports = { record, MILLBROOK, SQUARE, EAST, ASHFORD };

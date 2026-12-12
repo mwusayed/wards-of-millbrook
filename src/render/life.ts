@@ -101,6 +101,8 @@ export class LifeDriver {
   private mark: Pt = [0, 0]; private still = 0; private rerouted = false; private stuckLogged = false;
   private readonly cubicle: { minX: number; maxX: number; minZ: number; maxZ: number } | null;
 
+  /** P21: the navigation floor this resident lives on: their home's ('town' for Millbrook). */
+  get floor(): string { return this.home.floor ?? 'town'; }
   constructor(readonly t: Townsfolk, readonly r: ResidentRoutine, readonly home: HomeLayout, readonly env: LifeEnv) {
     t.viaReach = 0.3; t.noGhost = true; this.turnSeed = hashString(`sleep:${r.id}`); this.snoreEvery = snorePeriod(r.id);
     const pw = home.furniture.filter(f => f.privyWall || f.id === 'privy_seat');
@@ -156,7 +158,7 @@ export class LifeDriver {
   /** The nearest point to a work stop where the walker can stand (the stop itself when it can). */
   private standable(anchor: string, x: number, z: number): Pt {
     let p = this.fits.get(anchor);
-    if (!p) { p = nearestFit(this.env.nav.grid('town'), x, z, 1.5) ?? [x, z]; this.fits.set(anchor, p); }
+    if (!p) { p = nearestFit(this.env.nav.grid(this.floor), x, z, 1.5) ?? [x, z]; this.fits.set(anchor, p); }
     return p;
   }
   private spotOf(b: LifeBlock): Spot {
@@ -179,7 +181,7 @@ export class LifeDriver {
   /** Waypoints from (x, z) to the spot's approach or the spot (not included), or null when navigation refuses. */
   private route(x: number, z: number, s: Spot): Pt[] | null {
     const end: Pt = s.approach ?? [s.x, s.z], goal = end;
-    const r = this.env.nav.route({ floor: 'town', x, z }, { floor: 'town', x: goal[0], z: goal[1] });
+    const r = this.env.nav.route({ floor: this.floor, x, z }, { floor: this.floor, x: goal[0], z: goal[1] });
     if (!r.ok) {
       this.navFails.push({ minute: this.last, reason: r.reason, from: [+x.toFixed(2), +z.toFixed(2)], to: end });
       if (this.navFails.length > KEEP_EVENTS) this.navFails.shift();
@@ -211,7 +213,7 @@ export class LifeDriver {
     const ids = anchor.slice(5).split('+'), k = ids.indexOf(this.r.id);
     let g = LifeDriver.chatGeom.get(anchor);
     if (g === undefined) {
-      const a = this.env.homeOf?.(ids[0]), b = this.env.homeOf?.(ids[1]), grid = this.env.nav.grid('town'), out = this.env.outdoors ?? (() => true);
+      const a = this.env.homeOf?.(ids[0]), b = this.env.homeOf?.(ids[1]), grid = this.env.nav.grid(this.floor), out = this.env.outdoors ?? (() => true);
       g = a && b ? chatPlaces(a, b, (x, z) => fits(grid, x, z) && out(x, z)) : null;
       LifeDriver.chatGeom.set(anchor, g);
     }
@@ -429,7 +431,7 @@ export class LifeDriver {
     if (this.queueKey && this.reserve.holder(this.queueKey, m) === this.r.id) return;
     this.queueKey = null;
     let stands = LifeDriver.queueStands.get(s.id);
-    if (!stands) { stands = []; for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) stands.push(queueStand(this.env.nav.grid('town'), [s.x, s.z], s.approach!, k)); LifeDriver.queueStands.set(s.id, stands); }
+    if (!stands) { stands = []; for (let k = 0; k < B.LIFE_QUEUE_PLACES; k++) stands.push(queueStand(this.env.nav.grid(this.floor), [s.x, s.z], s.approach!, k)); LifeDriver.queueStands.set(s.id, stands); }
     for (let k = 0; k < stands.length; k++) {
       const q = stands[k], key = `queue:${s.id}:${k}`;
       if (!q || !this.reserve.claim(key, this.r.id, m, this.block!.end)) continue;

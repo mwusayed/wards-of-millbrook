@@ -88,6 +88,8 @@ export type HomeRefs = BakeryRefs;
  *  night lights and the hinged privy door. Colliders are the layout's, so navigation and the layout tests agree. */
 export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): HomeRefs {
   const BLANKET = M(0x6d5a3a), s = L.shell, cx = (s.minX + s.maxX) / 2, cz = (s.minZ + s.maxZ) / 2, d = L.door;
+  // P21: a kept house (east.ts built it, walls, doorway, roof and floor) is only furnished
+  if (L.kind !== 'kept') {
   const floor = new THREE.Mesh(new THREE.BoxGeometry(s.maxX - s.minX, 0.1, s.maxZ - s.minZ), MAT.wood); floor.position.set(cx, 0.05, cz); floor.receiveShadow = true; w.scene.add(floor);
   if (L.kind === 'annex') for (const b of homeWalls(L)) w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, MAT.plaster);
   else w.shell(s.minX, s.maxX, s.minZ, s.maxZ, s.h, [[d.side, d.at, d.width]], MAT.plaster);
@@ -101,6 +103,7 @@ export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): Hom
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(along ? 1.15 : 0.06, 2.1, along ? 0.06 : 1.15), MAT.timber);
     if (along) leaf.position.set(d.at + d.width / 2 + 0.6, 1.05, wallAt + inward * 0.2); else leaf.position.set(wallAt + inward * 0.2, 1.05, d.at + d.width / 2 + 0.6);
     w.add(leaf);
+  }
   }
   const box = (b: HomeBox, mat: THREE.Material) => w.block((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, b.maxX - b.minX, b.maxZ - b.minZ, b.h, mat, 0, b.collide);
   const covers: Record<string, THREE.Object3D> = {};

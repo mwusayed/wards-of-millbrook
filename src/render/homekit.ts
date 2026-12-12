@@ -26,9 +26,12 @@ export interface Rect { minX: number; maxX: number; minZ: number; maxZ: number }
 export interface HomeLayout {
   id: string;
   name: string;
-  /** shell: an existing closed house opened and furnished; new: a new building; annex: leans on a parent's wall. */
-  kind: 'shell' | 'new' | 'annex';
+  /** shell: an existing closed house opened and furnished; new: a new building; annex: leans on a parent's wall;
+   *  kept (P21): an existing open house left exactly as built and only furnished. */
+  kind: 'shell' | 'new' | 'annex' | 'kept';
   residents: string[];
+  /** P21: the navigation floor the home stands on; absent means Millbrook's 'town'. */
+  floor?: string;
   shell: Rect & { h: number };
   interior: Rect;
   /** Sides whose walls this home builds (an annex's door side is its parent's wall). */
@@ -67,11 +70,19 @@ export function homeWalls(L: HomeLayout): HomeBox[] {
 }
 
 export interface CottageSpec {
-  id: string; name: string; kind: 'shell' | 'new' | 'annex';
+  id: string; name: string; kind: 'shell' | 'new' | 'annex' | 'kept';
   shell: Rect & { h: number };
   door: { side: Side; at: number; width?: number };
   residents: string[];
   walls?: Side[];
+  /** P21: the navigation floor the home stands on (default 'town'). */
+  floor?: string;
+  /** P21: where the table's centre stands along the back wall, from the beds' wall (default: midway between the beds and
+   *  the privy cubicle). For a house that already has something against that wall (the Varleys' hearth). */
+  tableAt?: number;
+  /** P21: in a big house, lay the home out within this width along the door wall, from the beds' wall, so the walk from
+   *  bed to privy stays a few steps (Millbrook's widest home is 7.7 m). The rest of the room stays as it is. */
+  span?: number;
   /** Which way along the door wall the waiting spot lies from the approach (+1: toward the cubicle's side); the doorstep
    *  moment is on the other side. */
   waitSide?: -1 | 1;
@@ -85,7 +96,7 @@ export function cottage(spec: CottageSpec): HomeLayout {
   const side = spec.door.side, width = spec.door.width ?? 1.2;
   // local frame: x along the door wall (0 at the beds' wall), z from the back wall (0) to the door wall (Dp)
   const along = side === 'n' || side === 's';
-  const Wd = along ? I.maxX - I.minX : I.maxZ - I.minZ, Dp = along ? I.maxZ - I.minZ : I.maxX - I.minX;
+  const Wd = Math.min(spec.span ?? Infinity, along ? I.maxX - I.minX : I.maxZ - I.minZ), Dp = along ? I.maxZ - I.minZ : I.maxX - I.minX;
   // local (lx, lz) to world; every map is a rotation, so local handedness is kept
   const map = (lx: number, lz: number): Pt =>
     side === 's' ? [I.minX + lx, I.minZ + lz] : side === 'n' ? [I.maxX - lx, I.maxZ - lz]
@@ -124,7 +135,7 @@ export function cottage(spec: CottageSpec): HomeLayout {
     ? { x0: r2(Math.min(pa[0], pb[0])), x1: r2(Math.max(pa[0], pb[0])), z: r2(pa[1]) }
     : { z0: r2(Math.min(pa[1], pb[1])), z1: r2(Math.max(pa[1], pb[1])), x: r2(pa[0]) };
   // table against the back wall between the beds and the cubicle, one stool for each resident
-  const tw = n > 1 ? 1.4 : 0.9, tc = (1.2 + cx0) / 2;
+  const tw = n > 1 ? 1.4 : 0.9, tc = spec.tableAt ?? (1.2 + cx0) / 2;
   box('table', tc - tw / 2, tc + tw / 2, 0.1, 0.8, 0.75);
   spec.residents.forEach((who, k) => {
     const sx = n > 1 ? tc - 0.4 + k * 0.8 : tc;
@@ -145,5 +156,6 @@ export function cottage(spec: CottageSpec): HomeLayout {
   return {
     id, name: spec.name, kind: spec.kind, residents: spec.residents, shell: S, interior: I,
     walls: spec.walls ?? ['n', 's', 'e', 'w'], door, privyDoor, hub: P(Wd / 2, Dp / 2), toWork: [door.approach], furniture, spots,
+    ...(spec.floor ? { floor: spec.floor } : {}),
   };
 }

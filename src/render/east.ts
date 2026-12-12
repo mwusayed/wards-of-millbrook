@@ -6,6 +6,8 @@
 import * as THREE from 'three';
 import { bakeSkinned } from './bake';
 import { World, MAT, M } from './world';
+import { buildHome } from './homes';
+import { EAST_HOMES } from './east-homes';
 
 export interface Region { id: string; name: string; minX: number; maxX: number; minZ: number; maxZ: number }
 export interface Critter { root: THREE.Group; head: THREE.Object3D; home: THREE.Vector3; r: number; target: THREE.Vector3; t: number; kind: 'sheep' | 'hen' | 'cow'; legs: THREE.Object3D[]; ph: number }
@@ -191,7 +193,7 @@ export function buildEast(w: World): EastRefs {
   // roadside trees
   for (let i = 0; i < 46; i++) { const x = 66 + rnd() * 130, side = rnd() < 0.5 ? -1 : 1, z = 5 + side * (7 + rnd() * 14); if (x > 84 && x < 146 && z > -26 && z < 44) continue; if (x > 134 && z < -12) continue; tree(x, z, 0.8 + rnd() * 0.6, rnd() < 0.3 ? 'birch' : 'oak'); }
   // ---------------- Brookfield farm ----------------
-  house('Varley farmhouse', 92, 101, -20, -11, { doors: [['s', 96.5, 1.6]], chimney: true, roof: MAT.thatch });
+  house('Varley farmhouse', 92, 101, -20, -11, { doors: [['s', 96.5, 1.6]], chimney: true, roof: MAT.thatch }); w.homes.hh_varley = buildHome(w, EAST_HOMES.hh_varley, MAT.thatch);   // P21: furnished
   w.block(96.5, -18.6, 2.4, 0.7, 0.9, MAT.stone); // hearth
   w.interact('farm_hearth', 96.5, -17.2, 'Warm yourself at the Varley hearth', 'interact', 1.4);
   house('Varley barn', 106, 118, -22, -12, { h: 4.6, doors: [['s', 112, 3.6]], roof: mats.redRoof, windows: false, floor: MAT.straw });
@@ -224,7 +226,7 @@ export function buildEast(w: World): EastRefs {
   for (let i = 0; i < 14; i++) rock(136 + rnd() * 64, -112 + rnd() * 98, 0.5 + rnd() * 0.9);
   // woodcutters' camp in the clearing
   { const c = sites.thornwood;
-    house("Woodcutters' hut", c.x + 2, c.x + 8, c.z - 9, c.z - 3, { h: 3.0, doors: [['s', c.x + 5, 1.4]], roof: MAT.thatch, windows: false });
+    house("Woodcutters' hut", c.x + 2, c.x + 8, c.z - 9, c.z - 3, { h: 3.0, doors: [['s', c.x + 5, 1.4]], roof: MAT.thatch, windows: false }); w.homes.hh_woodcutters = buildHome(w, EAST_HOMES.hh_woodcutters, MAT.thatch);   // P21: furnished
     for (let i = 0; i < 4; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 4, 7), MAT.bark); lg.rotation.z = Math.PI / 2; lg.position.set(c.x - 6, 0.3 + (i % 2) * 0.55, c.z - 4 + Math.floor(i / 2) * 0.6 + (i % 2) * 0.3); w.add(lg); }
     w.colliders.push({ minX: c.x - 8, maxX: c.x - 4, minZ: c.z - 4.5, maxZ: c.z - 2.5, h: 1.2 });
     w.block(c.x - 3, c.z + 3, 0.9, 0.9, 0.55, MAT.bark); // chopping block
@@ -302,9 +304,9 @@ export function buildEast(w: World): EastRefs {
     house('Hale & Daughter, gunsmiths', 278, 286, -1, 8, { doors: [['s', 282, 1.6]], roof: MAT.roofSlate, chimney: true });
     w.block(282, 3.6, 2.6, 0.8, 1.0, MAT.wood); w.block(285, 0.4, 1.4, 0.5, 2.2, MAT.wood);
     w.interact('gun_bench', 279.6, 2.6, 'Work bench: clean your gun', 'interact', 1.3);
-    house('Ashford house', 288, 296, -2, 7, { doors: [['s', 292, 1.4]] });
-    house('Ashford house', 230, 238, -22, -10, { doors: [['e', -16, 1.4]], roof: mats.redRoof });
-    house('Ashford house', 278, 292, -24, -14, { doors: [['s', 285, 1.4]], roof: MAT.thatch });
+    house('Ashford house', 288, 296, -2, 7, { doors: [['s', 292, 1.4]] }); w.homes.hh_hale = buildHome(w, EAST_HOMES.hh_hale, MAT.thatch);   // P21: furnished
+    house('Ashford house', 230, 238, -22, -10, { doors: [['e', -16, 1.4]], roof: mats.redRoof }); w.homes.hh_ilse = buildHome(w, EAST_HOMES.hh_ilse, MAT.thatch);   // P21: furnished
+    house('Ashford house', 278, 292, -24, -14, { doors: [['s', 285, 1.4]], roof: MAT.thatch }); w.homes.hh_garrow = buildHome(w, EAST_HOMES.hh_garrow, MAT.thatch);   // P21: furnished
     // south of the main street
     house('The Drowned Lantern', 232, 246, 18, 30, { h: 4.0, doors: [['n', 239, 1.8]], roof: MAT.roof, chimney: true });
     w.block(236, 22, 4.5, 0.8, 1.05, MAT.wood); // bar
@@ -322,7 +324,7 @@ export function buildEast(w: World): EastRefs {
     house('Ashford bathhouse', 292, 303, 17, 28, { h: 3.8, doors: [['n', 297.5, 1.8]], wall: mats.stoneWall, roof: mats.redRoof, floor: MAT.stone });
     { const pool = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.3, 4.5), MAT.stoneDark); pool.position.set(297.5, 0.15, 24); w.add(pool); const pw = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 4.0), mats.shallow); pw.rotation.x = -Math.PI / 2; pw.position.set(297.5, 0.32, 24); w.scene.add(pw);
       w.interact('bath', 297.5, 20.8, 'Take a hot bath (4 crowns)', 'bathe', 1.6, Math.PI, new THREE.Vector3(297.5, 0, 22.5)); }
-    house('Ashford house', 232, 240, 36, 44, { doors: [['n', 236, 1.4]], roof: MAT.thatch });
+    house('Ashford house', 232, 240, 36, 44, { doors: [['n', 236, 1.4]], roof: MAT.thatch }); w.homes.hh_brask = buildHome(w, EAST_HOMES.hh_brask, MAT.thatch);   // P21: furnished
     house('Ashford house', 262, 270, 36, 44, { doors: [['n', 266, 1.4]] });
     house('Ashford house', 288, 298, 36, 46, { doors: [['w', 41, 1.4]], roof: mats.redRoof });
     for (let i = 0; i < 6; i++) lamp(234 + i * 12, 15.4);

@@ -34,7 +34,12 @@ import { NavWorld, clearLine, blockedAt, fits, nearestFit, detourVia, findPath, 
 import { AreaMaps, RouteQueue, warmUp as warmEnemyNav } from './sim/enemynav';
 import { SoundBus } from './sim/senses';
 import { HOMES } from './render/town-homes';
-import { ROUTINES, APPROVED } from './sim/residents';
+import { ROUTINES, APPROVED, EAST_ROUTINES, WEST_ROUTINES, SOUTH_ROUTINES } from './sim/residents';
+import { EAST_HOMES, EAST_FLOORS } from './render/east-homes';
+import { WEST_HOMES, WEST_FLOORS, SOUTH_HOMES, SOUTH_FLOORS } from './render/region-homes';
+/** P21-P23: every regional home and floor beside Millbrook's. */
+const REGION_HOMES = { ...EAST_HOMES, ...WEST_HOMES, ...SOUTH_HOMES };
+const REGION_FLOORS = { ...EAST_FLOORS, ...WEST_FLOORS, ...SOUTH_FLOORS };
 import { TownPlanner, type LifeCond } from './sim/routine';
 import { Reservations } from './sim/reserve';
 import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
@@ -158,16 +163,18 @@ const reservations = new Reservations();
  *  that could be locked; none is. */
 const nav = (() => {
   const moving = new Set(Object.values(world.homes).map(h => h.privyDoor.box));
-  const doors = Object.values(HOMES).map(L => ({ id: `door:${L.id}`, floor: 'town', state: 'open' as const,
+  // P21: the Eastern Reach's three floors beside the town's, each its own grid
+  const doors = [...Object.values(HOMES), ...Object.values(REGION_HOMES)].map(L => ({ id: `door:${L.id}`, floor: L.floor ?? 'town', state: 'open' as const,
     box: { minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 } }));
-  return new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes: world.colliders.filter(b => !moving.has(b)) }], [], doors);
+  const boxes = world.colliders.filter(b => !moving.has(b));
+  return new NavWorld([{ id: 'town', area: B.TOWN_AREA, boxes }, ...Object.entries(REGION_FLOORS).map(([id, area]) => ({ id, area, boxes }))], [], doors);
 })();
 /** P13: enemy navigation. One walk grid per encounter window and enemy radius, built from the colliders as they stand;
  *  every home's doorway and every privy door blocks enemies whatever its state (no enemy opens a home). The kinds it is on
  *  for come from balance.ts (ENEMY_NAV_KINDS); every other enemy moves exactly as before. A change in the collider list
  *  (a gate, a slab) is noticed by the enemy manager, which drops the grids. */
 const enemyBlocked = [
-  ...Object.values(HOMES).map(L => ({ minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 })),
+  ...[...Object.values(HOMES), ...Object.values(REGION_HOMES)].map(L => ({ minX: L.door.threshold[0] - 0.6, maxX: L.door.threshold[0] + 0.6, minZ: L.door.threshold[1] - 0.6, maxZ: L.door.threshold[1] + 0.6, h: 2.2 })),
   ...Object.values(world.homes).map(h => h.privyDoor.box),
 ];
 enemies.nav = { maps: new AreaMaps(() => world.colliders, () => enemyBlocked, () => null), queue: new RouteQueue(), kinds: new Set(B.ENEMY_NAV_KINDS) };
@@ -195,11 +202,16 @@ const playCue = (kind: CueKind, x: number, z: number, id: string) => {
   cuesPlayed.push({ id, kind, t: +now.toFixed(3), d: +d.toFixed(2), vol: +vol.toFixed(3) }); if (cuesPlayed.length > 500) cuesPlayed.shift();
 };
 const outdoors = (x: number, z: number) => !world.buildings.some(b => x > b.minX - 0.5 && x < b.maxX + 0.5 && z > b.minZ - 0.5 && z < b.maxZ + 0.5);
-const life: LifeDriver[] = APPROVED.map(id => {
-  const t = folk.find(f => f.def.id === id)!, r = ROUTINES[id];
-  const d = new LifeDriver(t, r, HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
+/** P21: the Eastern Reach residents with a home plan among themselves (no Millbrook neighbour is near enough to chat). */
+/** P22/P23: Westmarch's and the coast's residents plan among their own neighbours in the same way. */
+const regionPlanner: Record<string, TownPlanner> = {};
+for (const [region, rs] of [['east', EAST_ROUTINES], ['west', WEST_ROUTINES], ['south', SOUTH_ROUTINES]] as const) { const p = new TownPlanner(Object.values(rs)); for (const id of Object.keys(rs)) regionPlanner[id] = p; void region; }
+const ALL_HOMES = { ...HOMES, ...REGION_HOMES }, ALL_ROUTINES = { ...ROUTINES, ...EAST_ROUTINES, ...WEST_ROUTINES, ...SOUTH_ROUTINES };
+const life: LifeDriver[] = [...APPROVED, ...Object.keys(EAST_ROUTINES), ...Object.keys(WEST_ROUTINES), ...Object.keys(SOUTH_ROUTINES)].map(id => {
+  const t = folk.find(f => f.def.id === id)!, r = ALL_ROUTINES[id];
+  const d = new LifeDriver(t, r, ALL_HOMES[r.household], { nav, reserve: reservations, privy: world.homes[r.household].privyDoor, covers: world.homes[r.household].covers, player: () => player.pos,
     pinned: () => r.pins.some(([q, st]) => s.quests[q]?.state === 'active' && s.quests[q].stage === st),
-    town: townPlanner, peer: other => lifeById.get(other), homeOf: other => HOMES[ROUTINES[other]?.household], outdoors, cue: playCue });
+    town: regionPlanner[id] ?? townPlanner, peer: other => lifeById.get(other), homeOf: other => ALL_HOMES[ALL_ROUTINES[other]?.household], outdoors, cue: playCue });
   lifeById.set(id, d); return d;
 });
 /** The life driver of each resident who has one. */

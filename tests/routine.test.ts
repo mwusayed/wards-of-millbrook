@@ -3,7 +3,8 @@
 // wake 04:30, breakfast 05:00, stall snack 12:00, supper 20:20, bed 21:30, stall 06:00-20:00, walk >= 14 game minutes.
 import assert from 'node:assert/strict';
 import { planDay, blockAt, townPlans, wakeAt, type LifeBlock, type LifeCond } from '../src/sim/routine';
-import { BRAM, ROUTINES, APPROVED, NEIGHBOURS, type ResidentRoutine } from '../src/sim/residents';
+import { BRAM, ROUTINES, APPROVED, NEIGHBOURS, EAST_ROUTINES, WEST_ROUTINES, SOUTH_ROUTINES, type ResidentRoutine } from '../src/sim/residents';
+import { QUESTS } from '../src/sim/story';
 import * as B from '../src/sim/balance';
 import { readFileSync } from 'node:fs';
 
@@ -200,6 +201,35 @@ function keepsInvariants(r: ResidentRoutine, seed: number, day: number, planOf: 
   if (r.nightRole) assert.equal(at2.anchor, r.work[0].anchor, `${tag}: night role at 02:00`);
   else { assert.equal(at2.kind, 'sleep', `${tag}: ${at2.kind} at 02:00`); assert.equal(at2.anchor, r.anchors.bed); }
 }
+
+t('P21: every Eastern Reach resident with a home keeps the same daily invariants over 5 seeds and 8 days', () => {
+  assert.deepEqual(Object.keys(EAST_ROUTINES).sort(), ['corwin', 'garrow', 'hobb', 'ilse', 'kit', 'nell', 'sela', 'ulric']);
+  for (const r of Object.values(EAST_ROUTINES)) for (const seed of SEEDS) for (const day of DAYS.slice(0, 8)) keepsInvariants(r, seed, day, d => planDay(r, seed, d, DRY));
+  for (const r of Object.values(EAST_ROUTINES)) for (const seed of SEEDS.slice(0, 2)) for (const day of [3, 4]) keepsInvariants(r, seed, day, d => planDay(r, seed, d, WET));
+});
+t('P22/P23: every Westmarch and southern-coast resident with a home keeps the daily invariants over 5 seeds and 8 days', () => {
+  assert.deepEqual(Object.keys(WEST_ROUTINES).sort(), ['ebba', 'marra', 'tobin']);
+  assert.deepEqual(Object.keys(SOUTH_ROUTINES).sort(), ['bree', 'jago', 'lowdy', 'marrow', 'morwenna', 'nan', 'pasco', 'tegen']);
+  for (const r of [...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)]) {
+    for (const seed of SEEDS) for (const day of DAYS.slice(0, 8)) keepsInvariants(r, seed, day, d => planDay(r, seed, d, DRY));
+    for (const seed of SEEDS.slice(0, 2)) for (const day of [3, 4]) keepsInvariants(r, seed, day, d => planDay(r, seed, d, WET));
+  }
+});
+t("every pin names a quest stage that talks to that resident (story.ts), in every region", () => {
+  for (const r of [...Object.values(ROUTINES), ...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)])
+    for (const [q, st] of r.pins) {
+      const quest = QUESTS.find(x => x.id === q); assert.ok(quest, `${r.id}: no quest ${q}`);
+      const stage = quest!.stages[st] as { talks?: { npc: string }[]; where?: unknown }; assert.ok(stage, `${r.id}: ${q} has no stage ${st}`);
+      const names = (stage.talks ?? []).some(t => t.npc === r.id) || stage.where === `npc:${r.id}`;
+      assert.ok(names, `${r.id}: ${q} stage ${st} does not talk to them`);
+    }
+});
+t('P21: east work windows are the source stops exactly, and the night stop is never a window', () => {
+  for (const r of [...Object.values(EAST_ROUTINES), ...Object.values(WEST_ROUTINES), ...Object.values(SOUTH_ROUTINES)]) {
+    for (const w of r.work) assert.match(w.anchor, /^stop:\d+$/);
+    assert.ok(r.work.every(w => w.to <= 24 * 60), `${r.id}: a window runs past midnight`);
+  }
+});
 
 t('every approved resident keeps the daily invariants over 5 seeds and 8 days', () => {
   assert.deepEqual([...APPROVED].sort(), ['bram', 'cael', 'dorran', 'fenn', 'maren', 'petch', 'renn', 'sera', 'vole', 'yara']);

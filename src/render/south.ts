@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { bakeSkinned } from './bake';
 import { World, MAT, M } from './world';
+import { buildHome } from './homes';
+import { SOUTH_HOMES } from './region-homes';
 import type { Region } from './east';
 
 export interface SouthRefs {
@@ -276,11 +278,11 @@ export function buildSouth(w: World): SouthRefs {
     { const bell = w.cyl(48.4, 325.6, 0.08, 0.3, MAT.iron, 3.4, 6, false); void bell; w.block(44, 329, 1.0, 2.0, 0.9, MAT.wood); w.interact('sea_chapel', 45.4, 329, 'Kneel in the sea chapel', 'interact', 1.4, -Math.PI / 2);
       const hook = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.03, 4, 8), MAT.iron); hook.position.set(50.6, 2.6, 330.9); w.add(hook);
       const shipBell = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 0.42, 8, 1, true), M(0x6a8a6a, { metalness: 0.6, roughness: 0.5 })); shipBell.position.set(50.7, 2.2, 330.9); shipBell.name = 'wrenBell'; shipBell.visible = false; w.scene.add(shipBell); }
-    house('Cottage', 58, 64, 322, 328, { doors: [['s', 61, 1.2]], h: 3.0, wall: mats.wallWhite });
-    house('Cottage', 68, 74, 320, 326, { doors: [['s', 71, 1.2]], h: 3.0, wall: mats.wallOchre });
-    house('Cottage', 98, 104, 322, 328, { doors: [['s', 101, 1.2]], h: 3.0, wall: mats.wallBlue });
-    house('Cottage', 108, 114, 324, 330, { doors: [['s', 111, 1.2]], h: 3.0 });
-    house('Cottage', 126, 132, 328, 334, { doors: [['s', 129, 1.2]], h: 3.0, wall: mats.wallOchre });
+    house('Cottage', 58, 64, 322, 328, { doors: [['s', 61, 1.2]], h: 3.0, wall: mats.wallWhite }); w.homes.hh_calloway = buildHome(w, SOUTH_HOMES.hh_calloway, MAT.thatch);   // P22/P23: furnished
+    house('Cottage', 68, 74, 320, 326, { doors: [['s', 71, 1.2]], h: 3.0, wall: mats.wallOchre }); w.homes.hh_vosper = buildHome(w, SOUTH_HOMES.hh_vosper, MAT.thatch);   // P22/P23: furnished
+    house('Cottage', 98, 104, 322, 328, { doors: [['s', 101, 1.2]], h: 3.0, wall: mats.wallBlue }); w.homes.hh_kitto = buildHome(w, SOUTH_HOMES.hh_kitto, MAT.thatch);   // P22/P23: furnished
+    house('Cottage', 108, 114, 324, 330, { doors: [['s', 111, 1.2]], h: 3.0 }); w.homes.hh_marrow = buildHome(w, SOUTH_HOMES.hh_marrow, MAT.thatch);   // P22/P23: furnished
+    house('Cottage', 126, 132, 328, 334, { doors: [['s', 129, 1.2]], h: 3.0, wall: mats.wallOchre }); w.homes.hh_polgreen = buildHome(w, SOUTH_HOMES.hh_polgreen, MAT.thatch);   // P22/P23: furnished
     // the fish auction: a roof on posts over the quay, with fish on the tables
     { for (const [px, pz] of [[84.3, 358.3], [97.7, 358.3], [84.3, 364.2], [97.7, 364.2], [91, 358.3], [91, 364.2]]) w.block(px, pz, 0.25, 0.25, 3.0, MAT.timber);
       const rf = new THREE.Mesh(new THREE.BoxGeometry(14.4, 0.25, 6.8), mats.slate); rf.position.set(91, 3.1, 361.25); rf.rotation.x = 0.06; w.add(rf);
