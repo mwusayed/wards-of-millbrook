@@ -139,6 +139,10 @@ export function buildHome(w: World, L: HomeLayout, roofMat: THREE.Material): Hom
   const pa = L.spots[`${L.id}.privy`].approach!, pd = L.privyDoor;
   const roomSide = isAlongX(pd) ? Math.sign(pa[1] - pd.z) : Math.sign(pa[0] - pd.x);   // the door swings open into the room
   const privyDoor = privyDoorFor(w, pd, roomSide);
+  // P18: the home's own window panes (the one drawn above, or a kept house's own): glass in the walls of its footprint
+  const panes = w.scene.children.filter((o): o is THREE.Mesh => o instanceof THREE.Mesh && (o.material === w.winLit || o.material === w.winDark)
+    && o.position.x > s.minX - 0.6 && o.position.x < s.maxX + 0.6 && o.position.z > s.minZ - 0.6 && o.position.z < s.maxZ + 0.6);
+  w.homeWindows.set(L.id, panes);
   return { privyDoor, dynamic: [privyDoor.leaf, ...Object.values(covers)], covers };
 }
 

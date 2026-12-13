@@ -76,6 +76,8 @@ export class World {
   /** Effects setting: low hides grass tufts and other small clutter. */
   setDetail(high: boolean) { for (const m of this.instMeshes) if (/grass|tuft|flower/.test(m.name)) m.visible = high; }
   lanternMeshes: THREE.Mesh[] = [];
+  /** P18: each home's window panes (homes.ts), lit while someone is awake at home (main.ts), never merged. */
+  homeWindows = new Map<string, THREE.Mesh[]>();
   /** v0.8: one shared material for every lamp's glass and one for every lit window, so they batch with the static
    *  scenery; their glow is set once a frame on the material (see setTime). */
   lampGlass = new THREE.MeshBasicMaterial({ color: 0xffd27a }); winLit = new THREE.MeshStandardMaterial({ color: 0x2d3a44, emissive: 0xffa040, emissiveIntensity: 0, flatShading: true }); winDark = new THREE.MeshStandardMaterial({ color: 0x2d3a44, flatShading: true });
@@ -670,7 +672,7 @@ export class World {
   private mergeStatic() {
     const keep = new Set<THREE.Object3D>();
     const mark = (o?: THREE.Object3D | null) => { if (o) o.traverse(c => keep.add(c)); };
-    this.lanternMeshes.forEach(mark); this.fires.forEach(mark); this.crystalRunes.forEach(mark); this.millRoots.forEach(mark); this.millDarkness.forEach(mark);
+    this.lanternMeshes.forEach(mark); this.homeWindows.forEach(ps => ps.forEach(mark)); this.fires.forEach(mark); this.crystalRunes.forEach(mark); this.millRoots.forEach(mark); this.millDarkness.forEach(mark);
     this.instMeshes.forEach(mark); this.nodes.forEach(n => mark(n.mesh)); this.buildings.forEach(b => mark(b.roof)); mark(this.showerDrops); mark(this.millGate?.mesh);
     const ch = this.chapel; if (ch) { mark(ch.water); mark(ch.gate.mesh); Object.values(ch.valves).forEach(mark); }
     const e = this.east; if (e) { e.boats.forEach(mark); e.critters.forEach(c => mark(c.root)); mark(e.steam); }

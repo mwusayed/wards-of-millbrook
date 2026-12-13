@@ -29,6 +29,17 @@ const homes = REGIONS.flatMap(R => Object.values(R.homes));
 const ALL_NPCS = REGIONS.flatMap(R => R.npcs);
 const residentOf = new Map(homes.flatMap(L => L.residents.map(r => [r, L] as const)));
 
+t('P18: every home, Millbrook and regions, knows its own window panes, which stay out of the static merge', () => {
+  const all = Object.keys(w.homes);
+  assert.equal(all.length, 22);
+  for (const id of all) {
+    // two homes have no window of their own: the bakery's back room (its walls are the bakery's, no window drawn) and
+    // the woodcutters' hut (east.ts built it windowless); they stay dark, as in the source
+    const panes = w.homeWindows.get(id) ?? [], none = ['hh_bakery', 'hh_woodcutters'];
+    assert.ok(none.includes(id) ? panes.length === 0 : panes.length >= 1, `${id}: ${panes.length} window panes`);
+    for (const m of panes) assert.ok(m.parent, `${id}: a pane was merged away`);
+  }
+});
 t('every regional home matches a building its region built, footprint for footprint', () => {
   for (const L of homes) {
     const b = w.buildings.find(x => Math.abs(x.minX - L.shell.minX) < 1e-6 && Math.abs(x.maxX - L.shell.maxX) < 1e-6 && Math.abs(x.minZ - L.shell.minZ) < 1e-6 && Math.abs(x.maxZ - L.shell.maxZ) < 1e-6);

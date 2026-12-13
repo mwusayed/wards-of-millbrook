@@ -1,6 +1,6 @@
 // Headless tests for household lights and smoke budgets (P18). Run: npm run test:enemies
 import assert from 'node:assert/strict';
-import { pickWindowLights, windowGlow, SmokePool, LIGHT_BUDGET } from '../src/sim/envlife';
+import { pickWindowLights, windowGlow, SmokePool, LIGHT_BUDGET, awakeHomes } from '../src/sim/envlife';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
@@ -22,6 +22,17 @@ t('the smoke pool is bounded: a full pool refuses a puff and reuses released slo
   assert.equal(p.acquire(), -1); assert.equal(p.active, 2);
   p.release(a); assert.equal(p.acquire(), a);
   assert.notEqual(a, b);
+});
+
+t('P18 wiring: a home glows while someone is at home and awake; asleep, out at work or walking, it is dark', () => {
+  const lit = awakeHomes([
+    { home: 'hh_a', anchor: 'hh_a.seat.x', asleep: false },        // at the table
+    { home: 'hh_b', anchor: 'hh_b.bed.y', asleep: true },          // asleep
+    { home: 'hh_c', anchor: 'stop:1', asleep: false },             // at work
+    { home: 'hh_d', anchor: null, asleep: false },                 // no block yet
+    { home: 'hh_e', anchor: 'hh_e.privy', asleep: false }, { home: 'hh_e', anchor: 'hh_e.bed.z', asleep: true },
+  ]);
+  assert.deepEqual([...lit].sort(), ['hh_a', 'hh_e']);
 });
 
 console.log(`${passed} passed`);

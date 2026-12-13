@@ -1,3 +1,4 @@
+import { awakeHomes } from './sim/envlife';
 import { TICK_S, MAX_CATCHUP_TICKS, ticksFor, TickQueue, type SavedQueue } from './sim/clock';
 import { gameplayRng, textRng, gameplaySeed, hashString } from './sim/rng';
 import { walkTop, mantleTop, STEP_UP } from './sim/climb';
@@ -2204,6 +2205,9 @@ function stepSim(inp: InputFrame): boolean {
   now += TICK_S;
   if (!hud.modalOpen && !s.gameover && !busyCollapse) update(TICK_S);
   for (const l of life) l.update(s.minutes, s.seed, lifeCond, TICK_S);
+  // P18: a home's windows glow while someone is at home and awake (envlife.awakeHomes); shared lit/dark materials
+  const glow = awakeHomes(life.map(l => ({ home: l.home.id, anchor: l.block?.anchor ?? null, asleep: l.asleep })));
+  for (const [id, panes] of world.homeWindows) { const m = glow.has(id) ? world.winLit : world.winDark; for (const p of panes) if (p.material !== m) p.material = m; }
   syncFolk(); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, folkEye ?? player.pos);
   updateEwe(TICK_S);
   d.push(...tq.run(simTick));

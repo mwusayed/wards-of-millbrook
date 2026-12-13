@@ -26,3 +26,11 @@ export class SmokePool {
   acquire(): number { const i = this.inUse.indexOf(false); if (i < 0) return -1; this.inUse[i] = true; return i; }
   release(i: number): void { if (i >= 0 && i < this.inUse.length) this.inUse[i] = false; }
 }
+
+/** P18 wiring: the homes whose windows glow now. A home glows while one of its residents is in it (their current block's
+ *  anchor is one of the home's own: `<home>.…`) and awake; asleep, out at work or on the way, it is dark. */
+export function awakeHomes(occ: { home: string; anchor: string | null; asleep: boolean }[]): Set<string> {
+  const lit = new Set<string>();
+  for (const o of occ) if (!o.asleep && o.anchor && o.anchor.startsWith(`${o.home}.`)) lit.add(o.home);
+  return lit;
+}
