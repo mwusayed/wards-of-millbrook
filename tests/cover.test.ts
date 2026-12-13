@@ -44,10 +44,11 @@ t('target loss and region reentry do not pay again; a kill after retreat pays on
   assert.equal(ledger.pay('enc1', 8), true);   // a different entity in the same encounter pays its own once
 });
 
-t('F8: the cover search tries 12 bearings on three rings (2, 3 and 4.5 m), nearest ring first', () => {
-  const pts = coverRing(10, -5);
-  assert.equal(pts.length, 36);
-  assert.deepEqual([...new Set(pts.map(p => p.r))], [2, 3, 4.5]);
-  for (const p of pts) assert.ok(Math.abs(Math.hypot(p.x - 10, p.z + 5) - p.r) < 1e-9);
+t('F8: the cover search tries P16\'s ring first (8 at 3 m), then 12 bearings at 2 and 4.5 m', () => {
+  const [first, more] = coverRing(10, -5);
+  assert.equal(first.length, 8); assert.ok(first.every(p => p.r === 3));
+  assert.equal(more.length, 24); assert.deepEqual([...new Set(more.map(p => p.r))], [2, 4.5]);
+  for (const p of [...first, ...more]) assert.ok(Math.abs(Math.hypot(p.x - 10, p.z + 5) - p.r) < 1e-9);
+  assert.ok(Math.abs(first[0].x - 13) < 1e-9 && Math.abs(first[2].z - -2) < 1e-9, 'same points as P16 (bearings k * 45 degrees)');
 });
 console.log(`${passed} passed`);

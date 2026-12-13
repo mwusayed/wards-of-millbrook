@@ -281,15 +281,19 @@ export class EnemyManager {
   /** P16: a hidden, reachable point 8 candidates on a ring COVER_RING_M away, from the player's viewpoint. Null if none. */
   private pickCover(e: Enemy, player: THREE.Vector3): THREE.Vector3 | null {
     const tall = this.colliders.filter(b => b.h > B.COVER_WALL_H);
-    const pts: CoverPoint[] = [];
-    for (const { x, z, r } of coverRing(e.pos.x, e.pos.z)) {   // F8: three rings, not one
-      const [cx, cz] = collide(this.colliders, x, z, e.def.radius);
-      const reachable = Math.hypot(cx - x, cz - z) < 0.01;
-      const dx = x - player.x, dz = z - player.z, L = Math.hypot(dx, dz) || 1;
-      const hidden = L > 0 && rayBoxes(tall, new THREE.Vector3(player.x, 1.5, player.z), new THREE.Vector3(dx / L, 0, dz / L), L) < L;
-      pts.push({ x, z, reachable, hidden, routeCost: r });
+    let best: CoverPoint | null = null;
+    for (const tier of coverRing(e.pos.x, e.pos.z)) {   // F8: P16's ring first, then a wider search only if it found nothing
+      const pts: CoverPoint[] = [];
+      for (const { x, z, r } of tier) {
+        const [cx, cz] = collide(this.colliders, x, z, e.def.radius);
+        const reachable = Math.hypot(cx - x, cz - z) < 0.01;
+        const dx = x - player.x, dz = z - player.z, L = Math.hypot(dx, dz) || 1;
+        const hidden = L > 0 && rayBoxes(tall, new THREE.Vector3(player.x, 1.5, player.z), new THREE.Vector3(dx / L, 0, dz / L), L) < L;
+        pts.push({ x, z, reachable, hidden, routeCost: r });
+      }
+      best = chooseCover(pts, { x: player.x, z: player.z });
+      if (best) break;
     }
-    const best = chooseCover(pts, { x: player.x, z: player.z });
     return best ? new THREE.Vector3(best.x, 0, best.z) : null;
   }
   /** P14: senses apply to this enemy: its kind is on, and it is not a gate attacker or a boss's summons (those keep the

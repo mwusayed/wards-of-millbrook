@@ -35,10 +35,11 @@ export class RewardLedger {
   }
 }
 
-/** F8: the points a gunner considers for cover: 12 bearings on rings of 2, 3 and 4.5 m, nearest ring first. One ring of
- *  8 at 3 m (P16) often had no point both clear of the wall and hidden behind it, depending on where the gunner stood. */
-export function coverRing(x: number, z: number): { x: number; z: number; r: number }[] {
-  const out: { x: number; z: number; r: number }[] = [];
-  for (const r of [2, 3, 4.5]) for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; out.push({ x: x + Math.cos(a) * r, z: z + Math.sin(a) * r, r }); }
-  return out;
+/** F8: the points a gunner considers for cover, in tiers. First P16's own ring (8 bearings at 3 m); only if none of
+ *  those is both reachable and hidden, 12 bearings at 2 m and at 4.5 m. A single ring often had no point clear of the
+ *  wall and hidden behind it, depending on where the gunner stood; the fallback finds one without changing any choice
+ *  the P16 ring already made. */
+export function coverRing(x: number, z: number): { x: number; z: number; r: number }[][] {
+  const ring = (r: number, n: number) => Array.from({ length: n }, (_, k) => ({ x: x + Math.cos(k * 2 * Math.PI / n) * r, z: z + Math.sin(k * 2 * Math.PI / n) * r, r }));
+  return [ring(3, 8), [...ring(2, 12), ...ring(4.5, 12)]];
 }
