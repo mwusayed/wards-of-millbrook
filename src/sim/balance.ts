@@ -543,9 +543,9 @@ export const CALL_RANGE_M = 20, CALL_TTL_S = 2, CALL_MAX_PER_ENCOUNTER = 3, CALL
 export const PACK_CALLS = true;
 /** P15: pack roles for hounds and wolves. One pressure member; at most PACK_FLANK_SLOTS flank members on reachable points
  *  PACK_FLANK_M from the target; a role holds for PACK_COMMIT_S unless the member dies, separates beyond PACK_SEPARATION_M
- *  from the pack or loses its target. Behind the flag PACK_ROLES (off by default). */
+ *  from the pack or loses its target. Behind the flag PACK_ROLES: on since 13 Dec 2026 (owner decision). */
 export const PACK_FLANK_SLOTS = 2, PACK_FLANK_M = 3.5, PACK_COMMIT_S = 1.5, PACK_SEPARATION_M = 18;
-export const PACK_ROLES = false;
+export const PACK_ROLES = true;
 
 /** P16: ranged cover (bandits, pistoleers) and fear below FEAR_ENTER_HP. Fear enters at or below FEAR_ENTER_HP, exits only
  *  at or above FEAR_EXIT_HP, and holds at least FEAR_COMMIT_S (no oscillation). Fear is for raiders, bandits, smugglers,

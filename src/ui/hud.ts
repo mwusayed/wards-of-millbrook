@@ -1,4 +1,5 @@
 // DOM HUD and dialogs. Everything here only reads state; actions go back through callbacks.
+import { urgentNeeds, nearestRelief, bearingWord } from '../sim/urgency';
 import * as B from '../sim/balance';
 import * as G from '../sim/state';
 import type { GameState } from '../sim/state';
@@ -140,6 +141,8 @@ const FEED_COL: Record<string, string> = { survival: '#f0cf7a', combat: '#f39a84
 /** Persistent HUD: every node is built once; updates only change textContent, widths and classes,
  *  and only when the value changed. (v0.2 rewrote innerHTML ten times a second: layout spikes.) */
 export class Hud {
+  /** QoL 4: where the player is and the relief points (main.ts sets these each frame). */
+  relief: { x: number; z: number; pts: { kind: string; x: number; z: number }[] } | null = null;
   el: Record<string, HTMLElement> = {};
   private lastLogLen = -1;
   private cache = new Map<HTMLElement | CSSStyleDeclaration, Record<string, string>>();
@@ -244,12 +247,17 @@ export class Hud {
     }
     this.put(this.el.prompt, 'p', prompt ?? '', x => (this.el.prompt.innerHTML = x ? `<kbd>E</kbd>${escapeHtml(x)}` : ''));
     this.text(this.el.mode, `${view === 'first' ? 'First person' : 'Third person'} · ${this.hint}`);
-    const w: string[] = [];
-    if (s.needs.bladder > B.T.bladderUrge) w.push('You need the privy');
-    if (s.needs.calories < B.T.starving) w.push('Starving: spells weaker');
-    if (s.needs.hydration < B.T.dehydrated) w.push('Dehydrated: mana will not refill');
-    if (s.needs.fatigue > B.T.exhausted) w.push('Exhausted');
-    this.text(this.el.warn, w.join(' · '));
+    // QoL 4: each urgent need with its severity (one or two marks), the worst first; the worst also points to the nearest
+    // place that relieves it (privy, well, bed, basin), with its distance and compass direction
+    const NAME: Record<string, string> = { bladder: 'You need the privy', bowel: 'You need the privy', hydration: 'Dehydrated: mana will not refill',
+      calories: 'Starving: spells weaker', fatigue: 'Exhausted', hygiene: 'Filthy' };
+    const w = urgentNeeds(s.needs).map((u, i) => {
+      let txt = `${u.level === 2 ? '!! ' : '! '}${NAME[u.need]}`;
+      const r = i === 0 && this.relief ? nearestRelief(u.relief, this.relief.x, this.relief.z, this.relief.pts) : null;
+      if (r && r.d > 3) txt += ` (${u.relief} ${Math.round(r.d)} m ${bearingWord(this.relief!.x, this.relief!.z, r.x, r.z)})`;
+      return txt;
+    });
+    this.text(this.el.warn, [...new Set(w)].join(' · '));
     const bf = G.activeBuffs(s);
     this.text(this.el.buffs, bf.map(b => `${B.BUFFS[b.id].name} ${Math.floor(b.left / 60)}:${String(Math.floor(b.left % 60)).padStart(2, '0')}`).join('   '));
   }

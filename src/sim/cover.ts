@@ -34,3 +34,11 @@ export class RewardLedger {
     this.paid.add(k); return true;
   }
 }
+
+/** F8: the points a gunner considers for cover: 12 bearings on rings of 2, 3 and 4.5 m, nearest ring first. One ring of
+ *  8 at 3 m (P16) often had no point both clear of the wall and hidden behind it, depending on where the gunner stood. */
+export function coverRing(x: number, z: number): { x: number; z: number; r: number }[] {
+  const out: { x: number; z: number; r: number }[] = [];
+  for (const r of [2, 3, 4.5]) for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; out.push({ x: x + Math.cos(a) * r, z: z + Math.sin(a) * r, r }); }
+  return out;
+}

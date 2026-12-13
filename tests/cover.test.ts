@@ -1,6 +1,6 @@
 // Headless tests for ranged cover and fear (P16). Run: npm run test:enemies
 import assert from 'node:assert/strict';
-import { chooseCover, updateFear, RewardLedger } from '../src/sim/cover';
+import { coverRing, chooseCover, updateFear, RewardLedger } from '../src/sim/cover';
 import * as B from '../src/sim/balance';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -44,4 +44,10 @@ t('target loss and region reentry do not pay again; a kill after retreat pays on
   assert.equal(ledger.pay('enc1', 8), true);   // a different entity in the same encounter pays its own once
 });
 
+t('F8: the cover search tries 12 bearings on three rings (2, 3 and 4.5 m), nearest ring first', () => {
+  const pts = coverRing(10, -5);
+  assert.equal(pts.length, 36);
+  assert.deepEqual([...new Set(pts.map(p => p.r))], [2, 3, 4.5]);
+  for (const p of pts) assert.ok(Math.abs(Math.hypot(p.x - 10, p.z + 5) - p.r) < 1e-9);
+});
 console.log(`${passed} passed`);

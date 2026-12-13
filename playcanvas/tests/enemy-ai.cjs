@@ -110,6 +110,23 @@ const F = {
     P.clear(); P.reset();
     return { ...r, ok: r.kills === 1 };
   }),
+  // Owner decision (13 Dec 2026): pack roles on. Three hounds close on the player in the open: exactly one presses, at most
+  // PACK_FLANK_SLOTS flank, every flanker heads for its own point, and the pack still reaches and bites.
+  packRoles: p => p.evaluate(() => {
+    const P = window.__p15, g = window.__game, [x, z] = P.openSpot();
+    g.teleport(x, z); P.clear(); g.enemyAI({ calls: true, fear: true, cover: true, roles: true }); g.enemySense(['hound']);
+    const hs = [P.spawn('hound', x + 9, z), P.spawn('hound', x + 10, z + 2), P.spawn('hound', x + 10, z - 2)];
+    let maxPress = 0, maxFlank = 0, flankSeen = false, hurt = 0, hp0 = g.s.hp, bad = 0, flankTicks = 0;
+    P.step(150, () => {
+      const roles = hs.filter(h => h.hp > 0).map(h => h.packRole);
+      maxPress = Math.max(maxPress, roles.filter(r => r === 'pressure').length);
+      maxFlank = Math.max(maxFlank, roles.filter(r => r === 'flank').length);
+      for (const h of hs) if (h.packRole === 'flank') { flankSeen = true; flankTicks++; if (!h.packPoint) bad++; }
+      if (g.s.hp < hp0) hurt++; hp0 = g.s.hp; g.s.hp = Math.max(g.s.hp, 60);
+    });
+    P.clear(); P.reset();
+    return { ok: maxPress === 1 && maxFlank <= 2 && flankSeen && bad <= 0.05 * flankTicks && hurt > 0, maxPress, maxFlank, flankSeen, bad, flankTicks, hurt };   // a flanker may wait a tick for its point
+  }),
 };
 
 (async () => {

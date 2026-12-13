@@ -64,6 +64,11 @@ renderer.shadowMap.autoUpdate = true;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 400);
 const world = new World();
+// QoL 4: the places that relieve an urgent need, by kind (interactable ids privy*, well*, bed*, basin*)
+let reliefCache: { kind: string; x: number; z: number }[] | null = null;
+const reliefPts = () => reliefCache ??= world.interactables.flatMap(i => {
+  const k = i.id.startsWith('pump') ? 'well' : (['privy', 'well', 'bed', 'basin'] as const).find(k => i.id.startsWith(k)) ?? (/_(bed|well)(_|$)/.exec(i.id)?.[1]);
+  return k ? [{ kind: k, x: i.pos.x, z: i.pos.z }] : []; });
 world.scene.add(camera);
 const sfx = new Sfx();
 const hud = new Hud();
@@ -2651,6 +2656,7 @@ const compass = (dx: number, dz: number) => { const a = (Math.atan2(dx, -dz) * 1
 function updateHud() {
   const c = s.active; let extra: any = { shield: player.shield };
   if (c) { const p = c.kind !== 'sweep' ? world.interactables.find(i => i.id === `cairn_${c.site}`)!.pos : world.sites[c.site]; extra = { ...extra, site: SITES[c.site].name, siteDist: p.distanceTo(player.pos), siteDir: compass(p.x - player.pos.x, p.z - player.pos.z) }; }
+  hud.relief = { x: player.pos.x, z: player.pos.z, pts: reliefPts() };          // QoL 4: nearest privy, well, bed or basin
   hud.update(s, player.slot, player.view, promptText(), extra);
   // boss bar, or the health of whatever is under the crosshair
   const bossInfo = bossBar();
@@ -2686,6 +2692,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   /** TEST HOOK (labelled, P14): which enemy kinds sense (null: the shipped list in balance.ts), and the sound bus. */
   enemySense: (kinds: EnemyKind[] | null) => { enemies.sense!.kinds = new Set(kinds ?? B.ENEMY_SENSE_KINDS); },
   /** TEST HOOK (labelled, P15/P16): switch help calls, fear and cover (null: the shipped flags in balance.ts). */
+  reliefPts: () => reliefPts(),                      // QoL 4 test hook
   enemyAI: (o: { calls: boolean; fear: boolean; cover: boolean; roles?: boolean } | null) => { enemies.opts = o ? { roles: false, ...o } : { calls: B.PACK_CALLS, fear: B.FEAR_ENABLED, cover: B.COVER_ENABLED, roles: B.PACK_ROLES }; },
   /** TEST HOOK (labelled, P15): pack membership and roles (bounded). */
   packLog: () => enemies.packLog(),

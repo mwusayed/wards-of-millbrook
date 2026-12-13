@@ -468,6 +468,10 @@ export function collapse(s: GameState, why: string) {
   advanceMinutes(s, minutesToMorning(s), 'sleep');
   s.hp = Math.max(30, Math.min(maxHp(s), 45));
   s.needs.fatigue = Math.min(s.needs.fatigue, 40);
+  // QoL 5 (owner decision, 13 Dec 2026): you wake with the body needs eased, so the morning after a collapse is not every
+  // need urgent at once (the stress, fee and trauma above stay as they were)
+  s.needs.bladder = Math.min(s.needs.bladder, B.T.bladderUrge * 0.5); s.needs.bowel = Math.min(s.needs.bowel, B.T.bowelUrge * 0.5);
+  s.needs.hydration = Math.max(s.needs.hydration, B.T.dehydrated + 150); s.needs.calories = Math.max(s.needs.calories, B.T.starving + 200);
   s.stamina = B.STAMINA_MAX; s.staminaLocked = false;
   s.carryingLetter = s.active?.kind === 'courier' ? s.carryingLetter : false;
   pendingRespawn = true;

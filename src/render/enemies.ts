@@ -10,7 +10,7 @@ import { NavAgent, ENEMY_CAPS, type AreaMaps, type RouteQueue, type NavReason } 
 import { searchPoint, type SoundBus, type SoundEvent } from '../sim/senses';
 import { CallBus } from '../sim/calls';
 import { assignPack, type PackAssignment } from '../sim/pack';
-import { updateFear, chooseCover, type FearState, type CoverPoint } from '../sim/cover';
+import { updateFear, chooseCover, type FearState, type CoverPoint, coverRing } from '../sim/cover';
 
 import { gameplayRng } from '../sim/rng';
 import * as B from '../sim/balance';
@@ -282,13 +282,12 @@ export class EnemyManager {
   private pickCover(e: Enemy, player: THREE.Vector3): THREE.Vector3 | null {
     const tall = this.colliders.filter(b => b.h > B.COVER_WALL_H);
     const pts: CoverPoint[] = [];
-    for (let k = 0; k < 8; k++) {
-      const a = k * Math.PI / 4, x = e.pos.x + Math.cos(a) * B.COVER_RING_M, z = e.pos.z + Math.sin(a) * B.COVER_RING_M;
+    for (const { x, z, r } of coverRing(e.pos.x, e.pos.z)) {   // F8: three rings, not one
       const [cx, cz] = collide(this.colliders, x, z, e.def.radius);
       const reachable = Math.hypot(cx - x, cz - z) < 0.01;
       const dx = x - player.x, dz = z - player.z, L = Math.hypot(dx, dz) || 1;
       const hidden = L > 0 && rayBoxes(tall, new THREE.Vector3(player.x, 1.5, player.z), new THREE.Vector3(dx / L, 0, dz / L), L) < L;
-      pts.push({ x, z, reachable, hidden, routeCost: B.COVER_RING_M });
+      pts.push({ x, z, reachable, hidden, routeCost: r });
     }
     const best = chooseCover(pts, { x: player.x, z: player.z });
     return best ? new THREE.Vector3(best.x, 0, best.z) : null;
