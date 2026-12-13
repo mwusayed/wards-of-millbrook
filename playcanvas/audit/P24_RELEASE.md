@@ -177,3 +177,18 @@ This candidate is the first one plus the F5 walker fix and test-only changes (`P
   - residents with a home: 0 missed.
 
 **Rollback to the first candidate:** `evidence/p24/candidate/game.js.gz` (sha256 `0c3bcc1b…`). For the play-test build, see section 6.
+
+## 8. Third candidate: P18 window glow, and the public build (13 Dec 2026)
+
+- **Source:** commit `9b235f4` (P18 wiring).
+- **Bundle:** `game.js.gz`, 430,554 B, sha256 `49dae185ac32f254fd31610744a591d9b3c01c412d7c16f4bcffe47b3793db4a` (`evidence/rc3/`).
+- **Checks on this build:**
+  - `lights.cjs`: at 20:30, 10 of the homes with windows glow, and each glows exactly when one of its residents is home and awake. At 02:30 only the watch barracks glows, because its night watch is awake.
+  - `test:regions` 15/15, `envlife` 4/4, `test:routine` passed, browser suites 185/185.
+- **Launch:** asset 319178817 was replaced in place. The served bytes were checked against the hash.
+- **Public build, republished on the owner's instruction:**
+  - builds 802535 (0.9.6, candidate 2) and 802536 (0.9.7, this one) were published;
+  - 802536 is the project's primary build, the one https://playcanv.as/p/C17x3tGW/ serves;
+  - the earlier primary, 799017 (2 Dec), is kept, and making it primary again rolls back;
+  - neither this machine nor the owner's Chrome (certificate warning) could open playcanv.as, so the public page itself was not loaded.
+- **Not wired:** P17 habits (enemy day/night poses: dens, campfires, patrols). Wiring it changes where and how enemies spend their time, and the Stage A mode goals would need to be re-run. It is the next prompt to take.
