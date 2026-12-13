@@ -94,7 +94,7 @@ export class Townsfolk {
   present = true;
   mark: THREE.Mesh;
   private fidget: { clip: ClipName; t: number; dur: number } | null = null; private fidgetT = 4 + Math.random() * 10;
-  private prop: THREE.Object3D | null = null; stuckT = 0; private detour = 0;
+  private prop: THREE.Object3D | null = null; stuckT = 0; private detour = 0; private bestD = Infinity; private noGainT = 0; private goal = '';
   private headTarget = new THREE.Vector3();
   /** Doorways and corners to pass on the way to the current stop (Stop.via). */
   private curStop: Stop | null = null; private viaQ: [number, number][] = [];
@@ -173,7 +173,14 @@ export class Townsfolk {
       // far from the player nobody watches: move straight, no collision tests
       const step = Math.min(dist, speed * dt);
       let heading: number | null;
-      if (far) { const dx = target.x - this.pos.x, dz = target.z - this.pos.z; this.pos.x += dx / dist * step; this.pos.z += dz / dist * step; heading = Math.atan2(dx, dz); }
+      // F5: walk() can swap between a side heading and the straight one against a wall and never report stuck; a source
+      // walker that has not got 0.25 m closer to its target in 2 s walks straight on through (as it does when walk()
+      // gives up, and as everyone does out of sight) until it is closer again
+      const goal = `${target.x.toFixed(2)},${target.z.toFixed(2)}`;
+      if (goal !== this.goal) { this.goal = goal; this.bestD = dist; this.noGainT = 0; }
+      else if (dist < this.bestD - 0.25) { this.bestD = dist; this.noGainT = 0; } else this.noGainT += dt;
+      const through = this.noGainT > 2 && !this.noGhost && !hold;
+      if (far || through) { const dx = target.x - this.pos.x, dz = target.z - this.pos.z; this.pos.x += dx / dist * step; this.pos.z += dz / dist * step; heading = Math.atan2(dx, dz); }
       else heading = this.walk(target, step);
       if (heading === null) { this.stuckT += dt; if (this.stuckT > 3 && !this.noGhost) { this.pos.x += (target.x - this.pos.x) / dist * step; this.pos.z += (target.z - this.pos.z) / dist * step; } }
       else this.stuckT = 0;

@@ -40,7 +40,11 @@ const HOMES = ['hh_varley', 'hh_woodcutters', 'hh_garrow', 'hh_ilse', 'hh_hale',
       // inside: just within the doorway, looking at the middle of the room; street: 6 m out from the door, looking at it
       const [ex, ez] = H.door.exit, [ax, az] = H.door.approach, [hx, hz] = H.hub;
       const ox = ax - ex, oz = az - ez, ol = Math.hypot(ox, oz) || 1;
-      const [cx, cz] = shot === 'inside' ? [ex, ez] : [ax + ox / ol * 6, az + oz / ol * 6];
+      // street: the first of 6, 5, 4, 3 m out whose view of the door crosses no tall box (a hedge or the next house)
+      const blocked = (x0, z0, x1, z1) => g.world.colliders.some(b => (b.h ?? 3) > 1.6 && [...Array(20)].some((_, i) => {
+        const t = (i + 1) / 21, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t; return x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ; }));
+      const outAt = [6, 5, 4, 3].find(d => !blocked(ax + ox / ol * d, az + oz / ol * d, ax, az)) ?? 3;
+      const [cx, cz] = shot === 'inside' ? [ex, ez] : [ax + ox / ol * outAt, az + oz / ol * outAt];
       const [tx, tz] = shot === 'inside' ? [hx, hz] : [ex, ez];
       const cam = { x: cx, z: cz, yaw: Math.atan2(-(tx - cx), -(tz - cz)), pitch: shot === 'inside' ? -0.3 : -0.05, m };
       g.s.minutes = m; g.teleport(cam.x, cam.z, cam.yaw); g.player.pitch = cam.pitch; g.view('first');

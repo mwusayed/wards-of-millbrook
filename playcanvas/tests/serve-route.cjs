@@ -28,8 +28,12 @@ function wrap(pw) {
   const chromium = Object.create(pw.chromium);
   chromium.launch = async (...a) => {
     const b = await launch(...a), np = b.newPage.bind(b), nc = b.newContext.bind(b);
-    b.newPage = async (...o) => { const p = await np(...o); await serve(p, envOverrides()); return p; };
-    b.newContext = async (...o) => { const c = await nc(...o); await serve(c, envOverrides()); return c; };
+    // SUITE_SEED (set by run-suites.cjs): each page draws Math.random from a fixed sequence, so a run repeats (the suites'
+    // assertions are untouched; e.g. smoke7's pistoleer, whose aim spread is random, hits or misses the same way each run)
+    const seeded = async t => { if (process.env.SUITE_SEED) await t.addInitScript(seed => { let a = seed >>> 0;
+      Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, +process.env.SUITE_SEED); };
+    b.newPage = async (...o) => { const p = await np(...o); await serve(p, envOverrides()); await seeded(p); return p; };
+    b.newContext = async (...o) => { const c = await nc(...o); await serve(c, envOverrides()); await seeded(c); return c; };
     return b;
   };
   return { ...pw, chromium };

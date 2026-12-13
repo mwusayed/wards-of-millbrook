@@ -78,6 +78,17 @@ t('a source walker blocked by a wall reaches its desk by the door, never stuck 1
   } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
 });
 
+t("F5: a walker on its source's own via leg into a wall never slides there for good: it reaches its desk", () => {
+  // the via leg from the doorstep runs straight through the counting house's west wall; walk() swaps between a side
+  // heading and the straight one, so it never reports stuck, and before F5 the walker slid there for as long as it was watched
+  Townsfolk.colliders = HOUSE; Townsfolk.router = null;
+  try {
+    const stops: NpcDef['stops'] = [{ x: DESK[0], z: DESK[1], from: 8, to: 17, clip: 'write', via: [[3, -9]] }, { x: 3, z: -9, from: 17, to: 32, clip: 'idle' }];
+    const f = walker(stops, [3, -9]);
+    run(f, 8.5, 120, DESK);
+    assert.ok(Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `ended at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
+  } finally { Townsfolk.colliders = []; }
+});
 t('a clear walk is the same tick for tick with or without the router', () => {
   const w = world(HOUSE), open: NpcDef['stops'] = [{ x: 0, z: 4, from: 8, to: 17, clip: 'idle' }, { x: -6, z: -8, from: 17, to: 32, clip: 'idle' }];
   const trace = () => { const f = walker(open, [-6, -8]), out: number[] = []; const eye = new THREE.Vector3(-6, 0, -8); for (let i = 0; i < 900; i++) { f.update(1 / 30, 9, eye); out.push(f.pos.x, f.pos.z); } return out; };

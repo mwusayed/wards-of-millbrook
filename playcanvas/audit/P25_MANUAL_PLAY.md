@@ -89,6 +89,12 @@ The prompts below are still open. Each is narrow and replayable. Balance and sto
 - **Constraints:** a clear straight leg is walked exactly as before; only a leg that meets a wall is detoured, on the floor that holds both ends.
 - **Acceptance:** the east week's lost access for those five falls to 0 or to an explained remainder (Mags on the open road between floors), and Millbrook's P12 week report is unchanged.
 
+- **Status, 13 Dec 2026: mostly fixed.**
+  - `Townsfolk.update` now also counts a walker as stuck when it has not got 0.25 m closer to its target in 2 seconds. Such a walker walks straight on through, the same way the source walker already did when `walk()` gave up. Life residents (`noGhost`) and walkers holding back (`holdAt`) are excluded.
+  - Test: `tests/walker.test.ts`, "F5: a walker on its source's own via leg into a wall…" fails before the change and passes after.
+  - Week, seed 61: failures for walkers on source schedules went from 151 to 46 in the east, 299 to 82 in the west and 194 to 15 on the coast. Millbrook stays at 0, and the regions' 29 residents with a home miss nothing.
+  - What is left are late arrivals: some source schedules give less time than the walk takes at the walker's speed, for example Old Treloar's 119 m against a 102-minute allowance. The source's timetable would have to change.
+
 ### F6. The 37 residents without a household (narrative: owner decisions)
 - O1–O3 (Millbrook), D21-1…5, D22-1…4 and D23-1…2 in the P12, P21, P22 and P23 reports.
 - Each needs a decision before code: who sleeps where, and whether a public room gets a back room.
