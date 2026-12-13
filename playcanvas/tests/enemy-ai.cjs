@@ -79,9 +79,14 @@ const F = {
     const [x, z] = P.openSpot();
     for (const on of [false, true]) {
       P.clear(); P.set(false, false, on); g.enemySense(['bandit']);
-      const w = P.wall(x - 4.5, x - 3.5, z - 14, z - 10);
+      g.s.minutes = Math.floor(g.s.minutes / 1440) * 1440 + 12 * 60;   // P17: midday, so no campfire habit moves the bandit first
+      // a long wall 1.1 m from the bandit's spot: from a hair's different spot (its wander draws follow the game seed, which
+      // moves with anything world building creates) the ring point behind it is still clear of it and hidden. P16's
+      // shorter wall at 1.5 m left that point touching the wall from some spots (not reachable: no cover)
+      const w = P.wall(x - 3.9, x - 3.1, z - 16, z - 8);
       g.teleport(x, z, 0); P.keep();
       const e = P.spawn('bandit', x - 2, z - 12);
+      e.pos.set(x - 2, 0, z - 12); e.wanderTarget.copy(e.pos);   // exactly at its spot: the spawn's random offset depends on the game seed
       let tookCover = false, windups = 0, hiddenWindup = 0; let prev = e.state;
       P.step(120, () => { if (e.coverPt) tookCover = true; if (e.state === 'windup' && prev !== 'windup') { windups++; if (!e.los) hiddenWindup++; } prev = e.state; });
       out[on ? 'on' : 'off'] = { tookCover, windups, hiddenWindup, coverPt: e.coverPt ? [+(e.coverPt.x - x).toFixed(2), +(e.coverPt.z - z).toFixed(2)] : null };
@@ -112,7 +117,8 @@ const F = {
   const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(F);
   const browser = await launch();
   const { p, errs } = await detPage(browser, 1501);
-  await virtualStart(p); await p.evaluate(helpers);
+  await virtualStart(p, { reseed: true });   // the game starts from the same stream on every build (as trace.cjs RESEED=1): world building's own draws differ
+  await p.evaluate(helpers);
   let fails = 0;
   for (const n of names) {
     const r = await F[n](p);

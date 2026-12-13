@@ -192,3 +192,24 @@ This candidate is the first one plus the F5 walker fix and test-only changes (`P
   - the earlier primary, 799017 (2 Dec), is kept, and making it primary again rolls back;
   - neither this machine nor the owner's Chrome (certificate warning) could open playcanv.as, so the public page itself was not loaded.
 - **Not wired:** P17 habits (enemy day/night poses: dens, campfires, patrols). Wiring it changes where and how enemies spend their time, and the Stage A mode goals would need to be re-run. It is the next prompt to take.
+
+## 9. Fourth candidate: P17 habits (13 Dec 2026)
+
+**What changed** (`src/render/enemies.ts`, the `hour` hook in `main.ts`):
+- Habits come from `habits.habitFor`. Hounds and wolves rest in their den by day (07–17) and roam at night. Raiders and bandits keep to their fire at night (20–05) and patrol by day.
+- A resting enemy stays at home and lies low (the model is lowered by 20% of its height).
+- Habits change presentation only: no stat changes, no spawns and no rewards. The wander draws are still made, so the gameplay random stream is unchanged.
+- An alert, a hit or a chase ends the rest on the same tick.
+- Dawn and nightfall changes are covered by `habits.cjs`. It checks hound by day (rests), hound by night (roams), raider by night (rests) and raider by day (patrols), and that a hit ends each rest. All four pass.
+
+**Checks on this build** (`evidence/p17/`):
+- `test:enemies` and browser suites 185/185.
+- `enemy-sense`, `enemy-nav`, `modes`, `planners`, `fixtures`, `control`, `qol`, `lights` and `habits` all pass.
+- `enemy-ai` 5/5 once its page starts from a reseeded stream, as the Story runs already do.
+- Story 101–104: four true endings (days 22, 24, 10, 14), 0 page errors. The days differ from earlier builds because enemies now spend their days differently.
+
+**Finding (follow-up F8).**
+- `coverBandit` decides on a ring of 8 points 3 m around the bandit. Whether one of them is both reachable and hidden depends on where its random wander has taken it when it decides to fire.
+- Without a reseeded stream, the P18 build (`9b235f4`, the one live before this) failed the check: its world building made different random draws and shifted that wander.
+- With the reseeded stream, the F5 and P18 builds fail and this one passes. The cover code has not changed since P16.
+- Suggested fix: a wider ring or more points, or a short search along the nearest wall.

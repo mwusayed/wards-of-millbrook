@@ -133,6 +133,7 @@ let folkEye: THREE.Vector3 | null = null;
 let now = 0;
 const enemies = new EnemyManager(world.scene, world.colliders, {
   hurtPlayer: (amt, src, from) => hurtPlayer(amt, src, from),
+  hour: () => (s.minutes / 60) % 24,              // P17: species habits
   killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   playerShielded: () => player.shield > 0 && absorb(14),

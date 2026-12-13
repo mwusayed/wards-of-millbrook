@@ -1,5 +1,6 @@
 // Enemies and projectiles. AI loop from Tower & Sands (idle → alert → approach → telegraph → strike → recover),
 // roles from VEILWORK (melee / ranged), elemental status from Archmage (burn, slow).
+import { habitFor } from '../sim/habits';
 import * as THREE from 'three';
 import { Humanoid, Hound, clip, gaitPose, layered, makeClub, makeCrossbow, makeTool, type ClipName, type Pose } from './rig';
 import { collide, rayBoxes, type Box } from './world';
@@ -65,6 +66,9 @@ export type DamageKind = 'bullet' | 'fire' | 'frost' | 'spark' | 'melee';
 export class Enemy {
   pos = new THREE.Vector3(); yaw = 0;
   hp: number; state: AIState = 'idle'; t = 0; anim = 0;
+  /** P17: resting by habit (a hound in its den by day, a raider at its fire by night): stays home, lies low. Any
+   *  state but idle ends it on the same tick (habits.interruptsPose). */
+  resting = false;
   model: Humanoid | Hound | Wisp | Crab; root: THREE.Group;
   /** v0.8: seconds left of rising out of the ground; time spent sinking back (0 = not sinking); a grave-light that burst. */
   rise = 0; sinkT = 0; burst = false;
@@ -184,6 +188,8 @@ export class Wisp {
 }
 
 export interface CombatHooks {
+  /** P17: the hour of the day (0-24), for species habits; absent, nobody keeps a habit. */
+  hour?(): number;
   /** from: where the hit came from (QoL: the hit-direction flash); optional. */
   hurtPlayer(amount: number, source: EnemyKind | string, from?: THREE.Vector3): void;
   killed(e: Enemy): void;
@@ -454,6 +460,10 @@ export class EnemyManager {
           if (playerAlive && los) { e.state = 'chase'; e.t = 0; this.hooks.sound(e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' ? 'growl' : e.kind === 'raider' || e.kind === 'bandit' || e.kind === 'smuggler' || e.kind === 'pistoleer' ? 'shout' : 'hiss', pan); break; }
           if (e.kind === 'drowned' || e.kind === 'hollow' || e.kind === 'wight') break; // the drowned, the hollowed and the barrow dead stand where they are until something living comes near
           if (e.pos.distanceTo(e.wanderTarget) < 0.6 || e.t > 6) { e.t = 0; e.wanderTarget.copy(e.home).add(new THREE.Vector3((gameplayRng.next() - 0.5) * 12, 0, (gameplayRng.next() - 0.5) * 12)); }
+          // P17: by habit it rests at home instead (the wander draws above are still made: the gameplay stream is unchanged)
+          const hb = this.hooks.hour ? habitFor(e.kind, this.hooks.hour()) : 'patrol';
+          e.resting = hb === 'den' || hb === 'campfire';
+          if (e.resting) { const w = e.home.clone().sub(e.pos); if (w.length() > 1.2) { face(e.home, 4); go(e.home, 'wander', w, D.speed * 0.3); } else e.resting = true; break; }
           const w = e.wanderTarget.clone().sub(e.pos); if (w.length() > 0.6) { face(e.wanderTarget, 4); go(e.wanderTarget, 'wander', w, D.speed * 0.3); }
           break;
         }
@@ -646,7 +656,8 @@ export class EnemyManager {
     // measured ground speed drives the gait, so feet keep pace with the ground
     const moved = Math.hypot(e.pos.x - e.lastX, e.pos.z - e.lastZ) / Math.max(dt, 1e-4); e.lastX = e.pos.x; e.lastZ = e.pos.z;
     e.spd += (Math.min(moved, 12) - e.spd) * Math.min(1, dt * 10);
-    e.root.position.x = e.pos.x; e.root.position.z = e.pos.z; if (e.state !== 'dead') e.root.position.y = 0;
+    if (e.state !== 'idle') e.resting = false;          // P17: an alert, a hit or a chase ends the rest on this tick
+    e.root.position.x = e.pos.x; e.root.position.z = e.pos.z; if (e.state !== 'dead') e.root.position.y = e.resting ? -e.def.height * 0.2 : 0;
     if (e.model instanceof Wisp) {
       const st = e.state === 'dead' ? 'dead' : e.state === 'windup' ? 'windup' : e.state === 'chase' ? 'chase' : e.state === 'hit' ? 'hit' : 'idle';
       e.root.rotation.y = e.yaw; e.model.animate(st, e.state === 'dead' ? e.deadT : e.anim, dt, e.spd); e.model.tint(0, e.flash > 0 ? 0.9 : 0);
