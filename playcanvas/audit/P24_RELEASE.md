@@ -154,3 +154,26 @@ The steps used, kept for the next deploy:
 - the play-test build from commit `3ea5ad8`.
 
 Upload them into the same asset (id 319178817) the same way. They can be rebuilt from `3ea5ad8` with `node playcanvas/build.mjs`, but the build stamp differs, so the bytes will too. If the loader was replaced, restore its saved text. Sources for every build are on `playcanvas-port`; `main` is untouched.
+
+## 7. Second candidate: F5 (13 Dec 2026)
+
+This candidate is the first one plus the F5 walker fix and test-only changes (`P25_MANUAL_PLAY.md`, F5 status). It is live on the launch.
+
+| Item | Value |
+|---|---|
+| Source commit | `a88c346` |
+| `game.js.gz` | 430,261 B, sha256 `24ed7b139602dcef564a3f35bfa89f690fc805582570b638f180e77c9a0aa5ac` (`evidence/rc2/`) |
+| Deployed | asset 319178817, replaced in place on 13 Dec 2026. The served bytes were checked against the hash. The launch boots with 29 residents in 22 homes and no console errors. |
+
+**Re-run on this build** (`evidence/f5b/`):
+- `test:routine` (walker 14/14) passes.
+- Browser suites: 185/185. They now run with seeded random draws (`SUITE_SEED`), and `smoke7` passed 48/48 twice.
+- `fixtures`, `control`, `modes`, `town-life`, `town-week`, `life`, `qol`: all pass.
+- Region shots: the street poses now find a clear view, so the Quill and Brask shots are fixed.
+- Story 101–104: four true endings, on the same days as the first candidate, with 0 page errors.
+- Weeks, seed 61:
+  - Millbrook: 0 failures;
+  - source walkers: east 46, west 82, coast 15 (they were 151, 299 and 194);
+  - residents with a home: 0 missed.
+
+**Rollback to the first candidate:** `evidence/p24/candidate/game.js.gz` (sha256 `0c3bcc1b…`). For the play-test build, see section 6.
