@@ -213,3 +213,9 @@ This candidate is the first one plus the F5 walker fix and test-only changes (`P
 - Without a reseeded stream, the P18 build (`9b235f4`, the one live before this) failed the check: its world building made different random draws and shifted that wander.
 - With the reseeded stream, the F5 and P18 builds fail and this one passes. The cover code has not changed since P16.
 - Suggested fix: a wider ring or more points, or a short search along the nearest wall.
+
+**Deployed (13 Dec 2026, evening).**
+- **Bundle:** `game.js.gz` (430,822 B, sha256 `300a40bc…5d560`, `evidence/rc4/`).
+- **Launch:** replaced the file of asset 319178817 in place; the served bytes were checked against the hash. The launch boots to the title with 29 residents in 22 homes and no console errors.
+- **Public build:** published as build 802542 (0.9.8) and made the project's primary build, which https://playcanv.as/p/C17x3tGW/ serves.
+- **Rollback:** make 802536 (0.9.7, P18) or an earlier build primary again.
