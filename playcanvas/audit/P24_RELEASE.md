@@ -116,7 +116,7 @@ The 19 new residents add up to about 0.6 ms a frame in their own region and almo
 | P20 loader and saves | pass in the repo | loader 5/5, saves tests. On PlayCanvas the loader script is updated by hand: see 6 |
 | QoL batch 1, 2, 3, 6, 9 | pass | qol 14 headless + 5 browser. Items 4 and 5 are owner decisions |
 | P21 east, P22 west, P23 south | pass | 19 residents in 13 kept houses; weeks clean on two seeds |
-| P24 | pass except the launch upload | the browser was unreachable at release time: see 6 |
+| P24 | pass | launch updated 13 Dec 2026: see 6 |
 | P25 | `P25_MANUAL_PLAY.md` | the real five-player study has not been run |
 
 **Owner decisions still open, none switched on quietly:**
@@ -127,7 +127,14 @@ The 19 new residents add up to about 0.6 ms a frame in their own region and almo
 
 ## 6. Launch and rollback
 
-**Not uploaded yet.** The browser extension that drives the PlayCanvas Editor could not be reached when the checks finished. The launch still serves the play-test build described below. To deploy:
+**Deployed to the launch on 13 Dec 2026.** Asset 319178817's file was replaced in place, keeping its id, folder and `preload: false`.
+- The file now served is 430,165 B, and its sha256 matches the candidate (`0c3bcc1b…`). This was checked by fetching the asset's URL.
+- `launch.playcanvas.com/2680350` boots to the title. It shows the owner's existing save under Continue (Day 3, 15:00), so that save is still readable.
+- The running game has 29 residents with a home and 22 homes. The console had no errors.
+- The loader script `wardsgame.js` was left as it was (925 B, the original). Step 2 below is still optional.
+- The public build was not republished.
+
+The steps used, kept for the next deploy:
 
 1. **Bundle.** Open project 1671175, folder `world`, and replace the file of asset `game.js.gz` (id 319178817) with `game.js.gz` from the candidate: 430,165 B, sha256 `0c3bcc1b…f01537e`. Do not create a new asset; keep the id, so the loader still finds it. In the Editor console:
 

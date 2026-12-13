@@ -18,9 +18,9 @@ P00–P25 has been worked through to the end. The record is in `playcanvas/audit
 - **Regional life:** `P21_EAST.md`, `P22_WEST.md`, `P23_SOUTH.md`. 19 residents live in 13 of the source's own
   houses, clean over full weeks on two seeds.
 - **Not done:** P17 habits and P18 lights are wired as rules only. P19 needs a real GPU. The real five-player study.
-- **Next action:** upload the candidate `game.js.gz` into PlayCanvas asset 319178817 (`P24_RELEASE.md` section 6). It
-  was not uploaded because the browser was unreachable. After that, settle the owner decisions, then take F5 (walkers
-  stuck on fixed `via` legs), which is the largest remaining gap in the weeks.
+- **Launch:** the candidate is live on the PlayCanvas launch (asset 319178817, 13 Dec 2026). The public build is unchanged.
+- **Next action:** settle the owner decisions, then take F5 (walkers stuck on fixed `via` legs), which is the largest
+  remaining gap in the weeks.
 - **Build and test:**
   - `node playcanvas/build.mjs` writes `playcanvas/dist/game.js(.gz)`;
   - `npm run test:sim|routine|enemies|qol|regions` runs the rules tests;
