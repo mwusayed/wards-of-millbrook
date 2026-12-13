@@ -152,7 +152,9 @@ const T = {
       cases.push({ before, after, later });
     }
     await ev(p, () => sessionStorage.removeItem('det-keep')); await p.close();
-    const same = c => c.after.kind === c.before.kind && c.after.anchor === c.before.anchor && dist(c.after, c.before) < 0.15;
+    // a save made during the half-second step into a spot ('enter') loads at the spot itself ('loop'): up to a step away
+    // (seen once the game seed moved with P18: Bram was stepping into the privy at 23:59)
+    const same = c => c.after.kind === c.before.kind && c.after.anchor === c.before.anchor && dist(c.after, c.before) < (c.before.phase === 'enter' && c.after.phase === 'loop' ? 0.6 : 0.15);
     return { pass: cases.every(same) && cases[1].later.kind === 'sleep', detail: cases, errors: errs };
   },
   async shelterMidMoment(b) {
