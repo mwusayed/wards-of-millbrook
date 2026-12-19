@@ -66,6 +66,13 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_wr_trestle: { at: [-261.7, 58.5], label: 'Look at the boardwalk trestle', r: 1.0, face: Math.PI },
   mbx_wr_cert: { at: [-260.5, 56.2], label: 'Read the boardwalk certificate', r: 1.0, face: Math.PI },
   mbx_wr_board: { at: [-251, 15.4], label: 'Read the road board', r: 1.0, face: Math.PI },
+  // N07 coast (Gullhaven's floor): the harbour bell post, Bree's departure board, the lighthouse backup locker, the
+  // quay-end and Saltway-rise viewpoints (the latter is also where the inland marker stands)
+  mbx_co_bell: { at: [49, 363.3], label: 'Look at the harbour bell post', r: 1.0, face: Math.PI },
+  mbx_co_board: { at: [54.6, 357.5], label: 'Read the departure board', r: 1.0, face: Math.PI / 2 },
+  mbx_co_locker: { at: [148.6, 378], label: 'Open the backup signal locker', r: 1.0, face: Math.PI / 2 },
+  mbx_co_sea: { at: [109, 364.7], label: 'Look at the light from the quay end', r: 1.0, face: Math.PI },
+  mbx_co_inland: { at: [71.2, 311.7], label: 'Look down from the Saltway rise', r: 1.0, face: Math.PI },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -239,6 +246,23 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_wr_certboard', -260.5, 0.9, 56.43, 0.5, 0.25, 0.02, MAT.woodLight);
   box('mbx_wr_board', -251, 1.4, 15.7, 1.4, 0.9, 0.06, MAT.wood);
   for (const dx of [-0.65, 0.65]) box('mbx_wr_boardpost' + dx, -251 + dx, 0.75, 15.7, 0.1, 1.5, 0.1, MAT.timber);
+  // N07 coast
+  box('mbx_co_bellpost', 49, 1.3, 363.75, 0.16, 2.6, 0.16, MAT.timber);
+  box('mbx_co_bellbeam', 49, 2.55, 363.75, 0.9, 0.1, 0.1, MAT.timber);
+  box('mbx_co_bell', 49.3, 2.3, 363.75, 0.3, 0.32, 0.3, MAT.brass);
+  box('mbx_co_bellboard', 49, 1.55, 363.65, 0.5, 0.5, 0.03, MAT.paper);
+  box('mbx_co_belltest', 49, 1.55, 363.62, 0.28, 0.28, 0.01, MAT.ash);
+  box('mbx_co_board', 54.24, 1.6, 357.5, 0.03, 0.8, 1.2, MAT.ash);
+  box('mbx_co_watchlist', 54.22, 1.05, 357.5, 0.01, 0.25, 0.5, MAT.paper);
+  box('mbx_co_locker', 148.3, 1.0, 378, 0.2, 1.0, 0.7, MAT.woodLight);
+  box('mbx_co_marker', 78.4, 1.1, 318.3, 0.12, 2.2, 0.12, MAT.timber);
+  {
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.36, 0.34), new THREE.MeshBasicMaterial({ color: 0xffd27a })); lamp.position.set(78.4, 2.3, 318.3); lamp.name = 'mbx_co_markerlamp';
+    w.add(lamp, root); lamp.visible = false; objects[lamp.name] = lamp;
+  }
+  box('mbx_co_slats', 78.4, 2.3, 318.08, 0.4, 0.06, 0.02, MAT.iron);
+  box('mbx_co_slats2', 78.4, 2.3, 318.08, 0.06, 0.4, 0.02, MAT.iron);
+  box('mbx_co_times', 73.2, 1.2, 312.4, 0.5, 0.35, 0.03, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -297,6 +321,10 @@ export function buildCharter(w: World): CharterStage {
       for (const n of ['mbx_wr_culvertmouth', 'mbx_wr_rail', 'mbx_wr_railpost-1.25', 'mbx_wr_railpost1.25', 'mbx_wr_marker', 'mbx_wr_trestle', 'mbx_wr_certpost', 'mbx_wr_cert', 'mbx_wr_board', 'mbx_wr_boardpost-0.65', 'mbx_wr_boardpost0.65']) show(n, open);
       show('mbx_wr_stake', d('mbx_w01') > 0); show('mbx_wr_sign', d('mbx_w01') > 0); show('mbx_wr_certboard', d('mbx_w03') > 0);
       const cart = open && !(d('mbx_w02') > 0); show('mbx_wr_cartbed', cart); show('mbx_wr_cartwheel', cart); show('mbx_wr_cartblock', cart);
+      for (const n of ['mbx_co_bellpost', 'mbx_co_bellbeam', 'mbx_co_bell', 'mbx_co_board', 'mbx_co_locker']) show(n, open);
+      show('mbx_co_bellboard', d('mbx_co01') > 0); show('mbx_co_belltest', d('mbx_co01') > 0); show('mbx_co_watchlist', d('mbx_co02') > 0);
+      const marker = d('mbx_co03') === 1 && C.knows(s, 'markerMaterials'); for (const n of ['mbx_co_marker', 'mbx_co_markerlamp', 'mbx_co_slats', 'mbx_co_slats2']) show(n, marker);
+      show('mbx_co_times', d('mbx_co03') === 2 && C.knows(s, 'markerMaterials'));
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

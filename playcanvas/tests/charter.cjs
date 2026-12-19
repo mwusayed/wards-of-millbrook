@@ -929,12 +929,88 @@ async function routeX(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route K (N07 Coast): the Gullhaven warning, from the real save, with M04 as a labelled FIXTURE (N08 builds it). Hourly
+ *  stroke plus a confirmed signal; a contracted keeper with Pasco's own yes, the rehearsal missed once and moved; an inland
+ *  marker lit with oil earned at the chandlery; a labelled drill. Audio is muted throughout: every cue is read. */
+async function routeK(b) {
+  const R = 'K';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 113);
+  let u;
+  const d0 = await day(p);
+  await ev(p, () => { try { window.__game.audio?.mute?.(true); } catch { } });
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_co_bell', 'mbx_co_board', 'mbx_co_locker', 'mbx_co_sea', 'mbx_co_inland'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'south-gullhaven', x: 76, z: 336 }, { floor: 'south-gullhaven', x, z }); return { id, ok: r.ok, reason: r.reason ?? null }; }); });
+  check(R, "each Coast object's standing spot can be walked to from Gullhaven's street", walk.every(w => w.ok), walk);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  await ev(p, () => { const g = window.__game; g.s.quests.mbx_m04 = { stage: 9, state: 'done', startDay: 0, doneDay: 1 }; g.S.updateQuests(g.s); });   // FIXTURE: M04 (N08)
+  const w0 = await ev(p, () => ({ base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')).map(([k, v]) => [k, v.state]))) }));
+  // ── CO01 ──
+  await until(p, d0 + 1, 10);
+  must(await talk(p, 'morwenna', 'harbour bell'), R, 'Morwenna offers A Warning on a Clear Day');
+  u = must(await use(p, 'mbx_co_bell'), R, 'E on the quay picks the bell post'); check(R, 'the rope chart follows a forty-year-old register', /Register of the Pilchard Fleet/.test(u.logged?.join(' ')), u);
+  if (SHOTS) await shot(p, 'K01-departure-board', { x: 56.6, z: 356.8, tx: 54.24, tz: 357.5, pitch: 0 });
+  must(await use(p, 'mbx_co_board'), R, 'Bree\'s departure board');
+  must(await talk(p, 'morwenna', 'mean to the boats'), R, 'Morwenna: it means four o\'clock'); must(await talk(p, 'trewin', 'supposed to warn'), R, 'Trewin: the list is dead');
+  must(await talk(p, 'bree', 'Keep the hourly stroke', true), R, 'hourly stroke kept; three strokes and the board for real');
+  if (SHOTS) await shot(p, 'K02-bell-post', { x: 47.2, z: 361.2, tx: 49, tz: 363.75, pitch: 0.12 });
+  u = must(await use(p, 'mbx_co_bell'), R, 'the bell post\'s board');
+  check(R, 'every kind of ring has a sign you can see (a ring for a test, a cross for a warning)', /a black cross on white/.test(u.logged?.join(' ')) && /TEST \(a ring\)/.test(u.logged?.join(' ')), u);
+  // ── CO02 ──
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'trewin', 'Who watches the light'), R, 'Trewin offers The Keeper\'s Other Shift');
+  must(await talk(p, 'bree', 'really go out'), R, 'Bree: dawn and dusk');
+  if (SHOTS) await shot(p, 'K03-backup-locker', { x: 150.8, z: 376.6, tx: 148.3, tz: 378, pitch: -0.1 });
+  must(await use(p, 'mbx_co_locker'), R, 'E at the cottage picks the locker');
+  must(await talk(p, 'pasco', 'light\'s backup'), R, 'Pasco says yes himself'); must(await talk(p, 'trewin', 'Trewin contracted', true), R, 'a contracted keeper and a consenting backup');
+  await until(p, d0 + 5, 10);                                                  // away past the rehearsal: nothing happens
+  u = must(await use(p, 'mbx_co_locker'), R, 'the missed rehearsal'); check(R, 'a missed rehearsal is moved; nothing happened because of it', /Nothing happened because of it/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 5, 17);
+  u = must(await use(p, 'mbx_co_locker'), R, 'the handover rehearsed'); check(R, 'Pasco lights the hand lamp and signs', /Pasco lights the hand lamp twice/.test(u.logged?.join(' ')), u);
+  // ── CO03 ──
+  await until(p, d0 + 6, 10);
+  must(await talk(p, 'treloar', 'lost something on the road'), R, 'Treloar offers The Light Facing Inland');
+  await until(p, d0 + 6, 21);
+  must(await use(p, 'mbx_co_sea'), R, 'the light from the quay end, after dark'); u = must(await use(p, 'mbx_co_inland'), R, 'the Saltway rise, after dark');
+  check(R, 'from inland nothing marks the way down', /Nothing marks where the road comes down/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 7, 10);
+  must(await talk(p, 'trewin', 'serve the Saltway'), R, 'two layouts'); must(await talk(p, 'bree', 'A small inland marker', true), R, 'an inland marker lamp');
+  must(await talk(p, 'pasco', 'work an hour'), R, 'an hour at the chandlery for the oil');
+  await until(p, d0 + 7, 21);
+  if (SHOTS) await shot(p, 'K04-inland-marker-night', { x: 71.2, z: 311.4, tx: 78.4, tz: 318.3, pitch: 0.05 });
+  u = must(await use(p, 'mbx_co_inland'), R, 'the rise, the same dark hour'); const sea = must(await use(p, 'mbx_co_sea'), R, 'the quay end, the same hour');
+  check(R, 'at the same hour, the inland marker reads as a shape and the sea light still sweeps', /slatted cross plain as a signpost/.test(u.logged?.join(' ')) && /seaward/.test(sea.logged?.join(' ')), { u, sea });
+  // ── CO04 ──
+  await until(p, d0 + 8, 11);
+  must(await talk(p, 'bree', 'tested the whole warning'), R, 'Bree offers When the Bell Is Answered');
+  must(await talk(p, 'bree', 'Call the drill'), R, 'a labelled drill');
+  must(await use(p, 'mbx_co_bell'), R, 'the harbour response'); must(await use(p, 'mbx_co_inland'), R, 'the inland response');
+  u = must(await talk(p, 'lowdy', 'ran off the flats'), R, 'Lowdy, shown the board, not named');
+  must(await talk(p, 'bree', 'Small drills by appointment', true), R, 'drills by appointment; next inspection posted');
+  const snap = await ev(p, () => JSON.stringify(window.__ch.flags()));
+  must(await use(p, 'mbx_co_bell'), R, 'the drill repeated'); must(await use(p, 'mbx_co_inland'), R, 'the drill repeated, inland');
+  const end = await ev(p, () => ({ q: ['mbx_co01', 'mbx_co02', 'mbx_co03', 'mbx_co04'].map(window.__ch.state), flags: JSON.stringify(window.__ch.flags()), lamp: window.__ch.visible('mbx_co_markerlamp'),
+    base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')).map(([k, v]) => [k, v.state]))) }));
+  check(R, 'all four done; repeating the drill adds nothing; the marker lamp stands; no base quest started, finished or failed', end.q.every(x => x.startsWith('done')) && end.flags === snap && end.lamp && end.base === w0.base, end.q);
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 113);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_co01', 'mbx_co02', 'mbx_co03', 'mbx_co04'].map(window.__ch.state), lamp: window.__ch.visible('mbx_co_markerlamp') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the marker lamp are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.lamp, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE, routeX].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE, routeX, routeK].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

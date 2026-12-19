@@ -18,6 +18,7 @@ import { FENN_QUESTS, fennProps, useFennProp, fennNoticeText, fennRosterText, fe
 import { VILLAGE_QUESTS, villageProps, useVillageProp, villageNoticeText, villageTick } from './charter_village';
 import { EAST_QUESTS, eastProps, useEastProp, eastTick } from './charter_east';
 import { WEST_QUESTS, westProps, useWestProp, westTick } from './charter_west';
+import { COAST_QUESTS, coastProps, useCoastProp, coastTick } from './charter_coast';
 export { watchOffer, watchCycle, routeHint };
 import type { GameState } from './state';
 import * as G from './state';
@@ -255,7 +256,7 @@ const S01: Quest = {
   rewardText: 'Bram presses a loaf on you. "Shared. Don\'t tell Dorran."',
 };
 
-export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01, ...N04_QUESTS, ...LIRA_QUESTS, ...CARE_QUESTS, ...YARA_QUESTS, ...RENN_QUESTS, ...FENN_QUESTS, ...VILLAGE_QUESTS, ...EAST_QUESTS, ...WEST_QUESTS];
+export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01, ...N04_QUESTS, ...LIRA_QUESTS, ...CARE_QUESTS, ...YARA_QUESTS, ...RENN_QUESTS, ...FENN_QUESTS, ...VILLAGE_QUESTS, ...EAST_QUESTS, ...WEST_QUESTS, ...COAST_QUESTS];
 
 // ───────────── world objects ─────────────
 /** The expansion's world objects (staged by the renderer in N03): whether each is there now. */
@@ -266,13 +267,14 @@ export type CharterProp = 'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_s
   | 'mbx_crewslate' | 'mbx_mealcrate' | 'mbx_splitcrate' | 'mbx_fennslate'
   | 'mbx_chair' | 'mbx_songsheet' | 'mbx_awning' | 'mbx_grindcorner' | 'mbx_wellhook' | 'mbx_coatpeg' | 'mbx_drillnotice'
   | 'mbx_eg_mount' | 'mbx_eg_gauge' | 'mbx_eg_sluice' | 'mbx_eg_lane' | 'mbx_eg_board'
-  | 'mbx_wr_culvert' | 'mbx_wr_detour' | 'mbx_wr_cart' | 'mbx_wr_trestle' | 'mbx_wr_cert' | 'mbx_wr_board';
+  | 'mbx_wr_culvert' | 'mbx_wr_detour' | 'mbx_wr_cart' | 'mbx_wr_trestle' | 'mbx_wr_cert' | 'mbx_wr_board'
+  | 'mbx_co_bell' | 'mbx_co_board' | 'mbx_co_locker' | 'mbx_co_sea' | 'mbx_co_inland';
 export function charterProps(s: GameState): Record<CharterProp, boolean> {
   const open = C.open(s);
   return {
     mbx_receipt: open && s.quests.mbx_m01?.state === 'active' && s.quests.mbx_m01.stage === 0 && !has('receipt')(s),
     mbx_notice: open, mbx_toolmark: open, mbx_shelf: open,
-    ...n04Props(s), ...liraProps(s), ...careProps(s), ...yaraProps(s), ...rennProps(s), ...fennProps(s), ...villageProps(s), ...eastProps(s), ...westProps(s),
+    ...n04Props(s), ...liraProps(s), ...careProps(s), ...yaraProps(s), ...rennProps(s), ...fennProps(s), ...villageProps(s), ...eastProps(s), ...westProps(s), ...coastProps(s),
   };
 }
 /** Using one of those objects: changes only facts the player holds, and returns what they see (null: nothing there). */
@@ -289,6 +291,7 @@ export function useCharterProp(s: GameState, id: string): string | null {
   if (id in villageProps(s)) return useVillageProp(s, id);
   if (id in eastProps(s)) return useEastProp(s, id);
   if (id in westProps(s)) return useWestProp(s, id);
+  if (id in coastProps(s)) return useCoastProp(s, id);
   if (id === 'mbx_receipt') {
     if (!charterProps(s).mbx_receipt) return null;
     C.gain(s, 'receipt', C.PROV.original);
@@ -351,5 +354,5 @@ export function charterTick(s: GameState) {
   if (later('mbx_s01')) C.show(s, 's01', C.decision(s, 'mbx_s01') === 1
     ? 'Bram has hung a second shelf on Dorran\'s bracket. "Paid for in bread," he tells anyone who asks.'
     : 'The joint note is pinned beside Bram\'s prices. Someone has underlined "brave".');
-  n04Tick(s); liraTick(s); careTick(s); yaraTick(s); rennTick(s); fennTick(s); villageTick(s); eastTick(s); westTick(s);
+  n04Tick(s); liraTick(s); careTick(s); yaraTick(s); rennTick(s); fennTick(s); villageTick(s); eastTick(s); westTick(s); coastTick(s);
 }

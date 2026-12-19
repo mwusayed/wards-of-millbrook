@@ -1,6 +1,6 @@
 # N07: The three regional dossiers
 
-Built one region at a time. **East and West are done (below). Coast is still to come.**
+Built one region at a time. **All three are done: East, West and Coast (below).**
 
 **Ordering ruling.** Every regional card requires `mbx_m04`, which N08 builds. So the chains are coded exactly as the cards
 gate them: in a real game they open once M04 exists. Until N08 lands, the tests and the browser route mark M04 done as a
@@ -118,3 +118,64 @@ is kept on the record: whether loads should pay at all.
 - Browser route X: 34/34 on build `b280d209f54fccef`, from the real post-game save, with M04 as a labelled FIXTURE.
 - The first screenshots showed the boardwalk's pile drawn across the walkway and the culvert mouth sitting out on the
   grass. Both were moved and checked again. Screenshots X01–X04 in `playcanvas/audit/n07`.
+
+## Coast: the Gullhaven warning (mbx_co01–mbx_co04)
+
+Code: `src/sim/charter_coast.ts`; tests `tests/charter_coast.test.ts`; browser route K. Nothing here needs boats,
+swimming, a storm or a weather wait. **Every sound has a sign:** the bell post carries a board that shows a ring for a
+test or a black cross on white for a warning. These are shapes, not colours, and every cue is also written in the log.
+Nothing has a timer that can cost anyone anything: a missed rehearsal is simply moved, and no boat is lost off-screen.
+
+**Cast, bound to verified residents** (`npcs_south.ts`; hours from their own source stops):
+
+| Card role | Resident | Where, when |
+|---|---|---|
+| fisher role, the boats' voice | Morwenna Kitto, who runs the fish auction | the auction, 06:00–18:00 |
+| beacon keeper role | Amos Trewin, lighthouse keeper, also paid to mend lamps for the chandler | the lighthouse, 06:00–22:00 |
+| departure board, drills | Bree Calloway, harbourmaster | the harbour or her office, 06:00–20:00 |
+| inland traveler role | Old Treloar, salt carter | the Saltway, 07:00–19:00 |
+| consenting backup; marker keeper; paid work for materials | Pasco Hendy, chandler | his chandlery, 07:00–19:00 |
+| the learner in the drill | Lowdy Pengelly, mussel-picker | the quay, 10:00–18:00 |
+
+**Anchors** (Gullhaven's floor, `south-gullhaven`; each standing spot is routed from the street in the browser):
+
+| Object | Where (x, z) |
+|---|---|
+| The harbour bell post: bell, rope chart, the signal board | (49, 363.75); stand (49, 363.0) |
+| Bree's departure board, on her office's east wall (later: the watch list) | (54.24, 357.5); stand (54.9, 357.5) |
+| The lighthouse's backup signal locker, cottage east wall | (148.3, 378); stand (148.9, 378) |
+| The quay end, the sea-facing viewpoint | (109, 364.7); stand (109, 364.4) |
+| The Saltway rise, the inland viewpoint (later: the hooded marker lamp with a slatted cross, or the posted flash times) | (71.2, 311.7); lamp at (78.4, 318.3) |
+
+| Quest | Cause, dispute, intervention | Decision (both legitimate; their upkeep) | Settled result |
+|---|---|---|---|
+| CO01 A Warning on a Clear Day | the bell follows the Register of the Pilchard Fleet, forty years dead, so boats ignore it. The board shows the real departures | bell rung by hand for real warnings only, or the hourly stroke kept with three strokes for a confirmed warning. The board shows the kind of ring either way; silencing is refused as an option | the bell means something, and it can be seen |
+| CO02 The Keeper's Other Shift | the register says "always watched"; the keeper also works afternoons. Boats move only at dawn and dusk. The backup locker holds a hand lamp, a flag with a ring and a flag with a cross | a paid rotating dawn-and-dusk watch, or a contracted keeper with Pasco as backup, offered only once Pasco says yes himself. Then a 17:00 handover rehearsal, moved if missed | the keeper rests; the board names who is on |
+| CO03 The Light Facing Inland | the new shutter sends all the light seaward, and the Saltway lost its marker. Both viewpoints are checked after dark | a hooded inland lamp with a slatted cross, kept by Pasco, or two long inland flashes on the hour with times posted. Either needs one flask of oil, from the pack or for an hour's work at the chandlery: no loot, no crafting | at the same dark hour the inland cue and the sea light are both as promised |
+| CO04 When the Bell Is Answered | a drill, labelled first (board to the ring, read out at the auction). Harbour and inland responses are checked. Lowdy heard bells and ran: she is shown the board, not named | a monthly public drill, or appointment drills for newcomers. The next inspection is posted either way | repeating the drill after completion adds no flag, reward or event |
+
+**Main-hearing contribution** (`coastDossier`): a dead register, not a useless bell; a watch at the hours that matter, by
+people who agreed; an inland marker; one learner helped without blame. One dispute is kept on the record: whether the
+hourly stroke should stay at all.
+
+**Validation.**
+- `tests/charter_coast.test.ts`: 5 tests, passing.
+- Two guards were broken on purpose and both were caught once the tests were tightened: one viewpoint counting as both,
+  and a hidden loss when the rehearsal is missed. Two tests had not caught them the first time; that is how they were
+  tightened.
+- The care suite's no-sound rule caught an objective worded "at the bell post", which was reworded.
+- Browser route K: 44/44 on build `a1040646ec0c2be4`, from the real post-game save, with M04 as a labelled FIXTURE and
+  audio muted. It includes a missed rehearsal after three days away, both viewpoints at the same dark hour, a repeated
+  drill, and a reload. Screenshots K01–K04 in `playcanvas/audit/n07`.
+
+## N07 acceptance
+
+| Requirement | Evidence |
+|---|---|
+| No private access is compulsory | East: Corwin's yard is optional, and the lane route clears the same block (tested both ways). West and Coast need none |
+| A missed drill does not sink boats off-screen | Coast: no timers with consequences; a missed rehearsal is moved and no non-charter flag changes (tested after three days away) |
+| Essential crossings stay open to a penniless player | West: free crossing posted first, checked at zero crowns; nothing in East or Coast costs a crown |
+| Each chain concludes after the expansion ending without reopening it | each regional finale shows a post-policy update when M12 is done (tested with M12 as a FIXTURE); none starts a hearing |
+| Cast bound to verified residents; gaps flagged | three cast tables above; one gap (E03's new household) is left as a written letter, not a new NPC |
+| Distinct cause, dispute, intervention and settled result per region; both choices with upkeep; hearing contribution | the three quest tables and `eastDossier`, `westDossier`, `coastDossier` |
+| Non-audio signals, public routes, safe inspection anchors | the board shapes on the Coast; the rail at the West culvert; the rubbing for the East's drowned scale; every anchor routed in the browser |
