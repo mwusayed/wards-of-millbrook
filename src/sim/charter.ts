@@ -126,6 +126,8 @@ export const HOURS: Record<string, [number, number, string]> = {
   // N07 east: Ashford and the Wend bridge (their own source stops; none has a home routine)
   greta: [6, 22, 'the Ashford bathhouse'], harl: [9, 19, 'his bench on Ashford high street'], edda: [6, 22, 'the Wend bridge watch'],
   garrow: [8, 17, 'the Reeve\'s Hall in Ashford'], tam: [8, 20, 'the Ashford quay'], corwin: [8, 18, 'his gunsmith\'s shop in Ashford'],
+  // N07 west: Fernhollow and the heath (their own source stops)
+  hesk: [7, 16, 'the longhouse in Fernhollow'], tobin: [7, 18, 'his smithy in Fernhollow'], marra: [7, 18, 'her boat shed in Fernhollow'], nettle: [6, 22, 'the Smeaths\' camp on the heath'],
 };
 /** Further public windows some people keep, used only by scenes that name them (N05): Yara works her herb beds by the
  *  chapel in the morning (her protected work window, stop 0). */

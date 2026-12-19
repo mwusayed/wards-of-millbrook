@@ -861,12 +861,80 @@ async function routeE(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route X (N07 West): the Fernhollow road, from the real save, with M04 as a labelled FIXTURE (N08 builds it). The detour
+ *  marked; the cart released on a load limit with its tracing kept; the boardwalk owned by Marra; a capped levy, and a
+ *  penniless crossing. */
+async function routeX(b) {
+  const R = 'X';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 112);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_wr_culvert', 'mbx_wr_detour', 'mbx_wr_cart', 'mbx_wr_trestle', 'mbx_wr_cert', 'mbx_wr_board'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'west-fernhollow', x: -270, z: 6 }, { floor: 'west-fernhollow', x, z }); return { id, ok: r.ok, reason: r.reason ?? null, length: r.ok ? Math.round(r.length) : null }; }); });
+  check(R, "each West object's standing spot can be walked to from Fernhollow's green", walk.every(w => w.ok), walk);
+  const culvertSafe = await ev(p, () => { const g = window.__game, it = g.world.interactables.find(i => i.id === 'mbx_wr_culvert'); return it.pos.z + 0.3 > 13.3; });
+  check(R, 'the culvert is read from the far side of its rail; no objective stands in the culvert', culvertSafe, null);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  await ev(p, () => { const g = window.__game; g.s.quests.mbx_m04 = { stage: 9, state: 'done', startDay: 0, doneDay: 1 }; g.S.updateQuests(g.s); });   // FIXTURE: M04 (N08)
+  const w0 = await ev(p, () => ({ crowns: window.__game.s.crowns, base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')).map(([k, v]) => [k, v.state]))) }));
+  // ── W01 ──
+  await until(p, d0 + 1, 10);
+  must(await talk(p, 'nettle', 'off the road'), R, 'Nettle offers A Road Worn Crooked');
+  if (SHOTS) await shot(p, 'X01-culvert-and-rail', { x: -241.5, z: 16.2, tx: -240, tz: 12.9, pitch: -0.3 });
+  u = must(await use(p, 'mbx_wr_detour'), R, 'the worn detour, walked'); check(R, 'the detour is about forty paces longer, said plainly', /40 paces more/.test(u.logged?.join(' ')), u);
+  u = must(await use(p, 'mbx_wr_culvert'), R, 'the culvert, from behind the rail');
+  must(await talk(p, 'hesk', 'road wage pay'), R, 'Hesk: the map pays for the straight road'); must(await talk(p, 'nettle', 'really go'), R, 'Nettle: round, forty paces');
+  must(await talk(p, 'hesk', 'Mark the detour officially', true), R, 'the detour marked; the wage moved');
+  // ── W02 ──
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'nettle', 'Where\'s your cart'), R, 'Nettle offers The Cart Left Standing');
+  if (SHOTS) await shot(p, 'X02-held-cart', { x: -281.2, z: 3.2, tx: -283, tz: 0.4, pitch: -0.35 });
+  u = must(await use(p, 'mbx_wr_cart'), R, 'E by the longhouse picks the cart'); check(R, 'both joints traced, signed and dated', /two tracings, signed and dated/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'dorran', 'read a cart joint'), R, 'Dorran, in Millbrook: a bump it was never built for');
+  must(await talk(p, 'hesk', 'Release the cart with a temporary wheel', true), R, 'released on a half-load limit');
+  const ev2 = await ev(p, () => ({ cart: window.__ch.visible('mbx_wr_cartbed'), tracing: window.__game.S.flag(window.__game.s, 'mbx:e:cartJoints') > 0 }));
+  check(R, 'the cart has gone home; the tracing is still on record', !ev2.cart && ev2.tracing, ev2);
+  // ── W03 ──
+  await until(p, d0 + 3, 10);
+  must(await talk(p, 'marra', 'marsh boardwalk safe'), R, 'Marra offers What Holds the Bridge');
+  if (SHOTS) await shot(p, 'X03-boardwalk-head', { x: -259.6, z: 54.2, tx: -262, tz: 58.8, pitch: -0.2 });
+  must(await use(p, 'mbx_wr_trestle'), R, 'the first trestle\'s brands'); u = must(await use(p, 'mbx_wr_cert'), R, 'the certificate: next inspection blank');
+  const k0 = await ev(p, () => window.__game.s.stats.kills);
+  must(await talk(p, 'marra', 'safely take'), R, 'Marra\'s sandbag demonstration'); must(await talk(p, 'renn', 'Fernhollow boardwalk'), R, 'Renn: walk it, don\'t fight on it');
+  must(await talk(p, 'hesk', 'reduced-load permit with Marra', true), R, 'a permit, Marra named');
+  check(R, 'the inspection needed no fight', (await ev(p, () => window.__game.s.stats.kills)) === k0, null);
+  // ── W04 ──
+  await until(p, d0 + 4, 10);
+  must(await talk(p, 'hesk', 'How will the road be paid'), R, 'Hesk offers The First Paid Crossing');
+  must(await talk(p, 'tobin', 'cost to keep the road'), R, 'Tobin\'s contract'); must(await talk(p, 'nettle', 'how would you pay'), R, 'Nettle\'s capped levy');
+  must(await talk(p, 'hesk', 'A capped levy', true), R, 'a capped levy, free crossing first');
+  await ev(p, () => { window.__game.s.crowns = 0; });   // FIXTURE: a penniless player
+  await until(p, d0 + 5, 9);
+  if (SHOTS) await shot(p, 'X04-road-board', { x: -251, z: 13.2, tx: -251, tz: 15.7, pitch: 0.05 });
+  u = must(await use(p, 'mbx_wr_board'), R, 'the road board, with no crowns');
+  const end = await ev(p, () => ({ q: ['mbx_w01', 'mbx_w02', 'mbx_w03', 'mbx_w04'].map(window.__ch.state), shown: ['w01', 'w02', 'w03'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    crowns: window.__game.s.crowns, base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')).map(([k, v]) => [k, v.state]))) }));
+  check(R, 'free crossing first; nothing asked of a penniless player; all four done; no base quest started, finished or failed', /At the top, first/.test(u.logged?.join(' ')) && /Nobody asks you for one/.test(u.logged?.join(' ')) && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && end.crowns === 0 && end.base === w0.base, { u: u.logged, end });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 112);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_w01', 'mbx_w02', 'mbx_w03', 'mbx_w04'].map(window.__ch.state) }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE, routeX].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

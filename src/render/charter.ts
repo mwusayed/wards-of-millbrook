@@ -58,6 +58,14 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_eg_sluice: { at: [217.0, -2.5], label: 'Use the leat sluice', r: 1.0, face: Math.PI / 2 },
   mbx_eg_lane: { at: [276, -6.6], label: 'Look through the culvert grating', r: 1.0, face: 0 },
   mbx_eg_board: { at: [270, -1.45], label: 'Read the allocation board', r: 1.0, face: 0 },
+  // N07 west (Fernhollow's floor): the culvert behind its rail and the worn detour where the Heath Road comes in, Nettle's
+  // held cart by the longhouse, the marsh boardwalk's first trestle and certificate, the road board
+  mbx_wr_culvert: { at: [-240, 13.7], label: 'Look at the culvert from the rail', r: 1.0, face: 0 },
+  mbx_wr_detour: { at: [-243.5, 17.6], label: 'Walk the worn detour', r: 1.0, face: 0 },
+  mbx_wr_cart: { at: [-283, 1.4], label: 'Look at the held cart', r: 1.1, face: 0 },
+  mbx_wr_trestle: { at: [-261.7, 58.5], label: 'Look at the boardwalk trestle', r: 1.0, face: Math.PI },
+  mbx_wr_cert: { at: [-260.5, 56.2], label: 'Read the boardwalk certificate', r: 1.0, face: Math.PI },
+  mbx_wr_board: { at: [-251, 15.4], label: 'Read the road board', r: 1.0, face: Math.PI },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -215,6 +223,22 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_eg_hatchmark', 276.6, 0.05, -7.6, 0.3, 0.01, 0.2, MAT.paper);
   box('mbx_eg_board', 270, 1.6, -1.72, 1.4, 1.0, 0.05, MAT.wood);
   box('mbx_eg_sheet', 270, 1.6, -1.69, 1.1, 0.7, 0.01, MAT.paper);
+  // N07 west
+  box('mbx_wr_culvertmouth', -240, 0.12, 12.2, 1.4, 0.36, 0.5, MAT.stone);   // slumped, at the road's south edge
+  box('mbx_wr_rail', -240, 0.75, 13.3, 2.6, 0.08, 0.08, MAT.wood);
+  for (const dx of [-1.25, 1.25]) box('mbx_wr_railpost' + dx, -240 + dx, 0.4, 13.3, 0.1, 0.8, 0.1, MAT.wood);
+  box('mbx_wr_marker', -238.6, 0.45, 13.0, 0.25, 0.9, 0.2, MAT.stone);
+  box('mbx_wr_stake', -243.5, 0.6, 17.95, 0.1, 1.2, 0.1, MAT.timber);
+  box('mbx_wr_sign', -243.5, 1.1, 17.9, 0.6, 0.3, 0.03, MAT.woodLight);
+  box('mbx_wr_cartbed', -283, 0.55, 0.4, 1.0, 0.25, 1.6, MAT.wood);
+  box('mbx_wr_cartwheel', -282.45, 0.4, 0.6, 0.08, 0.8, 0.8, MAT.timber);
+  box('mbx_wr_cartblock', -283.5, 0.18, 0.4, 0.3, 0.36, 0.3, MAT.stone);
+  box('mbx_wr_trestle', -261.7, 0.45, 58.9, 0.22, 0.9, 0.22, MAT.timber);   // a branded pile beside the first span, not across it
+  box('mbx_wr_certpost', -260.5, 0.8, 56.5, 0.12, 1.6, 0.12, MAT.timber);
+  box('mbx_wr_cert', -260.5, 1.35, 56.43, 0.4, 0.5, 0.02, MAT.parchment);
+  box('mbx_wr_certboard', -260.5, 0.9, 56.43, 0.5, 0.25, 0.02, MAT.woodLight);
+  box('mbx_wr_board', -251, 1.4, 15.7, 1.4, 0.9, 0.06, MAT.wood);
+  for (const dx of [-0.65, 0.65]) box('mbx_wr_boardpost' + dx, -251 + dx, 0.75, 15.7, 0.1, 1.5, 0.1, MAT.timber);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -270,6 +294,9 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_drillnotice', open); show('mbx_drillcard', d('mbx_s08') > 0);
       for (const n of ['mbx_eg_mount', 'mbx_eg_floodline', 'mbx_eg_post', 'mbx_eg_scale', 'mbx_eg_sluice', 'mbx_eg_wheel', 'mbx_eg_grate', 'mbx_eg_board', 'mbx_eg_sheet']) show(n, open);
       show('mbx_eg_hatchmark', d('mbx_e02') === 2 && !C.knows(s, 'leatCleared'));
+      for (const n of ['mbx_wr_culvertmouth', 'mbx_wr_rail', 'mbx_wr_railpost-1.25', 'mbx_wr_railpost1.25', 'mbx_wr_marker', 'mbx_wr_trestle', 'mbx_wr_certpost', 'mbx_wr_cert', 'mbx_wr_board', 'mbx_wr_boardpost-0.65', 'mbx_wr_boardpost0.65']) show(n, open);
+      show('mbx_wr_stake', d('mbx_w01') > 0); show('mbx_wr_sign', d('mbx_w01') > 0); show('mbx_wr_certboard', d('mbx_w03') > 0);
+      const cart = open && !(d('mbx_w02') > 0); show('mbx_wr_cartbed', cart); show('mbx_wr_cartwheel', cart); show('mbx_wr_cartblock', cart);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

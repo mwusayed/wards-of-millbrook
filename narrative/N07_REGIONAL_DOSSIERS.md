@@ -1,6 +1,6 @@
 # N07: The three regional dossiers
 
-Built one region at a time. **East is done (below). West and Coast are still to come.**
+Built one region at a time. **East and West are done (below). Coast is still to come.**
 
 **Ordering ruling.** Every regional card requires `mbx_m04`, which N08 builds. So the chains are coded exactly as the cards
 gate them: in a real game they open once M04 exists. Until N08 lands, the tests and the browser route mark M04 done as a
@@ -63,3 +63,58 @@ ever have been posted.
   six game days no item or crown changed. The base game's own "The Road East" advanced one travel stage because the player
   was in Ashford; the route reports this. No base quest started, finished or failed. Screenshots E01–E03 in
   `playcanvas/audit/n07`.
+
+## West: the Fernhollow road (mbx_w01–mbx_w04)
+
+Code: `src/sim/charter_west.ts`; tests `tests/charter_west.test.ts`; browser route X. The roadworks are fictional and run
+on the game's own rules: a culvert seen from behind a rail, a worn track, a held cart and its tracing, a branded pile and
+a certificate, a board.
+
+**Cast, bound to verified residents** (`npcs_west.ts`; hours from their own source stops):
+
+| Card role | Resident | Where, when |
+|---|---|---|
+| road-worker role, later witness | Tobin Crake, Fernhollow's smith, paid from the road wage | his smithy, 07:00–18:00 |
+| carrier role | Nettle Smeath, charcoal carter | the Smeaths' camp on the heath, 06:00–22:00 |
+| wage area, road board | Orla Hesk, headwoman | the longhouse, 07:00–16:00 |
+| the bridge's expert; owner of the shared cart | Marra Quill, boatwright | her boat shed, 07:00–18:00 |
+| joint reader | Dorran, in Millbrook, from a tracing | the forge, 07:00–18:00 |
+| patrol advice | Captain Renn, in Millbrook | the South Gate, 06:00–23:00 |
+
+**Binding ruling for W03.** The West has no road bridge. The card's point is a sound crossing whose next inspection
+nobody owns. Fernhollow's marsh boardwalk fits that exactly, so "the bridge" is the boardwalk and no new structure is
+invented.
+
+**Anchors** (Fernhollow's floor, `west-fernhollow`; each standing spot is routed from the green in the browser):
+
+| Object | Where (x, z) |
+|---|---|
+| The slumped culvert mouth, its rail and dated work marker, where the Heath Road comes in | (-240, 12.2); stand (-240, 14.0), beyond the rail |
+| The worn detour; later a stake and sign | (-243.5, 17.95); stand (-243.5, 17.9) |
+| Nettle's held cart beside the longhouse (gone once released) | (-283, 0.4); stand (-283, 1.7) |
+| The boardwalk's first branded pile, beside the span | (-261.7, 58.9); stand (-261.7, 58.2) |
+| The boardwalk certificate on its post | (-260.5, 56.43); stand (-260.5, 55.9) |
+| Fernhollow's road board | (-251, 15.7); stand (-251, 15.1) |
+
+| Quest | Cause, dispute, intervention | Decision (both legitimate; their upkeep) | Settled result |
+|---|---|---|---|
+| W01 A Road Worn Crooked | the culvert sagged; carts go round; the wage map pays for the straight road; carters were fined for the verge | mark the detour officially and move the wage to it while it is surveyed, or close the bad stretch and staff the detour on market days. Both state the 40 extra paces; the fines are repaid either way, as owed, not chosen | the road on the map is the road in use; the mismatch becomes evidence |
+| W02 The Cart Left Standing | the held cart is evidence and Nettle's living. A tracing of both joints, read by Dorran: a sheared joint from a drop with a load, not neglect | a pegged wheel with half loads until a repair date, or release for mending and Marra's hand-cart on a written afternoon schedule (only once Marra agrees) | the cart goes home; the tracing stays in the road file and survives the cart leaving and a reload |
+| W03 What Holds the Bridge | the boardwalk is sound, but its certificate's "next inspection" is blank. Marra's sandbag test; Renn's advice: walk it, don't fight on it, nobody is made to cross | a reduced-load permit with Marra named, or carts diverted by the lane until a contracted inspector comes. Never called condemned | the certificate's blanks are filled, or the diversion is posted |
+| W04 The First Paid Crossing | the road must be paid for: Tobin's contract against Nettle's capped levy | a capped levy on loaded carts, with the contract as its automatic fallback, or a public contract with no toll. The free crossing is posted first either way | the first paid shift is ticked; a player with no crowns is asked for nothing (tested) |
+
+**Main-hearing contribution** (`westDossier`): the wage paid for an unusable stretch; the evidence kept without
+stranding the carrier; a named inspector; the budget, with Tobin Crake as a consenting witness; free passage. One dispute
+is kept on the record: whether loads should pay at all.
+
+**Acceptance.**
+- No private access is needed at all.
+- Essential crossing is free and was checked at zero crowns.
+- No objective sits in the culvert, and none needs a jump or a fight; kills were checked unchanged.
+- The chain concludes after M12 as an update (tested).
+
+**Validation.**
+- `tests/charter_west.test.ts`: 5 tests, passing. Marra's consent guard was broken on purpose and caught.
+- Browser route X: 34/34 on build `b280d209f54fccef`, from the real post-game save, with M04 as a labelled FIXTURE.
+- The first screenshots showed the boardwalk's pile drawn across the walkway and the culvert mouth sitting out on the
+  grass. Both were moved and checked again. Screenshots X01–X04 in `playcanvas/audit/n07`.
