@@ -505,12 +505,82 @@ async function routeY(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route R: Captain Renn's patrol stories (N05 batch C), after M01: the Watch board, Vole on the night watch, the west
+ *  lane's lamp, Fenn and Petch, the lookout (no shot), the wicket and a bounded appointment, the call-in bell, the duties
+ *  and a reduced night, the handover report the next day, and a reload. Nothing leaves the palisade. */
+async function routeR(b) {
+  const R = 'R';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 107);
+  let u;
+  const d0 = await day(p);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  // ── RE01 ──
+  must(await talk(p, 'renn', 'Is the roster right'), R, 'Renn offers Names on the Roster');
+  if (SHOTS) await shot(p, 'R01-watch-board', { x: 5.2, z: 29.2, tx: 6.5, tz: 31.62, pitch: -0.12 });
+  u = must(await use(p, 'mbx_roster'), R, 'E inside the gate picks the Watch board');
+  check(R, 'twelve names against seven who stood shifts; reserves carry no shift', /seven guards between them/.test(u.logged?.join(' ')) && /Reserve names carry no shift entry/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 1, 12);
+  check(R, 'Vole is asleep at midday (his watch ends at 10:00): not offered', !(await ev(p, () => window.__game.S.talkChoices(window.__game.s, 'vole').some(c => /uncovered/.test(c.label)))), null);
+  await until(p, d0 + 1, 18);
+  must(await talk(p, 'vole', 'Which hours keep going uncovered'), R, 'Vole, on his night watch, names the hours and nobody');
+  must(await talk(p, 'renn', 'combined or moved'), R, 'Renn: what can be combined');
+  must(await talk(p, 'renn', 'Post the real coverage', true), R, 'the real coverage, posted');
+  // ── RE02 ──
+  await until(p, d0 + 2, 9);
+  must(await talk(p, 'renn', 'Anything on the west lane'), R, 'Renn offers The Empty Watch');
+  if (SHOTS) await shot(p, 'R02-broken-lamp', { x: -19.8, z: 28.4, tx: -22, tz: 29.4, pitch: 0.05 });
+  must(await use(p, 'mbx_lamp'), R, 'E on the lane picks the lamp');
+  must(await talk(p, 'fenn', 'Do you still take the west lane'), R, 'Fenn goes round by the street'); must(await talk(p, 'petch', 'Did you use the west lane'), R, 'Petch no longer goes to the Spire');
+  const k0 = await ev(p, () => window.__game.s.stats.kills);
+  if (SHOTS) await shot(p, 'R03-lookout-step', { x: -24.4, z: 29.6, tx: -26, tz: 31.35, pitch: -0.3 });
+  u = must(await use(p, 'mbx_lookout'), R, 'E on the step picks the lookout');
+  check(R, 'the survey is made from cover with no shot fired', /Nobody needed a shot/.test(u.logged?.join(' ')) && (await ev(p, () => window.__game.s.stats.kills)) === k0, u);
+  must(await talk(p, 'renn', 'Restore the lamp', true), R, 'the lamp restored, use watched');
+  // ── RE03 ──
+  must(await talk(p, 'renn', 'plan for the wicket'), R, 'Renn offers A Gate for Someone Else');
+  if (SHOTS) await shot(p, 'R04-wicket', { x: -4.2, z: 29.4, tx: -5.5, tz: 31.66, pitch: -0.1 });
+  must(await use(p, 'mbx_wicket'), R, 'E west of the gate picks the wicket, not Vole or the gauge');
+  u = must(await use(p, 'mbx_roster'), R, 'the Watch\'s sketch of the outer side');
+  check(R, 'both sides are traced without stepping into the Vale', /level path, no steps/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_re03'))) === 'active:1', u);
+  must(await talk(p, 'maren', 'Who comes in by the wicket'), R, 'Maren on who relies on it');
+  u = must(await use(p, 'mbx_roster'), R, 'a request posted on the board');
+  const appt = await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:v:wicketAt'));
+  check(R, 'the request gives a time within the hour, good for two hours', appt > 0 && /good for two hours/.test(u.logged?.join(' ')), u);
+  await ev(p, a => { const g = window.__game; while (g.s.minutes < a) { window.__ch.top(); g.step(0.1); } }, appt);
+  u = must(await use(p, 'mbx_wicket'), R, 'at the wicket, on time');
+  check(R, 'a guard lets you through at the given time; RE03 asks for the decision', /lets you through and back/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_re03'))) === 'active:3', u);
+  must(await talk(p, 'renn', 'A call-in bell', true), R, 'a call-in bell, answered within a quarter hour');
+  // ── RE04 ──
+  must(await talk(p, 'renn', 'about to volunteer'), R, 'Renn offers The Order to Rest');
+  must(await use(p, 'mbx_roster'), R, 'tomorrow\'s duties');
+  must(await talk(p, 'renn', 'What could wait a night'), R, 'what can wait');
+  must(await talk(p, 'renn', 'Announce a reduced night', true), R, 'a reduced night, posted');
+  await until(p, d0 + 3, 11);
+  u = must(await use(p, 'mbx_roster'), R, 'the board, the next late morning, away from the gate at six');
+  const end = await ev(p, () => ({ q: ['mbx_re01', 'mbx_re02', 'mbx_re03', 'mbx_re04'].map(window.__ch.state), shown: ['re01', 're02', 're03'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    objs: { orders: window.__ch.visible('mbx_roster_orders'), lit: window.__ch.visible('mbx_lamp_lit'), bell: window.__ch.visible('mbx_wicket_bell') } }));
+  check(R, 'the handover report is there; all four done; orders, a lit lamp and the bell are out', /Handover report, day \d+, 06:00/.test(u.logged?.join(' ')) && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && end.objs.orders && end.objs.lit && end.objs.bell, { u: u.logged, end });
+  if (SHOTS) await shot(p, 'R05-lamp-lit', { x: -19.8, z: 28.4, tx: -22, tz: 29.4, pitch: 0.05 });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 107);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_re01', 'mbx_re02', 'mbx_re03', 'mbx_re04'].map(window.__ch.state), lit: window.__ch.visible('mbx_lamp_lit') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the lit lamp are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.lit, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

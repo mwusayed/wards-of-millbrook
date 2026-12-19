@@ -89,6 +89,9 @@ export function fee(s: GameState, n: number) { s.crowns += n; G.count(s, 'crowns
 /** A dated note, written once (e.g. the day a correction was received). 0 until then. */
 export const noted = (s: GameState, key: string) => K(s, 'mbx:n:' + key);
 export function note(s: GameState, key: string): boolean { if (noted(s, key)) return false; put(s, 'mbx:n:' + key, stamp(s)); return true; }
+/** A number the expansion keeps, such as an appointment in game minutes. 0 means none. */
+export const recall = (s: GameState, key: string) => K(s, 'mbx:v:' + key);
+export function remember(s: GameState, key: string, v: number) { put(s, 'mbx:v:' + key, v); }
 export const shown = (s: GameState, id: string) => K(s, 'mbx:c:' + id) > 0;
 /** Show a later consequence once. */
 export function show(s: GameState, id: string, line: string, kind: 'info' | 'good' = 'info'): boolean {

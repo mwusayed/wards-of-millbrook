@@ -84,3 +84,45 @@ yes); accessibility (a code in letters, not colours); unrelated people never men
 **Validation.** `tests/charter_yara.test.ts`: 8 tests. Route Y: **35/35** from the real post-game save, E picking the
 workbench and rack (not Yara), the refused name, the private label, the board notice, the halved rack the next day,
 and a reload.
+
+## Batch C: Captain Renn
+
+Code: `src/sim/charter_renn.ts`; objects in `src/render/charter.ts`; tests `tests/charter_renn.test.ts`; browser
+route R. Renn is "she" (N01 C3). Every object is inside the south palisade; nothing asks the player to go into the
+Vale, bait anyone or fire a shot. The Watch board shows totals, never whose absence. The South Gate's own encounter is
+untouched: these objects have no colliders and exist only in free play after the true ending.
+
+| Object | Where (x, z) | Shown |
+|---|---|---|
+| The Watch board (roster, shift entries, sketches, requests, duties, reports) | on the palisade east of the gate (6.5, 31.6); stand at (6.5, 30.6) | from free play on |
+| The west lane's broken lamp; later lit, or tagged with chalk arrows | (-22, 29.4); stand at (-21.1, 29.4) | from free play on |
+| The lookout step between the stakes | (-26, 31.35); stand at (-26, 30.6) | from free play on |
+| The wicket beside the gate; later its sign or its bell-pull | on the palisade west of the gate (-5.5, 31.66); stand at (-5.5, 30.6) | from free play on |
+
+All four checked for colliders and neighbours (the wicket is out of reach when talking to Vole, and of the gauge's),
+and reachable from the square (25–36 m).
+
+| Quest | Objectives | Decision | Later |
+|---|---|---|---|
+| RE01 Names on the Roster | the roster against the week's three completed shifts (twelve names, seven who stood them; reserves carry no shift entry; an earlier reading counts); the uncovered hours from Vole on his night watch (he names nobody); what Renn can combine (never the gate) | post the real coverage with a call for recruits, or fold the midday wall walk into the lamp round; the gate watch whole either way | orders that admit fatigue |
+| RE02 The Empty Watch | the broken lamp and the unused lane; Fenn and Petch on how their journeys changed; a look over the stakes from the step, from cover | restore the lamp and watch use, or chalk the street as the night route; any patrol beyond the stakes is "for a rested day, and not your job" | the lamp lit and the lane used again, or the arrows |
+| RE03 A Gate for Someone Else | the wicket from inside and the Watch's sketch of its outer side (a level path; the main gate has a ramp and a bar after dark); Maren on who relies on it and what the long way costs; a request posted on the board gives a time within the hour, good for two hours, at the wicket | staffed open hours (06:00–10:00, 17:00–23:00) with the board request between, or a bell-pull answered within a quarter hour; both funded, said openly | a traveler's account at the Tankard; the sign or the bell |
+| RE04 The Order to Rest | tomorrow's duties; cover that isn't Renn (a rested, paid reserve from Vole, or what can wait a night) | fund the reserve shift from the approved budget (only if a rested reserve exists), or announce a reduced night (the gate only); the player never stands it | the handover report on the board (day after the decision, 06:00), or Renn at six saying she slept |
+
+**Scenarios.** Low stamina (the lookout and the dip need no climb or run); no sound (no stage needs anything heard;
+the bell-pull is answered in text); absent people (Vole only on the night watch, the request route when nobody is at
+the wicket, a missed appointment simply reposted); no unpaid labor (nobody, the player included, is asked to cover the
+gap; the reserve is paid); privacy (no names of who was absent or asked to stay); the handover recorded once, read a
+day later without watching Renn all night.
+
+**Validation.** `tests/charter_renn.test.ts`: 10 tests, passing. Browser route R (`ROUTES=R node playcanvas/tests/charter.cjs`): 36/36 on build `427e0a7c6d118c44`. It plays the four quests from the real post-game save, with Vole checked asleep at midday and on his watch at 18:00, the appointment kept on the hour, the bell answered, the handover read the next late morning away from the gate, and a reload. A full run of all seven routes (A, B, C, L, M, Y, R) went 257/259 on the build before: the lit lamp never showed, because a comment had swallowed the glow's position and name. Fixed, rerun, 36/36. Screenshots R01–R05 in `playcanvas/audit/n05`.
+
+## N05 acceptance
+
+| Requirement | Evidence |
+|---|---|
+| No forced treatment | MA01 declines every blessing and draught and is helped; YA04 promises no cure and succeeds without magic; no option pushes care |
+| No unauthorized disclosure | MA01's voice is anonymous; YA01's name is refused; YA03's label words are shown to nobody; the Watch board shows totals; unrelated people never mention labels or remedies |
+| No compulsory unpaid labor | RE04 never asks the player to stand the shift and pays the reserve; MA02 states its volunteers' unpaid cost openly |
+| No all-night appointment | the donor answers by morning; the wicket appointment is within the hour and holds two hours; the handover is read any time the next day |
+| A reduced service described honestly, critical travel possible | RE04's reduced night is posted; the gate watch stays and the wicket's bell is answered at three in the morning (tested) |

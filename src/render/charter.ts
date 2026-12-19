@@ -31,6 +31,11 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   // N05, Yara: along the south wall of her herb cottage, by the herb beds (lane between the cottage and the house south of it)
   mbx_herb_bench: { at: [-8.0, -16.5], label: 'Look at Yara\'s workbench', r: 1.0, face: 0 },
   mbx_dryrack: { at: [-4.6, -16.5], label: 'Look at the drying rack', r: 1.0, face: 0 },
+  // N05, Renn: all inside the south palisade (z 31.7..32.3)
+  mbx_roster: { at: [6.5, 30.9], label: 'Read the Watch board', r: 1.2, face: Math.PI },                            // east of the South Gate
+  mbx_lamp: { at: [-21.4, 29.4], label: 'Look at the broken lamp', r: 1.1, face: Math.PI / 2 },                     // the west lane
+  mbx_lookout: { at: [-26, 30.9], label: 'Step up and look out between the stakes', r: 1.1, face: Math.PI },        // further along the lane
+  mbx_wicket: { at: [-5.5, 30.9], label: 'Look at the wicket', r: 1.0, face: Math.PI },                            // west of the South Gate
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -126,6 +131,22 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_dryrack_sack', -4.6, 1.32, -17.0, 1.5, 0.04, 0.5, MAT.cloth);
   box('mbx_dryrack_small', -4.6, 0.5, -16.95, 0.7, 1.0, 0.36, MAT.woodLight);
   box('mbx_dryrack_oilcloth', -4.6, 1.02, -16.92, 0.8, 0.04, 0.46, M(0x4f5236));
+  // N05, RE: the Watch board, the west lane's lamp, the lookout step, the wicket
+  box('mbx_roster', 6.5, 1.55, 31.62, 1.2, 0.8, 0.05, MAT.wood);
+  box('mbx_roster_sheet', 6.3, 1.55, 31.59, 0.5, 0.6, 0.01, MAT.paper);
+  box('mbx_roster_orders', 6.85, 1.6, 31.59, 0.34, 0.44, 0.01, MAT.parchment);
+  box('mbx_lamp', -22, 1.1, 29.4, 0.1, 2.2, 0.1, MAT.timber);
+  box('mbx_lamp_head', -22, 2.25, 29.4, 0.26, 0.3, 0.26, MAT.ash);
+  {
+    const glow = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.32, 0.3), new THREE.MeshBasicMaterial({ color: 0xffd27a }));   /* larger than the dark head, so it shows */ glow.position.set(-22, 2.25, 29.4); glow.name = 'mbx_lamp_lit';
+    w.add(glow, root); glow.visible = false; objects[glow.name] = glow;
+  }
+  box('mbx_lamp_tag', -21.93, 1.4, 29.4, 0.02, 0.12, 0.08, MAT.paper);
+  box('mbx_lookout', -26, 0.15, 31.35, 0.7, 0.3, 0.5, MAT.wood);
+  box('mbx_wicket', -5.5, 0.85, 31.64, 0.9, 1.7, 0.06, MAT.woodLight);
+  for (const y of [0.4, 1.3]) box('mbx_wicket_band' + y, -5.5, y, 31.6, 0.92, 0.07, 0.02, MAT.iron);
+  box('mbx_wicket_sign', -4.9, 1.6, 31.62, 0.3, 0.22, 0.02, MAT.woodLight);
+  box('mbx_wicket_bell', -6.05, 1.5, 31.6, 0.05, 0.5, 0.05, MAT.cloth);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -164,6 +185,9 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_herb_bench', open); show('mbx_herb_log', open); show('mbx_herb_slate', d('mbx_ya01') > 0);
       const small = d('mbx_ya02') === 2 && later('ya02');
       show('mbx_dryrack', open && !small); show('mbx_dryrack_sack', open && !small); show('mbx_dryrack_small', small); show('mbx_dryrack_oilcloth', small);
+      show('mbx_roster', open); show('mbx_roster_sheet', open); show('mbx_roster_orders', open && d('mbx_re01') > 0);
+      show('mbx_lamp', open); show('mbx_lamp_head', open); show('mbx_lamp_lit', d('mbx_re02') === 1 && later('re02')); show('mbx_lamp_tag', d('mbx_re02') === 2 && later('re02'));
+      show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };
 }
