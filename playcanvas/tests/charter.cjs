@@ -1058,16 +1058,35 @@ async function routeQ(b) {
   // checks it on the pure path. Here: no spell is selectable from these steps, and nothing was fought.
   check(R, 'three ordered hand steps, nobody in default, nothing fought', /Nobody is in default now/.test(u.logged?.join(' ')) && !/spell|cast|mana/i.test(u.logged?.join(' ')) && (await ev(p, () => window.__game.s.stats.kills)) === k5, u);
   must(await talk(p, 'lira', 'Keep the channel isolated', true), R, 'isolated; the field ditch');
-  await until(p, d0 + 6, 9);
-  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05'].map(window.__ch.state), shown: ['m03', 'm04', 'm05'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+  // ── M06 ──
+  await until(p, d0 + 6, 10);
+  must(await talk(p, 'brannic', 'what the ward protocol is for'), R, 'Brannic offers The Quiet Auditor');
+  if (SHOTS) await shot(p, 'Q04-archive-drawer', { x: 13.4, z: -11.2, tx: 13.6, tz: -13.5, pitch: -0.35 });
+  u = must(await use(p, 'mbx_m_archive'), R, 'E at the back of the Counting House picks the archive drawer');
+  check(R, 'the mandate, and its one sixty-year-old correction', /no keeper of the wards be left unpaid/.test(u.logged?.join(' ')) && /paid in fish/.test(u.logged?.join(' ')), u);
+  u = must(await talk(p, 'aldric', 'settling the wards change'), R, 'Aldric, at the Spire');
+  check(R, 'Aldric\'s account follows this save\'s deliveries', base0.ember === 'tower' && base0.censer === 'tower' ? /Both stones sit in my vault/.test(u.line) : base0.ember === 'chapel' && base0.censer === 'chapel' ? /chapel brazier/.test(u.line) : /One stone in my vault|staff/.test(u.line), { line: u.line, base0 });
+  must(await talk(p, 'brannic', 'Can we show it that'), R, 'the missing crew and the unpaid hour');
+  must(await talk(p, 'brannic', 'Keep it offline', true), R, 'offline; questions transcribed by hand');
+  u = must(await use(p, 'mbx_m_protocol'), R, 'the protocol stone, offline'); check(R, 'offline: only its own questions, copied by hand', /WHO DID THE WORK/.test(u.logged?.join(' ')), u);
+  // ── M07, with no regional chain played ──
+  await until(p, d0 + 7, 10);
+  must(await talk(p, 'brannic', 'What else does the hearing need'), R, 'Brannic offers Three Kinds of Work');
+  for (const re of ['Ashford', 'Fernhollow', 'Gullhaven']) { u = must(await use(p, 'mbx_m_ledgers'), R, `the public ledger: ${re}`); check(R, `${re}: read from the public record, marked as no firsthand testimony`, new RegExp(re).test(u.logged?.join(' ')) && /Firsthand accounts: none on file/.test(u.logged?.join(' ')), u); }
+  u = must(await talk(p, 'brannic', 'people still argue about'), R, 'one assumption per region');
+  check(R, 'Brannic says plainly nobody will pretend you were there', /nobody will pretend you were there/.test(u.line), u.line);
+  await until(p, d0 + 8, 9);
+  const leak = await ev(p, () => window.__game.s.log.map(l => l.text).join(' '));
+  check(R, 'offline transcription: no later line states what only the supervised read could know', !/41 open orders/.test(leak), null);
+  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07'].map(window.__ch.state), shown: ['m03', 'm04', 'm05', 'm06'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
     optional: Object.keys(window.__game.s.quests).filter(k => k.startsWith('mbx_') && !/^mbx_m\d/.test(k) && window.__game.s.quests[k].state === 'done'),
     ember: window.__game.s.story.ember, censer: window.__game.s.story.censer, mq1: JSON.stringify(window.__game.s.quests.mq1), tag: window.__ch.visible('mbx_m_sluicetag') }));
-  check(R, 'M01–M05 done with no optional quest; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
+  check(R, 'M01–M07 done with no optional quest; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
   const saved = await ev(p, k => localStorage.getItem(k), KEY);
   const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
   await p.close();
   const r2 = await open(b, saved, 114);
-  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05'].map(window.__ch.state) }));
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07'].map(window.__ch.state) }));
   const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
   check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
   await r2.p.close();

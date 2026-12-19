@@ -82,6 +82,11 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_m_sluice: { at: [45.4, -0.7], label: 'Work the diversion sluice', r: 1.0, face: 0 },
   mbx_m_upstream: { at: [90, -20], label: 'Walk to the brook head', r: 1.2, face: 0 },
   mbx_m_ford: { at: [70, 8.2], label: 'Wade the ford by its posts', r: 1.2, face: 0 },
+  // N08 (M06–M07): inside the Counting House, the archive cabinet and the protocol stone on the north wall, the regional
+  // ledgers in the north-east corner
+  mbx_m_archive: { at: [14.6, -12.8], label: 'Open the archive drawer', r: 0.9, face: 0 },
+  mbx_m_protocol: { at: [11.0, -13.2], label: 'Look at the protocol stone', r: 0.9, face: 0 },
+  mbx_m_ledgers: { at: [19.0, -12.6], label: 'Read the regional ledgers', r: 0.9, face: -Math.PI / 2 },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -284,6 +289,16 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_m_sluicetag', 45.75, 0.9, -1.09, 0.12, 0.16, 0.01, MAT.paper);
   box('mbx_m_plank', 90, 0.08, -20.9, 1.4, 0.06, 0.3, MAT.wood, 0.3);
   box('mbx_m_fordpost', 70, 0.6, 8.9, 0.12, 1.2, 0.12, MAT.timber);
+  // N08 (M06–M07)
+  box('mbx_m_cabinet', 14.6, 0.3, -13.22, 0.7, 0.3, 0.26, MAT.wood);   // a locked drawer at the foot of the archive shelf
+  box('mbx_m_drawerlabel', 14.6, 0.36, -13.085, 0.18, 0.06, 0.01, MAT.brass);
+  box('mbx_m_protostone', 11.0, 1.3, -13.8, 0.3, 0.3, 0.06, MAT.stone);
+  {
+    const glow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.02), new THREE.MeshBasicMaterial({ color: 0x9fd0ff })); glow.position.set(11.0, 1.32, -13.76); glow.name = 'mbx_m_protoglow';
+    w.add(glow, root); glow.visible = false; objects[glow.name] = glow;
+  }
+  box('mbx_m_shelf', 19.55, 1.0, -12.6, 0.5, 2.0, 1.6, MAT.woodLight);
+  for (const dz of [-0.5, 0, 0.5]) box('mbx_m_ledger' + dz, 19.3, 1.25, -12.6 + dz, 0.06, 0.32, 0.36, MAT.cloth);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -348,6 +363,7 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_co_times', d('mbx_co03') === 2 && C.knows(s, 'markerMaterials'));
       for (const n of ['mbx_m_stone', 'mbx_m_switch', 'mbx_m_divboard', 'mbx_m_divsheet', 'mbx_m_branchpost', 'mbx_m_kneemark', 'mbx_m_sluicegate', 'mbx_m_plank', 'mbx_m_fordpost']) show(n, open);
       show('mbx_m_stoneerr', d('mbx_m03') > 0); show('mbx_m_sluicetag', C.knows(s, 'unsafeIsolated'));
+      for (const n of ['mbx_m_cabinet', 'mbx_m_drawerlabel', 'mbx_m_protostone', 'mbx_m_protoglow', 'mbx_m_shelf', 'mbx_m_ledger-0.5', 'mbx_m_ledger0', 'mbx_m_ledger0.5']) show(n, open);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

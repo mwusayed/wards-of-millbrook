@@ -1,6 +1,6 @@
 # N08: The central investigation, M03–M09, with fallbacks
 
-Built in batches. **Batch A (M03–M05) is done (below). M06–M07 and M08–M09 are still to come.**
+Built in batches. **Batches A (M03–M05) and B (M06–M07) are done (below). M08–M09 are still to come.**
 
 **Ordering ruling.** N07's regional chains are gated on `mbx_m04`, as their cards say. They used a labelled FIXTURE for
 M04 until now. With M04 built, they open in a real game once it is done; their tests keep the fixture so that they still
@@ -47,3 +47,34 @@ region.
   the mana check on the pure path; the browser now checks that nothing was fought and no spell was offered.
 - Screenshots Q01–Q03 in `playcanvas/audit/n08`. The brook itself is not drawn (no fluid system). Posts, a knee mark and
   the sluice stand for it.
+
+## Batch B: M06–M07
+
+**Dependency graph so far:** M01 → M02 → M03 → M04 → M05 → M06 → M07. M04 also opens E01, W01 and CO01; the regional
+chains feed M07 if they are done, and nothing waits on them.
+
+| Quest | Anchors | What the player learns | Decision | Branch-return state |
+|---|---|---|---|---|
+| M06 The Quiet Auditor | in the Counting House: a locked drawer at the foot of the archive shelf (14.6, -13.22), and the protocol stone on the back wall (11.0, -13.8) | the mandate ("that no keeper of the wards be left unpaid…") and its one sixty-year-old correction (ferry wages paid in fish). Aldric's account follows the save's real deliveries in four variants: the vault, the brazier, the staff (logged as unregistered ward equipment, "an observation, not a charge"), or mixed. Then the two things it cannot classify: the missing crew (M05) and the unpaid hour (M02). If M02 sealed the reason, Brannic enters it without disclosing anything; if the care chain was played, he adds a nameless line from the chapel's care book | a supervised one-hour read of public maintenance data only, or offline: its questions transcribed by hand. Neither touches anyone's private life (stated in a preview) | `auditorSaw(s)` is `read` or `transcribed`. Only the read yields "41 open orders"; no later line states it after transcription (tested over every reachable text) |
+| M07 Three Kinds of Work | the regional ledgers shelf in the Counting House corner (19.55, -12.6) | for each region, a completed N07 dossier (firsthand) or the public ledger (marked "from the public record only (no firsthand testimony)"). No fee. One disputed assumption per region | none needed: the route per region is the choice, and it is recorded as `firsthand` or `record` | `regionalEvidence(s)`, which M09 reads. Brannic says it plainly: "nobody will pretend you were there" |
+
+**What survives reconvergence.**
+- M04's perspective: the opening scene of M05 and its later line.
+- M06's data access: what the protocol can be said to know.
+- M07's per-region source: firsthand or record, which changes who can speak at the hearing (M09).
+- Every other difference converges on the same facts.
+
+**Privacy.**
+- The protocol reads ledgers, orders, gauges and stones; it is never given anyone's private life.
+- The sealed M02 reason stays sealed.
+- The care chain's line is used only without names.
+
+**Validation.**
+- `tests/charter_main.test.ts`: now 9 tests, passing. They cover all four of Aldric's variants with the deliveries
+  unchanged, the sealed M02 route, the offline leak check over every reachable text, M07 with zero optional quests
+  (three public records, no regional quest started), all firsthand, and a mix. A leak of the supervised-only fact after
+  transcription was injected on purpose and caught.
+- Browser route Q: extended to M07, 56/56 on build `a273802f83dc0c66`, from POST with no optional quest. It plays M06
+  offline and M07 from the three public ledgers.
+- The first screenshot put the archive drawer inside the base game's bookshelf; it now sits at the shelf's foot.
+  Screenshot Q04 in `playcanvas/audit/n08`.

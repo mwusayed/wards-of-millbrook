@@ -4,7 +4,7 @@ import { serialize, deserialize, type GameState } from '../src/sim/state';
 import * as S from '../src/sim/story';
 import * as C from '../src/sim/charter';
 import * as CQ from '../src/sim/charter_quests';
-import { SLUICE_STEPS } from '../src/sim/charter_main';
+import { SLUICE_STEPS, OPEN_ORDERS, regionalEvidence } from '../src/sim/charter_main';
 import { freePlay, setHour, morning, st, keyOf, choose, use, logged, mbx, playM01, playM02 } from './charter_helpers';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -87,6 +87,66 @@ t('M05: the hand controls are ordered, untimed and survive a reload mid-sequence
   previewsPure(o.s, ['lira']); choose(o.s, 'lira', 'Open a manual bypass'); morning(o.s);
   assert.equal(logged(o.s, /weekly inspection card has its first signature/), 1);
   const a = JSON.stringify(mbx(o.s)); morning(o.s); assert.equal(JSON.stringify(mbx(o.s)), a, 'consequences once');
+});
+
+
+export function toM06(ember = 'tower', censer = 'chapel', m02: 'publish' | 'seal' = 'publish') {
+  const s = freePlay(); s.story.ember = ember as any; s.story.censer = censer as any; playM01(s); playM02(s, 'yara', m02 === 'publish'); morning(s, 10);
+  playM03(s); playM04(s, 1); playM05(s, 1); morning(s, 10); return s;
+}
+export function playM06(s: GameState, opt: 1 | 2 = 1) {
+  choose(s, 'brannic', 'what the ward protocol is for'); use(s, 'mbx_m_archive'); choose(s, 'aldric', 'settling the wards change');
+  choose(s, 'brannic', 'Can we show it that'); choose(s, 'brannic', opt === 1 ? 'A supervised one-hour read' : 'Keep it offline'); use(s, 'mbx_m_protocol');
+  assert.equal(st(s, 'mbx_m06'), 'done:5');
+}
+const allText = (s: GameState) => [...s.log.map(l => l.text), ...Object.keys(CQ.charterProps(s)).map(id => { const c = JSON.parse(JSON.stringify(s)); return CQ.useCharterProp(c, id) ?? ''; }),
+  ...['brannic', 'aldric', 'tolan', 'lira', 'maren', 'renn'].flatMap(n => S.talkChoices(s, n).map(c => { const c2 = JSON.parse(JSON.stringify(s)); return S.chooseTalk(c2, c.key); }))].join('\n');
+
+t('M06: Aldric\'s account follows the real deliveries, all four; the hedge staff is an observation, never a charge', () => {
+  const cases: [string, string, RegExp][] = [['tower', 'tower', /Both stones sit in my vault/], ['chapel', 'chapel', /chapel brazier/], ['kept', 'kept', /unregistered ward equipment.*An observation, not a charge/s], ['tower', 'chapel', /One stone in my vault, one in the chapel/]];
+  for (const [e, c, re] of cases) {
+    const s = toM06(e, c); choose(s, 'brannic', 'what the ward protocol is for');
+    assert.match(use(s, 'mbx_m_archive')!, /no keeper of the wards be left unpaid/);
+    assert.match(choose(s, 'aldric', 'settling the wards change'), re); assert.equal(s.story.ember, e); assert.equal(s.story.censer, c);
+  }
+});
+
+t('M06: the care example comes from the main line, even when M02\'s reason was sealed; nothing private is read', () => {
+  const s = toM06('tower', 'chapel', 'seal'); assert.ok(!C.knows(s, 'thirdHour'), 'FIXTURE route: the reason was sealed');
+  choose(s, 'brannic', 'what the ward protocol is for'); use(s, 'mbx_m_archive'); choose(s, 'aldric', 'settling the wards change');
+  assert.match(choose(s, 'brannic', 'Can we show it that'), /its reason sealed in my drawer as the worker asked/);
+  previewsPure(s, ['brannic']); assert.match(choose(s, 'brannic', 'private business'), /never been given anyone's private life/);
+});
+
+t('M06: after offline transcription, no later scene states what only the supervised read could know', () => {
+  const off = toM06(); playM06(off, 2); morning(off, 10);
+  choose(off, 'brannic', 'What else does the hearing need'); for (let i = 0; i < 3; i++) use(off, 'mbx_m_ledgers'); choose(off, 'brannic', 'people still argue about'); morning(off);
+  assert.doesNotMatch(allText(off), new RegExp(`${OPEN_ORDERS} open orders`)); assert.match(use(off, 'mbx_m_protocol')!, /WHO DID THE WORK/);
+  const on = toM06(); playM06(on, 1); morning(on); assert.match(allText(on), new RegExp(`${OPEN_ORDERS} open orders`));
+});
+
+t('M07: from POST with no optional quest, three public-record dossiers, marked as record, not testimony', () => {
+  const s = toM06(); playM06(s); morning(s, 10);
+  choose(s, 'brannic', 'What else does the hearing need');
+  for (const re of [/Ashford/, /Fernhollow/, /Gullhaven/]) assert.match(use(s, 'mbx_m_ledgers')!, re);
+  assert.match(use(s, 'mbx_m_ledgers')!, /already have all three: public record, public record, public record/);
+  assert.equal(st(s, 'mbx_m07'), 'active:1'); assert.match(choose(s, 'brannic', 'people still argue about'), /nobody will pretend you were there/);
+  assert.equal(st(s, 'mbx_m07'), 'done:2');
+  for (const e of regionalEvidence(s)) { assert.equal(e.firsthand, false); assert.match(e.text, /no firsthand testimony/); }
+  const optional = Object.keys(s.quests).filter(k => /^mbx_(e|w|co)\d/.test(k)); assert.deepEqual(optional, [], 'no regional quest was started');
+});
+
+t('M07: completed regional agreements count as firsthand; a mix is marked as a mix', () => {
+  const s = toM06(); playM06(s); morning(s, 10);
+  // FIXTURE: the three regional chains (N07) completed with their first options
+  for (const k of ['eastDossier', 'westDossier', 'coastDossier']) C.learn(s, k);
+  for (const q of ['mbx_e03', 'mbx_e04', 'mbx_w04', 'mbx_co01', 'mbx_co02', 'mbx_co03']) s.story.flags['mbx:d:' + q] = 1;
+  choose(s, 'brannic', 'What else does the hearing need'); S.updateQuests(s); assert.equal(st(s, 'mbx_m07'), 'active:1', 'nothing to read');
+  assert.match(choose(s, 'brannic', 'people still argue about'), /All three with firsthand witnesses/);
+  for (const e of regionalEvidence(s)) assert.equal(e.firsthand, true);
+  const m = toM06(); playM06(m); morning(m, 10); C.learn(m, 'westDossier'); m.story.flags['mbx:d:mbx_w04'] = 2;   // FIXTURE: West only
+  choose(m, 'brannic', 'What else does the hearing need'); use(m, 'mbx_m_ledgers'); use(m, 'mbx_m_ledgers');
+  assert.match(choose(m, 'brannic', 'people still argue about'), /I'll mark which is which/);
 });
 
 console.log(`${passed} passed`);
