@@ -4,7 +4,7 @@ import { serialize, deserialize, type GameState } from '../src/sim/state';
 import * as S from '../src/sim/story';
 import * as C from '../src/sim/charter';
 import * as CQ from '../src/sim/charter_quests';
-import { SLUICE_STEPS, OPEN_ORDERS, regionalEvidence } from '../src/sim/charter_main';
+import { SLUICE_STEPS, OPEN_ORDERS, regionalEvidence, livingCharterSupport, POLICIES } from '../src/sim/charter_main';
 import { freePlay, setHour, morning, st, keyOf, choose, use, logged, mbx, playM01, playM02 } from './charter_helpers';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
@@ -147,6 +147,65 @@ t('M07: completed regional agreements count as firsthand; a mix is marked as a m
   const m = toM06(); playM06(m); morning(m, 10); C.learn(m, 'westDossier'); m.story.flags['mbx:d:mbx_w04'] = 2;   // FIXTURE: West only
   choose(m, 'brannic', 'What else does the hearing need'); use(m, 'mbx_m_ledgers'); use(m, 'mbx_m_ledgers');
   assert.match(choose(m, 'brannic', 'people still argue about'), /I'll mark which is which/);
+});
+
+
+export function toM08(firsthand: ('east' | 'west' | 'coast')[] = []) {
+  const s = toM06(); playM06(s, 2); morning(s, 10);
+  for (const k of firsthand) {   // FIXTURE: the named regional chains (N07) completed with their first options
+    C.learn(s, `${k}Dossier`); for (const q of k === 'east' ? ['mbx_e03', 'mbx_e04'] : k === 'west' ? ['mbx_w04'] : ['mbx_co01', 'mbx_co02', 'mbx_co03']) s.story.flags['mbx:d:' + q] = 1;
+  }
+  choose(s, 'brannic', 'What else does the hearing need'); for (let i = 0; i < 3; i++) use(s, 'mbx_m_ledgers'); choose(s, 'brannic', 'people still argue about');
+  assert.equal(st(s, 'mbx_m07'), 'done:2'); morning(s, 10); return s;
+}
+export function playM08(s: GameState, opt: 1 | 2 = 1) {
+  choose(s, 'lira', 'test before it chooses'); choose(s, 'lira', opt === 1 ? 'Go with the central works crew' : 'Go with the east-row households');
+  morning(s, 10); use(s, opt === 1 ? 'mbx_m_trialyard' : 'mbx_m_trialrow'); setHour(s, 17);
+  use(s, opt === 1 ? 'mbx_m_trialrow' : 'mbx_m_trialyard'); morning(s, 10); choose(s, opt === 1 ? 'cael' : 'renn', opt === 1 ? 'drain job' : 'yard rail');
+  choose(s, 'lira', 'what each trial was good at'); assert.equal(st(s, 'mbx_m08'), 'done:4');
+}
+
+t('M08: one reservation, moved not doubled when missed; one safety result across a reload; the other trial is fair and legible', () => {
+  const s = toM08(); choose(s, 'lira', 'test before it chooses'); previewsPure(s, ['lira']);
+  choose(s, 'lira', 'Go with the central works crew');
+  assert.match(use(s, 'mbx_m_trialyard')!, /starts at 09:00/); assert.match(use(s, 'mbx_m_trialrow')!, /runs on its own/);
+  morning(s, 18); assert.match(use(s, 'mbx_m_trialyard')!, /The trial day passed without you\. Nothing was left half-done/);
+  assert.equal(Object.keys(s.story.flags).filter(k => k.includes('trialDay')).length, 1, 'one reservation key');
+  morning(s, 10); assert.match(use(s, 'mbx_m_trialyard')!, /ladder: its feet stand on the yard's drain grate/);
+  const o = deserialize(serialize(s, {}))!; const snap = JSON.stringify(mbx(o.s));
+  assert.match(use(o.s, 'mbx_m_trialyard')!, /new and square/); assert.equal(JSON.stringify(mbx(o.s)), snap, 'one safety result, after a reload too');
+  setHour(o.s, 17); assert.match(use(o.s, 'mbx_m_trialrow')!, /both houses told/);
+  morning(o.s, 10); assert.match(choose(o.s, 'cael', 'drain job'), /better than the town ever did it/);
+  assert.match(choose(o.s, 'lira', 'what each trial was good at'), /Neither a verdict/); assert.equal(st(o.s, 'mbx_m08'), 'done:4');
+  morning(o.s); assert.equal(logged(o.s, /lanterns and drains/), 1);
+});
+
+t('M09 from POST with no optional quest: designated speakers, the public record, the planning task, and no false relationship', () => {
+  const s = toM08(); playM08(s, 2); morning(s, 10);
+  assert.equal(livingCharterSupport(s), false);
+  choose(s, 'brannic', 'ready to hear it'); assert.match(use(s, 'mbx_m_hearing')!, /east: public record, west: public record, coast: public record/);
+  const f = choose(s, 'brannic', 'Present the findings'); assert.match(f, /Maren speaks first/); assert.match(f, /read from the public record by the clerk/); assert.doesNotMatch(f, /firsthand/);
+  assert.doesNotMatch(f, new RegExp(`${OPEN_ORDERS} open orders`), 'offline in M06: the supervised-only fact is not used');
+  assert.match(choose(s, 'brannic', 'written objection on file'), /Who pays/);
+  assert.match(choose(s, 'brannic', 'doesn\'t settle who pays'), /uncertainty admitted/);
+  assert.match(use(s, 'mbx_m_hearing')!, /Custodial Register.*Household Consent.*Separate Circuits.*Living Charter board/s);
+  assert.equal(st(s, 'mbx_m09'), 'active:3', 'nobody stands ready for the board: the planning task opens');
+  assert.match(choose(s, 'tolan', 'roles and budget'), /Accountable, not volunteered/); assert.equal(st(s, 'mbx_m09'), 'active:4');
+  previewsPure(s, ['brannic']); assert.match(choose(s, 'brannic', 'public testimony mean'), /no firsthand regional witnesses/);
+  choose(s, 'brannic', 'Anonymised findings only'); assert.equal(st(s, 'mbx_m09'), 'done:5'); assert.ok(C.knows(s, 'fourPolicies'));
+  for (const p of POLICIES) assert.match(p.text, /For:.*Against:/);
+});
+
+t('M09 with all three dossiers: firsthand witnesses, the board already supported, Aldric heard in person', () => {
+  const s = toM08(['east', 'west', 'coast']); playM08(s, 1); morning(s, 10);
+  assert.equal(livingCharterSupport(s), true);
+  choose(s, 'brannic', 'ready to hear it'); use(s, 'mbx_m_hearing');
+  const f = choose(s, 'brannic', 'Present the findings'); assert.match(f, /Captain Renn speaks first/); assert.match(f, /firsthand from Ashford; firsthand from Fernhollow; firsthand from Gullhaven/);
+  assert.match(choose(s, 'aldric', 'Your objection'), /Forty years I paid/);
+  assert.match(choose(s, 'brannic', 'Answer with the evidence'), /Fernhollow posted free passage first/);
+  use(s, 'mbx_m_hearing'); assert.equal(st(s, 'mbx_m09'), 'active:4', 'no planning task needed');
+  choose(s, 'brannic', 'Name the consenting firsthand witnesses'); assert.equal(st(s, 'mbx_m09'), 'done:5');
+  morning(s); assert.equal(logged(s, /quote the witnesses by name/), 1);
 });
 
 console.log(`${passed} passed`);

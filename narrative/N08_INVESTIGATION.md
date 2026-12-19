@@ -1,6 +1,6 @@
 # N08: The central investigation, M03–M09, with fallbacks
 
-Built in batches. **Batches A (M03–M05) and B (M06–M07) are done (below). M08–M09 are still to come.**
+Built in three batches; **all done** (M03–M09). M10–M12 are N09.
 
 **Ordering ruling.** N07's regional chains are gated on `mbx_m04`, as their cards say. They used a labelled FIXTURE for
 M04 until now. With M04 built, they open in a real game once it is done; their tests keep the fixture so that they still
@@ -78,3 +78,68 @@ chains feed M07 if they are done, and nothing waits on them.
   offline and M07 from the three public ledgers.
 - The first screenshot put the archive drawer inside the base game's bookshelf; it now sits at the shelf's foot.
   Screenshot Q04 in `playcanvas/audit/n08`.
+
+## Batch C: M08–M09
+
+| Quest | Anchors | What happens | Decision | Branch-return state |
+|---|---|---|---|---|
+| M08 Borrowed Authority | the Watch repair yard east of the barracks (9.5, 19.2): a tool-rack rail; the east-row lane (33.5, -4.8): a drain cover across two yards, with a boundary shut-off | two trials run on the same day, 09:00–17:00. You go with one and put right its safety oversight: the crew's ladder footed on a drain grate, or an untagged boundary shut-off. The other trial runs on its own and is seen afterwards by its result and through someone who did it (Cael, or Renn). Lira publishes a comparison giving each trial's benefit and cost | go with the central works crew, or with the households | one reservation key (`trialDay`), moved to the next workday if missed and never doubled; one safety result, and a reload doesn't repeat it. Who speaks first at the hearing: Renn or Maren |
+| M09 A Public Accounting | the evidence board in the square (4.5, 11.2), set up by M08 | the board; the three findings, presented with Brannic in the chair. Firsthand regions are named as such, record regions are read by the clerk. The supervised-only fact is used only after a supervised read. One objection, "who pays?": Aldric in person, or his written objection read by the chair; answered with the evidence, or by admitting what isn't known. Then the four policies, each with mechanism, cost, appeal, supporter and critic, and the shared floor. **If fewer than two regions are firsthand**, nobody stands ready for a Living Charter board, so the main-line planning task opens: three accountable roles and a budget from the public records ("accountable, not volunteered") | consenting firsthand witnesses named with private reasons kept private, or anonymised findings only | `fourPolicies`: M10 (N09) can begin |
+
+## Dependency graph (M01–M09)
+
+```
+POST (free play after the true ending)
+ └─ M01 ─ M02 ─ M03 ─ M04 ─┬─ M05 ─ M06 ─ M07 ─ M08 ─ M09 ─▶ M10 (N09)
+                            ├─ E01 ─ E02 ─ E03 ─ E04 ──▶ eastDossier  ┐
+                            ├─ W01 ─ W02 ─ W03 ─ W04 ──▶ westDossier  ├─ optional, read by M07 and M09
+                            └─ CO01 ─ CO02 ─ CO03 ─ CO04 ▶ coastDossier┘
+ └─ M01 also opens the N04–N06 side chains (Tolan, Lira, care, Yara, Renn, Fenn, village); none is required
+```
+
+## Branch returns and what survives reconvergence
+
+| Choice | Converges at | Survives |
+|---|---|---|
+| M02 publish / seal | M06 | M06's care example is worded from the reason, or from the sealed fact without disclosure |
+| M03 historical / cross-reference | M04 | the stone's notation (later maps); nothing else |
+| M04 upstream / crossing | M05 stage 1 | M05's opening scene and M04's later line; the facts are identical (tested key by key) |
+| M05 bypass / isolated | M06 | the diversion's later state |
+| M06 supervised read / offline | M07 | what the protocol can be said to know: "41 open orders" exists only after the read (tested over every reachable text) |
+| M07 firsthand / record, per region | M09 | who speaks for each region, and whether the planning task opens |
+| M08 crew / households | M09 | who speaks first at the hearing; the trial scene the player saw |
+| M09 named / anonymised | M10 | how later scenes refer to witnesses |
+
+## Fallback routes (no optional content)
+
+- **M03:** Lira's public diagram with the clerk.
+- **M04:** a holding arrangement.
+- **M05:** untimed hand controls.
+- **M06:** the care example from M02, sealed or not.
+- **M07:** three public ledgers, free.
+- **M08:** a missed trial is moved.
+- **M09:** the written objection and designated speakers, plus the planning task.
+
+## Privacy rules (N08)
+
+- The protocol is never given anyone's private life.
+- Sealed reasons stay sealed.
+- Care-book lines are used without names.
+- Testimony is public only for consenting firsthand witnesses.
+- Cael's hours are never given exactly (N04). This was caught again by the suite in M08's wording and fixed.
+
+## N08 acceptance
+
+| Requirement | Evidence |
+|---|---|
+| A legal run reaches M10 from POST with no optional quest | browser route Q, 76/76 on build `3ef58dc21b134f35`, from the real post-game save: M01–M09 with no optional quest started, `fourPolicies` set. Node: `M09 from POST with no optional quest` |
+| Another run uses all three dossiers | node test `M09 with all three dossiers` (regional completions as labelled FIXTURES). Each regional chain is also played for real in the browser by routes E, X and K. There is no single browser run that plays all twelve regional quests and then the hearing |
+| Coherent testimony, with no false claim of earned relationships | the record-only hearing never says "firsthand" (tested); Brannic's line in M07; the firsthand route names witnesses only with consent |
+| Bosses and stone choices preserved | the Ember, Censer and Old Mill (`mq1`) state is compared before and after in route Q |
+| M04 and M08 perspectives differ in scene and match in facts | tests listed above |
+| M06 data-access limits | the offline leak test |
+
+**Validation.**
+- `tests/charter_main.test.ts`: 12 tests, passing. Two more guards were broken on purpose and caught: a second trial
+  reservation, and the planning task skipped without support.
+- Screenshots Q01–Q06 in `playcanvas/audit/n08`.

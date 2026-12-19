@@ -87,6 +87,10 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_m_archive: { at: [14.6, -12.8], label: 'Open the archive drawer', r: 0.9, face: 0 },
   mbx_m_protocol: { at: [11.0, -13.2], label: 'Look at the protocol stone', r: 0.9, face: 0 },
   mbx_m_ledgers: { at: [19.0, -12.6], label: 'Read the regional ledgers', r: 0.9, face: -Math.PI / 2 },
+  // N08 (M08–M09): the Watch repair yard east of the barracks, the east-row lane behind Cael's, the hearing board in the square
+  mbx_m_trialyard: { at: [9.5, 18.5], label: 'Look at the repair yard job', r: 1.0, face: Math.PI },
+  mbx_m_trialrow: { at: [33.5, -4.0], label: 'Look at the shared drain', r: 1.0, face: Math.PI },
+  mbx_m_hearing: { at: [4.5, 10.5], label: 'Read the evidence board', r: 1.0, face: Math.PI },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -299,6 +303,15 @@ export function buildCharter(w: World): CharterStage {
   }
   box('mbx_m_shelf', 19.55, 1.0, -12.6, 0.5, 2.0, 1.6, MAT.woodLight);
   for (const dz of [-0.5, 0, 0.5]) box('mbx_m_ledger' + dz, 19.3, 1.25, -12.6 + dz, 0.06, 0.32, 0.36, MAT.cloth);
+  // N08 (M08–M09)
+  box('mbx_m_rack', 9.5, 0.8, 19.2, 1.6, 1.6, 0.3, MAT.timber);
+  box('mbx_m_rackrail', 9.5, 1.3, 19.02, 1.6, 0.08, 0.06, MAT.woodLight);
+  box('mbx_m_drain', 33.5, 0.03, -4.8, 0.9, 0.04, 0.9, MAT.iron);
+  box('mbx_m_shutoff', 34.3, 0.25, -4.9, 0.12, 0.5, 0.12, MAT.brass);
+  box('mbx_m_shutofftag', 34.3, 0.42, -4.83, 0.1, 0.12, 0.01, MAT.paper);
+  box('mbx_m_hearing', 4.5, 1.4, 11.2, 1.8, 1.2, 0.06, MAT.wood);
+  for (const dx of [-0.85, 0.85]) box('mbx_m_hearingpost' + dx, 4.5 + dx, 0.75, 11.2, 0.1, 1.5, 0.1, MAT.timber);
+  box('mbx_m_hearingsheet', 4.5, 1.45, 11.16, 1.5, 0.9, 0.01, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -364,6 +377,9 @@ export function buildCharter(w: World): CharterStage {
       for (const n of ['mbx_m_stone', 'mbx_m_switch', 'mbx_m_divboard', 'mbx_m_divsheet', 'mbx_m_branchpost', 'mbx_m_kneemark', 'mbx_m_sluicegate', 'mbx_m_plank', 'mbx_m_fordpost']) show(n, open);
       show('mbx_m_stoneerr', d('mbx_m03') > 0); show('mbx_m_sluicetag', C.knows(s, 'unsafeIsolated'));
       for (const n of ['mbx_m_cabinet', 'mbx_m_drawerlabel', 'mbx_m_protostone', 'mbx_m_protoglow', 'mbx_m_shelf', 'mbx_m_ledger-0.5', 'mbx_m_ledger0', 'mbx_m_ledger0.5']) show(n, open);
+      for (const n of ['mbx_m_rack', 'mbx_m_rackrail', 'mbx_m_drain', 'mbx_m_shutoff']) show(n, open);
+      show('mbx_m_shutofftag', C.knows(s, 'trialSafety') || C.evidence(s, 'otherTrial') > 0);
+      const hb = pr.mbx_m_hearing; show('mbx_m_hearing', hb); show('mbx_m_hearingpost-0.85', hb); show('mbx_m_hearingpost0.85', hb); show('mbx_m_hearingsheet', hb);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

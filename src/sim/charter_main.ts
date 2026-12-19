@@ -358,3 +358,184 @@ export function mainTickB(s: GameState) {
     C.show(s, 'm06', auditorSaw(s) === 'read' ? `Brannic pins a fair copy of the session to the Counting House door: ${OPEN_ORDERS} open orders, all waiting on signatures for work that had none. People stop to read it.`
       : 'Brannic pins the transcribed questions to the Counting House door, each with its plain answer. People stop to read them, and some add their own answers underneath.');
 }
+
+// ═════════════ N08 batch C: M08 Borrowed Authority, M09 A Public Accounting ═════════════
+K.objectives([
+  { id: 'mbx_m08_safety', q: 'mbx_m08', st: 1, holds: s => C.knows(s, 'trialSafety') },
+  { id: 'mbx_m08_other', q: 'mbx_m08', st: 2, holds: has('otherTrial') },
+  { id: 'mbx_m08_people', q: 'mbx_m08', st: 2, holds: s => C.heard(s, 'otherParticipants') },
+  { id: 'mbx_m08_compare', q: 'mbx_m08', st: 3, holds: s => C.knows(s, 'trialComparison') },
+  { id: 'mbx_m09_board', q: 'mbx_m09', st: 0, holds: has('evidenceBoard') },
+  { id: 'mbx_m09_findings', q: 'mbx_m09', st: 1, holds: s => C.knows(s, 'findingsPresented') },
+  { id: 'mbx_m09_objection', q: 'mbx_m09', st: 2, holds: s => C.knows(s, 'objectionAnswered') },
+  { id: 'mbx_m09_policies', q: 'mbx_m09', st: 3, holds: s => C.knows(s, 'policiesRead') },
+  { id: 'mbx_m09_plan', q: 'mbx_m09', st: 3, holds: s => livingCharterSupport(s) || C.knows(s, 'charterPlanned') },
+]);
+
+/** The trial runs from 09:00 to 17:00 on its day; one reservation, moved (never doubled) if the day is missed. */
+const trialDay = (s: GameState) => C.recall(s, 'trialDay') - 1;
+const trialOpen = (s: GameState) => G.day(s) === trialDay(s) && G.hour(s) >= 9 && G.hour(s) < 17;
+const mine = (s: GameState) => C.decision(s, 'mbx_m08') === 1 ? 'mbx_m_trialyard' : 'mbx_m_trialrow';
+const theirs = (s: GameState) => C.decision(s, 'mbx_m08') === 1 ? 'mbx_m_trialrow' : 'mbx_m_trialyard';
+/** Support for the Living Charter board: people who have already built agreements of that kind (two or more firsthand
+ *  regional dossiers). Without it, M09 opens the main-line planning task instead. It is not a completionist gate. */
+export const livingCharterSupport = (s: GameState) => regionalEvidence(s).filter(e => e.firsthand).length >= 2;
+export const POLICIES = [
+  { id: 'register', name: 'Custodial Register', text: 'a register keeper at the Counting House reviews and authorises every repair and publishes decisions; one paid keeper; appeals in writing, answered within a week. For: one accountable office (Aldric). Against: care that never reaches the office stays invisible (Maren).' },
+  { id: 'consent', name: 'Household Consent', text: 'each household or block consents to ward work at its own door, under a shared safety floor; meetings at every boundary; a neighbour mediator for appeals. For: privacy and local knowledge (Maren). Against: a patrol crossing four boundaries waits on four answers (Renn).' },
+  { id: 'circuits', name: 'Separate Circuits', text: 'essential services cut off from the Auditor and kept by hand on a posted schedule; regular manual inspections; complaints to the schedule\'s signer. For: no automated order can coerce anyone again (Renn). Against: the inspections cost more than the fault ever did (Brannic).' },
+  { id: 'board', name: 'Living Charter board', text: 'a rotating board of three combines technical review, consent and paid maintenance; the most meetings; can fail if nobody serves; appeals at the next board night. For: several kinds of evidence correct one another (Brannic). Against: a committee is not a craft, and meetings eat repair days (Aldric).' },
+] as const;
+export const CHARTER_FLOOR = 'Every policy must name a maintainer, a complaint channel and a budget line, and keep the safety floor: drinking water, gate crossings and the clinic always available.';
+
+const M08: Quest = {
+  id: 'mbx_m08', name: 'Borrowed Authority', kind: 'main',
+  blurb: 'Before anything is decided, two small repairs test who should be able to authorise work: a central crew, or the households who live there.',
+  available: s => C.open(s) && qDone(s, 'mbx_m07'),
+  offer: { npc: 'lira', label: 'What should the town test before it chooses?', cond: duty('lira'),
+    reply: '"Who gets to say yes to a repair." Lira shows you two job cards. "Tomorrow the Watch works crew mends a split rail in their repair yard, on Renn\'s order. The same day, the east-row households re-seat a drain cover that straddles two yards, by agreement between them. Go with one. Look at the other afterwards. Neither is rigged to fail."' },
+  stages: [
+    stage('mbx_m08', 0, { text: `Choose which trial to go with, with Lira (${LIRA})`, where: 'npc:lira',
+      talks: [
+        { npc: 'lira', label: 'What happens to the trial I don\'t go with?', preview: true, cond: duty('lira'),
+          reply: '"It runs exactly as it would have. Same people, same tools, same care. You see it afterwards by its result and by asking the people who did it."' },
+        { npc: 'lira', label: 'What is the central crew\'s trial?', preview: true, cond: duty('lira'),
+          reply: '"Renn signs the order, the works crew mends the yard\'s tool-rack rail, start to finish, in about an hour. Fast. They don\'t live there."' + NOTHING_YET },
+        { npc: 'lira', label: 'And the households\' trial?', preview: true, cond: duty('lira'),
+          reply: '"The two east-row households agree between them, across their boundary, and re-seat the shared drain cover. Slower, maybe half a day. They know every stone of it."' + NOTHING_YET },
+        later('lira', 'Let me think about it.', '"The job cards will keep for a day or two."', duty('lira')),
+        { npc: 'lira', label: final('Go with the central works crew in the Watch repair yard.'), commit: true, cond: duty('lira'),
+          reply: '"The crew, then. Tomorrow from nine." She pencils your name on one card only. "One trial, one reservation."', then: s => { C.commit(s, 'mbx_m08', 1); C.remember(s, 'trialDay', G.day(s) + 2); } },
+        { npc: 'lira', label: final('Go with the east-row households on their shared drain.'), commit: true, cond: duty('lira'),
+          reply: '"The households, then. Tomorrow from nine." She pencils your name on one card only. "One trial, one reservation."', then: s => { C.commit(s, 'mbx_m08', 2); C.remember(s, 'trialDay', G.day(s) + 2); } },
+      ] }, true),
+    stage('mbx_m08', 1, { text: s => `Go with your trial (${C.decision(s, 'mbx_m08') === 1 ? 'the Watch repair yard, east of the barracks' : 'the east-row lane'}) on day ${trialDay(s) + 1}, between 09:00 and 17:00, and put right the safety oversight you find; a missed day moves it to the next workday`,
+      where: s => mine(s) }),
+    stage('mbx_m08', 2, { text: s => `Look at the other trial by its result (${C.decision(s, 'mbx_m08') === 1 ? 'the east-row drain' : 'the repair yard\'s rail'}) and ask someone who did it (${C.decision(s, 'mbx_m08') === 1 ? 'Widow Cael, on the east row, by day' : RENN})`,
+      where: s => !has('otherTrial')(s) ? theirs(s) : C.decision(s, 'mbx_m08') === 1 ? 'npc:cael' : 'npc:renn',
+      talks: [
+        { npc: 'cael', label: 'How did the drain job go between the two yards?', cond: both(duty('cael'), s => C.decision(s, 'mbx_m08') === 1 && has('otherTrial')(s), not(s => C.heard(s, 'otherParticipants'))),
+          reply: '"Slowly. We had to agree where my side stopped." Cael almost smiles. "The young man next door knew the cover rocks on the north corner; I knew it floods in March. Between us it\'s seated better than the town ever did it. It took the morning and two pots of tea."',
+          then: s => C.hear(s, 'otherParticipants') },
+        { npc: 'renn', label: 'How did the yard rail go?', cond: both(duty('renn'), s => C.decision(s, 'mbx_m08') === 2 && has('otherTrial')(s), not(s => C.heard(s, 'otherParticipants'))),
+          reply: '"Done in fifty minutes. Good work." Renn frowns at the rack. "They moved the lantern hooks to fit the new rail, and the night watch couldn\'t find their lanterns. Nobody told them where things live. Fixed by supper. Fast isn\'t the same as right first time."',
+          then: s => C.hear(s, 'otherParticipants') },
+      ] }),
+    stage('mbx_m08', 3, { text: `Publish a comparison that includes a benefit and a cost of each, with Lira (${LIRA})`, where: 'npc:lira',
+      talks: [{ npc: 'lira', label: 'Let\'s write down what each trial was good at, and what it cost.', cond: both(duty('lira'), not(s => C.knows(s, 'trialComparison'))),
+        reply: '"Central crew: fast, one signature, one hour; cost, it didn\'t know where things live, and a watch went looking for lanterns. Households: knew the site, and it\'s better seated than ever; cost, a morning, two households\' time, and it only worked because they could agree." Lira pins the card to the hearing board. "Both honest. Neither a verdict."',
+        then: s => C.learn(s, 'trialComparison') }] }),
+  ],
+  reward: s => { C.pay(s, 'mbx_m08', s => C.learn(s, 'repairCredit')); },
+  rewardText: 'The trial notes are on the hearing board. You hold one repair-service credit (one small job, once).',
+};
+
+const M09: Quest = {
+  id: 'mbx_m09', name: 'A Public Accounting', kind: 'main',
+  blurb: 'The town hears what was found. Not who is to blame: what is a fact, what is somebody\'s private reason, and what rule the town might choose.',
+  available: s => C.open(s) && qDone(s, 'mbx_m08'),
+  offer: { npc: 'brannic', label: 'Is the town ready to hear it?', cond: duty('brannic'),
+    reply: '"As ready as it gets." Brannic straightens his cuffs. "In the square, by the well, so nobody has to climb stairs. I\'ll chair. You present. Bring facts; leave people\'s private reasons where they belong."' },
+  stages: [
+    stage('mbx_m09', 0, { text: 'Review the evidence board set up in the square', where: 'mbx_m_hearing' }),
+    stage('mbx_m09', 1, { text: `Present the three required findings, with Brannic in the chair (${BRANNIC})`, where: 'npc:brannic',
+      talks: [{ npc: 'brannic', label: 'Present the findings to the hearing.', cond: both(duty('brannic'), not(s => C.knows(s, 'findingsPresented'))),
+        reply: s => {
+          const first = C.decision(s, 'mbx_m08') === 1 ? 'Captain Renn speaks first, about the crew trial' : 'Maren speaks first, for the households\' trial';
+          const ev = regionalEvidence(s).map(e => e.firsthand ? `firsthand from ${e.k === 'east' ? 'Ashford' : e.k === 'west' ? 'Fernhollow' : 'Gullhaven'}` : `${e.k === 'east' ? 'Ashford' : e.k === 'west' ? 'Fernhollow' : 'Gullhaven'} read from the public record by the clerk`).join('; ');
+          const auditor = auditorSaw(s) === 'read' ? `the supervised read's ${OPEN_ORDERS} open orders` : 'the protocol\'s own questions, transcribed by hand';
+          return `${first}. Then you: one, the protocol read a crew reassigned thirty-one years ago as a household's default. Two, it has no form for care, such as the unpaid hour, and so to it that hour never happened. Three, the regions keep their protection working in ways it cannot see (${ev}). As support: ${auditor}. Brannic writes each finding on the board in a single line. Nobody is named as a cause.`;
+        },
+        then: s => C.learn(s, 'findingsPresented') }] }),
+    stage('mbx_m09', 2, { text: `Answer one objection with evidence, or say plainly what isn't known (Aldric, ${ALDRIC}; or Brannic reads Aldric's written objection)`, where: 'npc:aldric',
+      talks: [
+        { npc: 'aldric', label: 'Your objection, Master Voss?', cond: both(duty('aldric'), not(s => C.knows(s, 'objectionHeard'))),
+          reply: '"Who pays for a service everybody needs and some cannot maintain? Forty years I paid. I would like to hear the answer before I hear the rules."',
+          then: s => C.learn(s, 'objectionHeard') },
+        { npc: 'brannic', label: 'Is there a written objection on file?', cond: both(duty('brannic'), not(s => C.knows(s, 'objectionHeard'))),
+          reply: '"From Master Voss, delivered this morning." Brannic reads it aloud: "Who pays for a service everybody needs and some cannot maintain?"',
+          then: s => C.learn(s, 'objectionHeard') },
+        { npc: 'brannic', label: 'Answer with the evidence: the free crossing and the allocation minimums.', cond: both(duty('brannic'), s => C.knows(s, 'objectionHeard') && !C.knows(s, 'objectionAnswered')),
+          reply: s => `"${C.knows(s, 'westDossier') ? 'Fernhollow posted free passage first and paid the road from a capped levy and a contract.' : 'Fernhollow\'s public record shows a road wage paid for a stretch nobody used.'} ${C.knows(s, 'eastDossier') ? 'Ashford wrote its minimum into the allocation and computed it.' : 'Ashford\'s record shows shares still given to a trade that stopped.'} Every option on this board must keep the safety floor whoever pays." Brannic notes: answered with evidence.`,
+          then: s => { C.learn(s, 'objectionAnswered'); C.learn(s, 'answeredWithEvidence'); } },
+        { npc: 'brannic', label: 'Say plainly: the evidence doesn\'t settle who pays.', cond: both(duty('brannic'), s => C.knows(s, 'objectionHeard') && !C.knows(s, 'objectionAnswered')),
+          reply: '"We don\'t know yet. The evidence shows who did the work, not who should pay for it. That\'s for the rules, and every rule on this board must say." Brannic notes: uncertainty admitted. A few people nod; one claps, briefly.',
+          then: s => { C.learn(s, 'objectionAnswered'); C.learn(s, 'uncertaintyAdmitted'); } },
+      ] }),
+    stage('mbx_m09', 3, { text: s => livingCharterSupport(s) || C.knows(s, 'charterPlanned') ? 'Read what each policy would require, on the evidence board' : `Read what each policy would require, on the evidence board; and, since nobody yet stands ready for a Living Charter board, name three accountable roles and a budget from the public records with ${counterText(s)}`,
+      where: s => !C.knows(s, 'policiesRead') ? 'mbx_m_hearing' : `npc:${C.clerk(s)}`,
+      talks: atCounter({ label: 'Which public roles and budget could a Living Charter board draw on?', cond: s => !livingCharterSupport(s) && !C.knows(s, 'charterPlanned'),
+        reply: '"From the public records: a technical member from the Counting House\'s own staff; a consent member chosen by the block mediators; a maintenance member paid from the repair fund, the same line that paid M02\'s hour. Budget: the repair fund\'s spare and a board night at the Tankard each season." A card for the board. "Accountable, not volunteered."',
+        then: s => C.learn(s, 'charterPlanned') }) }),
+    stage('mbx_m09', 4, { text: `Decide what supporting testimony is made public, with Brannic (${BRANNIC})`, where: 'npc:brannic',
+      talks: [
+        { npc: 'brannic', label: 'What does public testimony mean, for the people involved?', preview: true, cond: duty('brannic'),
+          reply: s => `"Only people who gave firsthand accounts and agreed are named. ${regionalEvidence(s).some(e => e.firsthand) ? 'Your regional witnesses said they would stand by their words.' : 'You have no firsthand regional witnesses, so the public records are read in the clerk\'s voice either way.'} Private reasons stay private: the sealed hour stays sealed."` + NOTHING_YET },
+        { npc: 'brannic', label: 'And anonymised findings only?', preview: true, cond: duty('brannic'),
+          reply: '"Every finding as a plain fact with no names attached. Just as true; less persuasive to some; safer for everyone."' + NOTHING_YET },
+        later('brannic', 'Give me a moment.', '"Take it. The town can wait a moment."', duty('brannic')),
+        { npc: 'brannic', label: final('Name the consenting firsthand witnesses; keep private reasons private.'), commit: true, cond: duty('brannic'),
+          reply: '"Named, where they agreed." He reads the list. "And nothing anybody told you in confidence."', then: s => { C.commit(s, 'mbx_m09', 1); } },
+        { npc: 'brannic', label: final('Anonymised findings only.'), commit: true, cond: duty('brannic'),
+          reply: '"Facts, no names." He reads them out. The square is quiet, and then not.', then: s => { C.commit(s, 'mbx_m09', 2); } },
+      ] }, true),
+  ],
+  reward: s => { C.pay(s, 'mbx_m09', s => C.learn(s, 'fourPolicies')); },
+  rewardText: 'The hearing is done. Four policies are explained on the board, each with its costs, and the town can choose (M10).',
+};
+
+export const MAIN_QUESTS_C: Quest[] = [M08, M09];
+
+export type MainPropC = 'mbx_m_trialyard' | 'mbx_m_trialrow' | 'mbx_m_hearing';
+export function mainPropsC(s: GameState): Record<MainPropC, boolean> {
+  const o = C.open(s);
+  return { mbx_m_trialyard: o, mbx_m_trialrow: o, mbx_m_hearing: o && (!!s.quests.mbx_m08 || !!s.quests.mbx_m09) };
+}
+function trialText(s: GameState, id: 'mbx_m_trialyard' | 'mbx_m_trialrow', done: boolean): string {
+  if (id === 'mbx_m_trialyard') return done ? 'The Watch repair yard: the tool-rack rail is new and square. The lantern hooks have been moved back to where the night watch expects them, with a chalked note: "ask the watch".'
+    : 'The Watch repair yard: a tool rack with a split rail and a row of lantern hooks along it.';
+  return done ? 'The east-row lane: the shared drain cover sits flat across the boundary, the north corner packed so it no longer rocks. A tag on the water shut-off at the boundary: "both houses told".'
+    : 'The east-row lane: a drain cover straddling two yards, rocking on its north corner.';
+}
+export function useMainPropC(s: GameState, id: string): string | null {
+  if (!C.open(s) || !mainPropsC(s)[id as MainPropC]) return null;
+  if (id === 'mbx_m_trialyard' || id === 'mbx_m_trialrow') {
+    const d = C.decision(s, 'mbx_m08');
+    if (!d) return trialText(s, id, false);
+    const ownTrial = id === mine(s);
+    if (ownTrial) {
+      if (C.knows(s, 'trialSafety')) return trialText(s, id, true);
+      if (G.day(s) > trialDay(s) || (G.day(s) === trialDay(s) && G.hour(s) >= 17)) {
+        C.remember(s, 'trialDay', (G.hour(s) < 9 ? G.day(s) : G.day(s) + 1) + 1);   // one reservation, moved to the next workday
+        return `The trial day passed without you. Nothing was left half-done: the job card is simply moved to day ${trialDay(s) + 1}, 09:00.`;
+      }
+      if (!trialOpen(s)) return `${trialText(s, id, false)} The trial starts at 09:00 on day ${trialDay(s) + 1}.`;
+      C.learn(s, 'trialSafety');
+      return d === 1 ? 'You go with the works crew. They have the rail off in minutes. Then you notice the ladder: its feet stand on the yard\'s drain grate. You ask them to move it to the flagstones; they do, with a grunt and a thank-you. One safety oversight, put right. The rail is up in under the hour.'
+        : 'You go with the east-row households. Agreeing where one yard stops takes most of the morning. Before anyone lifts the cover you notice nobody has tagged the water shut-off at the boundary; you tag it and both households are told. One safety oversight, put right. The cover goes down by early afternoon.';
+    }
+    if (G.day(s) < trialDay(s) || (G.day(s) === trialDay(s) && G.hour(s) < 17)) return trialText(s, id, false) + ' This trial runs on its own, on the same day as yours.';
+    C.gain(s, 'otherTrial', C.PROV.mark);
+    return trialText(s, id, true);
+  }
+  if (id === 'mbx_m_hearing') {
+    C.gain(s, 'evidenceBoard', C.PROV.posted);
+    const parts = ['The evidence board in the square, short enough to read standing up.'];
+    parts.push('Findings: a reassigned crew read as a household\'s default; care that no form can record; three regions that keep things working in ways the protocol cannot see.');
+    if (C.knows(s, 'trialComparison')) parts.push('Trial notes: central crew fast, missed where things live; households knew the site, took a morning and needed agreement.');
+    parts.push('Regional evidence: ' + regionalEvidence(s).map(e => `${e.k}: ${e.firsthand ? 'firsthand' : 'public record'}`).join(', ') + '.');
+    if (s.quests.mbx_m09 && K.at(s, 'mbx_m09', 3) || C.knows(s, 'policiesRead')) {
+      if (s.quests.mbx_m09?.state === 'active') C.learn(s, 'policiesRead');
+      parts.push(`What each would require. ${POLICIES.map(p => `${p.name}: ${p.text}`).join(' ')} ${CHARTER_FLOOR}`);
+      if (C.knows(s, 'charterPlanned')) parts.push('A planning card: "Living Charter board: technical, consent and maintenance members drawn from public roles; budget from the repair fund\'s spare."');
+    }
+    return parts.join(' ');
+  }
+  return null;
+}
+export function mainTickC(s: GameState) {
+  if (C.knows(s, 'trialComparison') && s.quests.mbx_m08?.state === 'done') C.show(s, 'm08', 'People stand at the hearing board reading the two trial notes. An argument starts about lanterns and drains, and stays good-natured.');
+  if (C.decision(s, 'mbx_m09') && G.day(s) > C.decidedDay(s, 'mbx_m09') && G.hour(s) >= 8) C.show(s, 'm09', C.decision(s, 'mbx_m09') === 1
+    ? 'Around the well, people quote the witnesses by name, and the witnesses don\'t seem to mind. The four policies are the only thing anyone talks about.'
+    : 'Around the well, people argue the findings without naming anybody. The four policies are the only thing anyone talks about.');
+}

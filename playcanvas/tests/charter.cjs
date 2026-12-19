@@ -1075,18 +1075,42 @@ async function routeQ(b) {
   for (const re of ['Ashford', 'Fernhollow', 'Gullhaven']) { u = must(await use(p, 'mbx_m_ledgers'), R, `the public ledger: ${re}`); check(R, `${re}: read from the public record, marked as no firsthand testimony`, new RegExp(re).test(u.logged?.join(' ')) && /Firsthand accounts: none on file/.test(u.logged?.join(' ')), u); }
   u = must(await talk(p, 'brannic', 'people still argue about'), R, 'one assumption per region');
   check(R, 'Brannic says plainly nobody will pretend you were there', /nobody will pretend you were there/.test(u.line), u.line);
-  await until(p, d0 + 8, 9);
+  // ── M08: with the households; the trial day missed once, then kept ──
+  await until(p, d0 + 8, 10);
+  must(await talk(p, 'lira', 'test before it chooses'), R, 'Lira offers Borrowed Authority');
+  must(await talk(p, 'lira', 'Go with the east-row households', true), R, 'the households\' trial, one reservation');
+  await until(p, d0 + 9, 18);
+  u = must(await use(p, 'mbx_m_trialrow'), R, 'the trial day, missed'); check(R, 'a missed trial day is moved, nothing left half-done', /Nothing was left half-done/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 10, 10);
+  if (SHOTS) await shot(p, 'Q05-shared-drain', { x: 32.0, z: -2.6, tx: 33.5, tz: -4.8, pitch: -0.45 });
+  u = must(await use(p, 'mbx_m_trialrow'), R, 'with the households'); check(R, 'one safety oversight put right: the boundary shut-off tagged', /nobody has tagged the water shut-off/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 10, 17);
+  u = must(await use(p, 'mbx_m_trialyard'), R, 'the other trial, by its result'); check(R, 'the crew\'s trial ran fairly on its own', /new and square/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 11, 10);
+  must(await talk(p, 'renn', 'yard rail'), R, 'Renn: fast, and the lanterns'); must(await talk(p, 'lira', 'what each trial was good at'), R, 'the comparison, published');
+  // ── M09: designated speakers, the public record, the planning task ──
+  must(await talk(p, 'brannic', 'ready to hear it'), R, 'Brannic offers A Public Accounting');
+  if (SHOTS) await shot(p, 'Q06-evidence-board', { x: 4.5, z: 8.6, tx: 4.5, tz: 11.2, pitch: 0.05 });
+  u = must(await use(p, 'mbx_m_hearing'), R, 'E in the square picks the evidence board');
+  u = must(await talk(p, 'brannic', 'Present the findings'), R, 'the three findings');
+  check(R, 'Maren speaks first (the households\' trial); the regions are read from the record by the clerk; nobody named as a cause', /Maren speaks first/.test(u.line) && /read from the public record by the clerk/.test(u.line) && /Nobody is named as a cause/.test(u.line), u.line);
+  must(await talk(p, 'brannic', 'written objection on file'), R, 'Aldric\'s written objection, read by the chair');
+  must(await talk(p, 'brannic', 'doesn\'t settle who pays'), R, 'uncertainty admitted');
+  u = must(await use(p, 'mbx_m_hearing'), R, 'what each policy requires'); check(R, 'four policies, each with costs, and the safety floor', /Custodial Register/.test(u.logged?.join(' ')) && /Living Charter board/.test(u.logged?.join(' ')) && /safety floor/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'tolan', 'roles and budget'), R, 'the planning task: accountable roles and a budget');
+  must(await talk(p, 'brannic', 'Anonymised findings only', true), R, 'anonymised findings');
+  await until(p, d0 + 12, 9);
   const leak = await ev(p, () => window.__game.s.log.map(l => l.text).join(' '));
   check(R, 'offline transcription: no later line states what only the supervised read could know', !/41 open orders/.test(leak), null);
-  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07'].map(window.__ch.state), shown: ['m03', 'm04', 'm05', 'm06'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09'].map(window.__ch.state), shown: ['m03', 'm04', 'm05', 'm06', 'm08', 'm09'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0), ready: window.__game.S.flag(window.__game.s, 'mbx:k:fourPolicies') > 0,
     optional: Object.keys(window.__game.s.quests).filter(k => k.startsWith('mbx_') && !/^mbx_m\d/.test(k) && window.__game.s.quests[k].state === 'done'),
     ember: window.__game.s.story.ember, censer: window.__game.s.story.censer, mq1: JSON.stringify(window.__game.s.quests.mq1), tag: window.__ch.visible('mbx_m_sluicetag') }));
-  check(R, 'M01–M07 done with no optional quest; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
+  check(R, 'M01–M09 done from POST with no optional quest (ready for M10); the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.ready && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
   const saved = await ev(p, k => localStorage.getItem(k), KEY);
   const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
   await p.close();
   const r2 = await open(b, saved, 114);
-  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07'].map(window.__ch.state) }));
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09'].map(window.__ch.state) }));
   const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
   check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
   await r2.p.close();
