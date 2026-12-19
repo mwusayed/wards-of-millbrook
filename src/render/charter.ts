@@ -73,6 +73,15 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_co_locker: { at: [148.6, 378], label: 'Open the backup signal locker', r: 1.0, face: Math.PI / 2 },
   mbx_co_sea: { at: [109, 364.7], label: 'Look at the light from the quay end', r: 1.0, face: Math.PI },
   mbx_co_inland: { at: [71.2, 311.7], label: 'Look down from the Saltway rise', r: 1.0, face: Math.PI },
+  // N08 (M03–M05): the Old Mill's service stone and hand switch (outside, east wall), the diversion board inside the East
+  // Gate, the branch split and the sluice just outside it, Brookfield's brook head, the East Road ford
+  mbx_m_stone: { at: [-39.2, 62.0], label: 'Read the service stone', r: 1.0, face: Math.PI / 2 },
+  mbx_m_switch: { at: [-39.2, 63.6], label: 'Use the stone\'s hand switch', r: 0.9, face: Math.PI / 2 },
+  mbx_m_divboard: { at: [41.0, 10.0], label: 'Read the diversion board', r: 1.0, face: -Math.PI / 2 },
+  mbx_m_branches: { at: [45.2, -3.8], label: 'Look at the brook\'s two branches', r: 1.0, face: Math.PI },
+  mbx_m_sluice: { at: [45.4, -0.7], label: 'Work the diversion sluice', r: 1.0, face: 0 },
+  mbx_m_upstream: { at: [90, -20], label: 'Walk to the brook head', r: 1.2, face: 0 },
+  mbx_m_ford: { at: [70, 8.2], label: 'Wade the ford by its posts', r: 1.2, face: 0 },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -263,6 +272,18 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_co_slats', 78.4, 2.3, 318.08, 0.4, 0.06, 0.02, MAT.iron);
   box('mbx_co_slats2', 78.4, 2.3, 318.08, 0.06, 0.4, 0.02, MAT.iron);
   box('mbx_co_times', 73.2, 1.2, 312.4, 0.5, 0.35, 0.03, MAT.paper);
+  // N08 (M03–M05)
+  box('mbx_m_stone', -39.6, 0.5, 62.0, 0.4, 1.0, 0.7, MAT.stone);
+  box('mbx_m_stoneerr', -39.38, 0.85, 62.0, 0.02, 0.08, 0.4, new THREE.MeshBasicMaterial({ color: 0xffb040 }));
+  box('mbx_m_switch', -39.72, 1.0, 63.6, 0.08, 0.2, 0.16, MAT.brass);
+  box('mbx_m_divboard', 41.5, 1.5, 10.0, 0.05, 1.0, 1.3, MAT.wood);
+  box('mbx_m_divsheet', 41.47, 1.5, 10.0, 0.01, 0.75, 1.05, MAT.paper);
+  box('mbx_m_branchpost', 45.2, 0.6, -4.3, 0.12, 1.2, 0.12, MAT.timber);
+  box('mbx_m_kneemark', 45.2, 0.55, -4.23, 0.14, 0.05, 0.02, MAT.paper);
+  box('mbx_m_sluicegate', 45.4, 0.6, -1.15, 0.9, 1.2, 0.1, MAT.iron);
+  box('mbx_m_sluicetag', 45.75, 0.9, -1.09, 0.12, 0.16, 0.01, MAT.paper);
+  box('mbx_m_plank', 90, 0.08, -20.9, 1.4, 0.06, 0.3, MAT.wood, 0.3);
+  box('mbx_m_fordpost', 70, 0.6, 8.9, 0.12, 1.2, 0.12, MAT.timber);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -325,6 +346,8 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_co_bellboard', d('mbx_co01') > 0); show('mbx_co_belltest', d('mbx_co01') > 0); show('mbx_co_watchlist', d('mbx_co02') > 0);
       const marker = d('mbx_co03') === 1 && C.knows(s, 'markerMaterials'); for (const n of ['mbx_co_marker', 'mbx_co_markerlamp', 'mbx_co_slats', 'mbx_co_slats2']) show(n, marker);
       show('mbx_co_times', d('mbx_co03') === 2 && C.knows(s, 'markerMaterials'));
+      for (const n of ['mbx_m_stone', 'mbx_m_switch', 'mbx_m_divboard', 'mbx_m_divsheet', 'mbx_m_branchpost', 'mbx_m_kneemark', 'mbx_m_sluicegate', 'mbx_m_plank', 'mbx_m_fordpost']) show(n, open);
+      show('mbx_m_stoneerr', d('mbx_m03') > 0); show('mbx_m_sluicetag', C.knows(s, 'unsafeIsolated'));
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

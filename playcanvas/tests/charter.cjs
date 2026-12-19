@@ -1005,12 +1005,81 @@ async function routeK(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route Q (N08 batch A): the investigation M01 → M05 from the real save, with no optional quest. M02 published; the
+ *  stone's reference cross-referenced; the inspection started at the crossing; the sluice worked by hand; the channel
+ *  isolated. The Old Mill's base state and the Ember delivery are read and left alone. */
+async function routeQ(b) {
+  const R = 'Q';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 114);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_m_divboard', 'mbx_m_branches', 'mbx_m_sluice'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'town', x: 0, z: 6 }, { floor: 'town', x, z }); return { id, ok: r.ok, reason: r.reason ?? null }; }).concat(['mbx_m_upstream'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'east-farm', x: 100, z: 0 }, { floor: 'east-farm', x, z }); return { id, ok: r.ok, reason: r.reason ?? null }; })); });
+  check(R, 'the East Gate objects route from the square, the brook head from Brookfield\'s yard (the mill and the ford lie on open country with no walk grid)', walk.every(w => w.ok), walk);
+  const base0 = await ev(p, () => ({ ember: window.__game.s.story.ember, censer: window.__game.s.story.censer, mq1: JSON.stringify(window.__game.s.quests.mq1) }));
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  await until(p, d0 + 2, 9);
+  must(await talk(p, 'brannic', 'wage entry'), R, 'M02: wage entry'); must(await talk(p, 'dorran', 'tool checkout'), R, 'M02: tool checkout');
+  await until(p, d0 + 2, 13);
+  must(await talk(p, 'yara', 'how long someone'), R, 'M02: Yara'); must(await use(p, 'mbx_notice'), R, 'M02: the timeline');
+  must(await talk(p, 'brannic', 'Publish the correction', true), R, 'M02: published');
+  // ── M03 ──
+  await until(p, d0 + 3, 10);
+  must(await talk(p, 'lira', 'replaying old orders'), R, 'Lira offers The Stone That Kept Receipts');
+  if (SHOTS) await shot(p, 'Q01-service-stone', { x: -37.4, z: 61.0, tx: -39.6, tz: 62.2, pitch: -0.25 });
+  u = must(await use(p, 'mbx_m_stone'), R, 'E outside the mill picks the service stone');
+  check(R, 'three impressions; the ward light named by the save\'s own Ember delivery', /HALE HOUSEHOLD/.test(u.logged?.join(' ')) && new RegExp(base0.ember === 'chapel' ? 'chapel brazier' : 'Spire vault').test(u.logged?.join(' ')), { u, ember: base0.ember });
+  must(await talk(p, 'lira', 'safe service diagram'), R, 'Lira matches the diagram');
+  u = must(await use(p, 'mbx_m_switch'), R, 'the hand switch to TEST'); check(R, 'isolated, the third order is an error, not a chore', /an error, not a chore/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'tolan', 'household was the mill-race order'), R, 'the Hale household, closed');
+  must(await talk(p, 'tolan', 'Cross-reference it', true), R, 'cross-referenced; the original archived');
+  // ── M04 ──
+  await until(p, d0 + 4, 10);
+  must(await talk(p, 'renn', 'wrong at the East Gate'), R, 'Renn offers Where the Water Waits');
+  if (SHOTS) await shot(p, 'Q02-diversion-board', { x: 39.2, z: 10.6, tx: 41.5, tz: 10.0, pitch: 0 });
+  u = must(await use(p, 'mbx_m_divboard'), R, 'E inside the East Gate picks the diversion board');
+  check(R, 'two claims, and the protocol\'s stamped default against the Varleys', /VARLEY HOUSEHOLD: INSPECTION IN DEFAULT/.test(u.logged?.join(' ')), u);
+  must(await use(p, 'mbx_m_branches'), R, 'the two branches');
+  must(await talk(p, 'hobb', 'Brookfield need'), R, 'Hobb, in his fields'); must(await talk(p, 'renn', 'patrol need'), R, 'Renn: one low hour');
+  must(await talk(p, 'renn', 'Start at the crossing', true), R, 'the inspection starts at the crossing');
+  // ── M05 ──
+  await until(p, d0 + 5, 10);
+  must(await talk(p, 'lira', 'help me measure'), R, 'Lira offers The Measure of a Promise');
+  u = must(await use(p, 'mbx_m_ford'), R, 'the ford, with the patrol'); check(R, 'the crossing\'s own scene, and the same plank', /With Renn's patrol you wade/.test(u.logged?.join(' ')) && /BROOK CREW/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'tolan', 'last inspected'), R, 'the archive: the crew reassigned thirty-one years ago');
+  const k5 = await ev(p, () => window.__game.s.stats.kills);
+  if (SHOTS) await shot(p, 'Q03-diversion-sluice', { x: 46.6, z: 1.2, tx: 45.4, tz: -1.15, pitch: -0.25 });
+  for (let i = 0; i < 3; i++) u = must(await use(p, 'mbx_m_sluice'), R, `the sluice, step ${i + 1}`);
+  // mana moves with thirst (its cap follows hydration), so the browser can't use it as a no-spell check; the node test
+  // checks it on the pure path. Here: no spell is selectable from these steps, and nothing was fought.
+  check(R, 'three ordered hand steps, nobody in default, nothing fought', /Nobody is in default now/.test(u.logged?.join(' ')) && !/spell|cast|mana/i.test(u.logged?.join(' ')) && (await ev(p, () => window.__game.s.stats.kills)) === k5, u);
+  must(await talk(p, 'lira', 'Keep the channel isolated', true), R, 'isolated; the field ditch');
+  await until(p, d0 + 6, 9);
+  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05'].map(window.__ch.state), shown: ['m03', 'm04', 'm05'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    optional: Object.keys(window.__game.s.quests).filter(k => k.startsWith('mbx_') && !/^mbx_m\d/.test(k) && window.__game.s.quests[k].state === 'done'),
+    ember: window.__game.s.story.ember, censer: window.__game.s.story.censer, mq1: JSON.stringify(window.__game.s.quests.mq1), tag: window.__ch.visible('mbx_m_sluicetag') }));
+  check(R, 'M01–M05 done with no optional quest; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 114);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05'].map(window.__ch.state) }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE, routeX, routeK].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE, routeX, routeK, routeQ].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

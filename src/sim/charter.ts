@@ -128,6 +128,8 @@ export const HOURS: Record<string, [number, number, string]> = {
   garrow: [8, 17, 'the Reeve\'s Hall in Ashford'], tam: [8, 20, 'the Ashford quay'], corwin: [8, 18, 'his gunsmith\'s shop in Ashford'],
   // N07 west: Fernhollow and the heath (their own source stops)
   hesk: [7, 16, 'the longhouse in Fernhollow'], tobin: [7, 18, 'his smithy in Fernhollow'], marra: [7, 18, 'her boat shed in Fernhollow'], nettle: [6, 22, 'the Smeaths\' camp on the heath'],
+  // N08: Hobb Varley, Brookfield's water-user spokesperson (his fields stop, mornings)
+  hobb: [6, 12, 'the Brookfield fields'],
   // N07 coast: Gullhaven (their own source stops)
   bree: [6, 20, 'the harbour, or her office by the quay'], trewin: [6, 22, 'the lighthouse on the headland'], morwenna: [6, 18, 'the fish auction'],
   treloar: [7, 19, 'his spot by the shrine on the Saltway'], pasco: [7, 19, 'his chandlery'], lowdy: [10, 18, 'the quay, scrubbing'],
