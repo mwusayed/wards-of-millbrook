@@ -1,0 +1,61 @@
+{
+  "version": "2.0",
+  "date": "2026-12-03",
+  "word_count_bible": 23647,
+  "source_count": 40,
+  "quest_count": 60,
+  "objective_count": 196,
+  "prompt_count": 12,
+  "files": [
+    {
+      "name": "Catalogue_Validation_v2.json",
+      "bytes": 332,
+      "sha256": "b20772096d8da8c76fb44b25eae5429abca27914f1e6e1693bfc187508fdc290"
+    },
+    {
+      "name": "Millbrook_Narrative_Prompts_v2.md",
+      "bytes": 16725,
+      "sha256": "ddc1f55b17a1b8a22df0439741ec20887620247b3715e8f03367c76c8128c1c7"
+    },
+    {
+      "name": "Millbrook_Narrative_Research_Sources_v2.csv",
+      "bytes": 9390,
+      "sha256": "dda68b64bbd2672d7ed61271b108eaf22e8e328a1d88f4e50e32fdd427808a20"
+    },
+    {
+      "name": "Millbrook_Quest_Catalogue_v2.csv",
+      "bytes": 73268,
+      "sha256": "c090234df2531a142f446fbf0590302c7e0f2a6d8d2c919a3abfa4988848e4c1"
+    },
+    {
+      "name": "Millbrook_Quest_Catalogue_v2.json",
+      "bytes": 130146,
+      "sha256": "69e62802b0826adcd5e669938b7d77b42a34d0b9b989e9bd839b2fb7f803671b"
+    },
+    {
+      "name": "Millbrook_Story_Quest_Bible_v2.docx",
+      "bytes": 106120,
+      "sha256": "52fe6c8b332cf3fe8cf599c9d66e61aa724b741a2ee01f35ec482b1a527b6385"
+    },
+    {
+      "name": "Millbrook_Story_Quest_Bible_v2.md",
+      "bytes": 165421,
+      "sha256": "d33523e8ac2dbb8b8bba4ed269639d730e233b37c996312cb21ab1a42bf6cf1c"
+    },
+    {
+      "name": "Narrative_Research_Coverage_v2.csv",
+      "bytes": 1190,
+      "sha256": "c23484eb8d381632a1fa1da2e6d83a6eaed2edcfb89ef276ed0a28cd4219094d"
+    },
+    {
+      "name": "README_Narrative_v2.md",
+      "bytes": 1842,
+      "sha256": "55ca2c0be312950a45e748d6982c4dd1c9cc67eb1c72cc6bbd039d783a544a39"
+    },
+    {
+      "name": "validate_narrative_catalogue.py",
+      "bytes": 3899,
+      "sha256": "329dba5a571ed6fa71a4bd9a7c544825e34d92c0ff7f8aa00d203590a22c42ab"
+    }
+  ]
+}

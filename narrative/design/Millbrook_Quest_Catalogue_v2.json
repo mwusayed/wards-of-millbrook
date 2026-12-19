@@ -1,0 +1,2664 @@
+{
+  "schema": "millbrook-narrative-proposal-2.0",
+  "status": "Design data, not a current runtime schema",
+  "quests": [
+    {
+      "id": "mbx_m01",
+      "title": "A Receipt for Warmth",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST"
+      ],
+      "region": "Millbrook house and square",
+      "cast": [
+        "Tolan",
+        "Brannic"
+      ],
+      "story": "After the base ending, a receipt appears beside a cold stove. It lists a repair performed years ago but names no worker. Tolan recognizes a municipal form that should no longer be issued. The player discovers that the stove is replaying an old instruction, not demanding repayment of the cleared house debt.",
+      "objectives": [
+        {
+          "id": "mbx_m01_o1",
+          "text": "Examine the stove receipt and its missing signature."
+        },
+        {
+          "id": "mbx_m01_o2",
+          "text": "Compare its seal with the public maintenance notice."
+        },
+        {
+          "id": "mbx_m01_o3",
+          "text": "Ask Tolan to register the anomaly at a safe public desk."
+        }
+      ],
+      "decision": "Keep the original at home and submit a copy, or place it in public custody. Both preserve the same evidence; custody changes who can inspect the physical sheet.",
+      "aftermath": "A later visitor asks to see the original or its certified copy. The stove warms normally after its harmless replay is acknowledged; no new house debt is created.",
+      "reward_intent": "Evidence folder and access to municipal case notes; no large crown payment.",
+      "recovery": "If the receipt is lost or the house interior is unavailable, Tolan supplies a dated duplicate at his work anchor.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Load a base save with debt cleared before mq4, then after mq4; only the latter may begin the expansion.",
+      "research_lens": [
+        "R07",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m02",
+      "title": "The Unpaid Hour",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Millbrook public work sites",
+      "cast": [
+        "Brannic",
+        "Dorran",
+        "Yara"
+      ],
+      "story": "Three records disagree about a repair shift. A wage sheet records two hours, a tool checkout records three, and a clinic note shows why the final hour was spent helping an injured worker. The Auditor repeatedly orders the missing hour to be worked again.",
+      "objectives": [
+        {
+          "id": "mbx_m02_o1",
+          "text": "Obtain the wage entry and tool checkout."
+        },
+        {
+          "id": "mbx_m02_o2",
+          "text": "Ask Yara for a consent-safe confirmation of time, without the patient name."
+        },
+        {
+          "id": "mbx_m02_o3",
+          "text": "Reconstruct the shift on a public timeline."
+        },
+        {
+          "id": "mbx_m02_o4",
+          "text": "Stop the replay by submitting a supported correction."
+        }
+      ],
+      "decision": "Publish the correction with a general explanation, or seal the sensitive supporting note. Both can establish the hour; publicity changes later trust.",
+      "aftermath": "The work site stops repeating its bell. Yara comments on whether privacy was respected. A public correction offers a lead about other omitted labor.",
+      "reward_intent": "A modest investigation fee and a reliable chronology, priced after an economy audit.",
+      "recovery": "Refusing disclosure opens a second source: a dated gate entry. No private medical record is a mandatory collectible.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete the objective with the anonymized note, decline all named medical details, and verify the main story still advances.",
+      "research_lens": [
+        "R19",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m03",
+      "title": "The Stone That Kept Receipts",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m02"
+      ],
+      "region": "Old Mill exterior service area",
+      "cast": [
+        "Lira",
+        "Tolan"
+      ],
+      "story": "A service stone repeats work orders issued under several incompatible conditions. Lira can read its measurements; Tolan can read its filing conventions. Neither alone sees that a completed job was entered under a household that no longer exists as a billing unit.",
+      "objectives": [
+        {
+          "id": "mbx_m03_o1",
+          "text": "Inspect three dated maintenance impressions."
+        },
+        {
+          "id": "mbx_m03_o2",
+          "text": "Match the impressions to the safe service diagram."
+        },
+        {
+          "id": "mbx_m03_o3",
+          "text": "Demonstrate an isolated test with an existing tool or equivalent hand-operated switch."
+        },
+        {
+          "id": "mbx_m03_o4",
+          "text": "Record the obsolete household reference."
+        }
+      ],
+      "decision": "Retain the old reference for historical traceability, or replace it with a cross-reference to present occupants. The original evidence remains archived in either case.",
+      "aftermath": "Later maps display the chosen notation. The device now reports an error instead of silently assigning a task to the wrong household.",
+      "reward_intent": "Diagnostic access and one practical tool loan, without a new spell requirement.",
+      "recovery": "If Lira is unavailable, her public diagram and Tolan provide a slower demonstration. Do not reuse the base Old Mill boss as an accidental gate.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Enter with Ember already delivered to either institution and verify the dialogue respects both histories.",
+      "research_lens": [
+        "R06",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m04",
+      "title": "Where the Water Waits",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m03"
+      ],
+      "region": "Millbrook boundary and Eastern Reach approach",
+      "cast": [
+        "Maren",
+        "Captain Renn",
+        "regional water-user spokesperson"
+      ],
+      "story": "A ward-controlled diversion is following an old priority list during a temporary shortage. The patrol wants a safe crossing; households want their regular supply. Both claims are real, but the available flow cannot satisfy both at once until the obstruction is found.",
+      "objectives": [
+        {
+          "id": "mbx_m04_o1",
+          "text": "Read the two current claims at the diversion board."
+        },
+        {
+          "id": "mbx_m04_o2",
+          "text": "Measure the visible flow at each branch."
+        },
+        {
+          "id": "mbx_m04_o3",
+          "text": "Hear the household and patrol accounts."
+        },
+        {
+          "id": "mbx_m04_o4",
+          "text": "Choose an inspection entry and post a temporary allocation."
+        }
+      ],
+      "decision": "Inspect upstream with water users while reserving a safe crossing interval, or begin at the crossing with the patrol while arranging a household delivery. Show the inconvenience each imposes.",
+      "aftermath": "The next quest begins from the selected perspective and a later resident remembers the temporary burden. Both paths preserve essential drinking-water access.",
+      "reward_intent": "Travel support for the chosen inspection; no permanent faction allegiance.",
+      "recovery": "Declining to choose leaves a clearly marked holding arrangement and allows return. The shortage does not kill distant NPCs while the player is elsewhere.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Run both choices and verify distinct opening scenes, equivalent essential evidence and a shared exit state.",
+      "research_lens": [
+        "R15",
+        "R33"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m05",
+      "title": "The Measure of a Promise",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m04"
+      ],
+      "region": "Eastern approach and public archive",
+      "cast": [
+        "Lira",
+        "regional water-user spokesperson"
+      ],
+      "story": "Upstream marks show that the allocation rule assumes a maintenance crew has inspected a blocked channel. That crew was reassigned years ago. The Auditor interprets its missing inspection as a household default, revealing a failure in the model rather than a simple act of theft.",
+      "objectives": [
+        {
+          "id": "mbx_m05_o1",
+          "text": "Reach the selected inspection anchor from M04."
+        },
+        {
+          "id": "mbx_m05_o2",
+          "text": "Compare the blocked channel with its last signed inspection."
+        },
+        {
+          "id": "mbx_m05_o3",
+          "text": "Isolate the unsafe instruction through a reachable control."
+        },
+        {
+          "id": "mbx_m05_o4",
+          "text": "Carry the discrepancy to the archive."
+        }
+      ],
+      "decision": "Open a temporary manual bypass with a posted inspection duty, or keep the channel isolated while using a longer supply route. Both resolve immediate danger at different upkeep costs.",
+      "aftermath": "Travel and work scenes show the selected arrangement. The missing-crew fact becomes mandatory evidence for the later hearing.",
+      "reward_intent": "A regional evidence dossier and limited supplies actually consumed by the trip.",
+      "recovery": "A failed timed isolation resets safely at the checkpoint; an accessible non-timed mode can perform the same ordered controls.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Use no magic and confirm that the hand-control sequence supplies the same fact and does not consume spell resources.",
+      "research_lens": [
+        "R23",
+        "R19"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m06",
+      "title": "The Quiet Auditor",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m05"
+      ],
+      "region": "Public overflow archive",
+      "cast": [
+        "Aldric Voss",
+        "Brannic",
+        "Tolan"
+      ],
+      "story": "The archive identifies a protocol built to catch neglected obligations. Its founders assumed that recorded wages and signed orders represented all necessary work. The player can demonstrate an unrecorded act of care that prevented a repair failure, which the protocol cannot classify without help.",
+      "objectives": [
+        {
+          "id": "mbx_m06_o1",
+          "text": "Read the protocol mandate and one known correction."
+        },
+        {
+          "id": "mbx_m06_o2",
+          "text": "Ask Aldric what the base ward settlement changed technically."
+        },
+        {
+          "id": "mbx_m06_o3",
+          "text": "Present the missing-crew fact and one care-work counterexample."
+        },
+        {
+          "id": "mbx_m06_o4",
+          "text": "Activate a limited diagnostic session."
+        }
+      ],
+      "decision": "Permit a supervised read of public maintenance data only, or keep the Auditor offline and transcribe its questions manually. Neither grants access to private memories or thoughts.",
+      "aftermath": "The Auditor’s later statements reflect its actual data access. Its limits become clear to the audience rather than hidden behind magical omniscience.",
+      "reward_intent": "Access to the hearing preparation system and regional case leads.",
+      "recovery": "The main line supplies a documented care-work example if no companion chain has been played. No optional quest is required.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Choose offline transcription and verify every later scene avoids facts available only to the supervised data read.",
+      "research_lens": [
+        "R23",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m07",
+      "title": "Three Kinds of Work",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m06"
+      ],
+      "region": "Eastern Reach, Westmarch and coast",
+      "cast": [
+        "Brannic",
+        "regional spokesperson roles"
+      ],
+      "story": "The town needs evidence beyond its own records. Water users, road workers and coastal crews each maintain a protection system differently. Their completed regional stories provide strong dossiers; players who have not helped them can conduct a shorter, less personal public inquiry.",
+      "objectives": [
+        {
+          "id": "mbx_m07_o1",
+          "text": "Collect or commission the water-allocation dossier."
+        },
+        {
+          "id": "mbx_m07_o2",
+          "text": "Collect or commission the road-maintenance dossier."
+        },
+        {
+          "id": "mbx_m07_o3",
+          "text": "Collect or commission the coastal-warning dossier."
+        },
+        {
+          "id": "mbx_m07_o4",
+          "text": "Record one disputed assumption from each."
+        }
+      ],
+      "decision": "Use a completed regional agreement as testimony, or perform its public-record fallback. The fallback establishes the required fact but does not claim the relationship or local solution was earned.",
+      "aftermath": "At the hearing, firsthand witnesses differ from neutral clerks reading public records. All routes can reach the ending decision.",
+      "reward_intent": "Three factual dossiers; completed side chains additionally contribute local implementation help.",
+      "recovery": "Fallback inquiries are explicit main-quest objectives with reachable records, no fee barrier and no requirement to finish twelve regional cards.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Reach M08 from a save with zero optional quests and verify all three dossier facts have legitimate acquisition paths.",
+      "research_lens": [
+        "R28",
+        "R29"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m08",
+      "title": "Borrowed Authority",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m07"
+      ],
+      "region": "Millbrook repair yard and neighborhood",
+      "cast": [
+        "Captain Renn",
+        "Maren",
+        "Lira"
+      ],
+      "story": "Before a permanent policy is selected, two small repairs test who can authorize work. A central crew can respond quickly but lacks local context. A household group understands the site but must coordinate across a boundary. The player observes the tradeoff under controlled conditions.",
+      "objectives": [
+        {
+          "id": "mbx_m08_o1",
+          "text": "Choose which repair trial to accompany directly."
+        },
+        {
+          "id": "mbx_m08_o2",
+          "text": "Inspect the other trial through its physical result and participants."
+        },
+        {
+          "id": "mbx_m08_o3",
+          "text": "Resolve one safety oversight in the chosen trial."
+        },
+        {
+          "id": "mbx_m08_o4",
+          "text": "Publish a comparison that includes both benefit and cost."
+        }
+      ],
+      "decision": "Accompany the central crew or the local group. The unaccompanied trial remains fair and legible; it does not secretly fail to punish a preference.",
+      "aftermath": "Different people speak first at the hearing. The player gains comparable information, with a distinct personal experience and repair scene.",
+      "reward_intent": "Policy trial notes and a repair service credit with a finite value.",
+      "recovery": "An interrupted trial can restart on the next workday. Underlying world objects do not remain permanently disabled.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Save during the accompanied trial, reload, and confirm that only one trial reservation and one safety result exist.",
+      "research_lens": [
+        "R15",
+        "R02"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m09",
+      "title": "A Public Accounting",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m08"
+      ],
+      "region": "Millbrook square or accessible hall",
+      "cast": [
+        "Brannic",
+        "Aldric Voss",
+        "Maren",
+        "Captain Renn"
+      ],
+      "story": "Residents challenge not only the Auditor but one another. Who pays for a service that everyone needs but some cannot maintain? The hearing lets the player distinguish a factual finding, a person’s private reason and the policy they want the town to adopt.",
+      "objectives": [
+        {
+          "id": "mbx_m09_o1",
+          "text": "Review a concise evidence board."
+        },
+        {
+          "id": "mbx_m09_o2",
+          "text": "Present the three required findings."
+        },
+        {
+          "id": "mbx_m09_o3",
+          "text": "Answer one objection with evidence or admit uncertainty."
+        },
+        {
+          "id": "mbx_m09_o4",
+          "text": "Read the practical requirements for each policy."
+        }
+      ],
+      "decision": "Choose what supporting testimony to make public. Declining to expose a private story still permits an anonymized factual finding.",
+      "aftermath": "The audience reacts to the actual claims, not a hidden approval score. Missing charter support opens a short public planning task within this quest.",
+      "reward_intent": "Four fully explained policy proposals, with a main-line route to meet their requirements.",
+      "recovery": "If no willing companion attends, public records and designated speakers provide the required hearing. Dissent does not block completion.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Remove every optional witness from the fixture and confirm that required findings, objections and policy explanations remain reachable.",
+      "research_lens": [
+        "R21",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m10",
+      "title": "The Rules We Can Keep",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m09"
+      ],
+      "region": "Public maintenance board",
+      "cast": [
+        "Aldric Voss",
+        "Maren",
+        "Captain Renn",
+        "Brannic"
+      ],
+      "story": "The player proposes a repair-governance method, after seeing its labor needs and limits. Every proposal includes a safety floor, a complaint channel and an accountable maintainer. The town can argue about the choice without treating dissenters as enemies.",
+      "objectives": [
+        {
+          "id": "mbx_m10_o1",
+          "text": "Inspect the proposed budget and named duties."
+        },
+        {
+          "id": "mbx_m10_o2",
+          "text": "Resolve any missing main-line support task."
+        },
+        {
+          "id": "mbx_m10_o3",
+          "text": "Choose one policy with a clear commitment warning."
+        },
+        {
+          "id": "mbx_m10_o4",
+          "text": "Confirm the public version before activation."
+        }
+      ],
+      "decision": "Select Custodial Register, Household Consent, Separate Circuits or Living Charter. The confirmation explains who gains authority and what ongoing work will be visible.",
+      "aftermath": "One policy ID is recorded. Companion approval varies by concern, and nobody loses essential safety solely for disagreeing.",
+      "reward_intent": "A unique charter record and a policy-specific implementation plan; no universal best-ending trophy.",
+      "recovery": "The player may revise freely before activation. After activation, new saves retain the commitment; the UI must explain this before confirmation.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Attempt repeated confirm clicks and reload at the boundary; verify exactly one committed policy and no double deductions.",
+      "research_lens": [
+        "R25",
+        "R31"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m11",
+      "title": "A System Learns to Stop",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m10"
+      ],
+      "region": "Ward service junction",
+      "cast": [
+        "Lira",
+        "Tolan",
+        "Captain Renn"
+      ],
+      "story": "Activation exposes an obsolete instruction that treats a repair refusal as a dangerous imbalance. The player must isolate that instruction while the town follows its chosen plan. The final opposition is the protocol’s bad rule and its unstable projection, not a punished civilian.",
+      "objectives": [
+        {
+          "id": "mbx_m11_o1",
+          "text": "Inspect the policy-specific isolation plan."
+        },
+        {
+          "id": "mbx_m11_o2",
+          "text": "Assign the prepared public maintenance roles."
+        },
+        {
+          "id": "mbx_m11_o3",
+          "text": "Resolve three visible service faults by repair, protection or a negotiated shutdown."
+        },
+        {
+          "id": "mbx_m11_o4",
+          "text": "Disable the coercive instruction and verify essential service."
+        }
+      ],
+      "decision": "Contain the projection through a finite combat encounter while others isolate it, or perform the longer ordered shutdown under safe cover. Both must respect the selected policy.",
+      "aftermath": "The policy changes who performs which task and the immediate cost. Damaged public fixtures become repairable aftermath rather than a new game-over condition.",
+      "reward_intent": "Expansion completion milestone, a finite service benefit and the policy-specific final scene.",
+      "recovery": "Defeat or retreat returns to a safe service checkpoint with progress rules shown. No need to repeat the entire hearing or repay the cleared base debt.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete all four policy variants and both resolution methods; every combination must preserve base endings and essential shops.",
+      "research_lens": [
+        "R26",
+        "R01"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_m12",
+      "title": "The Last Ordinary Morning",
+      "kind": "Main",
+      "chain": "The Charter of the Living",
+      "prerequisites": [
+        "POST",
+        "mbx_m11"
+      ],
+      "region": "Millbrook and chosen regional visit",
+      "cast": [
+        "Tolan",
+        "Bram",
+        "Sera",
+        "available companions"
+      ],
+      "story": "A week of ordinary scenes shows what the decision actually changed. Someone has a paid shift, someone attends an unwelcome meeting, and a resident uses the complaint procedure. The player returns to the inherited house with a new maintenance notice, not another compulsory debt.",
+      "objectives": [
+        {
+          "id": "mbx_m12_o1",
+          "text": "Visit the public board on the next eligible morning."
+        },
+        {
+          "id": "mbx_m12_o2",
+          "text": "See a household or shop consequence."
+        },
+        {
+          "id": "mbx_m12_o3",
+          "text": "Read a regional follow-up based on completed local stories."
+        },
+        {
+          "id": "mbx_m12_o4",
+          "text": "Return home and file the final record."
+        }
+      ],
+      "decision": "Choose a private closing conversation, a public meal or a quiet evening at home. This changes the final tone, not the recorded policy.",
+      "aftermath": "Free play continues. Unfinished companion and regional chains remain available with post-policy dialogue. The archive records costs as well as achievements.",
+      "reward_intent": "A home keepsake and a readable ending record; optional finite celebration provisions.",
+      "recovery": "If a scene anchor is unavailable, the public board offers its letter version without inventing that an absent NPC attended.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Finish the expansion, then complete a previously untouched side chain and verify consistent post-ending acknowledgment.",
+      "research_lens": [
+        "R17",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_t01",
+      "title": "The Correct Copy",
+      "kind": "Companion",
+      "chain": "Tolan: An Honest Record",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Inn public desk and counting house",
+      "cast": [
+        "Tolan",
+        "Brannic"
+      ],
+      "story": "Tolan discovers that a neat copy of a maintenance note omits an untidy margin entry. He copied what looked official. The margin names the person who actually completed the job, and its absence has left that person repeatedly called back.",
+      "objectives": [
+        {
+          "id": "mbx_t01_o1",
+          "text": "Compare the copy with the surviving original."
+        },
+        {
+          "id": "mbx_t01_o2",
+          "text": "Find the dated tool mark that supports the margin."
+        },
+        {
+          "id": "mbx_t01_o3",
+          "text": "Return the two versions to Tolan."
+        }
+      ],
+      "decision": "Ask Tolan to amend his own record, or co-sign a correction beside him. Neither requires public humiliation.",
+      "aftermath": "His next work scene includes checking margins. Brannic later describes whether the player shared responsibility.",
+      "reward_intent": "A small clerical fee and access to Tolan’s annotated-copy dialogue.",
+      "recovery": "Use a public desk if the inn loft is not implemented. The original is recoverable as a reference image.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Submit evidence in reverse order; the correction still requires both records and completes once.",
+      "research_lens": [
+        "R12",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_t02",
+      "title": "An Error in Someone’s Favor",
+      "kind": "Companion",
+      "chain": "Tolan: An Honest Record",
+      "prerequisites": [
+        "POST",
+        "mbx_t01"
+      ],
+      "region": "Counting house and market",
+      "cast": [
+        "Tolan",
+        "Sera"
+      ],
+      "story": "A duplicated credit gives one shop an apparent surplus while another service looks unpaid. The beneficiary has already planned a needed purchase. Correcting the mistake is necessary, but the manner of correction determines whether anyone is left without a promised supply.",
+      "objectives": [
+        {
+          "id": "mbx_t02_o1",
+          "text": "Reconcile the duplicate entry."
+        },
+        {
+          "id": "mbx_t02_o2",
+          "text": "Hear the intended purchase and the missing service claim."
+        },
+        {
+          "id": "mbx_t02_o3",
+          "text": "Prepare a correction that preserves the true payment history."
+        }
+      ],
+      "decision": "Propose staged settlement through existing income, or arrange an equivalent approved supply transfer. The player may decline to fund either personally.",
+      "aftermath": "The next market visit shows a delayed purchase or a shared delivery. Tolan learns to document effects as well as totals.",
+      "reward_intent": "A finite shop courtesy and a corrected public entry.",
+      "recovery": "No solution requires spending the player’s survival reserve. A supervised work repayment remains available.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Enter with zero crowns and verify both truth-finding and a viable non-donation resolution.",
+      "research_lens": [
+        "R13",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_t03",
+      "title": "A Signature Without a Hand",
+      "kind": "Companion",
+      "chain": "Tolan: An Honest Record",
+      "prerequisites": [
+        "POST",
+        "mbx_t02"
+      ],
+      "region": "Public work board",
+      "cast": [
+        "Tolan",
+        "Yara",
+        "adult resident role"
+      ],
+      "story": "A resident unable to use the usual signing tool is treated as having refused maintenance. Tolan initially offers to sign for them, then realizes that convenience could erase the resident’s actual consent.",
+      "objectives": [
+        {
+          "id": "mbx_t03_o1",
+          "text": "Ask the resident which accessible confirmation they prefer."
+        },
+        {
+          "id": "mbx_t03_o2",
+          "text": "Prepare a witnessed mark, spoken attestation or adapted tool."
+        },
+        {
+          "id": "mbx_t03_o3",
+          "text": "Test that the record distinguishes consent from a proxy signature."
+        }
+      ],
+      "decision": "Record a witnessed statement or provide the adapted signing method. The resident can refuse the proposed work through either method.",
+      "aftermath": "The public service UI later offers the agreed confirmation method. Tolan asks permission instead of assuming it.",
+      "reward_intent": "An accessible filing option and a support statement for the hearing.",
+      "recovery": "Do not use disability as a puzzle to cure. If the witness leaves, reschedule without cancelling the resident’s decision.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Choose refusal through the accessible method and confirm it is treated as valid, not as missing input.",
+      "research_lens": [
+        "R23",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_t04",
+      "title": "What the Ledger Owes",
+      "kind": "Companion",
+      "chain": "Tolan: An Honest Record",
+      "prerequisites": [
+        "POST",
+        "mbx_t03"
+      ],
+      "region": "Counting house public desk",
+      "cast": [
+        "Tolan",
+        "Brannic"
+      ],
+      "story": "Tolan is offered a faster reconciliation procedure that drops all explanatory notes. He can keep the work manageable only by changing the process, reducing the workload or accepting that unresolved cases stay visible.",
+      "objectives": [
+        {
+          "id": "mbx_t04_o1",
+          "text": "Review three cases the shortcut would hide."
+        },
+        {
+          "id": "mbx_t04_o2",
+          "text": "Choose a sustainable filing routine with Tolan."
+        },
+        {
+          "id": "mbx_t04_o3",
+          "text": "Return after one workday to inspect its first result."
+        }
+      ],
+      "decision": "Support shorter public summaries with protected detail, or fewer cases per day with full explanations. Both require openly acknowledging capacity.",
+      "aftermath": "Tolan’s desk scene, backlog board and hearing testimony use the chosen procedure. He does not become an infallible clerk.",
+      "reward_intent": "A recurring ally in record disputes and a finite paid shift opportunity.",
+      "recovery": "The result is readable at the public board if Tolan is asleep or absent. No mandatory all-night shift.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Reload between choosing the routine and its next-day result; the backlog and dialogue must agree.",
+      "research_lens": [
+        "R03",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_l01",
+      "title": "Three Measures of a Field",
+      "kind": "Companion",
+      "chain": "Lira: The Useful Map",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Vale boundary",
+      "cast": [
+        "Lira",
+        "Fenn"
+      ],
+      "story": "Lira’s ward map is geometrically accurate but marks a wet shortcut as the normal walking route. Fenn’s practical route takes longer and passes a place where people can safely rest. Neither map alone describes the journey people actually make.",
+      "objectives": [
+        {
+          "id": "mbx_l01_o1",
+          "text": "Walk two short marked routes."
+        },
+        {
+          "id": "mbx_l01_o2",
+          "text": "Record the flooded segment and safe rest anchor."
+        },
+        {
+          "id": "mbx_l01_o3",
+          "text": "Compare travel conditions with Lira’s diagram."
+        }
+      ],
+      "decision": "Publish a fastest-route map with a visible warning, or a default safe route with the shortcut optional.",
+      "aftermath": "Future quest hints use the selected default and always retain the warning. Lira begins asking how measurements were collected.",
+      "reward_intent": "A useful map annotation, not a player speed bonus.",
+      "recovery": "An accessible survey can inspect both route endpoints without requiring a hazardous jump.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Use the safe route with low stamina and verify that the objective does not demand the shortcut.",
+      "research_lens": [
+        "R06",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_l02",
+      "title": "The Patient Instrument",
+      "kind": "Companion",
+      "chain": "Lira: The Useful Map",
+      "prerequisites": [
+        "POST",
+        "mbx_l01"
+      ],
+      "region": "Vale cairn service anchor",
+      "cast": [
+        "Lira",
+        "Dorran"
+      ],
+      "story": "An instrument misses a ward fluctuation because its sample interval assumes a rested worker. A tired observer notices the fault during an unscheduled pause. Lira has to decide how to test the observation without making exhaustion part of the experiment.",
+      "objectives": [
+        {
+          "id": "mbx_l02_o1",
+          "text": "Read the instrument’s three logged samples."
+        },
+        {
+          "id": "mbx_l02_o2",
+          "text": "Observe a full safe cycle from a sheltered anchor."
+        },
+        {
+          "id": "mbx_l02_o3",
+          "text": "Compare the missed pulse with the service diagram."
+        }
+      ],
+      "decision": "Adjust the sampling interval, or add a manual cross-check at shift changes. Both must fit an actual work schedule.",
+      "aftermath": "Later inspections include the chosen safeguard. The player is not rewarded for deliberately becoming exhausted.",
+      "reward_intent": "A finite calibration kit loan and a documented measurement correction.",
+      "recovery": "Allow waiting in a safe rest interaction, with a clear duration and cancel option.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Run the test while fully rested; the missed-pulse evidence must still be obtainable.",
+      "research_lens": [
+        "R25",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_l03",
+      "title": "A Better Omission",
+      "kind": "Companion",
+      "chain": "Lira: The Useful Map",
+      "prerequisites": [
+        "POST",
+        "mbx_l02"
+      ],
+      "region": "Town map table",
+      "cast": [
+        "Lira",
+        "Maren",
+        "resident representative role"
+      ],
+      "story": "A highly detailed map would make repairs easier but expose private household routines. Lira is willing to remove names; residents point out that the route and hours can identify them anyway.",
+      "objectives": [
+        {
+          "id": "mbx_l03_o1",
+          "text": "Review a public and a detailed map layer."
+        },
+        {
+          "id": "mbx_l03_o2",
+          "text": "Ask the affected resident what must remain private."
+        },
+        {
+          "id": "mbx_l03_o3",
+          "text": "Test a repair route using reduced information."
+        }
+      ],
+      "decision": "Publish coarse service zones, or hold a detailed map under explicit access rules. Explain the extra coordination each requires.",
+      "aftermath": "Map displays and later service requests obey the selected privacy rule. The hearing gains a concrete example of useful restraint.",
+      "reward_intent": "A consent-respecting evidence summary and map access appropriate to the choice.",
+      "recovery": "Declining a public map does not remove mandatory navigation hints; use public landmarks instead.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Choose coarse zones and inspect later dialogue for accidental disclosure of the hidden household schedule.",
+      "research_lens": [
+        "R31",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_l04",
+      "title": "The Map with Room to Change",
+      "kind": "Companion",
+      "chain": "Lira: The Useful Map",
+      "prerequisites": [
+        "POST",
+        "mbx_l03"
+      ],
+      "region": "Public map board",
+      "cast": [
+        "Lira",
+        "Fenn",
+        "Captain Renn"
+      ],
+      "story": "Lira can present a clean final map or a revision system that openly shows uncertainty. She asks the player to test whether an ordinary resident can report a correction and see it acknowledged.",
+      "objectives": [
+        {
+          "id": "mbx_l04_o1",
+          "text": "Submit a test correction from a public landmark."
+        },
+        {
+          "id": "mbx_l04_o2",
+          "text": "Check the review procedure with a second user."
+        },
+        {
+          "id": "mbx_l04_o3",
+          "text": "Inspect the accepted revision on the next workday."
+        }
+      ],
+      "decision": "Create scheduled public map reviews, or a standing correction box with a named weekly reviewer. Both require somebody’s paid time.",
+      "aftermath": "A later route note carries a revision date and a named accountable role. Lira accepts an ongoing responsibility rather than claiming the map is finished forever.",
+      "reward_intent": "A reliable correction channel and optional finale navigation support.",
+      "recovery": "The board accepts a written note if the reviewer is unavailable; the quest tracks pending review explicitly.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Submit the same correction twice and verify one revision, one acknowledgment and no duplicate reward.",
+      "research_lens": [
+        "R03",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ma01",
+      "title": "The Quiet Room",
+      "kind": "Companion",
+      "chain": "Maren: Care with Permission",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Chapel public care area",
+      "cast": [
+        "Maren",
+        "Yara"
+      ],
+      "story": "A patient wants relief from an intrusive ward sound but does not want their daily routine monitored. Maren proposes a quiet room; its old maintenance rule assumes anyone inside has consented to every available treatment.",
+      "objectives": [
+        {
+          "id": "mbx_ma01_o1",
+          "text": "Inspect the room’s posted terms."
+        },
+        {
+          "id": "mbx_ma01_o2",
+          "text": "Ask for the patient’s preferred scope of help."
+        },
+        {
+          "id": "mbx_ma01_o3",
+          "text": "Separate the sound dampening from the treatment permission."
+        }
+      ],
+      "decision": "Offer a reversible quiet-room visit, or a portable mundane sound barrier with less comfort. Neither implies consent to further care.",
+      "aftermath": "The room displays separate permissions. The patient can thank the player, decline help or leave without penalty.",
+      "reward_intent": "A finite care referral and evidence that consent can be specific.",
+      "recovery": "No private diagnosis is required. Use an anonymized adult patient role bound only after registry review.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Decline every magical treatment and still complete the quest through an accepted comfort measure.",
+      "research_lens": [
+        "R13",
+        "R33"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ma02",
+      "title": "The Bell and the Bed",
+      "kind": "Companion",
+      "chain": "Maren: Care with Permission",
+      "prerequisites": [
+        "POST",
+        "mbx_ma01"
+      ],
+      "region": "Chapel and public sleeping shelter",
+      "cast": [
+        "Maren",
+        "Tomlin"
+      ],
+      "story": "A reminder bell helps some residents keep a care routine and prevents others from sleeping. The conflict is not solved by declaring either group selfish. Maren needs a way to reach people without making every neighbor share the same schedule.",
+      "objectives": [
+        {
+          "id": "mbx_ma02_o1",
+          "text": "Ask both groups about the bell’s effect."
+        },
+        {
+          "id": "mbx_ma02_o2",
+          "text": "Test two nonintrusive reminder methods."
+        },
+        {
+          "id": "mbx_ma02_o3",
+          "text": "Agree on the public bell’s limited hours."
+        }
+      ],
+      "decision": "Use opt-in personal reminders, or staffed rounds with consent. Show the extra material or labor cost.",
+      "aftermath": "Night ambience and the relevant reminder scene change. The normal inn service hours remain intact.",
+      "reward_intent": "A finite rest voucher and a consent rule for later care scenes.",
+      "recovery": "If sleeping interiors are unavailable, collect accounts at the public shelter notice instead of entering private bedrooms.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Choose the quieter policy and verify no mandatory quest still relies on hearing that bell.",
+      "research_lens": [
+        "R11",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ma03",
+      "title": "A Gift with Conditions",
+      "kind": "Companion",
+      "chain": "Maren: Care with Permission",
+      "prerequisites": [
+        "POST",
+        "mbx_ma02"
+      ],
+      "region": "Chapel donation desk",
+      "cast": [
+        "Maren",
+        "Sera",
+        "donor role"
+      ],
+      "story": "A donor offers useful bandages only if recipients are publicly named. Maren cannot replace the supply immediately. The player investigates whether the condition can be changed, the goods sourced differently or the shortage honestly scheduled.",
+      "objectives": [
+        {
+          "id": "mbx_ma03_o1",
+          "text": "Read the donation condition aloud in plain language."
+        },
+        {
+          "id": "mbx_ma03_o2",
+          "text": "Compare available lawful supply alternatives."
+        },
+        {
+          "id": "mbx_ma03_o3",
+          "text": "Ask the donor to accept a non-identifying audit."
+        }
+      ],
+      "decision": "Accept an anonymized supply audit if the donor agrees, or refuse the condition and organize smaller staged deliveries. Do not publish patient names as an unnoticed default.",
+      "aftermath": "Clinic stock scenes show the chosen supply rhythm. The donor’s actual choice is recorded without making every donor a villain.",
+      "reward_intent": "A finite care supply and privacy-support testimony.",
+      "recovery": "A non-donation work option prevents a zero-crown softlock. Essential baseline healing remains available.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Start with no money, refuse public naming, and reach a legitimate scheduled-supply resolution.",
+      "research_lens": [
+        "R23",
+        "R19"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ma04",
+      "title": "The Door Left Open",
+      "kind": "Companion",
+      "chain": "Maren: Care with Permission",
+      "prerequisites": [
+        "POST",
+        "mbx_ma03"
+      ],
+      "region": "Chapel threshold and square",
+      "cast": [
+        "Maren",
+        "Yara"
+      ],
+      "story": "Maren must establish a lasting complaints process after a resident says that declining care felt impossible. The player helps distinguish an open door from an invitation to enter every private life.",
+      "objectives": [
+        {
+          "id": "mbx_ma04_o1",
+          "text": "Read the resident’s consented complaint summary."
+        },
+        {
+          "id": "mbx_ma04_o2",
+          "text": "Draft a clear refusal and appeal procedure."
+        },
+        {
+          "id": "mbx_ma04_o3",
+          "text": "Observe a staff rehearsal that accepts a refusal."
+        }
+      ],
+      "decision": "Use an independent reviewer on request, or scheduled public review of anonymized cases. Explain privacy and workload limits.",
+      "aftermath": "Later care dialogue offers a clear decline option and names the review route. Maren’s hearing statement reflects the chosen process.",
+      "reward_intent": "A trusted care contact and optional finale shelter planning.",
+      "recovery": "No resident has to retell private harm for quest completion; the approved summary is sufficient.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Exercise the decline option during rehearsal and verify the objective succeeds rather than treating refusal as failure.",
+      "research_lens": [
+        "R03",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_re01",
+      "title": "Names on the Roster",
+      "kind": "Companion",
+      "chain": "Renn: The Cost of Safety",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "South Gate public board",
+      "cast": [
+        "Captain Renn",
+        "Sergeant Vole"
+      ],
+      "story": "An old roster counts reserve names as if they were rested people on duty. Renn wants reliable coverage but the numbers hide who is repeatedly asked to fill the gaps. The player checks the actual shifts without publicly exposing private absences.",
+      "objectives": [
+        {
+          "id": "mbx_re01_o1",
+          "text": "Compare the roster with three completed shift entries."
+        },
+        {
+          "id": "mbx_re01_o2",
+          "text": "Identify the repeated uncovered interval."
+        },
+        {
+          "id": "mbx_re01_o3",
+          "text": "Ask which duties can be safely combined or rescheduled."
+        }
+      ],
+      "decision": "Post actual coverage with a recruitment request, or reduce a nonessential patrol interval. Both preserve the essential gate watch.",
+      "aftermath": "The public board becomes more honest about capacity. Renn’s later orders acknowledge fatigue.",
+      "reward_intent": "A modest audit fee and a coverage fact for the hearing.",
+      "recovery": "Use anonymized attendance totals; do not require the player to follow guards into private rest areas.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Read entries in any order and verify reserve names never count as completed labor without a shift event.",
+      "research_lens": [
+        "R23",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_re02",
+      "title": "The Empty Watch",
+      "kind": "Companion",
+      "chain": "Renn: The Cost of Safety",
+      "prerequisites": [
+        "POST",
+        "mbx_re01"
+      ],
+      "region": "Town boundary patrol route",
+      "cast": [
+        "Captain Renn",
+        "Fenn"
+      ],
+      "story": "A route looks secure because nobody has reported trouble, but people stopped using it after a lamp failed. Renn asks for evidence before committing a tired patrol to an unnecessary sweep.",
+      "objectives": [
+        {
+          "id": "mbx_re02_o1",
+          "text": "Inspect the broken lamp and unused path."
+        },
+        {
+          "id": "mbx_re02_o2",
+          "text": "Ask two route users about their changed journeys."
+        },
+        {
+          "id": "mbx_re02_o3",
+          "text": "Survey from safe cover without provoking a raid."
+        }
+      ],
+      "decision": "Restore the lamp and monitor use, or mark a safer temporary route and repair later. A combat patrol remains optional if real threats are found.",
+      "aftermath": "Pedestrian routes and one guard conversation reflect the result. An empty path is no longer misread as proof of safety.",
+      "reward_intent": "A finite patrol supply kit and a safer route annotation.",
+      "recovery": "If enemies interrupt, retreat preserves gathered evidence; the quest never requires baiting civilians.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete the survey without firing a shot and verify the threat report is accepted.",
+      "research_lens": [
+        "R19",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_re03",
+      "title": "A Gate for Someone Else",
+      "kind": "Companion",
+      "chain": "Renn: The Cost of Safety",
+      "prerequisites": [
+        "POST",
+        "mbx_re02"
+      ],
+      "region": "Secondary town approach",
+      "cast": [
+        "Captain Renn",
+        "Maren",
+        "traveler role"
+      ],
+      "story": "A security shortcut would close a lesser-used entrance. Residents with limited mobility and travelers arriving after work rely on it. Renn needs a defensible access plan instead of treating low traffic as low importance.",
+      "objectives": [
+        {
+          "id": "mbx_re03_o1",
+          "text": "Trace the proposed closure route from both sides."
+        },
+        {
+          "id": "mbx_re03_o2",
+          "text": "Identify the longer detour and its rest needs."
+        },
+        {
+          "id": "mbx_re03_o3",
+          "text": "Test an alternative staffed access procedure."
+        }
+      ],
+      "decision": "Keep scheduled accessible entry periods, or maintain an escorted call-in route with a visible response commitment. Both need funded coverage.",
+      "aftermath": "The gate sign, patrol schedule and traveler’s later account agree. No main quest NPC becomes unreachable.",
+      "reward_intent": "A practical access agreement and optional hearing witness.",
+      "recovery": "No real-time waiting for a guard. A posted request creates a bounded in-game appointment that can be rescheduled.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Approach outside the selected entry period and verify the alternative procedure works without teleporting through the gate.",
+      "research_lens": [
+        "R15",
+        "R02"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_re04",
+      "title": "The Order to Rest",
+      "kind": "Companion",
+      "chain": "Renn: The Cost of Safety",
+      "prerequisites": [
+        "POST",
+        "mbx_re03"
+      ],
+      "region": "Barracks public desk and South Gate",
+      "cast": [
+        "Captain Renn",
+        "Sergeant Vole"
+      ],
+      "story": "Renn can cover a missing shift personally, but doing so would undermine the rest rule he has just agreed to enforce. The player helps plan a limited service day that admits the patrol’s real capacity.",
+      "objectives": [
+        {
+          "id": "mbx_re04_o1",
+          "text": "Review the next day’s essential duties."
+        },
+        {
+          "id": "mbx_re04_o2",
+          "text": "Assign a lawful reserve or defer a nonessential task."
+        },
+        {
+          "id": "mbx_re04_o3",
+          "text": "Observe the handover and Renn’s actual rest."
+        }
+      ],
+      "decision": "Fund a short reserve shift through approved work, or announce a temporary reduced service. No unpaid heroism is assumed from the player.",
+      "aftermath": "The duty board and evening scene show the plan. Renn’s finale help is more reliable because it has a defined shift.",
+      "reward_intent": "A finite training session or supply credit and an accountable patrol plan.",
+      "recovery": "If the handover is missed, show the completed report and offer a repeat rehearsal; no forced sleepless night.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Let an in-game day pass off-site and verify the handover records once and does not require Renn to be visibly simulated all day.",
+      "research_lens": [
+        "R03",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_fe01",
+      "title": "The Supper Nobody Counted",
+      "kind": "Companion",
+      "chain": "Fenn: Work Beyond the Hunt",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "West wall and public meal table",
+      "cast": [
+        "Fenn",
+        "Bram"
+      ],
+      "story": "Fenn brought food to a repair crew but was credited only for the animal taken. The meal that let the crew finish safely vanished from the record. He is irritated less by the lost fee than by being asked to provide it again for free.",
+      "objectives": [
+        {
+          "id": "mbx_fe01_o1",
+          "text": "Compare the delivery record with the crew’s meal account."
+        },
+        {
+          "id": "mbx_fe01_o2",
+          "text": "Check a finite food crate without consuming quest evidence."
+        },
+        {
+          "id": "mbx_fe01_o3",
+          "text": "Ask Fenn which part of the work he wants acknowledged."
+        }
+      ],
+      "decision": "Record preparation and delivery as paid labor, or credit the contribution with an agreed reciprocal service. Fenn chooses whether to accept the terms.",
+      "aftermath": "The next crew meal has a named provider and agreed cost. Fenn’s resentment can ease without becoming a permanent free-food perk.",
+      "reward_intent": "One shared meal and a documented contribution.",
+      "recovery": "If the player has already eaten, the meal can be stored through existing food rules or replaced by the conversation reward.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Consume ordinary food before the quest and verify the evidence remains distinct from edible inventory.",
+      "research_lens": [
+        "R30",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_fe02",
+      "title": "Tracks Around the Trap",
+      "kind": "Companion",
+      "chain": "Fenn: Work Beyond the Hunt",
+      "prerequisites": [
+        "POST",
+        "mbx_fe01"
+      ],
+      "region": "Whispering Vale trail",
+      "cast": [
+        "Fenn"
+      ],
+      "story": "A supply loss is blamed on a predator. Fenn’s tracks suggest the animal avoided the broken crate and that the crate failed before anything fed on it. The investigation can prevent an unnecessary hunt.",
+      "objectives": [
+        {
+          "id": "mbx_fe02_o1",
+          "text": "Examine the crate joint, drag marks and animal tracks."
+        },
+        {
+          "id": "mbx_fe02_o2",
+          "text": "Compare the timing with the delivery note."
+        },
+        {
+          "id": "mbx_fe02_o3",
+          "text": "Demonstrate the failed joint safely."
+        }
+      ],
+      "decision": "Repair the transport method and leave the animal alone, or add a nonlethal route deterrent if its presence still poses a real hazard.",
+      "aftermath": "Future deliveries use a repaired crate or changed route. The animal is not automatically hostile because a client named it.",
+      "reward_intent": "A modest recovery fee and one practical trail lesson.",
+      "recovery": "If combat occurs, the cause can still be established; killing the animal does not count as proof that it broke the crate.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Kill the optional hostile encounter in a fixture and verify the failed-joint evidence is still required for the causal conclusion.",
+      "research_lens": [
+        "R13",
+        "R19"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_fe03",
+      "title": "A Favor with a Price",
+      "kind": "Companion",
+      "chain": "Fenn: Work Beyond the Hunt",
+      "prerequisites": [
+        "POST",
+        "mbx_fe02"
+      ],
+      "region": "Town board and west wall",
+      "cast": [
+        "Fenn",
+        "Brannic"
+      ],
+      "story": "Several residents separately ask Fenn for small favors that together consume a whole day. He needs a boundary that preserves useful mutual help without converting friendship into an unlimited obligation.",
+      "objectives": [
+        {
+          "id": "mbx_fe03_o1",
+          "text": "Collect three consented favor requests."
+        },
+        {
+          "id": "mbx_fe03_o2",
+          "text": "Estimate their travel and work time using existing clock data."
+        },
+        {
+          "id": "mbx_fe03_o3",
+          "text": "Help Fenn post a clear availability rule."
+        }
+      ],
+      "decision": "Set a paid half-day service window, or a limited reciprocal-help rota with an explicit right to decline. Neither allows the player to volunteer other people’s labor.",
+      "aftermath": "Fenn’s schedule reserves real time for his own work. Later requests use the new rule and an occasional polite refusal.",
+      "reward_intent": "A defined service contact and supporting evidence about hidden work.",
+      "recovery": "Requests remain open for another workday. No failed friendship because the player needs sleep.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Accept no personal payment obligation and verify that a workable public availability rule remains possible.",
+      "research_lens": [
+        "R30",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_fe04",
+      "title": "The Hunt He Declined",
+      "kind": "Companion",
+      "chain": "Fenn: Work Beyond the Hunt",
+      "prerequisites": [
+        "POST",
+        "mbx_fe03"
+      ],
+      "region": "Vale trailhead and public board",
+      "cast": [
+        "Fenn",
+        "Captain Renn"
+      ],
+      "story": "A prestigious hunt conflicts with an inspection Fenn has already promised. He asks the player to help evaluate the jobs rather than praise whichever choice looks braver. The final decision belongs to him.",
+      "objectives": [
+        {
+          "id": "mbx_fe04_o1",
+          "text": "Inspect the hunt’s actual risk report."
+        },
+        {
+          "id": "mbx_fe04_o2",
+          "text": "Check the inspection’s safety deadline and replacement options."
+        },
+        {
+          "id": "mbx_fe04_o3",
+          "text": "Present both plans to Fenn without assigning him."
+        }
+      ],
+      "decision": "Support a replacement inspector if one consents, or help postpone the hunt with clear notice. Fenn can refuse both and offer a documented alternative.",
+      "aftermath": "The later trail scene shows who did which work. Fenn’s finale support is a specific agreed task, not automatic lifelong loyalty.",
+      "reward_intent": "A finite share of legitimately completed work and an honest closing scene.",
+      "recovery": "If no replacement is available, postponement is always viable. No mandatory civilian escort into danger.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Decline the hunt personally and verify Fenn’s chain can finish without forcing combat participation.",
+      "research_lens": [
+        "R03",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ya01",
+      "title": "A Remedy and a Rumor",
+      "kind": "Companion",
+      "chain": "Yara: What We Can Know",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Chapel garden public workbench",
+      "cast": [
+        "Yara",
+        "Maren"
+      ],
+      "story": "A rumor claims a common herb caused an illness. Yara has several plausible explanations but no reliable sequence of events. The player helps document what was consumed and when, with permission from the affected adult.",
+      "objectives": [
+        {
+          "id": "mbx_ya01_o1",
+          "text": "Collect an anonymized timeline with consent."
+        },
+        {
+          "id": "mbx_ya01_o2",
+          "text": "Compare the herb batch and storage conditions."
+        },
+        {
+          "id": "mbx_ya01_o3",
+          "text": "Separate confirmed observations from witness guesses."
+        }
+      ],
+      "decision": "Post a narrow storage warning while investigating, or temporarily withdraw the identified batch with a clear replacement plan. Neither brands every herb unsafe.",
+      "aftermath": "The garden notice uses appropriately limited language. Later dialogue admits uncertainty instead of inventing a cure.",
+      "reward_intent": "A finite safe supply and a clear evidence note.",
+      "recovery": "The story is fictional care, not real medical advice. A missing sample can be replaced through the batch log.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Refuse access to the patient’s name and verify the investigation and warning remain completable.",
+      "research_lens": [
+        "R19",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ya02",
+      "title": "The Drying Rack",
+      "kind": "Companion",
+      "chain": "Yara: What We Can Know",
+      "prerequisites": [
+        "POST",
+        "mbx_ya01"
+      ],
+      "region": "Herb garden and public store",
+      "cast": [
+        "Yara",
+        "Sera"
+      ],
+      "story": "The batch problem comes from a damp storage interval, not a malicious gatherer. Fixing it requires space currently used for another resident’s work. Yara must negotiate the practical cost of a safer process.",
+      "objectives": [
+        {
+          "id": "mbx_ya02_o1",
+          "text": "Inspect the drying rack and weather cover."
+        },
+        {
+          "id": "mbx_ya02_o2",
+          "text": "Compare the alternative storage site’s existing use."
+        },
+        {
+          "id": "mbx_ya02_o3",
+          "text": "Build or arrange a safe separation with consent."
+        }
+      ],
+      "decision": "Use a shared timed storage schedule, or a smaller covered rack with lower capacity. Both require respecting the other work already taking place.",
+      "aftermath": "The garden and store show the new arrangement. Supply volume and waiting time differ visibly.",
+      "reward_intent": "A modest repair fee and a finite prepared-herb supply.",
+      "recovery": "No permanent weather dependency. A sheltered demonstration can complete the proof during clear weather.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Resolve the quest on a dry day and confirm that logged damp exposure, not current rain, establishes the cause.",
+      "research_lens": [
+        "R23",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ya03",
+      "title": "The Name on the Label",
+      "kind": "Companion",
+      "chain": "Yara: What We Can Know",
+      "prerequisites": [
+        "POST",
+        "mbx_ya02"
+      ],
+      "region": "Public care supply desk",
+      "cast": [
+        "Yara",
+        "Maren",
+        "adult recipient role"
+      ],
+      "story": "A treatment label meant to prevent confusion exposes a private condition when carried through town. The recipient wants a safer label, but the staff must still distinguish the correct supply.",
+      "objectives": [
+        {
+          "id": "mbx_ya03_o1",
+          "text": "Inspect the label in a private, consented interaction."
+        },
+        {
+          "id": "mbx_ya03_o2",
+          "text": "Test a non-identifying code with two authorized readers."
+        },
+        {
+          "id": "mbx_ya03_o3",
+          "text": "Agree a recovery method for a lost label."
+        }
+      ],
+      "decision": "Use a recipient-held code or a sealed named slip opened only by the recipient and authorized care staff. Include a safe replacement procedure.",
+      "aftermath": "Later supply objects display only the approved public text. Yara’s dialogue reflects who may see details.",
+      "reward_intent": "A privacy-preserving label pattern and hearing support.",
+      "recovery": "A readable non-color code is mandatory. Losing a code does not remove access to essential care.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Inspect the item from an unrelated NPC’s dialogue and verify that private label text is absent.",
+      "research_lens": [
+        "R31",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_ya04",
+      "title": "What the Garden Cannot Give",
+      "kind": "Companion",
+      "chain": "Yara: What We Can Know",
+      "prerequisites": [
+        "POST",
+        "mbx_ya03"
+      ],
+      "region": "Garden and town care board",
+      "cast": [
+        "Yara",
+        "Maren"
+      ],
+      "story": "A resident asks Yara to promise a complete recovery she cannot guarantee. The final task is to offer a real care plan with limits, assistance and follow-up, rather than produce a magical cure as proof of friendship.",
+      "objectives": [
+        {
+          "id": "mbx_ya04_o1",
+          "text": "Review the recipient’s stated goals with permission."
+        },
+        {
+          "id": "mbx_ya04_o2",
+          "text": "Arrange a practical aid and an agreed follow-up."
+        },
+        {
+          "id": "mbx_ya04_o3",
+          "text": "Publish only the service information the recipient approves."
+        }
+      ],
+      "decision": "Prioritize an immediate comfort measure or a longer-term access adjustment. The resident can revise the plan after trying it.",
+      "aftermath": "A later ordinary scene shows the aid in use and a continuing limitation. Yara becomes more candid, not less competent.",
+      "reward_intent": "A finite care benefit and optional finale accessibility planning.",
+      "recovery": "No cure threshold, collectible grind or forced disclosure. The agreed follow-up can be read as a consented summary.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Choose a plan without a magical intervention and verify its ending text treats it as a valid success.",
+      "research_lens": [
+        "R13",
+        "R05"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_e01",
+      "title": "The Upstream Mark",
+      "kind": "Regional",
+      "chain": "Eastern Reach: Water Has Neighbors",
+      "prerequisites": [
+        "POST",
+        "mbx_m04"
+      ],
+      "region": "Eastern Reach public waterworks",
+      "cast": [
+        "regional water-user spokesperson",
+        "Lira"
+      ],
+      "story": "An upstream household is accused of taking more than its share. A flood mark and a repaired gauge indicate that the measuring point moved after a storm. The player must establish whether the accusation compares equivalent measurements.",
+      "objectives": [
+        {
+          "id": "mbx_e01_o1",
+          "text": "Inspect the old gauge mounting."
+        },
+        {
+          "id": "mbx_e01_o2",
+          "text": "Read the repaired gauge and dated flood mark."
+        },
+        {
+          "id": "mbx_e01_o3",
+          "text": "Hear the upstream and downstream accounts."
+        }
+      ],
+      "decision": "Suspend the accusation pending a joint measurement, or issue a provisional allocation with an explicit review time. Neither is a finding of theft.",
+      "aftermath": "The notice names uncertainty instead of a culprit. Each side remembers whether its account was heard.",
+      "reward_intent": "Waterworks access and a survey fee comparable to existing recovery work.",
+      "recovery": "A record rubbing can replace a hard-to-reach mark; no swimming mechanic is assumed.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Inspect only the new gauge and verify the journal does not permit a definitive theft accusation.",
+      "research_lens": [
+        "R19",
+        "R33"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_e02",
+      "title": "A Channel for Two",
+      "kind": "Regional",
+      "chain": "Eastern Reach: Water Has Neighbors",
+      "prerequisites": [
+        "POST",
+        "mbx_e01"
+      ],
+      "region": "Eastern Reach diversion path",
+      "cast": [
+        "regional water users",
+        "regional maintenance worker role"
+      ],
+      "story": "The corrected measure reveals a genuine shortage caused by neglected shared maintenance. The shortest repair route crosses a private work area. Water users must request access rather than treat need as permission to enter.",
+      "objectives": [
+        {
+          "id": "mbx_e02_o1",
+          "text": "Map the blocked section from public anchors."
+        },
+        {
+          "id": "mbx_e02_o2",
+          "text": "Ask for a bounded maintenance access agreement."
+        },
+        {
+          "id": "mbx_e02_o3",
+          "text": "Move tools and isolate the safe section."
+        }
+      ],
+      "decision": "Use a short scheduled crossing with compensation in agreed work, or take the longer public route. The owner may decline without becoming hostile.",
+      "aftermath": "Workers use the agreed path and later dialogue recognizes its limits. The water repair becomes a joint practical task.",
+      "reward_intent": "A finite supply refill and a maintenance-access record.",
+      "recovery": "A public route always remains available. No required theft or forced entry.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Refuse private access and complete the longer route with the same essential repair fact.",
+      "research_lens": [
+        "R15",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_e03",
+      "title": "The Share Nobody Drank",
+      "kind": "Regional",
+      "chain": "Eastern Reach: Water Has Neighbors",
+      "prerequisites": [
+        "POST",
+        "mbx_e02"
+      ],
+      "region": "Eastern Reach allocation board",
+      "cast": [
+        "regional households",
+        "regional waterworks role"
+      ],
+      "story": "The ledger allocates water to an abandoned industrial use while a new household receives none. Reassigning it is straightforward until people disagree over whether future claims should be automatic or publicly reviewed.",
+      "objectives": [
+        {
+          "id": "mbx_e03_o1",
+          "text": "Verify the old use is inactive."
+        },
+        {
+          "id": "mbx_e03_o2",
+          "text": "Document current essential needs without collecting private routines."
+        },
+        {
+          "id": "mbx_e03_o3",
+          "text": "Test a revised allocation for one safe work cycle."
+        }
+      ],
+      "decision": "Reserve a common emergency share before household distribution, or guarantee each present household a minimum before assigning surplus. Show the limits of both.",
+      "aftermath": "The allocation board and a later queue scene reflect the rule. Nobody is denied the essential minimum during the trial.",
+      "reward_intent": "An allocation case study and finite travel provisions.",
+      "recovery": "Trial shortages are staged and reversible. The quest does not alter every NPC’s hydration simulation.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Add an unrelated household to a fixture and verify the rule’s stated minimum remains mathematically consistent.",
+      "research_lens": [
+        "R21",
+        "R23"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_e04",
+      "title": "When the Water Returns",
+      "kind": "Regional",
+      "chain": "Eastern Reach: Water Has Neighbors",
+      "prerequisites": [
+        "POST",
+        "mbx_e03"
+      ],
+      "region": "Eastern Reach public gathering anchor",
+      "cast": [
+        "regional water users",
+        "Lira"
+      ],
+      "story": "Repair restores the flow, but a permanent schedule still needs a reviewer and an appeal route. The player helps residents finish a practical agreement instead of letting the successful repair hide the next maintenance obligation.",
+      "objectives": [
+        {
+          "id": "mbx_e04_o1",
+          "text": "Observe one completed allocation cycle."
+        },
+        {
+          "id": "mbx_e04_o2",
+          "text": "Name the consenting review role and backup."
+        },
+        {
+          "id": "mbx_e04_o3",
+          "text": "Post a readable schedule and appeal procedure."
+        }
+      ],
+      "decision": "Use a rotating inspection duty with compensation, or a contracted keeper with published checks. Both need a real budget and a backup.",
+      "aftermath": "A later water scene and the main hearing acknowledge the complete agreement. The dossier records remaining disagreements honestly.",
+      "reward_intent": "Completed water dossier and regional implementation support.",
+      "recovery": "If the preferred role declines, choose the backup procedure; never auto-enlist a resident.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Finish this after M12 and verify testimony is replaced by a post-policy update, not a second town hearing.",
+      "research_lens": [
+        "R17",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_w01",
+      "title": "A Road Worn Crooked",
+      "kind": "Regional",
+      "chain": "Westmarch: The Road Is Work",
+      "prerequisites": [
+        "POST",
+        "mbx_m04"
+      ],
+      "region": "Westmarch road approach",
+      "cast": [
+        "regional road-worker role",
+        "regional carrier role"
+      ],
+      "story": "A caravan track has shifted around a weak culvert. The official map still counts the original route as usable, so maintenance wages are assigned to the wrong stretch and travelers are blamed for leaving the road.",
+      "objectives": [
+        {
+          "id": "mbx_w01_o1",
+          "text": "Walk the public detour."
+        },
+        {
+          "id": "mbx_w01_o2",
+          "text": "Inspect the culvert and dated work marker."
+        },
+        {
+          "id": "mbx_w01_o3",
+          "text": "Compare the wage area with the route people use."
+        }
+      ],
+      "decision": "Mark the detour officially while surveying, or close the short hazardous segment and provide a staffed alternative. Both must show the extra travel.",
+      "aftermath": "Quest markers and carrier dialogue use the legitimate route. The discrepancy becomes evidence, not an excuse to fine travelers.",
+      "reward_intent": "A survey fee and safe road annotation.",
+      "recovery": "No required jump over the culvert. A visible barrier prevents an easy accidental fall.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Navigate the detour with a slow escort and verify no objective points through the closed culvert.",
+      "research_lens": [
+        "R19",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_w02",
+      "title": "The Cart Left Standing",
+      "kind": "Regional",
+      "chain": "Westmarch: The Road Is Work",
+      "prerequisites": [
+        "POST",
+        "mbx_w01"
+      ],
+      "region": "Westmarch roadside work anchor",
+      "cast": [
+        "regional carrier role",
+        "Dorran"
+      ],
+      "story": "A damaged work cart is being held as evidence, leaving its owner unable to earn the money demanded for the repair. Dorran can identify the failure from an intact joint, allowing the physical cart to be released without discarding evidence.",
+      "objectives": [
+        {
+          "id": "mbx_w02_o1",
+          "text": "Inspect the intact and broken joints."
+        },
+        {
+          "id": "mbx_w02_o2",
+          "text": "Record the failure with a durable evidence copy."
+        },
+        {
+          "id": "mbx_w02_o3",
+          "text": "Negotiate a safe temporary repair and release."
+        }
+      ],
+      "decision": "Approve a limited load restriction with a repair date, or provide a pooled replacement cart with consent from its owner.",
+      "aftermath": "The carrier resumes a reduced route or a shared schedule. The preserved evidence remains available for the wage dispute.",
+      "reward_intent": "A finite transport service and a documented repair claim.",
+      "recovery": "The player need not buy a cart. Public work credit offers a bounded alternative.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Release the cart before the wage hearing and verify the evidence reference remains valid after the object moves.",
+      "research_lens": [
+        "R13",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_w03",
+      "title": "What Holds the Bridge",
+      "kind": "Regional",
+      "chain": "Westmarch: The Road Is Work",
+      "prerequisites": [
+        "POST",
+        "mbx_w02"
+      ],
+      "region": "Westmarch public bridge service area",
+      "cast": [
+        "regional road workers",
+        "Captain Renn"
+      ],
+      "story": "A bridge is physically sound but its inspection work is not. A rushed certificate would keep traffic moving while concealing that nobody has accepted the next inspection. The player helps expose the gap without declaring a safe structure condemned.",
+      "objectives": [
+        {
+          "id": "mbx_w03_o1",
+          "text": "Inspect the accessible structural markers."
+        },
+        {
+          "id": "mbx_w03_o2",
+          "text": "Review the current certificate and missing next duty."
+        },
+        {
+          "id": "mbx_w03_o3",
+          "text": "Arrange a safe finite inspection demonstration."
+        }
+      ],
+      "decision": "Use a temporary reduced-load permit with a named inspector, or divert heavy traffic until a contracted inspection is completed.",
+      "aftermath": "Load notices and patrol advice match the decision. Merchants experience the inconvenience rather than an invisible reputation change.",
+      "reward_intent": "An inspection record and finite crossing support.",
+      "recovery": "No engineering expertise claim extends beyond the fictional game’s evidence rules. An NPC expert confirms the technical result.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Skip the optional fight near the bridge and verify a complete inspection remains possible through the public work site.",
+      "research_lens": [
+        "R15",
+        "R02"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_w04",
+      "title": "The First Paid Crossing",
+      "kind": "Regional",
+      "chain": "Westmarch: The Road Is Work",
+      "prerequisites": [
+        "POST",
+        "mbx_w03"
+      ],
+      "region": "Westmarch road board",
+      "cast": [
+        "regional road workers",
+        "regional carrier role"
+      ],
+      "story": "The road dispute ends with an actual paid maintenance shift. Residents disagree about tolls, contracts and contribution, but can agree that a signed promise must identify who does the work and how someone unable to pay still crosses safely.",
+      "objectives": [
+        {
+          "id": "mbx_w04_o1",
+          "text": "Compare two workable maintenance budgets."
+        },
+        {
+          "id": "mbx_w04_o2",
+          "text": "Post an essential-access exemption."
+        },
+        {
+          "id": "mbx_w04_o3",
+          "text": "Observe the first paid shift and one lawful crossing."
+        }
+      ],
+      "decision": "Fund maintenance through a capped commercial levy or a scheduled public contract. Both preserve essential access and expose their cost.",
+      "aftermath": "The road board shows the first completed payment. The main hearing receives a specific budget example and a consenting witness.",
+      "reward_intent": "Completed road dossier and transport help for the finale.",
+      "recovery": "Failure to fund the first option opens the alternative contract, not an indefinite road closure.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Approach with zero crowns after completion and verify essential access is still available as promised.",
+      "research_lens": [
+        "R23",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_co01",
+      "title": "A Warning on a Clear Day",
+      "kind": "Regional",
+      "chain": "Southern Coast: A Bell for Everyone",
+      "prerequisites": [
+        "POST",
+        "mbx_m04"
+      ],
+      "region": "Southern coast harbor public anchors",
+      "cast": [
+        "regional fisher role",
+        "regional beacon keeper role"
+      ],
+      "story": "The warning bell rings under clear skies because it follows an old departure register, not current boats. Fishers have started ignoring it. The player must distinguish a false scheduling signal from a device that has become useless.",
+      "objectives": [
+        {
+          "id": "mbx_co01_o1",
+          "text": "Compare the bell time with the departure board."
+        },
+        {
+          "id": "mbx_co01_o2",
+          "text": "Ask a fisher and keeper what the warning means."
+        },
+        {
+          "id": "mbx_co01_o3",
+          "text": "Inspect the obsolete register reference."
+        }
+      ],
+      "decision": "Temporarily announce manual warnings, or keep the automatic bell with a distinct confirmed-warning signal. Both need clear public instruction.",
+      "aftermath": "Harbor sounds and signs distinguish test, scheduled and confirmed warnings. The bell is not simply silenced for atmosphere.",
+      "reward_intent": "A finite harbor service and the obsolete-register fact.",
+      "recovery": "Use captions and a visible signal for every sound cue. No real weather wait.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Mute game audio and complete the full signal-identification objective from non-audio cues.",
+      "research_lens": [
+        "R31",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_co02",
+      "title": "The Keeper’s Other Shift",
+      "kind": "Regional",
+      "chain": "Southern Coast: A Bell for Everyone",
+      "prerequisites": [
+        "POST",
+        "mbx_co01"
+      ],
+      "region": "Coastal beacon service path",
+      "cast": [
+        "regional beacon keeper role",
+        "regional fisher role"
+      ],
+      "story": "The keeper has been expected to watch the beacon while doing unrelated paid work. The register assumes permanent attendance because the post has a name. The player tests a shorter, realistic watch schedule and backup procedure.",
+      "objectives": [
+        {
+          "id": "mbx_co02_o1",
+          "text": "Review actual attendance and departure periods."
+        },
+        {
+          "id": "mbx_co02_o2",
+          "text": "Inspect the reachable backup signal."
+        },
+        {
+          "id": "mbx_co02_o3",
+          "text": "Run a safe scheduled handover."
+        }
+      ],
+      "decision": "Pay a rotating watch for known departures, or establish a contracted keeper with a consenting backup. Nobody is volunteered by rumor.",
+      "aftermath": "The keeper can rest. Harbor dialogue names the person currently on duty rather than assuming the post is always staffed.",
+      "reward_intent": "A watch schedule and finite travel provisions.",
+      "recovery": "A missed rehearsal reschedules. The unplayed harbor does not lose boats because a quest is pending.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Leave the region for two in-game days and verify no unattended quest timer causes civilian loss.",
+      "research_lens": [
+        "R28",
+        "R30"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_co03",
+      "title": "The Light Facing Inland",
+      "kind": "Regional",
+      "chain": "Southern Coast: A Bell for Everyone",
+      "prerequisites": [
+        "POST",
+        "mbx_co02"
+      ],
+      "region": "Coastal ridge and harbor",
+      "cast": [
+        "regional inland traveler role",
+        "regional beacon keeper role"
+      ],
+      "story": "A beacon improvement favors boats but removes the only visible route marker for people approaching inland. A second marker costs materials and maintenance, so the change requires a real agreement rather than a free upgrade.",
+      "objectives": [
+        {
+          "id": "mbx_co03_o1",
+          "text": "Observe the marker from sea-facing and inland public viewpoints."
+        },
+        {
+          "id": "mbx_co03_o2",
+          "text": "Compare two feasible signal layouts."
+        },
+        {
+          "id": "mbx_co03_o3",
+          "text": "Deliver or earn the agreed finite materials."
+        }
+      ],
+      "decision": "Install a small inland marker with a separate maintainer, or use timed directional signals with a published schedule. Both provide a non-color identifier.",
+      "aftermath": "The landscape and route notes reflect the choice. A traveler later demonstrates that the inland route remains usable.",
+      "reward_intent": "A navigational service and evidence about overlooked users.",
+      "recovery": "Materials can be earned through a short existing job; do not require rare loot or a new crafting tree.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Test both viewpoints at the same eligible time and verify each promised route cue is actually visible.",
+      "research_lens": [
+        "R25",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_co04",
+      "title": "When the Bell Is Answered",
+      "kind": "Regional",
+      "chain": "Southern Coast: A Bell for Everyone",
+      "prerequisites": [
+        "POST",
+        "mbx_co03"
+      ],
+      "region": "Harbor public work area",
+      "cast": [
+        "regional fishers",
+        "regional keeper role"
+      ],
+      "story": "A controlled drill tests the complete warning arrangement. Its success is measured by who understands and can respond, including people outside the usual boat crews. The ending records both a functioning system and the work it will continue to need.",
+      "objectives": [
+        {
+          "id": "mbx_co04_o1",
+          "text": "Announce a clearly labeled drill."
+        },
+        {
+          "id": "mbx_co04_o2",
+          "text": "Check the harbor and inland response anchors."
+        },
+        {
+          "id": "mbx_co04_o3",
+          "text": "Repair one misunderstanding without punishing the learner."
+        },
+        {
+          "id": "mbx_co04_o4",
+          "text": "Post the next inspection duty."
+        }
+      ],
+      "decision": "Keep a regular public drill or use smaller appointment drills for new users. Explain the disruption and staffing cost.",
+      "aftermath": "The main hearing gains the coastal dossier. Later ambient warnings use the agreed meaning and never confuse drill with real danger.",
+      "reward_intent": "Completed coastal dossier and optional finale signaling help.",
+      "recovery": "The drill can be repeated without repeated payment. It never spawns an unavoidable real storm.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Repeat the drill after completion and verify no extra dossier, duplicate reward or false emergency spawns.",
+      "research_lens": [
+        "R17",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s01",
+      "title": "The Six-Crown Loaf",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Bakery public counter",
+      "cast": [
+        "Bram",
+        "Brannic"
+      ],
+      "story": "An old bread account appears to show an unpaid loaf. Bram remembers a delivery, while the recipient remembers repairing his shelf in return. A flour handprint and a dated repair note support both memories without making either person a cheat.",
+      "objectives": [
+        {
+          "id": "mbx_s01_o1",
+          "text": "Read the bread entry."
+        },
+        {
+          "id": "mbx_s01_o2",
+          "text": "Inspect the repaired shelf from a public anchor."
+        },
+        {
+          "id": "mbx_s01_o3",
+          "text": "Ask both parties whether the exchange settled the price."
+        }
+      ],
+      "decision": "Record the agreed barter, or leave the old transaction closed with a joint explanatory note. Do not make the player buy peace by default.",
+      "aftermath": "A later bakery conversation mentions the shelf. Bram offers a finite shared loaf, and the ledger stops demanding a second payment.",
+      "reward_intent": "One loaf and a small civic-work acknowledgment.",
+      "recovery": "Keep separate from the existing bakers quest. No required access behind the closed bakery shell.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete existing bakers before and after this proposal in fixtures; their flags and rewards remain independent.",
+      "research_lens": [
+        "R12",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s02",
+      "title": "The Chair at Supper",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Widow Cael’s public threshold",
+      "cast": [
+        "Widow Cael",
+        "Tomlin"
+      ],
+      "story": "A borrowed chair keeps appearing in the wrong supper arrangement. Its harmless echo follows an old seating instruction. Widow Cael wants the room usable, but does not want strangers turning a private memory into a town spectacle.",
+      "objectives": [
+        {
+          "id": "mbx_s02_o1",
+          "text": "Ask permission to examine the chair from an accessible scene."
+        },
+        {
+          "id": "mbx_s02_o2",
+          "text": "Compare the old seating mark with the current table plan."
+        },
+        {
+          "id": "mbx_s02_o3",
+          "text": "Move or relabel the chair according to Cael’s wishes."
+        }
+      ],
+      "decision": "Keep the chair for a new ordinary use, or return it to its owner after a private remembrance. Neither erases the memory or summons a dead spouse.",
+      "aftermath": "A later threshold scene shows the agreed arrangement. The mystery ends warmly rather than revealing another villain.",
+      "reward_intent": "A modest home keepsake or invitation, with no compulsory romance or family claim.",
+      "recovery": "Use a public conversation and object preview if the home interior is unavailable. Permission may be withdrawn.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Decline interior entry and verify the complete private-resolution route remains available.",
+      "research_lens": [
+        "R18",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s03",
+      "title": "The Song with a Missing Verse",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Gilded Tankard public room",
+      "cast": [
+        "Tomlin",
+        "Old Petch"
+      ],
+      "story": "A work song repeats one line because its posted copy omits the verse naming the people who cleared the floor afterward. Petch remembers different words from Tomlin. Both versions are affectionate, incomplete records of the same evening.",
+      "objectives": [
+        {
+          "id": "mbx_s03_o1",
+          "text": "Hear both recollections without labeling either a lie."
+        },
+        {
+          "id": "mbx_s03_o2",
+          "text": "Inspect the old public song sheet."
+        },
+        {
+          "id": "mbx_s03_o3",
+          "text": "Choose a credited performance version."
+        }
+      ],
+      "decision": "Sing a short composite with permission, or keep both verses as alternatives. The player can listen without performing.",
+      "aftermath": "The tavern’s later music or text event uses the selected version and credits both sources. No faction score changes.",
+      "reward_intent": "A finite tavern meal and a light social scene.",
+      "recovery": "Provide captions and a spoken or text-only rendition. No rhythm-game skill is required.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete with audio muted and no performance input; credits and selected verse must still persist.",
+      "research_lens": [
+        "R27",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s04",
+      "title": "A Window for the Rain",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Sera’s public shopfront",
+      "cast": [
+        "Sera",
+        "Dorran"
+      ],
+      "story": "A new awning keeps one doorway dry but sends runoff into a neighbor’s public work corner. Nobody intended the problem. A small repair becomes a negotiation over space and a chance for a cheerful shared project.",
+      "objectives": [
+        {
+          "id": "mbx_s04_o1",
+          "text": "Observe the runoff using a safe poured-water test."
+        },
+        {
+          "id": "mbx_s04_o2",
+          "text": "Measure two gutter routes from reachable anchors."
+        },
+        {
+          "id": "mbx_s04_o3",
+          "text": "Arrange the agreed materials and installation."
+        }
+      ],
+      "decision": "Share a gutter and its cleaning duty, or install two simpler diverters with separate upkeep. Both protect accessible entry.",
+      "aftermath": "The shopfront and rain behavior show the fix where supported. Otherwise a clear fixture change and dialogue convey it.",
+      "reward_intent": "A finite shop discount or repair service, capped to one use.",
+      "recovery": "The poured-water test avoids waiting for weather. Do not claim a fluid-simulation system exists.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Resolve in clear weather and inspect both entry anchors for reachable, dry-route geometry.",
+      "research_lens": [
+        "R03",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s05",
+      "title": "The Parcel That Could Wait",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Town board and counting-house desk",
+      "cast": [
+        "Tolan",
+        "adult recipient role"
+      ],
+      "story": "A courier notice calls a parcel urgent, but its contents are a ceremonial duplicate. The actual recipient needs a different small delivery. The player can fulfill the useful request while correcting the priority label.",
+      "objectives": [
+        {
+          "id": "mbx_s05_o1",
+          "text": "Verify the parcel’s authorized contents."
+        },
+        {
+          "id": "mbx_s05_o2",
+          "text": "Ask the recipient which delivery is genuinely time-sensitive."
+        },
+        {
+          "id": "mbx_s05_o3",
+          "text": "Complete the agreed route and return the priority correction."
+        }
+      ],
+      "decision": "Carry the useful parcel now and schedule the duplicate, or ask a consenting carrier to swap routes. No secret contents are opened without permission.",
+      "aftermath": "The board distinguishes urgent safety work from ceremonial errands. The recipient reacts to the actual delivery.",
+      "reward_intent": "A small lawful courier fee and a finite thank-you item.",
+      "recovery": "Declining a time window reschedules. A decorative duplicate cannot cause a main-quest failure.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Let the initial appointment lapse and verify a clearly offered reschedule without deleting the parcel.",
+      "research_lens": [
+        "R29",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s06",
+      "title": "The Well’s Second Bucket",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Public well work area",
+      "cast": [
+        "Dorran",
+        "Yara"
+      ],
+      "story": "A newly repaired well bucket is safe for some users and too heavy for others. The repair is not undone; a second smaller bucket and a reachable hook can make the same service usable by more people.",
+      "objectives": [
+        {
+          "id": "mbx_s06_o1",
+          "text": "Inspect the lift and reachable hook positions."
+        },
+        {
+          "id": "mbx_s06_o2",
+          "text": "Ask two adult users to describe the barrier."
+        },
+        {
+          "id": "mbx_s06_o3",
+          "text": "Install and test an agreed accessible option."
+        }
+      ],
+      "decision": "Add a small bucket with an extra hook, or a hand-operated assist with an inspection duty. Both maintain safe water handling.",
+      "aftermath": "The well displays the new option. Later interaction text names the lower-effort action without granting magical hydration.",
+      "reward_intent": "Finite materials reimbursement and a practical public improvement.",
+      "recovery": "Keep separate from existing well quest flags and rewards. No user is required to fail a strength minigame.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Complete base well first and verify this improvement adds an option without resetting its original outcome.",
+      "research_lens": [
+        "R23",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s07",
+      "title": "The Coat on the Peg",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Tavern public coat peg",
+      "cast": [
+        "Tomlin",
+        "adult owner role"
+      ],
+      "story": "A work coat has become an unofficial claim on the best seat near the stove. Its owner has a legitimate drying need; other tired visitors need warmth too. The solution concerns room use, not stealing or destroying the coat.",
+      "objectives": [
+        {
+          "id": "mbx_s07_o1",
+          "text": "Ask who owns the coat and why it is drying."
+        },
+        {
+          "id": "mbx_s07_o2",
+          "text": "Inspect the available safe drying and seating spaces."
+        },
+        {
+          "id": "mbx_s07_o3",
+          "text": "Agree a shared arrangement with the owner."
+        }
+      ],
+      "decision": "Create a separate drying peg, or post a short seat rotation during drying. The owner may keep their property in either case.",
+      "aftermath": "The tavern staging and later greeting reflect the agreement. A small comfort dispute ends without a villain.",
+      "reward_intent": "A finite hot drink and a useful common-room scene.",
+      "recovery": "Do not modify the existing coat quest. No theft interaction is required.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Carry a coat from an unrelated quest and verify it is never consumed or mistaken for this scene prop.",
+      "research_lens": [
+        "R14",
+        "R03"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_s08",
+      "title": "A Place on the Noticeboard",
+      "kind": "Standalone",
+      "chain": "Millbrook lives",
+      "prerequisites": [
+        "POST",
+        "mbx_m01"
+      ],
+      "region": "Millbrook public noticeboard",
+      "cast": [
+        "Old Petch",
+        "Pip",
+        "Tolan"
+      ],
+      "story": "A town notice uses official terms that several residents cannot understand. Pip spots a confusing symbol, while Petch spots a missing landmark. The player helps make the notice usable without establishing anything about Pip’s unresolved household.",
+      "objectives": [
+        {
+          "id": "mbx_s08_o1",
+          "text": "Ask permission to test the public notice."
+        },
+        {
+          "id": "mbx_s08_o2",
+          "text": "Match each instruction to a familiar landmark."
+        },
+        {
+          "id": "mbx_s08_o3",
+          "text": "Post a readable text-and-symbol version."
+        }
+      ],
+      "decision": "Use a concise route card with optional detail, or a spoken notice at a scheduled public reading. Both retain a permanent readable copy.",
+      "aftermath": "Later quest hints use plain landmarks. Pip receives credit for an observation, with no new adoption, parentage or home assignment.",
+      "reward_intent": "A community acknowledgment and clearer navigation hints.",
+      "recovery": "Pip is never sent into danger or made essential to a late-night appointment. An adult fallback reads the notice.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Inspect all resulting dialogue for household claims and verify no Pip home flag is created.",
+      "research_lens": [
+        "R05",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_k01",
+      "title": "A Work Order with a Witness",
+      "kind": "Repeatable template",
+      "chain": "Public maintenance work",
+      "prerequisites": [
+        "POST",
+        "mbx_m02"
+      ],
+      "region": "Town and cleared public routes",
+      "cast": [
+        "Brannic",
+        "consenting work client role"
+      ],
+      "story": "A small maintenance job needs both completion and acknowledgment by the person affected. Variants include a lamp cover, a notice bracket or a public tool rack. Each instance explains why the work matters before offering a fee.",
+      "objectives": [
+        {
+          "id": "mbx_k01_o1",
+          "text": "Accept one priced, reachable work order."
+        },
+        {
+          "id": "mbx_k01_o2",
+          "text": "Inspect the target and reserve the stated materials."
+        },
+        {
+          "id": "mbx_k01_o3",
+          "text": "Perform the finite repair."
+        },
+        {
+          "id": "mbx_k01_o4",
+          "text": "Obtain the named client’s acknowledgment or public fallback."
+        }
+      ],
+      "decision": "Choose an agreed appointment or a public completion record. The choice affects convenience, not hidden morality.",
+      "aftermath": "The target remains visibly repaired for its stated lifetime. The same object cannot immediately generate another identical paid job.",
+      "reward_intent": "A modest fixed fee with costs disclosed before acceptance; no unlimited reward loop.",
+      "recovery": "Cancel before material use without penalty; after use, preserve progress and offer completion later.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Reload and re-open the same completion event repeatedly; one accepted instance yields exactly one fee.",
+      "research_lens": [
+        "R03",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_k02",
+      "title": "Carry What the Road Allows",
+      "kind": "Repeatable template",
+      "chain": "Public maintenance work",
+      "prerequisites": [
+        "POST",
+        "mbx_m02"
+      ],
+      "region": "Cleared town-region routes",
+      "cast": [
+        "consenting carrier and recipient roles"
+      ],
+      "story": "A courier job is generated from known open routes and a real service need. Fragile, heavy or ordinary variants change preparation and path choice without creating new inventory rules by implication.",
+      "objectives": [
+        {
+          "id": "mbx_k02_o1",
+          "text": "Review route, weight and delivery window."
+        },
+        {
+          "id": "mbx_k02_o2",
+          "text": "Accept one lawful manifest."
+        },
+        {
+          "id": "mbx_k02_o3",
+          "text": "Use an available route and deliver to a reachable anchor."
+        },
+        {
+          "id": "mbx_k02_o4",
+          "text": "Return proof of receipt."
+        }
+      ],
+      "decision": "Take the faster exposed route or a longer safe route where both are actually implemented. A declared fee reflects the agreed job, not a surprise penalty.",
+      "aftermath": "The recipient acknowledges the specific cargo. Completed instances leave a short public delivery record.",
+      "reward_intent": "Fee priced against existing courier contracts; finite cargo, no duplicate sale value.",
+      "recovery": "A missed window permits renegotiation. Essential main-line parcels never use punitive random expiry.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Generate jobs with a closed regional path and verify the generator excludes it or supplies a valid alternative.",
+      "research_lens": [
+        "R29",
+        "R28"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_k03",
+      "title": "A Threat Worth Naming",
+      "kind": "Repeatable template",
+      "chain": "Public maintenance work",
+      "prerequisites": [
+        "POST",
+        "mbx_m03"
+      ],
+      "region": "Cleared wilderness contract areas",
+      "cast": [
+        "Fenn",
+        "board client role"
+      ],
+      "story": "A client reports a threat near a work site. Some variants involve an actual hostile creature; others involve damaged tools or mistaken tracks. The job pays for resolving the stated hazard, not simply producing a corpse.",
+      "objectives": [
+        {
+          "id": "mbx_k03_o1",
+          "text": "Read the client’s account as an allegation."
+        },
+        {
+          "id": "mbx_k03_o2",
+          "text": "Inspect at least two independent clues."
+        },
+        {
+          "id": "mbx_k03_o3",
+          "text": "Select a lawful remedy supported by the clues."
+        },
+        {
+          "id": "mbx_k03_o4",
+          "text": "Demonstrate that the work route is usable."
+        }
+      ],
+      "decision": "Use combat where a genuine hostile threat exists, or repair, reroute or deter when the evidence supports it. The generator must not lie about completed causality.",
+      "aftermath": "The board records the cause and remedy. Enemy and loot populations follow existing spawn rules, separate from fee payment.",
+      "reward_intent": "A bounded contract fee and ordinary encounter loot only where legitimately earned.",
+      "recovery": "Retreat preserves observations. Killing an unrelated enemy does not complete the hazard check.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Generate a broken-tool variant and verify the kill counter cannot satisfy its repair objective.",
+      "research_lens": [
+        "R13",
+        "R19"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    },
+    {
+      "id": "mbx_k04",
+      "title": "The Next Inspection",
+      "kind": "Repeatable template",
+      "chain": "Public maintenance work",
+      "prerequisites": [
+        "POST",
+        "mbx_m11"
+      ],
+      "region": "Public maintenance sites under chosen policy",
+      "cast": [
+        "current policy’s maintenance role"
+      ],
+      "story": "After the ending, the town’s new method needs routine inspections. Each accepted job tests one installed safeguard and records a small correction. The purpose is to make governance visible in free play, not endlessly reopen the main crisis.",
+      "objectives": [
+        {
+          "id": "mbx_k04_o1",
+          "text": "Accept a finite inspection with a named target."
+        },
+        {
+          "id": "mbx_k04_o2",
+          "text": "Perform its two or three observable checks."
+        },
+        {
+          "id": "mbx_k04_o3",
+          "text": "File a pass, repair request or limited shutdown."
+        },
+        {
+          "id": "mbx_k04_o4",
+          "text": "Confirm a safe follow-up arrangement."
+        }
+      ],
+      "decision": "Repair an affordable fault immediately or post a scheduled service restriction with a safe alternative. Policy-specific duties change who approves it.",
+      "aftermath": "The board records the inspection date and outcome. A repaired target has a cooldown before becoming eligible again.",
+      "reward_intent": "A modest service fee and one visible maintenance update; no new main ending state.",
+      "recovery": "Absent reviewers use a pending public record. Jobs never demand hidden private data or require reopening M10.",
+      "bot_policy": "Observe; pause for the stated commitment unless an explicit accepted policy covers it.",
+      "verification": "Run after each of the four endings and verify generated authority, signs and approvals match the committed policy.",
+      "research_lens": [
+        "R03",
+        "R04"
+      ],
+      "canon_status": "Proposed original expansion",
+      "timing": "Repeatable public appointment; use actual NPC service hours. No unattended remote catastrophe.",
+      "implementation": "Bind to verified simulation events and reachable anchors; persist proposed quest facts through an approved additive migration."
+    }
+  ]
+}

@@ -1,0 +1,6172 @@
+{
+ "generated": "2026-12-19T05:51:23.015Z",
+ "revision": "e5adf3af69f1e4f3d15c1dbd72391f391ba30fd4",
+ "build": "node playcanvas/build.mjs (writes playcanvas/dist/game.js and game.js.gz)",
+ "save": {
+  "key": "wards-of-millbrook-save-v1",
+  "version": 5,
+  "serializer": "src/sim/state.ts serialize()/deserialize()",
+  "migrations": "v1->v2->v3->v4->v5 in deserialize(); forward fill of missing fields from NEW_V4(), EMPTY_INV(), newStory()"
+ },
+ "POST": {
+  "predicate": "s.story.wardsDone && s.story.debtCleared",
+  "wardsDone": "set by mq4 stage 4 (Aldric, talk \"Master Voss.\") in src/sim/story.ts",
+  "debtCleared": "set by G.debtCleared() in src/sim/state.ts (payDebt to zero, a stone or the verdict relief)",
+  "usedBy": "src/main.ts: the win screen (gameover \"won\") when both hold"
+ },
+ "quests": [
+  {
+   "id": "mq0",
+   "name": "A Roof and a Debt",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Sera sends over a bandage and a tin of gun oil: \"Ysolde always paid on time. Start as you mean to go on.\"",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Eat something and drink at home (hearth, cistern)",
+     "where": "hearth",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Wash at the basin or take a shower",
+     "where": "basin",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Ask Tolan at the Counting House about the debt",
+     "where": "npc:tolan",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "About my aunt's debt…",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Earn some coin: work for Brannic at the ledger desk, or take a notice from the board",
+     "where": "board",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "fn: Pay Tolan this week's instalment (0/60 crowns)",
+     "where": "clerk",
+     "hasDonePredicate": true,
+     "talks": []
+    }
+   ]
+  },
+  {
+   "id": "mq1",
+   "name": "The Wardbreak",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Captain Renn sends 25 crowns from the Watch purse and a healing draught: \"For the mill. Don't spend it at the Tankard.\"",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Old Petch in the square",
+     "where": "npc:petch",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "petch",
+       "label": "You asked for me?",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Find the cellar hatch by the ruined mill, south-west in the Vale",
+     "where": "mill_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Go down through the mill. Light the waystone when you find it",
+     "where": "mill_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Defeat the Shade Patriarch",
+     "where": "mill_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "Decide who gets the Ember: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)",
+     "where": "fn: npc:maren",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "Give the Ember to the Tower (50 off the debt)",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "maren",
+       "label": "Give the Ember to the Chapel (relight the mill ward)",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mq2",
+   "name": "Ember and Echo",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Lira has taught you Spark: lightning that jumps between enemies. She also counts out 20 crowns \"for boots\".",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Lira Voss at the foot of Aldric's Spire",
+     "where": "npc:lira",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "lira",
+       "label": "You wrote about an echo.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "fn: Attune at the three waystone cairns in the Vale (0/3)",
+     "where": "fn: cairn_mill_road",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Bring what the cairns showed you back to Lira",
+     "where": "npc:lira",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "lira",
+       "label": "All three pulled north-east.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mq3",
+   "name": "The Sunken Chapel",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "The town council votes you 40 crowns. Bram adds a honey cake nobody voted on.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find the Sunken Chapel, north-east of the Whisper Stones",
+     "where": "chapel_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "fn: Open both sluice valves to drain the nave (0/2)",
+     "where": "chapel_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Light the chapel waystone before the sanctum",
+     "where": "chapel_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Defeat the Cinder Wraith. It learns: do not hit it the same way three times running",
+     "where": "chapel_door",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "Decide who gets the Censer: Tolan (the Tower), Maren (the Chapel), or keep it (use it from your pack)",
+     "where": "npc:maren",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "Give the Censer to the Tower (60 off the debt)",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "maren",
+       "label": "Give the Censer to the Chapel (relight the pilgrim road ward)",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mq4",
+   "name": "Wardbreak Night",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Millbrook saw you stand at the gate. Nobody in this town will forget it.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Speak with Captain Renn at the South Gate",
+     "where": "npc:renn",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "What do you need?",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "After 20:00, tell Renn you are ready (bring water, food and bandages)",
+     "where": "npc:renn",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I'm ready. Close the gate behind me.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "renn",
+       "label": "When do you need me?",
+       "conditional": true,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "fn: The gate held without you last night. After 20:00, tell Renn you are ready to try again",
+     "where": "fn: npc:renn",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I'm ready to try again.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Aldric Voss has come down from the Spire. Speak with him",
+     "where": "npc:aldric",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "aldric",
+       "label": "Master Voss.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redink",
+   "name": "Red Ink",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "brannic",
+   "rewardText": "Brannic slides your working papers back across the desk. \"That is the best bookkeeping this house has seen in ten years.\" It is the nicest thing he has ever said.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "fn: Close 3 case files with no mistakes (0/3)",
+     "where": "ledger_desk",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Ask Brannic for the Voss debt book",
+     "where": "npc:brannic",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "brannic",
+       "label": "Three clean files. Show me the book.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Work through the Voss audit at Brannic's desk (any error and you must start again tomorrow)",
+     "where": "ledger_desk",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Decide what to do with the audit: confront Tolan, take it to Captain Renn, or bring it to Lira Voss",
+     "where": "npc:renn",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "tolan",
+       "label": "I've read your book, Tolan. All of it.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "renn",
+       "label": "Captain, you should see these working papers.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "lira",
+       "label": "Your uncle's clerk has been keeping two sets of truth.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bakers",
+   "name": "Baker's Delivery",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "bram",
+   "rewardText": "+6 crowns, a loaf, and Bram and Tomlin both think better of you.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Carry the five loaves to Tomlin at the Gilded Tankard (don't eat them)",
+     "where": "npc:tomlin",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "tomlin",
+       "label": "Bram's bread, as ordered.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "tomlin",
+       "label": "About Bram's loaves…",
+       "conditional": true,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Tell Bram it's done",
+     "where": "npc:bram",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "bram",
+       "label": "Delivered. Tomlin says you're a saint.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "Maren's Herbs",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "maren",
+   "rewardText": "Two healing draughts, and the Chapel of the Quiet Flame counts you a friend.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "fn: Gather 3 moonpetals in the Vale at night (0/3)",
+     "where": "cairn_whisper_stones",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Bring the moonpetals to Maren",
+     "where": "npc:maren",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "maren",
+       "label": "Three moonpetals.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "The Missing Cart",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "sera",
+   "rewardText": "+18 crowns. Sera sells to you 10% cheaper from now on.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find the wrecked cart on the road east of the raider camp",
+     "where": "cart",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Carry Sera's strongbox back to her (you cannot run with it)",
+     "where": "npc:sera",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "sera",
+       "label": "Your strongbox.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lure",
+   "name": "Fenn's Lucky Lure",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "fenn",
+   "rewardText": "Fenn's lure is settled, one way or the other.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the reed pond west of the Mill Road for a brass lure",
+     "where": "pond",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Return the lure to Fenn at the Tankard, or keep it (it is said to be lucky)",
+     "where": "npc:fenn",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "fenn",
+       "label": "Found it. Here.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "fenn",
+       "label": "I looked. Nothing there. (Keep the lure)",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "name": "Widow Cael's Ring",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "cael",
+   "rewardText": "Harn Cael's cartridge belt: 12 revolver rounds and a tin of oil, forty years old and perfectly kept.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the tallest of the Whisper Stones for a ring",
+     "where": "cairn_whisper_stones",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Bring the ring to Widow Cael",
+     "where": "npc:cael",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "cael",
+       "label": "Is this it?",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "well",
+   "name": "The Cursed Well",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "petch",
+   "rewardText": "+15 crowns from the square's collection plate. The well is sweet again.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Maren for blessed salt",
+     "where": "npc:maren",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "maren",
+       "label": "Petch says you have salt for the well.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "After dark, pour the salt into the well in the square and deal with what comes out",
+     "where": "well",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Tell Old Petch the well is clean",
+     "where": "npc:petch",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "petch",
+       "label": "The well is clean.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coat",
+   "name": "Three Pelts",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "dorran",
+   "rewardText": "Everything at Dorran's smithy now costs you 25% less.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "fn: Bring Dorran 3 hound pelts (0/3 in your pack)",
+     "where": "npc:dorran",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "dorran",
+       "label": "Three pelts.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq1",
+   "name": "The Road East",
+   "kind": "main",
+   "auto": false,
+   "offeredBy": "vole",
+   "rewardText": "+20 crowns. Ashford knows your name now; the coach and the Lodge are open to you.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Follow the East Road out of the East Gate, over the River Wend to Ashford",
+     "where": "ashford",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Give Vole's dispatch to Reeve Garrow in the Reeve's Hall, on the square",
+     "where": "npc:garrow",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "A dispatch from Millbrook's Watch.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq2",
+   "name": "Copper and Silence",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Copper Hollow is quiet again, and the Reach remembers who went down.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Mother Ilse about the miners who came back (the apothecary on the main street)",
+     "where": "npc:ilse",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "ilse",
+       "label": "The Reeve says the miners who came back were sick.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "fn: Find Tam Ferrow by the dock warehouses (take him something hot: an eel pie from Wenna at the Drowned Lantern)",
+     "where": "npc:tam",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "tam",
+       "label": "Here. Eel pie, still hot. Tell me about the Hollow.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "tam",
+       "label": "Tam. I'm going down there. Tell me what happened.",
+       "conditional": true,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Take the hill road north from Ashford's North Gate to Copper Hollow, and go in",
+     "where": "copper_hollow",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Ride the lift cage down to the deep gallery and find out what happened to Brask",
+     "where": "fn: copper_hollow",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "Face what waits in the Wardwrights' Vault, past the deep gallery",
+     "where": "vault",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 5,
+     "text": "Decide what becomes of the ward-copper seam (at the seam, in the Vault)",
+     "where": "vault",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 6,
+     "text": "Report to Reeve Garrow in Ashford",
+     "where": "npc:garrow",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "The Hollow is quiet. Here is what I found.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq3",
+   "name": "Brask's Last Page",
+   "kind": "side",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Sela gave you Brask's salt locket (a charm: wear it from your pack).",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Bring Brask's journal to Sela Brask (the market square by day, her house by night)",
+     "where": "npc:sela",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "sela",
+       "label": "I found his journal. I'm sorry.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq4",
+   "name": "Wolves at the Fold",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "hobb",
+   "rewardText": "+28 crowns, cheese and eggs. Hobb's farm gate prices drop for you.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Wait by the Brookfield sheep pen after dark (from 20:00) and drive off the wolves",
+     "where": "brookfield",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Tell Hobb Varley the pen is safe",
+     "where": "npc:hobb",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "hobb",
+       "label": "Your sheep can sleep. So can you.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq5",
+   "name": "Bluebell",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "nell",
+   "rewardText": "Nell gave you a four-leaf clover in resin (a charm) and an apron full of apples.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the Thornwood trail, past the woodcutters' clearing, for Bluebell",
+     "where": "ewe",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Lead Bluebell back to Nell at Brookfield (she will not be hurried)",
+     "where": "npc:nell",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "nell",
+       "label": "Someone wants to see you.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eq6",
+   "name": "The Toll",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "dace",
+   "rewardText": "+45 crowns. The East Road is free again.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Break the Ash Road toll at the old tower (crossbowmen: use cover, side-step when they aim)",
+     "where": "toll",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Search the bandits' chest at the toll tower",
+     "where": "toll_chest",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Show the coded ledger page to Reeve Garrow, or to Brannic in Millbrook",
+     "where": "npc:garrow",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "garrow",
+       "label": "The toll gang's ledger. It's in code.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "brannic",
+       "label": "Can you read this? It's Ash Road.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wq1",
+   "name": "The Sealed Gate",
+   "kind": "main",
+   "auto": false,
+   "offeredBy": "petch",
+   "rewardText": "+15 crowns. Fernhollow's notice post on the green has work for you.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Ask Captain Renn for the West Gate key (the South Gate by day, the square at midday)",
+     "where": "npc:renn",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "renn",
+       "label": "I need the key to the West Gate.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Unbar the West Gate, in the west wall of Millbrook, past your house",
+     "where": "west_gate",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Follow the West Road over the heath to Fernhollow, on Lake Hallow",
+     "where": "fernhollow",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Speak to Fernhollow's headwoman, Orla Hesk (the longhouse on the green)",
+     "where": "npc:hesk",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "hesk",
+       "label": "Millbrook sends its regards. And asks why the post stopped.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wq2",
+   "name": "The King Under the Hill",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "The Barrow Downs are quieter, and Fernhollow knows who went under the hill.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Find Cadoc Lowen, the barrow-warden (his hut on the east edge of Fernhollow; the Ring of Nine at dusk)",
+     "where": "npc:cadoc",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "cadoc",
+       "label": "Orla Hesk sent me. What is waking?",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Get the bronze barrow-key back from Master Vane at his dig on the Downs",
+     "where": "npc:vane",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "vane",
+       "label": "Buy the key back (60 crowns).",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "vane",
+       "label": "Imagine the letter Millbrook would read: \"Spire scholar robs graves.\"",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "vane",
+       "label": "Give me the key, Vane. Now.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "fn: Bring Gammer Thrush 3 sprigs of heather from the heath for a rowan ward (you have 0)",
+     "where": "npc:thrush",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "thrush",
+       "label": "Cadoc says you can make a ward for Orm's door.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Enter the Barrow of King Orm (the great mound at the north end of the Downs)",
+     "where": "orm_mound",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "fn: Light the three braziers in the Hall of Kings to open the inner door (0/3: your lantern, or a Firebolt)",
+     "where": "hall",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 5,
+     "text": "Face King Orm in the burial chamber. When the lights go out, light them again",
+     "where": "bier",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 6,
+     "text": "Decide what becomes of the Crown of Orm (at the bier)",
+     "where": "bier",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 7,
+     "text": "Tell Orla Hesk it is done",
+     "where": "npc:hesk",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "hesk",
+       "label": "The king under the hill is down.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wq3",
+   "name": "Smoke on the Heath",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "nettle",
+   "rewardText": "+20 crowns. Nettle gave you a hag stone (a charm: wear it from your pack).",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Go to Gorse at the Ring of Nine after dark (20:00 to 04:00) and put out the grave-lights around him",
+     "where": "ring",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Tell Nettle Smeath her husband is coming home",
+     "where": "npc:nettle",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "nettle",
+       "label": "Gorse is on his way home. Slowly.",
+       "conditional": false,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wq4",
+   "name": "Old Grandmother",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "osric",
+   "rewardText": "+18 crowns and Osric's spinners: fish bite sooner on Lake Hallow.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Catch a Hallow pike from the end of the Fernhollow jetty (pike bite best at dawn and dusk)",
+     "where": "jetty",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Show the pike to Old Osric on the jetty",
+     "where": "npc:osric",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "osric",
+       "label": "Is this one of hers?",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wq5",
+   "name": "The Drowned Road",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "liss",
+   "rewardText": "Beds at the Heron and Reed are free for you from now on.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Search the old causeway post in the reed marsh, south of Fernhollow",
+     "where": "marsh_post",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Bring Liss Teague what you found (the Heron and Reed)",
+     "where": "npc:liss",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "liss",
+       "label": "He got as far as the post. He left you this.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sq1",
+   "name": "The Salt Gap",
+   "kind": "main",
+   "auto": false,
+   "offeredBy": "sera",
+   "rewardText": "+30 crowns. The salt carts run again, and Gullhaven's notice post on the quay has work for you.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Buy a blasting charge from Dorran at the smithy (25 crowns)",
+     "where": "npc:dorran",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "dorran",
+       "label": "I need a blasting charge for the Salt Gap (25 crowns).",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Set the charge at the rockfall in the Salt Gap, south of the Whisper Stones, and get well clear (more than 12 m)",
+     "where": "salt_gap",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Follow the Saltway down to the sea, to Gullhaven",
+     "where": "gullhaven",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Find the harbourmaster, Bree Calloway (the harbour office on the quay)",
+     "where": "npc:bree",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "bree",
+       "label": "The Salt Gap is open. Millbrook would like its salt.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sq2",
+   "name": "False Lights",
+   "kind": "main",
+   "auto": true,
+   "offeredBy": null,
+   "rewardText": "Keeper Trewin is cleared, and the coast knows who went into the sea cave.",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Hear Keeper Trewin's side (the lighthouse on the headland, east of the harbour)",
+     "where": "npc:trewin",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "trewin",
+       "label": "Bree says you swear the light was lit.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Search the wreck of the Merry Wren for her log, out on the tidal flats (only at low water, about 06:00–10:00 and 18:00–22:00)",
+     "where": "wreck",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 2,
+     "text": "Find where a false harbour light was shown from: the Gull Tower, the ruin above the Saltway",
+     "where": "gull_tower",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 3,
+     "text": "Find out who is paid when ships go aground: Collector Marrow's desk in the customs house (he sits at it by day)",
+     "where": "customs",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 4,
+     "text": "Follow the money to Wreckers' Cove, west along the shore, and into the sea cave under the cliff",
+     "where": "cove",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 5,
+     "text": "Find what the smugglers keep fed at the back of the sea cave",
+     "where": "grotto",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 6,
+     "text": "Decide what becomes of Collector Marrow (the customs house)",
+     "where": "npc:marrow",
+     "hasDonePredicate": true,
+     "talks": [
+      {
+       "npc": "marrow",
+       "label": "Come with me to Bree Calloway. You can explain the ledger to the whole quay.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "marrow",
+       "label": "This book is worth something to you. 150 crowns, say.",
+       "conditional": true,
+       "sideEffect": true
+      },
+      {
+       "npc": "marrow",
+       "label": "Keep your book. The thing in the cave is dead. That ends it.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "text": "Tell Bree Calloway it is done",
+     "where": "npc:bree",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "bree",
+       "label": "No more false lights on this coast.",
+       "conditional": false,
+       "sideEffect": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sq3",
+   "name": "Mussels and Samphire",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "jowan",
+   "rewardText": "+25 crowns and two crab cakes (Sea legs).",
+   "stages": [
+    {
+     "i": 0,
+     "text": "fn: Bring Jowan 6 mussels and 4 samphire from the tidal flats (you have 0 and 0)",
+     "where": "npc:jowan",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "jowan",
+       "label": "Mussels and samphire, as ordered.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sq4",
+   "name": "The Merry Wren's Bell",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "elowen",
+   "rewardText": "+15 crowns and a shell charm (crabs and the drowned hit you softer).",
+   "stages": [
+    {
+     "i": 0,
+     "text": "Bring up the Merry Wren's bell from her foredeck (the wreck on the flats, at low water)",
+     "where": "wreck",
+     "hasDonePredicate": true,
+     "talks": []
+    },
+    {
+     "i": 1,
+     "text": "Carry the bell to Sister Elowen at the sea chapel (it is heavy: you can only walk)",
+     "where": "npc:elowen",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "elowen",
+       "label": "The Merry Wren's bell.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sq5",
+   "name": "The Keeper's Oil",
+   "kind": "side",
+   "auto": false,
+   "offeredBy": "trewin",
+   "rewardText": "Keeper Trewin gave you his brass spyglass (or 30 crowns if you have one).",
+   "stages": [
+    {
+     "i": 0,
+     "text": "fn: Bring Keeper Trewin 2 flasks of lamp oil (the chandlery on the quay; you have 0)",
+     "where": "npc:trewin",
+     "hasDonePredicate": false,
+     "talks": [
+      {
+       "npc": "trewin",
+       "label": "Two flasks of lamp oil.",
+       "conditional": true,
+       "sideEffect": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flags": {
+  "written": [
+   "attune:",
+   "audit",
+   "auditOpen",
+   "bakersLoaves",
+   "bellRung",
+   "cartFound",
+   "coastDone",
+   "crownFate",
+   "crownKept",
+   "crownSold",
+   "dorranFriend",
+   "endingShown",
+   "engineDown",
+   "eweFound",
+   "foldDone",
+   "gateHeld",
+   "gateStarted",
+   "gateWave",
+   "gorseFreed",
+   "hasSalt",
+   "hobbFriend",
+   "journalRead",
+   "keeperFriend",
+   "ledgerRead",
+   "liftOpen",
+   "liftkeyGiven",
+   "lissFriend",
+   "lureGiven",
+   "lureKept",
+   "mineCheckpoint",
+   "mineEntered",
+   "node:",
+   "orchardDay",
+   "ormDown",
+   "osricSpinners",
+   "pikeShown",
+   "questDone",
+   "questNew",
+   "reachDone",
+   "reachWarded",
+   "ringGiven",
+   "seamFate",
+   "seamOpen",
+   "seraFriend",
+   "tideRead",
+   "tollCleared",
+   "track:",
+   "trewinCleared",
+   "wellCleansed",
+   "wellFight",
+   "wellTainted",
+   "westDone",
+   "westSealed"
+  ],
+  "read": [
+   "audit",
+   "auditOpen",
+   "auditSolved",
+   "barrowEntered",
+   "bellRung",
+   "bellTaken",
+   "cartFound",
+   "caveEntered",
+   "chapelCheckpoint",
+   "chapelCleared",
+   "chapelEntered",
+   "chargeSet",
+   "collectorFate",
+   "crownFate",
+   "endingShown",
+   "engineDown",
+   "eweFound",
+   "foldDone",
+   "gateHeld",
+   "gateStarted",
+   "gateWave",
+   "gorseFreed",
+   "hallLit",
+   "hasSalt",
+   "journalRead",
+   "lanternFound",
+   "ledgerFound",
+   "ledgerRead",
+   "liftOpen",
+   "liftkeyGiven",
+   "logFound",
+   "lureGiven",
+   "lureKept",
+   "mineCheckpoint",
+   "mineEntered",
+   "motherDown",
+   "orchardDay",
+   "ormDown",
+   "pikeShown",
+   "q:mq1:0",
+   "questDone",
+   "questNew",
+   "reachWarded",
+   "ringGiven",
+   "saltGapOpen",
+   "seamFate",
+   "tideRead",
+   "tollCleared",
+   "trewinCleared",
+   "valveA",
+   "valveB",
+   "wellCleansed",
+   "wellFight",
+   "westGateOpen"
+  ]
+ },
+ "npcs": [
+  {
+   "id": "bram",
+   "name": "Bram Thatch, baker",
+   "home": "hh_bakery",
+   "work": [
+    "06:00-20:00 market.stall.bram"
+   ],
+   "sourceStops": [
+    "6-20h (-7,6.4) idle",
+    "20-30h (16,13.8) idle"
+   ]
+  },
+  {
+   "id": "sera",
+   "name": "Sera Vint, store owner",
+   "home": "hh_store",
+   "work": [
+    "06:00-11:00 stop:0",
+    "11:00-13:00 stop:1",
+    "13:00-19:00 stop:2"
+   ],
+   "sourceStops": [
+    "7-11h (-6,2.6) idle",
+    "11-13h (2,3) idle",
+    "13-19h (-5,2.4) idle",
+    "19-31h (-26,11) idle"
+   ]
+  },
+  {
+   "id": "brannic",
+   "name": "Brannic, keeper of the town ledger",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "8-17h (9.2,-11) write",
+    "17-32h (13,-2) idle"
+   ]
+  },
+  {
+   "id": "tolan",
+   "name": "Tolan, Aldric's clerk",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-19h (18.6,-10) idle",
+    "19-31h (18.6,-10) idle"
+   ]
+  },
+  {
+   "id": "vole",
+   "name": "Sergeant Vole, South Gate",
+   "home": "hh_watch_barracks",
+   "work": [
+    "17:30-10:00 stop:0"
+   ],
+   "sourceStops": [
+    "0-32h (-1.8,30.5) idle"
+   ]
+  },
+  {
+   "id": "petch",
+   "name": "Old Petch",
+   "home": "hh_petch_cottage",
+   "work": [
+    "06:00-18:00 stop:0"
+   ],
+   "sourceStops": [
+    "8-18h (-3,8.6) sit",
+    "18-32h (-16,7) idle"
+   ]
+  },
+  {
+   "id": "maren",
+   "name": "Maren Soloway, priestess of the Quiet Flame",
+   "home": "hh_chapel_cell",
+   "work": [
+    "06:00-22:00 stop:0"
+   ],
+   "sourceStops": [
+    "0-32h (-14.5,-19.7) idle"
+   ]
+  },
+  {
+   "id": "dorran",
+   "name": "Dorran Kade, blacksmith",
+   "home": "hh_smith_cottage",
+   "work": [
+    "06:00-18:00 stop:0"
+   ],
+   "sourceStops": [
+    "7-18h (26.2,17.6) hammer",
+    "18-31h (26.6,15) idle"
+   ]
+  },
+  {
+   "id": "tomlin",
+   "name": "Tomlin Wren, innkeeper of the Gilded Tankard",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-16,13.4) idle"
+   ]
+  },
+  {
+   "id": "fenn",
+   "name": "Fenn Marlow, hunter",
+   "home": "hh_fenn_cottage",
+   "work": [
+    "09:00-23:00 stop:0"
+   ],
+   "sourceStops": [
+    "0-32h (-18.6,10.4) sit"
+   ]
+  },
+  {
+   "id": "noname",
+   "name": "A man with no name",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "16-30h (-13.4,10.4) idle",
+    "0-6h (-13.4,10.4) idle",
+    "6-16h (-40.2,30.2) idle"
+   ]
+  },
+  {
+   "id": "renn",
+   "name": "Captain Ilsa Renn of the Watch",
+   "home": "hh_watch_barracks",
+   "work": [
+    "06:00-10:00 stop:0",
+    "10:00-14:00 stop:1",
+    "14:00-23:00 stop:2"
+   ],
+   "sourceStops": [
+    "6-10h (2.2,29.6) idle",
+    "10-14h (6,-1) idle",
+    "14-30h (2.2,29.6) idle"
+   ]
+  },
+  {
+   "id": "lira",
+   "name": "Lira Voss, scholar of the Spire",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-20h (-31.6,22) idle",
+    "20-31h (-32.4,23.2) idle"
+   ]
+  },
+  {
+   "id": "aldric",
+   "name": "Aldric Voss, Town Mage",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-31.4,24.6) idle"
+   ]
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-11h (3.5,4.5) idle",
+    "11-15h (-4.5,-3) idle",
+    "15-20h (7,8.4) idle",
+    "20-31h (-11.6,16.5) idle"
+   ]
+  },
+  {
+   "id": "yara",
+   "name": "Yara Fen, herbalist",
+   "home": "hh_herb_cottage",
+   "work": [
+    "06:00-12:00 stop:0",
+    "12:00-18:00 stop:1"
+   ],
+   "sourceStops": [
+    "6-12h (-9.4,-15.4) idle",
+    "12-18h (-9.2,3.4) idle",
+    "18-30h (-9.4,-15.4) idle"
+   ]
+  },
+  {
+   "id": "cael",
+   "name": "Widow Cael",
+   "home": "hh_cael",
+   "work": [
+    "08:00-19:00 stop:0"
+   ],
+   "sourceStops": [
+    "8-19h (22.4,-2) idle",
+    "19-32h (23.2,-3.4) idle"
+   ]
+  },
+  {
+   "id": "garrow",
+   "name": "Reeve Hollis Garrow",
+   "home": "hh_garrow",
+   "work": [
+    "08:00-17:00 stop:0",
+    "17:00-20:00 stop:1"
+   ],
+   "sourceStops": [
+    "8-17h (266,-13.6) write",
+    "17-20h (264,6.5) idle",
+    "20-32h (285,-12.5) idle"
+   ]
+  },
+  {
+   "id": "wenna",
+   "name": "Wenna Brightwater, keeper of the Drowned Lantern",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (236,23.1) idle"
+   ]
+  },
+  {
+   "id": "jory",
+   "name": "Jory, a regular",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "11-26h (241.5,24.4) drinkMug",
+    "26-35h (238,27.8) sitGround"
+   ]
+  },
+  {
+   "id": "merrin",
+   "name": "Merrin Vale, a travelling bard",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "10-17h (262,21.5) lute",
+    "18-25h (240,28.2) lute",
+    "25-34h (244,27) idle"
+   ]
+  },
+  {
+   "id": "dace",
+   "name": "Lodge-master Dace Morrow",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-19h (281,26.5) idle",
+    "19-23h (243,25.5) idle",
+    "23-31h (283,27.5) idle"
+   ]
+  },
+  {
+   "id": "ilse",
+   "name": "Mother Ilse, apothecary",
+   "home": "hh_ilse",
+   "work": [
+    "07:00-19:00 stop:0"
+   ],
+   "sourceStops": [
+    "7-19h (234,2.6) idle",
+    "19-31h (234.5,-15) idle"
+   ]
+  },
+  {
+   "id": "corwin",
+   "name": "Corwin Hale, gunsmith",
+   "home": "hh_hale",
+   "work": [
+    "08:00-18:00 stop:0",
+    "18:00-22:00 stop:1"
+   ],
+   "sourceStops": [
+    "8-18h (280.5,2.7) hammer",
+    "18-22h (242.9,23.8) idle",
+    "22-32h (291,9.6) idle"
+   ]
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin Reed, curios and charms",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "9-18h (253,2.1) idle",
+    "18-21h (270,16) idle",
+    "21-33h (251,-2) idle"
+   ]
+  },
+  {
+   "id": "oskar",
+   "name": "Oskar Penn, fish and tackle",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "5-14h (224.2,28.5) idle",
+    "14-19h (209.6,44) fish",
+    "19-23h (243.5,26.5) idle",
+    "23-29h (225,33) idle"
+   ]
+  },
+  {
+   "id": "aldous",
+   "name": "Brother Aldous, keeper of the shrine",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (255.5,26.1) idle"
+   ]
+  },
+  {
+   "id": "greta",
+   "name": "Greta Holm, bathhouse keeper",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-22h (296,19.2) sweep",
+    "22-30h (290,10.5) idle"
+   ]
+  },
+  {
+   "id": "joss",
+   "name": "Joss, coachman",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-20h (223.4,14.6) idle",
+    "20-31h (244.5,24) idle"
+   ]
+  },
+  {
+   "id": "tam",
+   "name": "Tam Ferrow, miner",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (224.6,45.2) sitGround"
+   ]
+  },
+  {
+   "id": "sela",
+   "name": "Sela Brask",
+   "home": "hh_brask",
+   "work": [
+    "08:00-18:00 stop:0"
+   ],
+   "sourceStops": [
+    "8-18h (262,4.6) idle",
+    "18-32h (236,34.6) idle"
+   ]
+  },
+  {
+   "id": "harl",
+   "name": "Old Harl, retired miner",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "9-19h (266,16.4) sit",
+    "19-33h (240,29) idle"
+   ]
+  },
+  {
+   "id": "kit",
+   "name": "Kit",
+   "home": "hh_brask",
+   "work": [
+    "07:00-11:00 stop:0",
+    "11:00-14:00 stop:1",
+    "14:00-18:00 stop:2",
+    "18:00-21:00 stop:3"
+   ],
+   "sourceStops": [
+    "7-11h (258,10) idle",
+    "11-14h (222,32) idle",
+    "14-18h (274,15) idle",
+    "18-21h (247,20) idle",
+    "21-31h (236,38.5) idle"
+   ]
+  },
+  {
+   "id": "edda",
+   "name": "Corporal Edda Strand, bridge watch",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (219.5,6.8) guard"
+   ]
+  },
+  {
+   "id": "pell",
+   "name": "Watchman Pell, West Gate",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (229.9,8.6) guard"
+   ]
+  },
+  {
+   "id": "hobb",
+   "name": "Hobb Varley, farmer",
+   "home": "hh_varley",
+   "work": [
+    "06:00-12:00 stop:0",
+    "12:00-14:00 stop:1",
+    "14:00-19:00 stop:2"
+   ],
+   "sourceStops": [
+    "6-12h (100,15.5) shoveling",
+    "12-14h (96.5,-13) idle",
+    "14-19h (112,1.5) idle",
+    "19-30h (95,-16.5) idle"
+   ]
+  },
+  {
+   "id": "nell",
+   "name": "Nell Varley",
+   "home": "hh_varley",
+   "work": [
+    "06:00-10:00 stop:0",
+    "10:00-16:00 stop:1",
+    "16:00-19:00 stop:2"
+   ],
+   "sourceStops": [
+    "6-10h (100,-6.5) sweep",
+    "10-16h (133,21.5) pick",
+    "16-19h (116,-2) idle",
+    "19-30h (98,-15) idle"
+   ]
+  },
+  {
+   "id": "ulric",
+   "name": "Ulric Ashdown, woodcutter",
+   "home": "hh_woodcutters",
+   "work": [
+    "07:00-17:00 stop:0"
+   ],
+   "sourceStops": [
+    "7-17h (163.5,-52.5) chop",
+    "17-31h (167.4,-55.5) sitGround"
+   ]
+  },
+  {
+   "id": "mags",
+   "name": "Mags the pedlar",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-10h (48,3.2) idle",
+    "10-13h (103,8.2) idle",
+    "13-18h (258,17) idle",
+    "18-31h (242,25.5) idle"
+   ]
+  },
+  {
+   "id": "hesk",
+   "name": "Orla Hesk, headwoman of Fernhollow",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-16h (-278.5,-10.6) write",
+    "16-21h (-269,6.5) idle",
+    "21-31h (-274.5,-6.8) sit"
+   ]
+  },
+  {
+   "id": "teague",
+   "name": "Davin Teague, keeper of the Heron and Reed",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-260,-10.9) idle"
+   ]
+  },
+  {
+   "id": "liss",
+   "name": "Liss Teague",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "8-18h (-258.6,-5.6) idle",
+    "18-24h (-256.4,-8.2) idle",
+    "24-32h (-264,-6.4) sit"
+   ]
+  },
+  {
+   "id": "cadoc",
+   "name": "Cadoc Lowen, barrow-warden",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-15h (-243,-13.6) idle",
+    "15-20h (-183.6,-62.4) kneel",
+    "20-30h (-240.5,-7.5) idle"
+   ]
+  },
+  {
+   "id": "thrush",
+   "name": "Gammer Thrush, wise woman",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-17h (-263.6,51) stir",
+    "17-20h (-266.6,42.4) pick",
+    "20-31h (-260.4,48.6) sit"
+   ]
+  },
+  {
+   "id": "marra",
+   "name": "Marra Quill, boatwright",
+   "home": "hh_quill",
+   "work": [
+    "07:00-18:00 stop:0",
+    "18:00-22:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-18h (-291.8,10.8) hammer",
+    "18-22h (-270.5,15.5) idle",
+    "22-31h (-293,29) idle"
+   ]
+  },
+  {
+   "id": "osric",
+   "name": "Old Osric, pike fisher",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "5-20h (-309,0.62) fish",
+    "20-29h (-263,-3.5) sit"
+   ]
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba Rook, smokehouse",
+   "home": "hh_quill",
+   "work": [
+    "06:00-19:00 stop:0",
+    "19:00-23:00 stop:1"
+   ],
+   "sourceStops": [
+    "6-19h (-278,21.6) stir",
+    "19-23h (-268.5,17) idle",
+    "23-30h (-293,27.2) idle"
+   ]
+  },
+  {
+   "id": "tobin",
+   "name": "Tobin Crake, smith",
+   "home": "hh_crake",
+   "work": [
+    "07:00-18:00 stop:0",
+    "18:00-23:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-18h (-265.4,29.5) hammer",
+    "18-23h (-257,-3.5) drinkMug",
+    "23-31h (-248.5,25) idle"
+   ]
+  },
+  {
+   "id": "wynn",
+   "name": "Wynn Calder, shepherd",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-20h (-139.4,34) idle",
+    "20-30h (-141.6,41.4) sitGround"
+   ]
+  },
+  {
+   "id": "vane",
+   "name": "Master Edwin Vane, antiquarian",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "8-18h (-160.5,-26.6) write",
+    "18-32h (-163.4,-22.8) idle"
+   ]
+  },
+  {
+   "id": "sully",
+   "name": "Sully, Vane's digger",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-19h (-159.4,-34.2) shoveling",
+    "19-31h (-165.4,-22.4) sitGround"
+   ]
+  },
+  {
+   "id": "nettle",
+   "name": "Nettle Smeath, charcoal burner",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-106.2,-25.2) sit"
+   ]
+  },
+  {
+   "id": "gorse",
+   "name": "Gorse Smeath, charcoal burner",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-20h (-102.5,-32.4) sweep",
+    "20-30h (-101.2,-25.4) sit"
+   ]
+  },
+  {
+   "id": "gorse_lost",
+   "name": "Gorse Smeath, staring at nothing",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-186,-64.2) sitGround"
+   ]
+  },
+  {
+   "id": "garth",
+   "name": "Watchman Odo Garth, West Gate",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (-39.8,8.6) guard"
+   ]
+  },
+  {
+   "id": "bree",
+   "name": "Bree Calloway, harbourmaster",
+   "home": "hh_calloway",
+   "work": [
+    "06:00-11:00 stop:0",
+    "11:00-17:00 stop:1",
+    "17:00-20:00 stop:2",
+    "20:00-23:00 stop:3"
+   ],
+   "sourceStops": [
+    "6-11h (61,364.2) idle",
+    "11-17h (57.2,355.2) write",
+    "17-20h (67.4,364.6) point",
+    "20-23h (72.6,348.2) drinkMug",
+    "23-30h (61,326.6) sit"
+   ]
+  },
+  {
+   "id": "jowan",
+   "name": "Jowan Penhale, keeper of the Anchor and Gull",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "0-32h (70,342.2) idle"
+   ]
+  },
+  {
+   "id": "trewin",
+   "name": "Amos Trewin, lighthouse keeper",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-12h (150.2,385.6) lookAround",
+    "12-18h (145.4,384.2) hammer",
+    "18-22h (151,386.6) idle",
+    "22-30h (144,377.8) sit"
+   ]
+  },
+  {
+   "id": "marrow",
+   "name": "Collector Silas Marrow, customs",
+   "home": "hh_marrow",
+   "work": [
+    "07:00-19:00 stop:0",
+    "19:00-23:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-19h (91,343) write",
+    "19-23h (78.6,345.4) drinkMug",
+    "23-31h (111,327.6) sit"
+   ]
+  },
+  {
+   "id": "morwenna",
+   "name": "Morwenna Kitto, fish auction",
+   "home": "hh_kitto",
+   "work": [
+    "05:00-13:00 stop:0",
+    "13:00-18:00 stop:1",
+    "18:00-22:00 stop:2"
+   ],
+   "sourceStops": [
+    "5-13h (91,362.6) idle",
+    "13-18h (87,362.6) stir",
+    "18-22h (69.4,348.4) drinkMug",
+    "22-29h (101,325.6) sit"
+   ]
+  },
+  {
+   "id": "nan",
+   "name": "Nan Polgreen, net-mender",
+   "home": "hh_polgreen",
+   "work": [
+    "07:00-18:00 stop:0",
+    "18:00-21:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-18h (107,359) mendNet",
+    "18-21h (72.4,351) sit",
+    "21-31h (129,331.6) sit"
+   ]
+  },
+  {
+   "id": "tegen",
+   "name": "Tegen Rowse, shipwright",
+   "home": "hh_polgreen",
+   "work": [
+    "07:00-18:00 stop:0",
+    "18:00-22:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-18h (128.2,361) hammer",
+    "18-22h (76.6,349.4) drinkMug",
+    "22-31h (129,331.2) sit"
+   ]
+  },
+  {
+   "id": "elowen",
+   "name": "Sister Elowen of the sea chapel",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "6-12h (46.4,327.2) idle",
+    "12-16h (52.2,333.4) sweep",
+    "16-30h (46.4,331.4) kneel"
+   ]
+  },
+  {
+   "id": "jago",
+   "name": "Captain Jago Vosper (retired)",
+   "home": "hh_vosper",
+   "work": [
+    "08:00-18:00 stop:0",
+    "18:00-23:00 stop:1"
+   ],
+   "sourceStops": [
+    "8-18h (81,364.6) sit",
+    "18-23h (68.8,348.6) drinkMug",
+    "23-32h (71,322.6) sit"
+   ]
+  },
+  {
+   "id": "pasco",
+   "name": "Pasco Hendy, chandler",
+   "home": "hh_marrow",
+   "work": [
+    "07:00-19:00 stop:0",
+    "19:00-22:00 stop:1"
+   ],
+   "sourceStops": [
+    "7-19h (106,344.9) idle",
+    "19-22h (75.6,351.6) drinkMug",
+    "22-31h (111,328.2) sit"
+   ]
+  },
+  {
+   "id": "lowdy",
+   "name": "Lowdy Pengelly, mussel-picker",
+   "home": "hh_calloway",
+   "work": [
+    "06:00-10:00 stop:0",
+    "10:00-18:00 stop:1",
+    "18:00-22:00 stop:2"
+   ],
+   "sourceStops": [
+    "6-10h (-8.6,360.4) pick",
+    "10-18h (66.2,365.6) scrub",
+    "18-22h (-18.4,358.6) pick",
+    "22-30h (59,326.2) sit"
+   ]
+  },
+  {
+   "id": "treloar",
+   "name": "Old Treloar, salt carter",
+   "home": null,
+   "work": null,
+   "sourceStops": [
+    "7-19h (19.4,203.4) sitGround",
+    "19-31h (77.8,346.6) drinkMug"
+   ]
+  }
+ ],
+ "homes": [
+  "hh_cael",
+  "hh_store",
+  "hh_bakery",
+  "hh_chapel_cell",
+  "hh_smith_cottage",
+  "hh_petch_cottage",
+  "hh_fenn_cottage",
+  "hh_herb_cottage",
+  "hh_watch_barracks",
+  "hh_varley",
+  "hh_woodcutters",
+  "hh_hale",
+  "hh_ilse",
+  "hh_garrow",
+  "hh_brask",
+  "hh_crake",
+  "hh_quill",
+  "hh_calloway",
+  "hh_vosper",
+  "hh_kitto",
+  "hh_marrow",
+  "hh_polgreen"
+ ],
+ "interactables": [
+  {
+   "id": "bed",
+   "x": -32.2,
+   "z": -12.4,
+   "label": "Sleep"
+  },
+  {
+   "id": "hearth",
+   "x": -32.7,
+   "z": -5.4,
+   "label": "Cook / eat"
+  },
+  {
+   "id": "chair",
+   "x": -31.2,
+   "z": -7.9,
+   "label": "Sit by the fire"
+  },
+  {
+   "id": "cistern",
+   "x": -28.5,
+   "z": -13,
+   "label": "Drink from the cistern"
+  },
+  {
+   "id": "privy",
+   "x": -24.8,
+   "z": -13.3,
+   "label": "Use the privy"
+  },
+  {
+   "id": "basin",
+   "x": -23.4,
+   "z": -13.8,
+   "label": "Wash hands and face at the basin"
+  },
+  {
+   "id": "shower",
+   "x": -23.6,
+   "z": -11.6,
+   "label": "Take a shower"
+  },
+  {
+   "id": "medical",
+   "x": -28.5,
+   "z": -4.9,
+   "label": "Treat wounds"
+  },
+  {
+   "id": "chest",
+   "x": -24,
+   "z": -4.9,
+   "label": "Open your chest"
+  },
+  {
+   "id": "well",
+   "x": 0,
+   "z": 1.6,
+   "label": "Drink from the well"
+  },
+  {
+   "id": "board",
+   "x": 5.6,
+   "z": -2.9,
+   "label": "Contract board"
+  },
+  {
+   "id": "market",
+   "x": -7,
+   "z": 3.4,
+   "label": "Market stall"
+  },
+  {
+   "id": "ledger_desk",
+   "x": 11,
+   "z": -9.2,
+   "label": "Work a ledger shift"
+  },
+  {
+   "id": "clerk",
+   "x": 16.3,
+   "z": -10,
+   "label": "Aldric's clerk (debt)"
+  },
+  {
+   "id": "bar",
+   "x": -16.6,
+   "z": 11.8,
+   "label": "Order at the bar"
+  },
+  {
+   "id": "dice",
+   "x": -13.3,
+   "z": 12,
+   "label": "Play dice"
+  },
+  {
+   "id": "flame",
+   "x": -14.5,
+   "z": -19,
+   "label": "Kneel at the Quiet Flame"
+  },
+  {
+   "id": "anvil",
+   "x": 24.4,
+   "z": 16,
+   "label": "Dorran's forge: gear and repairs"
+  },
+  {
+   "id": "spire_door",
+   "x": -32.2,
+   "z": 22,
+   "label": "Knock at Aldric's Spire"
+  },
+  {
+   "id": "cairn_mill_road",
+   "x": -27,
+   "z": 76.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_raider_camp",
+   "x": 35,
+   "z": 90.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_whisper_stones",
+   "x": 5,
+   "z": 122.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_thornwood",
+   "x": 171,
+   "z": -53.2,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_toll_tower",
+   "x": 181,
+   "z": 38.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_brookfield",
+   "x": 133,
+   "z": -5.2,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_hollow_road",
+   "x": 259,
+   "z": -73.2,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_heath_road",
+   "x": -123,
+   "z": 38.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_barrow_downs",
+   "x": -181,
+   "z": -53.2,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_reed_marsh",
+   "x": -281,
+   "z": 104.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_saltway",
+   "x": 35,
+   "z": 218.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_gull_tower",
+   "x": 69,
+   "z": 262.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_tidal_flats",
+   "x": -9,
+   "z": 370.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "cairn_wreckers_cove",
+   "x": -85,
+   "z": 366.8,
+   "label": "Waystone cairn"
+  },
+  {
+   "id": "herb_0",
+   "x": -23.5,
+   "z": 75,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_1",
+   "x": -39.5,
+   "z": 78.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_2",
+   "x": -30,
+   "z": 63,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_3",
+   "x": -41.5,
+   "z": 68,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_4",
+   "x": 38.5,
+   "z": 89,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_5",
+   "x": 22.5,
+   "z": 92.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_6",
+   "x": 32,
+   "z": 77,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_7",
+   "x": 20.5,
+   "z": 82,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_8",
+   "x": 8.5,
+   "z": 121,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_9",
+   "x": -7.5,
+   "z": 124.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_10",
+   "x": 2,
+   "z": 109,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_11",
+   "x": -9.5,
+   "z": 114,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_12",
+   "x": 174.5,
+   "z": -55,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_13",
+   "x": 158.5,
+   "z": -51.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_14",
+   "x": 168,
+   "z": -67,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_15",
+   "x": 156.5,
+   "z": -62,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_16",
+   "x": 184.5,
+   "z": 37,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_17",
+   "x": 168.5,
+   "z": 40.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_18",
+   "x": 178,
+   "z": 25,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_19",
+   "x": 166.5,
+   "z": 30,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_20",
+   "x": 136.5,
+   "z": -7,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_21",
+   "x": 120.5,
+   "z": -3.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_22",
+   "x": 130,
+   "z": -19,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_23",
+   "x": 118.5,
+   "z": -14,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_24",
+   "x": 262.5,
+   "z": -75,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_25",
+   "x": 246.5,
+   "z": -71.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_26",
+   "x": 256,
+   "z": -87,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_27",
+   "x": 244.5,
+   "z": -82,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_28",
+   "x": -119.5,
+   "z": 37,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_29",
+   "x": -135.5,
+   "z": 40.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_30",
+   "x": -126,
+   "z": 25,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_31",
+   "x": -137.5,
+   "z": 30,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_32",
+   "x": -177.5,
+   "z": -55,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_33",
+   "x": -193.5,
+   "z": -51.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_34",
+   "x": -184,
+   "z": -67,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_35",
+   "x": -195.5,
+   "z": -62,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_36",
+   "x": -277.5,
+   "z": 103,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_37",
+   "x": -293.5,
+   "z": 106.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_38",
+   "x": -284,
+   "z": 91,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_39",
+   "x": -295.5,
+   "z": 96,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_40",
+   "x": 38.5,
+   "z": 217,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_41",
+   "x": 22.5,
+   "z": 220.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_42",
+   "x": 32,
+   "z": 205,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_43",
+   "x": 20.5,
+   "z": 210,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_44",
+   "x": 72.5,
+   "z": 261,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_45",
+   "x": 56.5,
+   "z": 264.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_46",
+   "x": 66,
+   "z": 249,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_47",
+   "x": 54.5,
+   "z": 254,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_48",
+   "x": -5.5,
+   "z": 369,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_49",
+   "x": -21.5,
+   "z": 372.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_50",
+   "x": -12,
+   "z": 357,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_51",
+   "x": -23.5,
+   "z": 362,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_52",
+   "x": -81.5,
+   "z": 365,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_53",
+   "x": -97.5,
+   "z": 368.5,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_54",
+   "x": -88,
+   "z": 353,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "moon_55",
+   "x": -99.5,
+   "z": 358,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "moon_56",
+   "x": 9.5,
+   "z": 123.5,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "moon_57",
+   "x": 1.5,
+   "z": 128.5,
+   "label": "Cut the moonpetal"
+  },
+  {
+   "id": "herb_58",
+   "x": -18,
+   "z": 52,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "herb_59",
+   "x": 16,
+   "z": 60,
+   "label": "Pick Vale herbs"
+  },
+  {
+   "id": "pond",
+   "x": -49.6,
+   "z": 83.5,
+   "label": "Search the reeds"
+  },
+  {
+   "id": "cart",
+   "x": 50.6,
+   "z": 95.1,
+   "label": "Search the wrecked cart"
+  },
+  {
+   "id": "offering",
+   "x": 7,
+   "z": 116.7,
+   "label": "Search the foot of the tallest stone"
+  },
+  {
+   "id": "mill_door",
+   "x": -41.5,
+   "z": 66,
+   "label": "Go down into the Old Mill"
+  },
+  {
+   "id": "mill_exit",
+   "x": 0,
+   "z": -300.8,
+   "label": "Climb back out to the Vale"
+  },
+  {
+   "id": "mill_note_1",
+   "x": 3,
+   "z": -303.1,
+   "label": "Read the scratched note"
+  },
+  {
+   "id": "mill_lever",
+   "x": -16,
+   "z": -306,
+   "label": "Pull the rusted lever"
+  },
+  {
+   "id": "mill_crate_1",
+   "x": -13,
+   "z": -302.5,
+   "label": "Search the miller's crate"
+  },
+  {
+   "id": "mill_note_2",
+   "x": -9,
+   "z": -309.8,
+   "label": "Read the ledger page nailed to a post"
+  },
+  {
+   "id": "mill_waystone",
+   "x": 2.5,
+   "z": -333.6,
+   "label": "Light the waystone (checkpoint)"
+  },
+  {
+   "id": "mill_crate_2",
+   "x": 5.6,
+   "z": -337.5,
+   "label": "Search the sealed crate"
+  },
+  {
+   "id": "mill_note_3",
+   "x": -2,
+   "z": -339.2,
+   "label": "Read the words cut into the door"
+  },
+  {
+   "id": "mill_crate_3",
+   "x": 9.5,
+   "z": -360.5,
+   "label": "Search the Patriarch's hoard"
+  },
+  {
+   "id": "chapel_door",
+   "x": 47.4,
+   "z": 122.4,
+   "label": "Wade down into the Sunken Chapel"
+  },
+  {
+   "id": "chapel_exit",
+   "x": 160,
+   "z": -301.8,
+   "label": "Climb the steps back to the Vale"
+  },
+  {
+   "id": "chapel_note_1",
+   "x": 163,
+   "z": -305.1,
+   "label": "Read the pilgrims' tablet"
+  },
+  {
+   "id": "chapel_valve_a",
+   "x": 146.6,
+   "z": -318,
+   "label": "Turn the sluice valve"
+  },
+  {
+   "id": "chapel_valve_b",
+   "x": 173.4,
+   "z": -318,
+   "label": "Turn the sluice valve"
+  },
+  {
+   "id": "chapel_note_2",
+   "x": 150.8,
+   "z": -315.6,
+   "label": "Read the scratches on the shrine"
+  },
+  {
+   "id": "chapel_crate_1",
+   "x": 169.2,
+   "z": -320.2,
+   "label": "Search the sexton's chest"
+  },
+  {
+   "id": "chapel_waystone",
+   "x": 160.9,
+   "z": -332,
+   "label": "Light the waystone (checkpoint)"
+  },
+  {
+   "id": "chapel_crate_2",
+   "x": 158.5,
+   "z": -330,
+   "label": "Search the reliquary box"
+  },
+  {
+   "id": "chapel_note_3",
+   "x": 158.4,
+   "z": -335.2,
+   "label": "Read the words burned into the lintel"
+  },
+  {
+   "id": "chapel_crate_3",
+   "x": 160,
+   "z": -353.2,
+   "label": "Search the altar"
+  },
+  {
+   "id": "coach_mb",
+   "x": 47.5,
+   "z": 8.2,
+   "label": "Take the coach to Ashford"
+  },
+  {
+   "id": "farm_hearth",
+   "x": 96.5,
+   "z": -17.2,
+   "label": "Warm yourself at the Varley hearth"
+  },
+  {
+   "id": "farm_well",
+   "x": 102.5,
+   "z": -8.2,
+   "label": "Drink from the farm well"
+  },
+  {
+   "id": "orchard",
+   "x": 133,
+   "z": 24,
+   "label": "Pick windfall apples"
+  },
+  {
+   "id": "hollow_oak",
+   "x": 150,
+   "z": -92.8,
+   "label": "Look inside the Hollow Oak"
+  },
+  {
+   "id": "toll_chest",
+   "x": 174,
+   "z": 36.6,
+   "label": "Search the toll chest"
+  },
+  {
+   "id": "fish_bridge",
+   "x": 215.6,
+   "z": 21,
+   "label": "Fish the Wend"
+  },
+  {
+   "id": "fish_ford",
+   "x": 202.5,
+   "z": 107,
+   "label": "Fish the Wend"
+  },
+  {
+   "id": "fish_pond",
+   "x": -50.2,
+   "z": 85.6,
+   "label": "Fish the reed pond"
+  },
+  {
+   "id": "fountain",
+   "x": 266,
+   "z": 15.3,
+   "label": "Drink from the fountain"
+  },
+  {
+   "id": "gun_bench",
+   "x": 279.6,
+   "z": 2.6,
+   "label": "Work bench: clean your gun"
+  },
+  {
+   "id": "inn_bed",
+   "x": 244.3,
+   "z": 28.6,
+   "label": "Rent a bed for the night"
+  },
+  {
+   "id": "inn_bar",
+   "x": 236,
+   "z": 23.4,
+   "label": "Lean on the bar"
+  },
+  {
+   "id": "shrine",
+   "x": 255.5,
+   "z": 22.7,
+   "label": "Kneel at the Quiet Flame"
+  },
+  {
+   "id": "lodge_board",
+   "x": 279,
+   "z": 28.4,
+   "label": "Read the Lodge notices"
+  },
+  {
+   "id": "lodge_stores",
+   "x": 274.9,
+   "z": 24,
+   "label": "Lodge stores"
+  },
+  {
+   "id": "bath",
+   "x": 297.5,
+   "z": 20.8,
+   "label": "Take a hot bath (4 crowns)"
+  },
+  {
+   "id": "fish_dock",
+   "x": 208.4,
+   "z": 44,
+   "label": "Fish from the pier end"
+  },
+  {
+   "id": "coach_ash",
+   "x": 222.8,
+   "z": 15.9,
+   "label": "Take the coach to Millbrook"
+  },
+  {
+   "id": "mine_door",
+   "x": 262,
+   "z": -119.4,
+   "label": "Enter Copper Hollow"
+  },
+  {
+   "id": "lift_house",
+   "x": 270.2,
+   "z": -115,
+   "label": "The winding gear"
+  },
+  {
+   "id": "miner_camp",
+   "x": 251.5,
+   "z": -108,
+   "label": "Search the miners' camp"
+  },
+  {
+   "id": "ore_0",
+   "x": 240,
+   "z": -115.4,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "ore_1",
+   "x": 284,
+   "z": -116.4,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "ore_2",
+   "x": 236,
+   "z": -99.4,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "ore_3",
+   "x": 292,
+   "z": -103.4,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "shroom_0",
+   "x": 160,
+   "z": -40,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_1",
+   "x": 172,
+   "z": -70,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_2",
+   "x": 145,
+   "z": -60,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_3",
+   "x": 190,
+   "z": -86,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_4",
+   "x": 156,
+   "z": -102,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_5",
+   "x": 180,
+   "z": -30,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_6",
+   "x": 140,
+   "z": -28,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "shroom_7",
+   "x": 195,
+   "z": -50,
+   "label": "Pick the mushrooms"
+  },
+  {
+   "id": "berry_8",
+   "x": 138,
+   "z": -18,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "berry_9",
+   "x": 146,
+   "z": -14,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "berry_10",
+   "x": 186,
+   "z": -18,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "berry_11",
+   "x": 176,
+   "z": -96,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "berry_12",
+   "x": 198,
+   "z": -66,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "berry_13",
+   "x": 133,
+   "z": 40,
+   "label": "Pick thornberries"
+  },
+  {
+   "id": "mine_exit",
+   "x": 330,
+   "z": -302.5,
+   "label": "Walk back out into daylight"
+  },
+  {
+   "id": "mine_ore_0",
+   "x": 319.6,
+   "z": -320,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "mine_ore_1",
+   "x": 340.4,
+   "z": -325,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "mine_ore_2",
+   "x": 319.6,
+   "z": -332,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "mine_ore_3",
+   "x": 338,
+   "z": -334.4,
+   "label": "Work the copper seam"
+  },
+  {
+   "id": "mine_note_1",
+   "x": 339,
+   "z": -319.8,
+   "label": "Read the shift board"
+  },
+  {
+   "id": "mine_crate_1",
+   "x": 321,
+   "z": -318.6,
+   "label": "Search the crate"
+  },
+  {
+   "id": "mine_lift",
+   "x": 337.7,
+   "z": -333,
+   "label": "The lift cage"
+  },
+  {
+   "id": "mine_lift_up",
+   "x": 330,
+   "z": -343.2,
+   "label": "Ride the lift back up"
+  },
+  {
+   "id": "mine_waystone",
+   "x": 331.9,
+   "z": -353,
+   "label": "Light the old waystone"
+  },
+  {
+   "id": "mine_note_2",
+   "x": 327.8,
+   "z": -356,
+   "label": "Read Brask's last pages"
+  },
+  {
+   "id": "mine_crate_2",
+   "x": 327.9,
+   "z": -348,
+   "label": "Search the crate"
+  },
+  {
+   "id": "vault_seam",
+   "x": 330,
+   "z": -388.4,
+   "label": "The ward-copper seam"
+  },
+  {
+   "id": "mine_crate_3",
+   "x": 339.2,
+   "z": -387.4,
+   "label": "Search the wardwrights' chest"
+  },
+  {
+   "id": "mine_note_3",
+   "x": 320,
+   "z": -387.1,
+   "label": "Read the carved lintel"
+  },
+  {
+   "id": "west_gate",
+   "x": -41,
+   "z": 4.5,
+   "label": "Unbar the West Gate"
+  },
+  {
+   "id": "milestone",
+   "x": -120,
+   "z": 9.4,
+   "label": "Read the fallen milestone"
+  },
+  {
+   "id": "burner_fire",
+   "x": -102.7,
+   "z": -26.6,
+   "label": "Warm yourself at the Smeaths' fire"
+  },
+  {
+   "id": "burner_trade",
+   "x": -107.2,
+   "z": -24.8,
+   "label": "The Smeaths' woodpile and stores"
+  },
+  {
+   "id": "barrow_door",
+   "x": -200,
+   "z": -90.8,
+   "label": "Open King Orm's door"
+  },
+  {
+   "id": "vane_finds",
+   "x": -160.5,
+   "z": -24.5,
+   "label": "Look over Vane's finds"
+  },
+  {
+   "id": "heather_0",
+   "x": -82,
+   "z": -6,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_1",
+   "x": -92,
+   "z": 20,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_2",
+   "x": -118,
+   "z": 18,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_3",
+   "x": -136,
+   "z": -6,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_4",
+   "x": -142,
+   "z": 52,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_5",
+   "x": -176,
+   "z": 30,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_6",
+   "x": -198,
+   "z": 22,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_7",
+   "x": -110,
+   "z": 46,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_8",
+   "x": -214,
+   "z": 40,
+   "label": "Cut heather"
+  },
+  {
+   "id": "heather_9",
+   "x": -86,
+   "z": 34,
+   "label": "Cut heather"
+  },
+  {
+   "id": "bilberry_0",
+   "x": -176,
+   "z": -54,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_1",
+   "x": -196,
+   "z": -42,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_2",
+   "x": -152,
+   "z": -58,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_3",
+   "x": -214,
+   "z": -86,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_4",
+   "x": -182,
+   "z": -96,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_5",
+   "x": -230,
+   "z": -44,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "bilberry_6",
+   "x": -160,
+   "z": -104,
+   "label": "Pick bilberries"
+  },
+  {
+   "id": "inn_bar_w",
+   "x": -260,
+   "z": -8.3,
+   "label": "Lean on the bar at the Heron and Reed"
+  },
+  {
+   "id": "inn_bed_w",
+   "x": -263.2,
+   "z": -3.4,
+   "label": "Take a bed at the Heron and Reed"
+  },
+  {
+   "id": "hesk_table",
+   "x": -278.5,
+   "z": -11,
+   "label": "Orla Hesk's table"
+  },
+  {
+   "id": "smithy_west",
+   "x": -265.4,
+   "z": 27.2,
+   "label": "Tobin Crake's smithy"
+  },
+  {
+   "id": "smithy_bench",
+   "x": -263.2,
+   "z": 30.4,
+   "label": "Tobin's bench: clean your gun"
+  },
+  {
+   "id": "smokehouse",
+   "x": -280.5,
+   "z": 22,
+   "label": "Ebba Rook's smokehouse"
+  },
+  {
+   "id": "slipway",
+   "x": -291.4,
+   "z": 12.5,
+   "label": "Marra Quill's slipway"
+  },
+  {
+   "id": "fish_lake",
+   "x": -315,
+   "z": 0,
+   "label": "Fish Lake Hallow from the jetty end"
+  },
+  {
+   "id": "cadoc_hut",
+   "x": -243,
+   "z": -19,
+   "label": "Cadoc's hut: bog-oak, bones and old maps"
+  },
+  {
+   "id": "thrush",
+   "x": -262,
+   "z": 49.8,
+   "label": "Gammer Thrush's shelves"
+  },
+  {
+   "id": "well_west",
+   "x": -279,
+   "z": 18.3,
+   "label": "Drink from the village well"
+  },
+  {
+   "id": "notice_west",
+   "x": -262,
+   "z": 7.4,
+   "label": "Fernhollow's notice post"
+  },
+  {
+   "id": "marsh_post",
+   "x": -295.9,
+   "z": 118.8,
+   "label": "Search the old causeway post"
+  },
+  {
+   "id": "fish_marsh",
+   "x": -279.6,
+   "z": 90,
+   "label": "Fish the black water between the reeds"
+  },
+  {
+   "id": "barrow_exit",
+   "x": -180,
+   "z": -297.6,
+   "label": "Climb back out into the air"
+  },
+  {
+   "id": "barrow_crate_1",
+   "x": -184.6,
+   "z": -321.6,
+   "label": "Search the grave goods"
+  },
+  {
+   "id": "hall_brazier_1",
+   "x": -186.2,
+   "z": -338,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "hall_brazier_2",
+   "x": -173.8,
+   "z": -345,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "hall_brazier_3",
+   "x": -186.2,
+   "z": -352,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "barrow_crate_2",
+   "x": -172.5,
+   "z": -384,
+   "label": "Search King Orm's hoard"
+  },
+  {
+   "id": "orm_bier",
+   "x": -180,
+   "z": -377.2,
+   "label": "The Crown of Orm, on the bier"
+  },
+  {
+   "id": "orm_brazier_1",
+   "x": -186.5,
+   "z": -368,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "orm_brazier_2",
+   "x": -173.5,
+   "z": -368,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "orm_brazier_3",
+   "x": -186.5,
+   "z": -382,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "orm_brazier_4",
+   "x": -173.5,
+   "z": -382,
+   "label": "Light the brazier"
+  },
+  {
+   "id": "rockfall",
+   "x": 2,
+   "z": 143,
+   "label": "Set a blasting charge under the rockfall"
+  },
+  {
+   "id": "milestone_s",
+   "x": 6.2,
+   "z": 186,
+   "label": "Read the milestone"
+  },
+  {
+   "id": "shrine_s",
+   "x": 18.6,
+   "z": 201.2,
+   "label": "Old Treloar's shrine"
+  },
+  {
+   "id": "tower_lantern",
+   "x": 64,
+   "z": 247.8,
+   "label": "The lantern on the hook"
+  },
+  {
+   "id": "fish_sea",
+   "x": 120,
+   "z": 400.2,
+   "label": "Fish off the end of the breakwater"
+  },
+  {
+   "id": "tide_table",
+   "x": 58,
+   "z": 355,
+   "label": "The harbourmaster's tide table"
+  },
+  {
+   "id": "inn_bar_s",
+   "x": 70,
+   "z": 345,
+   "label": "Lean on the bar at the Anchor and Gull"
+  },
+  {
+   "id": "inn_bed_s",
+   "x": 79.4,
+   "z": 342,
+   "label": "Take a bed at the Anchor and Gull"
+  },
+  {
+   "id": "customs_desk",
+   "x": 91,
+   "z": 345.6,
+   "label": "Collector Marrow's desk"
+  },
+  {
+   "id": "chandlery",
+   "x": 106,
+   "z": 347.4,
+   "label": "Pasco Hendy's chandlery"
+  },
+  {
+   "id": "sea_chapel",
+   "x": 45.4,
+   "z": 329,
+   "label": "Kneel in the sea chapel"
+  },
+  {
+   "id": "auction",
+   "x": 91,
+   "z": 359.6,
+   "label": "Morwenna Kitto's fish auction"
+  },
+  {
+   "id": "shipwright",
+   "x": 127.6,
+   "z": 358,
+   "label": "Tegen Rowse's slipway"
+  },
+  {
+   "id": "pump_s",
+   "x": 80,
+   "z": 333.6,
+   "label": "Drink from the town pump"
+  },
+  {
+   "id": "notice_coast",
+   "x": 64,
+   "z": 360.2,
+   "label": "Gullhaven's notice post"
+  },
+  {
+   "id": "keeper_log",
+   "x": 142.6,
+   "z": 378.8,
+   "label": "The keeper's log book"
+  },
+  {
+   "id": "wreck_log",
+   "x": -16.6,
+   "z": 388.4,
+   "label": "Search the captain's cabin"
+  },
+  {
+   "id": "wreck_bell",
+   "x": -25,
+   "z": 378,
+   "label": "The ship's bell on the foredeck"
+  },
+  {
+   "id": "mussel_0",
+   "x": -6,
+   "z": 358,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_1",
+   "x": -30,
+   "z": 362,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_2",
+   "x": 8,
+   "z": 364,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_3",
+   "x": -44,
+   "z": 372,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_4",
+   "x": -12,
+   "z": 378,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_5",
+   "x": 6,
+   "z": 388,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_6",
+   "x": -36,
+   "z": 392,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "mussel_7",
+   "x": -50,
+   "z": 384,
+   "label": "Prise mussels off the bed"
+  },
+  {
+   "id": "samphire_0",
+   "x": -48,
+   "z": 351,
+   "label": "Pick samphire"
+  },
+  {
+   "id": "samphire_1",
+   "x": -26,
+   "z": 350.4,
+   "label": "Pick samphire"
+  },
+  {
+   "id": "samphire_2",
+   "x": -4,
+   "z": 350.6,
+   "label": "Pick samphire"
+  },
+  {
+   "id": "samphire_3",
+   "x": 18,
+   "z": 351.6,
+   "label": "Pick samphire"
+  },
+  {
+   "id": "samphire_4",
+   "x": 26,
+   "z": 349.8,
+   "label": "Pick samphire"
+  },
+  {
+   "id": "cave_mouth",
+   "x": -114.6,
+   "z": 378,
+   "label": "The timber grille over the sea cave"
+  },
+  {
+   "id": "cave_exit",
+   "x": 520,
+   "z": -301.2,
+   "label": "Back out to the cove"
+  },
+  {
+   "id": "cave_crate_1",
+   "x": 511,
+   "z": -323.2,
+   "label": "Crates stencilled MERRY WREN"
+  },
+  {
+   "id": "cave_crate_2",
+   "x": 527.2,
+   "z": -331.5,
+   "label": "A ship's strongbox"
+  }
+ ],
+ "cards": [
+  {
+   "id": "mbx_m01",
+   "title": "A Receipt for Warmth",
+   "kind": "Main",
+   "region": "Millbrook house and square",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m01_o1",
+    "mbx_m01_o2",
+    "mbx_m01_o3"
+   ],
+   "decision": "Keep the original at home and submit a copy, or place it in public custody. Both preserve the same evidence; custody changes who can inspect the physical sheet.",
+   "recovery": "If the receipt is lost or the house interior is unavailable, Tolan supplies a dated duplicate at his work anchor.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m02",
+   "title": "The Unpaid Hour",
+   "kind": "Main",
+   "region": "Millbrook public work sites",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    },
+    {
+     "name": "Dorran",
+     "npc": "dorran",
+     "status": "bound"
+    },
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m02_o1",
+    "mbx_m02_o2",
+    "mbx_m02_o3",
+    "mbx_m02_o4"
+   ],
+   "decision": "Publish the correction with a general explanation, or seal the sensitive supporting note. Both can establish the hour; publicity changes later trust.",
+   "recovery": "Refusing disclosure opens a second source: a dated gate entry. No private medical record is a mandatory collectible.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m03",
+   "title": "The Stone That Kept Receipts",
+   "kind": "Main",
+   "region": "Old Mill exterior service area",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m03_o1",
+    "mbx_m03_o2",
+    "mbx_m03_o3",
+    "mbx_m03_o4"
+   ],
+   "decision": "Retain the old reference for historical traceability, or replace it with a cross-reference to present occupants. The original evidence remains archived in either case.",
+   "recovery": "If Lira is unavailable, her public diagram and Tolan provide a slower demonstration. Do not reuse the base Old Mill boss as an accidental gate.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m04",
+   "title": "Where the Water Waits",
+   "kind": "Main",
+   "region": "Millbrook boundary and Eastern Reach approach",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "regional water-user spokesperson",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_m04_o1",
+    "mbx_m04_o2",
+    "mbx_m04_o3",
+    "mbx_m04_o4"
+   ],
+   "decision": "Inspect upstream with water users while reserving a safe crossing interval, or begin at the crossing with the patrol while arranging a household delivery. Show the inconvenience each imposes.",
+   "recovery": "Declining to choose leaves a clearly marked holding arrangement and allows return. The shortage does not kill distant NPCs while the player is elsewhere.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m05",
+   "title": "The Measure of a Promise",
+   "kind": "Main",
+   "region": "Eastern approach and public archive",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m04",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "regional water-user spokesperson",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_m05_o1",
+    "mbx_m05_o2",
+    "mbx_m05_o3",
+    "mbx_m05_o4"
+   ],
+   "decision": "Open a temporary manual bypass with a posted inspection duty, or keep the channel isolated while using a longer supply route. Both resolve immediate danger at different upkeep costs.",
+   "recovery": "A failed timed isolation resets safely at the checkpoint; an accessible non-timed mode can perform the same ordered controls.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m06",
+   "title": "The Quiet Auditor",
+   "kind": "Main",
+   "region": "Public overflow archive",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m05",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Aldric Voss",
+     "npc": "aldric",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    },
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m06_o1",
+    "mbx_m06_o2",
+    "mbx_m06_o3",
+    "mbx_m06_o4"
+   ],
+   "decision": "Permit a supervised read of public maintenance data only, or keep the Auditor offline and transcribe its questions manually. Neither grants access to private memories or thoughts.",
+   "recovery": "The main line supplies a documented care-work example if no companion chain has been played. No optional quest is required.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m07",
+   "title": "Three Kinds of Work",
+   "kind": "Main",
+   "region": "Eastern Reach, Westmarch and coast",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m06",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    },
+    {
+     "name": "regional spokesperson roles",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_m07_o1",
+    "mbx_m07_o2",
+    "mbx_m07_o3",
+    "mbx_m07_o4"
+   ],
+   "decision": "Use a completed regional agreement as testimony, or perform its public-record fallback. The fallback establishes the required fact but does not claim the relationship or local solution was earned.",
+   "recovery": "Fallback inquiries are explicit main-quest objectives with reachable records, no fee barrier and no requirement to finish twelve regional cards.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m08",
+   "title": "Borrowed Authority",
+   "kind": "Main",
+   "region": "Millbrook repair yard and neighborhood",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m07",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m08_o1",
+    "mbx_m08_o2",
+    "mbx_m08_o3",
+    "mbx_m08_o4"
+   ],
+   "decision": "Accompany the central crew or the local group. The unaccompanied trial remains fair and legible; it does not secretly fail to punish a preference.",
+   "recovery": "An interrupted trial can restart on the next workday. Underlying world objects do not remain permanently disabled.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m09",
+   "title": "A Public Accounting",
+   "kind": "Main",
+   "region": "Millbrook square or accessible hall",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m08",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    },
+    {
+     "name": "Aldric Voss",
+     "npc": "aldric",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m09_o1",
+    "mbx_m09_o2",
+    "mbx_m09_o3",
+    "mbx_m09_o4"
+   ],
+   "decision": "Choose what supporting testimony to make public. Declining to expose a private story still permits an anonymized factual finding.",
+   "recovery": "If no willing companion attends, public records and designated speakers provide the required hearing. Dissent does not block completion.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m10",
+   "title": "The Rules We Can Keep",
+   "kind": "Main",
+   "region": "Public maintenance board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m09",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Aldric Voss",
+     "npc": "aldric",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m10_o1",
+    "mbx_m10_o2",
+    "mbx_m10_o3",
+    "mbx_m10_o4"
+   ],
+   "decision": "Select Custodial Register, Household Consent, Separate Circuits or Living Charter. The confirmation explains who gains authority and what ongoing work will be visible.",
+   "recovery": "The player may revise freely before activation. After activation, new saves retain the commitment; the UI must explain this before confirmation.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m11",
+   "title": "A System Learns to Stop",
+   "kind": "Main",
+   "region": "Ward service junction",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m10",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_m11_o1",
+    "mbx_m11_o2",
+    "mbx_m11_o3",
+    "mbx_m11_o4"
+   ],
+   "decision": "Contain the projection through a finite combat encounter while others isolate it, or perform the longer ordered shutdown under safe cover. Both must respect the selected policy.",
+   "recovery": "Defeat or retreat returns to a safe service checkpoint with progress rules shown. No need to repeat the entire hearing or repay the cleared base debt.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_m12",
+   "title": "The Last Ordinary Morning",
+   "kind": "Main",
+   "region": "Millbrook and chosen regional visit",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m11",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Bram",
+     "npc": "bram",
+     "status": "bound"
+    },
+    {
+     "name": "Sera",
+     "npc": "sera",
+     "status": "bound"
+    },
+    {
+     "name": "available companions",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_m12_o1",
+    "mbx_m12_o2",
+    "mbx_m12_o3",
+    "mbx_m12_o4"
+   ],
+   "decision": "Choose a private closing conversation, a public meal or a quiet evening at home. This changes the final tone, not the recorded policy.",
+   "recovery": "If a scene anchor is unavailable, the public board offers its letter version without inventing that an absent NPC attended.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_t01",
+   "title": "The Correct Copy",
+   "kind": "Companion",
+   "region": "Inn public desk and counting house",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_t01_o1",
+    "mbx_t01_o2",
+    "mbx_t01_o3"
+   ],
+   "decision": "Ask Tolan to amend his own record, or co-sign a correction beside him. Neither requires public humiliation.",
+   "recovery": "Use a public desk if the inn loft is not implemented. The original is recoverable as a reference image.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_t02",
+   "title": "An Error in Someone’s Favor",
+   "kind": "Companion",
+   "region": "Counting house and market",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_t01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Sera",
+     "npc": "sera",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_t02_o1",
+    "mbx_t02_o2",
+    "mbx_t02_o3"
+   ],
+   "decision": "Propose staged settlement through existing income, or arrange an equivalent approved supply transfer. The player may decline to fund either personally.",
+   "recovery": "No solution requires spending the player’s survival reserve. A supervised work repayment remains available.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_t03",
+   "title": "A Signature Without a Hand",
+   "kind": "Companion",
+   "region": "Public work board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_t02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    },
+    {
+     "name": "adult resident role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_t03_o1",
+    "mbx_t03_o2",
+    "mbx_t03_o3"
+   ],
+   "decision": "Record a witnessed statement or provide the adapted signing method. The resident can refuse the proposed work through either method.",
+   "recovery": "Do not use disability as a puzzle to cure. If the witness leaves, reschedule without cancelling the resident’s decision.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_t04",
+   "title": "What the Ledger Owes",
+   "kind": "Companion",
+   "region": "Counting house public desk",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_t03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_t04_o1",
+    "mbx_t04_o2",
+    "mbx_t04_o3"
+   ],
+   "decision": "Support shorter public summaries with protected detail, or fewer cases per day with full explanations. Both require openly acknowledging capacity.",
+   "recovery": "The result is readable at the public board if Tolan is asleep or absent. No mandatory all-night shift.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_l01",
+   "title": "Three Measures of a Field",
+   "kind": "Companion",
+   "region": "Vale boundary",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_l01_o1",
+    "mbx_l01_o2",
+    "mbx_l01_o3"
+   ],
+   "decision": "Publish a fastest-route map with a visible warning, or a default safe route with the shortcut optional.",
+   "recovery": "An accessible survey can inspect both route endpoints without requiring a hazardous jump.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_l02",
+   "title": "The Patient Instrument",
+   "kind": "Companion",
+   "region": "Vale cairn service anchor",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_l01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Dorran",
+     "npc": "dorran",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_l02_o1",
+    "mbx_l02_o2",
+    "mbx_l02_o3"
+   ],
+   "decision": "Adjust the sampling interval, or add a manual cross-check at shift changes. Both must fit an actual work schedule.",
+   "recovery": "Allow waiting in a safe rest interaction, with a clear duration and cancel option.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_l03",
+   "title": "A Better Omission",
+   "kind": "Companion",
+   "region": "Town map table",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_l02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "resident representative role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_l03_o1",
+    "mbx_l03_o2",
+    "mbx_l03_o3"
+   ],
+   "decision": "Publish coarse service zones, or hold a detailed map under explicit access rules. Explain the extra coordination each requires.",
+   "recovery": "Declining a public map does not remove mandatory navigation hints; use public landmarks instead.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_l04",
+   "title": "The Map with Room to Change",
+   "kind": "Companion",
+   "region": "Public map board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_l03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    },
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_l04_o1",
+    "mbx_l04_o2",
+    "mbx_l04_o3"
+   ],
+   "decision": "Create scheduled public map reviews, or a standing correction box with a named weekly reviewer. Both require somebody’s paid time.",
+   "recovery": "The board accepts a written note if the reviewer is unavailable; the quest tracks pending review explicitly.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ma01",
+   "title": "The Quiet Room",
+   "kind": "Companion",
+   "region": "Chapel public care area",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ma01_o1",
+    "mbx_ma01_o2",
+    "mbx_ma01_o3"
+   ],
+   "decision": "Offer a reversible quiet-room visit, or a portable mundane sound barrier with less comfort. Neither implies consent to further care.",
+   "recovery": "No private diagnosis is required. Use an anonymized adult patient role bound only after registry review.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ma02",
+   "title": "The Bell and the Bed",
+   "kind": "Companion",
+   "region": "Chapel and public sleeping shelter",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ma01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Tomlin",
+     "npc": "tomlin",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ma02_o1",
+    "mbx_ma02_o2",
+    "mbx_ma02_o3"
+   ],
+   "decision": "Use opt-in personal reminders, or staffed rounds with consent. Show the extra material or labor cost.",
+   "recovery": "If sleeping interiors are unavailable, collect accounts at the public shelter notice instead of entering private bedrooms.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ma03",
+   "title": "A Gift with Conditions",
+   "kind": "Companion",
+   "region": "Chapel donation desk",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ma02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Sera",
+     "npc": "sera",
+     "status": "bound"
+    },
+    {
+     "name": "donor role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_ma03_o1",
+    "mbx_ma03_o2",
+    "mbx_ma03_o3"
+   ],
+   "decision": "Accept an anonymized supply audit if the donor agrees, or refuse the condition and organize smaller staged deliveries. Do not publish patient names as an unnoticed default.",
+   "recovery": "A non-donation work option prevents a zero-crown softlock. Essential baseline healing remains available.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ma04",
+   "title": "The Door Left Open",
+   "kind": "Companion",
+   "region": "Chapel threshold and square",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ma03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ma04_o1",
+    "mbx_ma04_o2",
+    "mbx_ma04_o3"
+   ],
+   "decision": "Use an independent reviewer on request, or scheduled public review of anonymized cases. Explain privacy and workload limits.",
+   "recovery": "No resident has to retell private harm for quest completion; the approved summary is sufficient.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_re01",
+   "title": "Names on the Roster",
+   "kind": "Companion",
+   "region": "South Gate public board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Sergeant Vole",
+     "npc": "vole",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_re01_o1",
+    "mbx_re01_o2",
+    "mbx_re01_o3"
+   ],
+   "decision": "Post actual coverage with a recruitment request, or reduce a nonessential patrol interval. Both preserve the essential gate watch.",
+   "recovery": "Use anonymized attendance totals; do not require the player to follow guards into private rest areas.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_re02",
+   "title": "The Empty Watch",
+   "kind": "Companion",
+   "region": "Town boundary patrol route",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_re01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_re02_o1",
+    "mbx_re02_o2",
+    "mbx_re02_o3"
+   ],
+   "decision": "Restore the lamp and monitor use, or mark a safer temporary route and repair later. A combat patrol remains optional if real threats are found.",
+   "recovery": "If enemies interrupt, retreat preserves gathered evidence; the quest never requires baiting civilians.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_re03",
+   "title": "A Gate for Someone Else",
+   "kind": "Companion",
+   "region": "Secondary town approach",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_re02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "traveler role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_re03_o1",
+    "mbx_re03_o2",
+    "mbx_re03_o3"
+   ],
+   "decision": "Keep scheduled accessible entry periods, or maintain an escorted call-in route with a visible response commitment. Both need funded coverage.",
+   "recovery": "No real-time waiting for a guard. A posted request creates a bounded in-game appointment that can be rescheduled.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_re04",
+   "title": "The Order to Rest",
+   "kind": "Companion",
+   "region": "Barracks public desk and South Gate",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_re03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    },
+    {
+     "name": "Sergeant Vole",
+     "npc": "vole",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_re04_o1",
+    "mbx_re04_o2",
+    "mbx_re04_o3"
+   ],
+   "decision": "Fund a short reserve shift through approved work, or announce a temporary reduced service. No unpaid heroism is assumed from the player.",
+   "recovery": "If the handover is missed, show the completed report and offer a repeat rehearsal; no forced sleepless night.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_fe01",
+   "title": "The Supper Nobody Counted",
+   "kind": "Companion",
+   "region": "West wall and public meal table",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    },
+    {
+     "name": "Bram",
+     "npc": "bram",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_fe01_o1",
+    "mbx_fe01_o2",
+    "mbx_fe01_o3"
+   ],
+   "decision": "Record preparation and delivery as paid labor, or credit the contribution with an agreed reciprocal service. Fenn chooses whether to accept the terms.",
+   "recovery": "If the player has already eaten, the meal can be stored through existing food rules or replaced by the conversation reward.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_fe02",
+   "title": "Tracks Around the Trap",
+   "kind": "Companion",
+   "region": "Whispering Vale trail",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_fe01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_fe02_o1",
+    "mbx_fe02_o2",
+    "mbx_fe02_o3"
+   ],
+   "decision": "Repair the transport method and leave the animal alone, or add a nonlethal route deterrent if its presence still poses a real hazard.",
+   "recovery": "If combat occurs, the cause can still be established; killing the animal does not count as proof that it broke the crate.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_fe03",
+   "title": "A Favor with a Price",
+   "kind": "Companion",
+   "region": "Town board and west wall",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_fe02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_fe03_o1",
+    "mbx_fe03_o2",
+    "mbx_fe03_o3"
+   ],
+   "decision": "Set a paid half-day service window, or a limited reciprocal-help rota with an explicit right to decline. Neither allows the player to volunteer other people’s labor.",
+   "recovery": "Requests remain open for another workday. No failed friendship because the player needs sleep.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_fe04",
+   "title": "The Hunt He Declined",
+   "kind": "Companion",
+   "region": "Vale trailhead and public board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_fe03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_fe04_o1",
+    "mbx_fe04_o2",
+    "mbx_fe04_o3"
+   ],
+   "decision": "Support a replacement inspector if one consents, or help postpone the hunt with clear notice. Fenn can refuse both and offer a documented alternative.",
+   "recovery": "If no replacement is available, postponement is always viable. No mandatory civilian escort into danger.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ya01",
+   "title": "A Remedy and a Rumor",
+   "kind": "Companion",
+   "region": "Chapel garden public workbench",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ya01_o1",
+    "mbx_ya01_o2",
+    "mbx_ya01_o3"
+   ],
+   "decision": "Post a narrow storage warning while investigating, or temporarily withdraw the identified batch with a clear replacement plan. Neither brands every herb unsafe.",
+   "recovery": "The story is fictional care, not real medical advice. A missing sample can be replaced through the batch log.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ya02",
+   "title": "The Drying Rack",
+   "kind": "Companion",
+   "region": "Herb garden and public store",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ya01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    },
+    {
+     "name": "Sera",
+     "npc": "sera",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ya02_o1",
+    "mbx_ya02_o2",
+    "mbx_ya02_o3"
+   ],
+   "decision": "Use a shared timed storage schedule, or a smaller covered rack with lower capacity. Both require respecting the other work already taking place.",
+   "recovery": "No permanent weather dependency. A sheltered demonstration can complete the proof during clear weather.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ya03",
+   "title": "The Name on the Label",
+   "kind": "Companion",
+   "region": "Public care supply desk",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ya02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    },
+    {
+     "name": "adult recipient role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_ya03_o1",
+    "mbx_ya03_o2",
+    "mbx_ya03_o3"
+   ],
+   "decision": "Use a recipient-held code or a sealed named slip opened only by the recipient and authorized care staff. Include a safe replacement procedure.",
+   "recovery": "A readable non-color code is mandatory. Losing a code does not remove access to essential care.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_ya04",
+   "title": "What the Garden Cannot Give",
+   "kind": "Companion",
+   "region": "Garden and town care board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_ya03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    },
+    {
+     "name": "Maren",
+     "npc": "maren",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_ya04_o1",
+    "mbx_ya04_o2",
+    "mbx_ya04_o3"
+   ],
+   "decision": "Prioritize an immediate comfort measure or a longer-term access adjustment. The resident can revise the plan after trying it.",
+   "recovery": "No cure threshold, collectible grind or forced disclosure. The agreed follow-up can be read as a consented summary.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_e01",
+   "title": "The Upstream Mark",
+   "kind": "Regional",
+   "region": "Eastern Reach public waterworks",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m04",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional water-user spokesperson",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_e01_o1",
+    "mbx_e01_o2",
+    "mbx_e01_o3"
+   ],
+   "decision": "Suspend the accusation pending a joint measurement, or issue a provisional allocation with an explicit review time. Neither is a finding of theft.",
+   "recovery": "A record rubbing can replace a hard-to-reach mark; no swimming mechanic is assumed.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_e02",
+   "title": "A Channel for Two",
+   "kind": "Regional",
+   "region": "Eastern Reach diversion path",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_e01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional water users",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional maintenance worker role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_e02_o1",
+    "mbx_e02_o2",
+    "mbx_e02_o3"
+   ],
+   "decision": "Use a short scheduled crossing with compensation in agreed work, or take the longer public route. The owner may decline without becoming hostile.",
+   "recovery": "A public route always remains available. No required theft or forced entry.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_e03",
+   "title": "The Share Nobody Drank",
+   "kind": "Regional",
+   "region": "Eastern Reach allocation board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_e02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional households",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional waterworks role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_e03_o1",
+    "mbx_e03_o2",
+    "mbx_e03_o3"
+   ],
+   "decision": "Reserve a common emergency share before household distribution, or guarantee each present household a minimum before assigning surplus. Show the limits of both.",
+   "recovery": "Trial shortages are staged and reversible. The quest does not alter every NPC’s hydration simulation.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_e04",
+   "title": "When the Water Returns",
+   "kind": "Regional",
+   "region": "Eastern Reach public gathering anchor",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_e03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional water users",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "Lira",
+     "npc": "lira",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_e04_o1",
+    "mbx_e04_o2",
+    "mbx_e04_o3"
+   ],
+   "decision": "Use a rotating inspection duty with compensation, or a contracted keeper with published checks. Both need a real budget and a backup.",
+   "recovery": "If the preferred role declines, choose the backup procedure; never auto-enlist a resident.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_w01",
+   "title": "A Road Worn Crooked",
+   "kind": "Regional",
+   "region": "Westmarch road approach",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m04",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional road-worker role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional carrier role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_w01_o1",
+    "mbx_w01_o2",
+    "mbx_w01_o3"
+   ],
+   "decision": "Mark the detour officially while surveying, or close the short hazardous segment and provide a staffed alternative. Both must show the extra travel.",
+   "recovery": "No required jump over the culvert. A visible barrier prevents an easy accidental fall.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_w02",
+   "title": "The Cart Left Standing",
+   "kind": "Regional",
+   "region": "Westmarch roadside work anchor",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_w01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional carrier role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "Dorran",
+     "npc": "dorran",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_w02_o1",
+    "mbx_w02_o2",
+    "mbx_w02_o3"
+   ],
+   "decision": "Approve a limited load restriction with a repair date, or provide a pooled replacement cart with consent from its owner.",
+   "recovery": "The player need not buy a cart. Public work credit offers a bounded alternative.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_w03",
+   "title": "What Holds the Bridge",
+   "kind": "Regional",
+   "region": "Westmarch public bridge service area",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_w02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional road workers",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "Captain Renn",
+     "npc": "renn",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_w03_o1",
+    "mbx_w03_o2",
+    "mbx_w03_o3"
+   ],
+   "decision": "Use a temporary reduced-load permit with a named inspector, or divert heavy traffic until a contracted inspection is completed.",
+   "recovery": "No engineering expertise claim extends beyond the fictional game’s evidence rules. An NPC expert confirms the technical result.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_w04",
+   "title": "The First Paid Crossing",
+   "kind": "Regional",
+   "region": "Westmarch road board",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_w03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional road workers",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional carrier role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_w04_o1",
+    "mbx_w04_o2",
+    "mbx_w04_o3"
+   ],
+   "decision": "Fund maintenance through a capped commercial levy or a scheduled public contract. Both preserve essential access and expose their cost.",
+   "recovery": "Failure to fund the first option opens the alternative contract, not an indefinite road closure.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_co01",
+   "title": "A Warning on a Clear Day",
+   "kind": "Regional",
+   "region": "Southern coast harbor public anchors",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m04",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional fisher role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional beacon keeper role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_co01_o1",
+    "mbx_co01_o2",
+    "mbx_co01_o3"
+   ],
+   "decision": "Temporarily announce manual warnings, or keep the automatic bell with a distinct confirmed-warning signal. Both need clear public instruction.",
+   "recovery": "Use captions and a visible signal for every sound cue. No real weather wait.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_co02",
+   "title": "The Keeper’s Other Shift",
+   "kind": "Regional",
+   "region": "Coastal beacon service path",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_co01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional beacon keeper role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional fisher role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_co02_o1",
+    "mbx_co02_o2",
+    "mbx_co02_o3"
+   ],
+   "decision": "Pay a rotating watch for known departures, or establish a contracted keeper with a consenting backup. Nobody is volunteered by rumor.",
+   "recovery": "A missed rehearsal reschedules. The unplayed harbor does not lose boats because a quest is pending.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_co03",
+   "title": "The Light Facing Inland",
+   "kind": "Regional",
+   "region": "Coastal ridge and harbor",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_co02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional inland traveler role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional beacon keeper role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_co03_o1",
+    "mbx_co03_o2",
+    "mbx_co03_o3"
+   ],
+   "decision": "Install a small inland marker with a separate maintainer, or use timed directional signals with a published schedule. Both provide a non-color identifier.",
+   "recovery": "Materials can be earned through a short existing job; do not require rare loot or a new crafting tree.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_co04",
+   "title": "When the Bell Is Answered",
+   "kind": "Regional",
+   "region": "Harbor public work area",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_co03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "regional fishers",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    },
+    {
+     "name": "regional keeper role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_co04_o1",
+    "mbx_co04_o2",
+    "mbx_co04_o3",
+    "mbx_co04_o4"
+   ],
+   "decision": "Keep a regular public drill or use smaller appointment drills for new users. Explain the disruption and staffing cost.",
+   "recovery": "The drill can be repeated without repeated payment. It never spawns an unavoidable real storm.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s01",
+   "title": "The Six-Crown Loaf",
+   "kind": "Standalone",
+   "region": "Bakery public counter",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Bram",
+     "npc": "bram",
+     "status": "bound"
+    },
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s01_o1",
+    "mbx_s01_o2",
+    "mbx_s01_o3"
+   ],
+   "decision": "Record the agreed barter, or leave the old transaction closed with a joint explanatory note. Do not make the player buy peace by default.",
+   "recovery": "Keep separate from the existing bakers quest. No required access behind the closed bakery shell.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s02",
+   "title": "The Chair at Supper",
+   "kind": "Standalone",
+   "region": "Widow Cael’s public threshold",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Widow Cael",
+     "npc": "cael",
+     "status": "bound"
+    },
+    {
+     "name": "Tomlin",
+     "npc": "tomlin",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s02_o1",
+    "mbx_s02_o2",
+    "mbx_s02_o3"
+   ],
+   "decision": "Keep the chair for a new ordinary use, or return it to its owner after a private remembrance. Neither erases the memory or summons a dead spouse.",
+   "recovery": "Use a public conversation and object preview if the home interior is unavailable. Permission may be withdrawn.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s03",
+   "title": "The Song with a Missing Verse",
+   "kind": "Standalone",
+   "region": "Gilded Tankard public room",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tomlin",
+     "npc": "tomlin",
+     "status": "bound"
+    },
+    {
+     "name": "Old Petch",
+     "npc": "petch",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s03_o1",
+    "mbx_s03_o2",
+    "mbx_s03_o3"
+   ],
+   "decision": "Sing a short composite with permission, or keep both verses as alternatives. The player can listen without performing.",
+   "recovery": "Provide captions and a spoken or text-only rendition. No rhythm-game skill is required.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s04",
+   "title": "A Window for the Rain",
+   "kind": "Standalone",
+   "region": "Sera’s public shopfront",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Sera",
+     "npc": "sera",
+     "status": "bound"
+    },
+    {
+     "name": "Dorran",
+     "npc": "dorran",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s04_o1",
+    "mbx_s04_o2",
+    "mbx_s04_o3"
+   ],
+   "decision": "Share a gutter and its cleaning duty, or install two simpler diverters with separate upkeep. Both protect accessible entry.",
+   "recovery": "The poured-water test avoids waiting for weather. Do not claim a fluid-simulation system exists.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s05",
+   "title": "The Parcel That Could Wait",
+   "kind": "Standalone",
+   "region": "Town board and counting-house desk",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    },
+    {
+     "name": "adult recipient role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_s05_o1",
+    "mbx_s05_o2",
+    "mbx_s05_o3"
+   ],
+   "decision": "Carry the useful parcel now and schedule the duplicate, or ask a consenting carrier to swap routes. No secret contents are opened without permission.",
+   "recovery": "Declining a time window reschedules. A decorative duplicate cannot cause a main-quest failure.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s06",
+   "title": "The Well’s Second Bucket",
+   "kind": "Standalone",
+   "region": "Public well work area",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Dorran",
+     "npc": "dorran",
+     "status": "bound"
+    },
+    {
+     "name": "Yara",
+     "npc": "yara",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s06_o1",
+    "mbx_s06_o2",
+    "mbx_s06_o3"
+   ],
+   "decision": "Add a small bucket with an extra hook, or a hand-operated assist with an inspection duty. Both maintain safe water handling.",
+   "recovery": "Keep separate from existing well quest flags and rewards. No user is required to fail a strength minigame.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s07",
+   "title": "The Coat on the Peg",
+   "kind": "Standalone",
+   "region": "Tavern public coat peg",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Tomlin",
+     "npc": "tomlin",
+     "status": "bound"
+    },
+    {
+     "name": "adult owner role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_s07_o1",
+    "mbx_s07_o2",
+    "mbx_s07_o3"
+   ],
+   "decision": "Create a separate drying peg, or post a short seat rotation during drying. The owner may keep their property in either case.",
+   "recovery": "Do not modify the existing coat quest. No theft interaction is required.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_s08",
+   "title": "A Place on the Noticeboard",
+   "kind": "Standalone",
+   "region": "Millbrook public noticeboard",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m01",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Old Petch",
+     "npc": "petch",
+     "status": "bound"
+    },
+    {
+     "name": "Pip",
+     "npc": "pip",
+     "status": "bound"
+    },
+    {
+     "name": "Tolan",
+     "npc": "tolan",
+     "status": "bound"
+    }
+   ],
+   "objectives": [
+    "mbx_s08_o1",
+    "mbx_s08_o2",
+    "mbx_s08_o3"
+   ],
+   "decision": "Use a concise route card with optional detail, or a spoken notice at a scheduled public reading. Both retain a permanent readable copy.",
+   "recovery": "Pip is never sent into danger or made essential to a late-night appointment. An adult fallback reads the notice.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_k01",
+   "title": "A Work Order with a Witness",
+   "kind": "Repeatable template",
+   "region": "Town and cleared public routes",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Brannic",
+     "npc": "brannic",
+     "status": "bound"
+    },
+    {
+     "name": "consenting work client role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_k01_o1",
+    "mbx_k01_o2",
+    "mbx_k01_o3",
+    "mbx_k01_o4"
+   ],
+   "decision": "Choose an agreed appointment or a public completion record. The choice affects convenience, not hidden morality.",
+   "recovery": "Cancel before material use without penalty; after use, preserve progress and offer completion later.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_k02",
+   "title": "Carry What the Road Allows",
+   "kind": "Repeatable template",
+   "region": "Cleared town-region routes",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m02",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "consenting carrier and recipient roles",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_k02_o1",
+    "mbx_k02_o2",
+    "mbx_k02_o3",
+    "mbx_k02_o4"
+   ],
+   "decision": "Take the faster exposed route or a longer safe route where both are actually implemented. A declared fee reflects the agreed job, not a surprise penalty.",
+   "recovery": "A missed window permits renegotiation. Essential main-line parcels never use punitive random expiry.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_k03",
+   "title": "A Threat Worth Naming",
+   "kind": "Repeatable template",
+   "region": "Cleared wilderness contract areas",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m03",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "Fenn",
+     "npc": "fenn",
+     "status": "bound"
+    },
+    {
+     "name": "board client role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_k03_o1",
+    "mbx_k03_o2",
+    "mbx_k03_o3",
+    "mbx_k03_o4"
+   ],
+   "decision": "Use combat where a genuine hostile threat exists, or repair, reroute or deter when the evidence supports it. The generator must not lie about completed causality.",
+   "recovery": "Retreat preserves observations. Killing an unrelated enemy does not complete the hazard check.",
+   "implementation": "not started"
+  },
+  {
+   "id": "mbx_k04",
+   "title": "The Next Inspection",
+   "kind": "Repeatable template",
+   "region": "Public maintenance sites under chosen policy",
+   "prerequisites": [
+    {
+     "pre": "POST",
+     "symbol": "s.story.wardsDone && s.story.debtCleared",
+     "status": "bound"
+    },
+    {
+     "pre": "mbx_m11",
+     "symbol": "mbx quest state (proposed, not yet in the save)",
+     "status": "proposed"
+    }
+   ],
+   "cast": [
+    {
+     "name": "current policy’s maintenance role",
+     "npc": null,
+     "status": "UNRESOLVED: a role label, not a registry id (N07 maps it to a verified resident)"
+    }
+   ],
+   "objectives": [
+    "mbx_k04_o1",
+    "mbx_k04_o2",
+    "mbx_k04_o3",
+    "mbx_k04_o4"
+   ],
+   "decision": "Repair an affordable fault immediately or post a scheduled service restriction with a safe alternative. Policy-specific duties change who approves it.",
+   "recovery": "Absent reviewers use a pending public record. Jobs never demand hidden private data or require reopening M10.",
+   "implementation": "not started"
+  }
+ ]
+}
