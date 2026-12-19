@@ -239,3 +239,11 @@ This candidate is the first one plus the F5 walker fix and test-only changes (`P
 - Browser suites 185/185.
 - `enemy-ai` 6/6 (with `packRoles`); `enemy-sense`, `enemy-nav`, `modes`, `planners`, `fixtures`, `control`, `qol`, `lights`, `habits`, `urgency` and `town-life` all pass; `life` 11/11.
 - Story 101–104: four true endings (days 8, 13, 15, 29), 0 page errors.
+
+**Deployed (19 Dec 2026).**
+- **Bundle:** asset 319178817's file was replaced in place with candidate 5 (431,566 B, sha256 `3714c6b9…`). The served bytes were checked against the hash.
+- **Loader:** script asset 319090645 was replaced and parses as `wardsGame`. The original text is kept as the rollback: it is `e6ca586:playcanvas/wardsgame.js`, 925 B, sha256 `80eb6606…`, which matches what was live.
+- **Finding:** the first 0.9.9 publish (build 804813) would not start. playcanv.as serves `game.js.gz` labelled `Content-Encoding: gzip`, and after the browser undoes that label the body is still our gzip (the 0.9.8 build behaves the same way). The P20 loader trusted the header and ran the compressed bytes as text. The fix is that the loader now decides by the gzip magic bytes, and only a labelled body without them is treated as already decoded. A new `loader.cjs` case covers this; 6/6 pass. The fixed loader is 2,760 B, sha256 `d8ba312a…`. Build 804813 also returned 404 for the bundle in its first minutes. The rebuilt 804814 served it at once.
+- **Launch:** boots to the title, with the owner's save under Continue.
+- **Public build:** published as build 804814 (0.9.9) and made primary. https://playcanv.as/p/C17x3tGW/ serves it, boots to the title and fetches the 431,566 B bundle. The broken 804813 was never primary for more than a minute; it is left in place, not deleted.
+- **Rollback:** make 802542 (0.9.8) primary, put the candidate 4 bundle (`evidence/rc4/`) back, and restore the loader from `e6ca586`. Note that 0.9.8 works only because its loader is the original one, which always decompresses.

@@ -29,6 +29,13 @@ t('a transport-decoded body (Content-Encoding: gzip) is not decompressed a secon
   assert.equal(out, src);
 });
 
+t('a gzip file served with Content-Encoding: gzip (playcanv.as) is still decompressed once', async () => {
+  const src = 'var y = 3;';
+  // the published host gzips the .gz again and labels it; after the transport undoes its layer the body is our gzip
+  const out = await load('u', deps(async () => resp(zlib.gzipSync(src), { headers: { 'content-encoding': 'gzip' } })));
+  assert.equal(out, src);
+});
+
 t('a non-gzip payload is rejected with a clear error, not run', async () => {
   await assert.rejects(load('u', deps(async () => resp('<html>oops</html>'))), /not gzip/);
 });
