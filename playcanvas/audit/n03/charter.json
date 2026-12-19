@@ -6,7 +6,7 @@
       "ok": true,
       "detail": {
         "day": 49,
-        "min": 71378.133333357,
+        "min": 71378.26666669035,
         "crowns": 176,
         "debt": 0,
         "ember": "tower",
@@ -791,7 +791,7 @@
       "detail": {
         "start": {
           "day": 49,
-          "min": 71378.133333357,
+          "min": 71378.26666669035,
           "crowns": 176,
           "debt": 0,
           "ember": "tower",
@@ -809,7 +809,7 @@
     },
     {
       "route": "A",
-      "name": "after a reload: every expansion key, quest and changed object is back",
+      "name": "after a reload: every saved expansion key, quest and changed object is back",
       "ok": true,
       "detail": {
         "q": [
@@ -1464,6 +1464,439 @@
       "detail": {
         "off": 0
       }
+    },
+    {
+      "route": "L",
+      "name": "M01: the receipt",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+          "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "M01: the notice",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+          "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+          "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "M01: registered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"That form was withdrawn before I was born.\" Tolan holds it to the window. \"It is not asking you for money. The ward protocol behind it was never told the job was finished, so it keeps reading the order back. It wants to know who did the work.\" He writes it in the anomalies book.",
+        "first": null,
+        "offered": [
+          "◆ This receipt came with no worker's name. Will you register it?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "M01: kept at home",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+        "first": {
+          "line": "This cannot be undone: Keep it at home. File a copy.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:e:receipt\":1,\"mbx:fp\":49,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if I keep it at home and file a copy?",
+          "? What happens if it goes into public custody?",
+          "⚑ Keep it at home. File a copy. (final)",
+          "⚑ Place it in public custody. (final)"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Lira offers Three Measures of a Field",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"My ward map measures the town to a hand's width. People ignore it.\" She unrolls it: a straight line from the South Gate to these steps. \"Fenn says the line is wrong. It is not wrong. It is exact. Find out what he means.\"",
+        "first": null,
+        "offered": [
+          "◆ What are you measuring?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Fenn: the way people really walk",
+      "ok": true,
+      "detail": {
+        "line": "Fenn Marlow: \"Up the street, past the log by the cart track, where everyone sits a minute.\" Fenn turns his mug. \"Her line goes through the dip by the palisade. After rain it's ankle-deep. In frost you'd turn an ankle.\"",
+        "first": null,
+        "offered": [
+          "◆ Which way do people walk from the South Gate to the Spire?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E at the dip's edge picks the dip",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A dip in the ground by the south palisade, dark with standing water. From its dry edge you push a stick in: ankle-deep after last night's rain. You did not need to step in to measure it."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the dip is measured from its dry edge with no stamina left",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A dip in the ground by the south palisade, dark with standing water. From its dry edge you push a stick in: ankle-deep after last night's rain. You did not need to step in to measure it."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E by the log picks the log",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A log by the cart track, worn smooth on top where people sit. From here the street runs dry and level to the Spire.",
+          "Three Measures of a Field: Tell Lira what each walk was like (the Spire steps, 07:00–20:00)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "both walks noted; L01 asks for Lira",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A log by the cart track, worn smooth on top where people sit. From here the street runs dry and level to the Spire.",
+          "Three Measures of a Field: Tell Lira what each walk was like (the Spire steps, 07:00–20:00)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Lira hears both walks",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"So the map is exact and misleading at once.\" She writes beside the line. \"How did you measure the dip? Depth, from where, after how much rain?\" She is already asking it of herself.",
+        "first": null,
+        "offered": [
+          "◆ Your line crosses a dip that floods. Fenn's way is a little longer, and has a place to rest."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the street route as the default",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"The street route, bold. The shortcut dotted, with its warning.\" She redraws it without complaint.",
+        "first": {
+          "line": "This cannot be undone: Make the street route the default; the shortcut optional, with its warning.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:d:mbx_m01\":1,\"mbx:dd:mbx_m01\":50,\"mbx:e:receipt\":1,\"mbx:e:restLog\":7,\"mbx:e:wetDip\":7,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:routeConditions\":50,\"mbx:o:mbx_l01_compare\":50,\"mbx:o:mbx_l01_fenn\":50,\"mbx:o:mbx_l01_rest\":50,\"mbx:o:mbx_l01_wet\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:p:mbx_m01\":50,\"mbx:w:fennRoute\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would a fastest-route map look like?",
+          "? And a safe default, with the shortcut optional?",
+          "? Let me sleep on it.",
+          "⚑ Publish the fastest route, with the flood warning on it. (final)",
+          "⚑ Make the street route the default; the shortcut optional, with its warning. (final)"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Lira offers The Patient Instrument",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"The map, no. The instrument, perhaps not either.\" Dorran built her a ward gauge on the palisade by the South Gate; it samples every forty minutes. \"A watchman sat down where he should not have, and saw a pulse it missed. I will not test that by making someone tired. Watch it rested, and tell me.\"",
+        "first": null,
+        "offered": [
+          "◆ Is the map finished?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E at the palisade picks the gauge",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Dorran's ward gauge, bolted to the palisade. Its log card shows three samples, forty minutes apart, all steady.",
+          "The Patient Instrument: Watch one full cycle from the bench under the wall, west of the gauge (40 minutes, any hour; you can stop)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the bench offers a stated 40-minute watch; \"Not now\" changes nothing; watching moves L02 on",
+      "ok": true,
+      "detail": {
+        "open1": true,
+        "open2": true,
+        "declinedSame": true,
+        "label": "Watch for 40 minutes",
+        "passed": 46,
+        "state": "active:2"
+      }
+    },
+    {
+      "route": "L",
+      "name": "Dorran's diagram",
+      "ok": true,
+      "detail": {
+        "line": "Dorran Kade: Dorran unrolls a greasy sheet. \"Forty minutes between samples. I set that for a rested watch, checking it twice a shift.\" He measures with his thumb. \"Your pulse is shorter than the gap. It falls straight through.\"",
+        "first": null,
+        "offered": [
+          "◆ The gauge missed a pulse between samples. Do you have its diagram?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "a hand check at each change of the watch",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"A hand check at six, at two and at half past five. I will ask Captain Renn to put it in the watch orders, not to add it on top.\"",
+        "first": {
+          "line": "This cannot be undone: Add a hand check at each change of the watch.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:d:mbx_l01\":2,\"mbx:d:mbx_m01\":1,\"mbx:dd:mbx_l01\":50,\"mbx:dd:mbx_m01\":50,\"mbx:e:receipt\":1,\"mbx:e:restLog\":7,\"mbx:e:samples\":6,\"mbx:e:wetDip\":7,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:mapAnnotation\":50,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:pulseGap\":50,\"mbx:k:pulseSeen\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:routeConditions\":50,\"mbx:o:mbx_l01_compare\":50,\"mbx:o:mbx_l01_fenn\":50,\"mbx:o:mbx_l01_rest\":50,\"mbx:o:mbx_l01_wet\":50,\"mbx:o:mbx_l02_cycle\":50,\"mbx:o:mbx_l02_diagram\":50,\"mbx:o:mbx_l02_samples\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:p:mbx_l01\":50,\"mbx:p:mbx_m01\":50,\"mbx:w:fennRoute\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What if the gauge samples more often?",
+          "? And a manual check at the changes of the watch?",
+          "? I want to think about the watch's hours first.",
+          "⚑ Have Dorran set it to sample every ten minutes. (final)",
+          "⚑ Add a hand check at each change of the watch. (final)"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Lira offers A Better Omission",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"Every gutter, gate and drain, and who lives behind each.\" She frowns at the table by the steps. \"I took the names off. Maren says that is not enough. I do not yet see why.\"",
+        "first": null,
+        "offered": [
+          "◆ Brannic wants a repair map from you?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E by the Spire steps picks the map table",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Two layers of Lira's map. The public one shows streets, wells and the Counting House. The detailed one shows every house without a name, and pencilled beside each, when it goes dark at night.",
+          "A Better Omission: Ask Maren who would be affected (the chapel, 06:00–22:00), then ask that resident what must stay private (Widow Cael, at her door on the east row by day)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Maren points to who would be affected",
+      "ok": true,
+      "detail": {
+        "line": "Maren Soloway: \"Ask Widow Cael, on the east row. That map would say things about her house without ever writing her name.\" Maren says nothing more about her. \"What they are is hers to tell, not mine.\"",
+        "first": null,
+        "offered": [
+          "◆ Lira's detailed map has no names on it. Who could it still hurt?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Maren tells nothing about Cael's household; Cael was not asked before",
+      "ok": true,
+      "detail": "Maren Soloway: \"Ask Widow Cael, on the east row. That map would say things about her house without ever writing her name.\" Maren says nothing more about her. \"What they are is hers to tell, not mine.\""
+    },
+    {
+      "route": "L",
+      "name": "Cael says what stays private",
+      "ok": true,
+      "detail": {
+        "line": "Widow Cael: \"Draw my drain, draw my gutter, they want mending.\" Cael folds her hands. \"Not when my lamp goes out. Not that I'm on my own. Anybody who needs to know that already does.\"",
+        "first": null,
+        "offered": [
+          "◆ Lira is making a repair map. What on it should stay private?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E on the east row picks the drain cover",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A drain cover on the east row, choked with leaves. With only \"east row, by the Counting House corner\" to go on, it takes a minute to find. Nobody's evenings were needed.",
+          "A Better Omission: Decide what the published map may show (the Spire steps, 07:00–20:00)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "coarse service zones only",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"Zones, then.\" She cuts the detailed layer away from the public sheet with a knife, carefully, and rolls it up.",
+        "first": {
+          "line": "This cannot be undone: Publish coarse service zones only.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:d:mbx_l01\":2,\"mbx:d:mbx_l02\":2,\"mbx:d:mbx_m01\":1,\"mbx:dd:mbx_l01\":50,\"mbx:dd:mbx_l02\":50,\"mbx:dd:mbx_m01\":50,\"mbx:e:calibrationKit\":1,\"mbx:e:mapLayers\":7,\"mbx:e:receipt\":1,\"mbx:e:restLog\":7,\"mbx:e:samples\":6,\"mbx:e:wetDip\":7,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:coarseRouteWorks\":50,\"mbx:k:mapAnnotation\":50,\"mbx:k:measurementCorrection\":50,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:pulseGap\":50,\"mbx:k:pulseSeen\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:routeConditions\":50,\"mbx:o:mbx_l01_compare\":50,\"mbx:o:mbx_l01_fenn\":50,\"mbx:o:mbx_l01_rest\":50,\"mbx:o:mbx_l01_wet\":50,\"mbx:o:mbx_l02_cycle\":50,\"mbx:o:mbx_l02_diagram\":50,\"mbx:o:mbx_l02_samples\":50,\"mbx:o:mbx_l03_cael\":50,\"mbx:o:mbx_l03_layers\":50,\"mbx:o:mbx_l03_maren\":50,\"mbx:o:mbx_l03_route\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:p:mbx_l01\":50,\"mbx:p:mbx_l02\":50,\"mbx:p:mbx_m01\":50,\"mbx:w:caelPrivate\":50,\"mbx:w:fennRoute\":50,\"mbx:w:marenConcern\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would coarse service zones mean in practice?",
+          "? And the detailed map under access rules?",
+          "? Let me ask a few more people first.",
+          "⚑ Publish coarse service zones only. (final)",
+          "⚑ Keep the detailed map, locked, under written access rules. (final)"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Lira offers The Map with Room to Change",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"Ready, and already wrong somewhere.\" She has put it on a board in the square, with a box for corrections under it. \"Will an ordinary person use the box, or only clerks? Try it. Then make someone else try it.\"",
+        "first": null,
+        "offered": [
+          "◆ Is the map ready for the square?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "E in the square picks the map board",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "You pin your note under Lira's map: \"The straight line crosses a dip by the south palisade that floods after rain.\" The box takes it with a dated stub, which you keep: received.",
+          "The Map with Room to Change: Ask someone else to try the correction box: Fenn (the Gilded Tankard, 09:00–23:00) or Captain Renn (the South Gate; the square from 10:00 to 14:00)."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the same correction, pinned again",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Your correction is already pinned, dated day 50. It waits for whoever reviews the box."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the board appears with the map; one correction received, the second only acknowledged",
+      "ok": true,
+      "detail": {
+        "u": [
+          "You pin your note under Lira's map: \"The straight line crosses a dip by the south palisade that floods after rain.\" The box takes it with a dated stub, which you keep: received.",
+          "The Map with Room to Change: Ask someone else to try the correction box: Fenn (the Gilded Tankard, 09:00–23:00) or Captain Renn (the South Gate; the square from 10:00 to 14:00)."
+        ],
+        "u2": [
+          "Your correction is already pinned, dated day 50. It waits for whoever reviews the box."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "Fenn draws his correction",
+      "ok": true,
+      "detail": {
+        "line": "Fenn Marlow: \"I don't write much.\" Fenn shrugs. \"Can I draw it?\" You show him: the board takes a drawing as readily as a note. He draws the hollow where the hares run, and pins it himself.",
+        "first": null,
+        "offered": [
+          "◆ Would you try the correction box on Lira's map?"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "a standing box with Lira as reviewer",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"My name on it, then.\" She writes it under the box, with the hours she will keep, and does not make them generous.",
+        "first": {
+          "line": "This cannot be undone: A standing box, with Lira named as its weekly reviewer.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:d:mbx_l01\":2,\"mbx:d:mbx_l02\":2,\"mbx:d:mbx_l03\":1,\"mbx:d:mbx_m01\":1,\"mbx:dd:mbx_l01\":50,\"mbx:dd:mbx_l02\":50,\"mbx:dd:mbx_l03\":50,\"mbx:dd:mbx_m01\":50,\"mbx:e:calibrationKit\":1,\"mbx:e:consentSummary\":4,\"mbx:e:correction\":8,\"mbx:e:mapLayers\":7,\"mbx:e:receipt\":1,\"mbx:e:restLog\":7,\"mbx:e:samples\":6,\"mbx:e:wetDip\":7,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:coarseRouteWorks\":50,\"mbx:k:mapAccessCoarse\":50,\"mbx:k:mapAnnotation\":50,\"mbx:k:measurementCorrection\":50,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:pulseGap\":50,\"mbx:k:pulseSeen\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:routeConditions\":50,\"mbx:n:correctionReceived\":50,\"mbx:o:mbx_l01_compare\":50,\"mbx:o:mbx_l01_fenn\":50,\"mbx:o:mbx_l01_rest\":50,\"mbx:o:mbx_l01_wet\":50,\"mbx:o:mbx_l02_cycle\":50,\"mbx:o:mbx_l02_diagram\":50,\"mbx:o:mbx_l02_samples\":50,\"mbx:o:mbx_l03_cael\":50,\"mbx:o:mbx_l03_layers\":50,\"mbx:o:mbx_l03_maren\":50,\"mbx:o:mbx_l03_route\":50,\"mbx:o:mbx_l04_second\":50,\"mbx:o:mbx_l04_submit\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:p:mbx_l01\":50,\"mbx:p:mbx_l02\":50,\"mbx:p:mbx_l03\":50,\"mbx:p:mbx_m01\":50,\"mbx:w:caelPrivate\":50,\"mbx:w:fennRoute\":50,\"mbx:w:marenConcern\":50,\"mbx:w:secondUser\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would scheduled public reviews mean?",
+          "? And a standing box with a named reviewer?",
+          "? Wait until both corrections are in.",
+          "⚑ Hold a public review every seventh day. (final)",
+          "⚑ A standing box, with Lira named as its weekly reviewer. (final)"
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "the board, the next workday",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Revision 1, dated day 50: \"The dip by the south palisade floods after rain.\" Accepted, reviewed by Lira Voss (weekly). A drawing of a hare hollow is pinned under it, marked \"seen, to check\".",
+          "Task complete: The Map with Room to Change. The town has a way to fix its map, and you know where the box is.",
+          "A route note by the South Gate now carries a date and a name: \"Revised. Lira Voss, Spire.\" Somebody has already written a second correction under it."
+        ]
+      }
+    },
+    {
+      "route": "L",
+      "name": "next day: the revision is dated and reviewed; all four done; signs, log book and slip out; no household detail anywhere in the log",
+      "ok": true,
+      "detail": {
+        "u": [
+          "Revision 1, dated day 50: \"The dip by the south palisade floods after rain.\" Accepted, reviewed by Lira Voss (weekly). A drawing of a hare hollow is pinned under it, marked \"seen, to check\".",
+          "Task complete: The Map with Room to Change. The town has a way to fix its map, and you know where the box is.",
+          "A route note by the South Gate now carries a date and a name: \"Revised. Lira Voss, Spire.\" Somebody has already written a second correction under it."
+        ],
+        "end": {
+          "q": [
+            "done:4",
+            "done:4",
+            "done:4",
+            "done:4"
+          ],
+          "shown": [
+            true,
+            true,
+            true
+          ],
+          "objs": {
+            "sign": true,
+            "log": true,
+            "roll": false,
+            "slip": true
+          },
+          "leak": false
+        }
+      }
+    },
+    {
+      "route": "L",
+      "name": "after a reload: every saved key, quest and the revision slip are back",
+      "ok": true,
+      "detail": [
+        "done:4",
+        "done:4",
+        "done:4",
+        "done:4"
+      ]
     },
     {
       "route": "all",

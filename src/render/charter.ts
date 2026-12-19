@@ -16,6 +16,14 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_shelf: { at: [-4.3, 5.35], label: 'Look at the mended shelf', r: 1.2, face: Math.PI / 2 },               // the east end of Bram's stall
   mbx_worksheet: { at: [3.6, -4.0], label: 'Read the work sheet on the post', r: 1.2, face: -Math.PI / 2 },     // the contract board's west post (N04)
   mbx_backlog: { at: [15.3, -3.9], label: 'Read the backlog board', r: 1.3, face: 0 },                            // outside the Counting House (N04)
+  // N04, Lira: all inside the palisade along its south boundary (the Vale beyond the gate has hounds by day)
+  mbx_wetdip: { at: [-14.6, 26.5], label: 'Measure the wet dip from its edge', r: 1.2, face: Math.PI / 2 },       // the dip on Lira's straight line
+  mbx_restlog: { at: [-10, 20.9], label: 'Look at the resting log', r: 1.2, face: 0 },                             // by the cart track, on Fenn's route
+  mbx_instrument: { at: [-8, 30.7], label: 'Read the ward gauge', r: 1.2, face: Math.PI },                         // on the palisade west of the South Gate
+  mbx_shelterbench: { at: [-11.5, 30.1], label: 'Sit on the bench under the wall', r: 1.2, face: Math.PI },        // with a view of the gauge
+  mbx_maptable: { at: [-27.4, 22.5], label: 'Look at Lira\'s map table', r: 1.2, face: Math.PI / 2 },              // by the Spire steps
+  mbx_drain: { at: [20.5, 0.3], label: 'Look at the drain cover', r: 1.0, face: 0 },                               // on the east row
+  mbx_mapboard: { at: [8.5, 0.4], label: 'Read the town map board', r: 1.3, face: 0 },                             // in the square
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -69,6 +77,32 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_backlog', 15.3, 1.5, -4.83, 1.0, 0.7, 0.04, MAT.wood);
   for (const [i, dx] of [[0, -0.3], [1, 0], [2, 0.3]] as const) box('mbx_backlog_case' + i, 15.3 + dx, 1.5 + (i === 1 ? 0.05 : -0.02), -4.805, 0.22, 0.3, 0.01, i === 1 ? MAT.parchment : MAT.paper);
   box('mbx_deskcard', 17.5, 1.11, -8.75, 0.03, 0.11, 0.16, MAT.paper);
+  // N04, L01: the wet dip (a pool and a survey stake on its dry edge) and the resting log; later a warning stake or a rest sign
+  {
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(1.3, 14), MAT.water); pool.rotation.x = -Math.PI / 2; pool.position.set(-16, 0.02, 26.5); pool.name = 'mbx_wetdip_pool';
+    w.add(pool, root); pool.visible = false; objects[pool.name] = pool;
+  }
+  box('mbx_wetdip', -15.0, 0.5, 26.5, 0.06, 1.0, 0.06, MAT.woodLight);
+  box('mbx_wetdip_sign', -14.95, 1.05, 26.9, 0.04, 0.25, 0.4, MAT.cloth);
+  box('mbx_restlog', -10, 0.22, 20, 1.6, 0.44, 0.44, MAT.bark);
+  box('mbx_restlog_sign', -11.1, 0.7, 20.3, 0.04, 0.3, 0.36, MAT.woodLight);
+  // L02: the ward gauge on the palisade, the bench under the wall; later a gear housing or a log book
+  box('mbx_instrument', -8, 1.45, 31.62, 0.34, 0.34, 0.08, MAT.brass);
+  box('mbx_instrument_face', -8, 1.45, 31.57, 0.24, 0.24, 0.01, MAT.paper);
+  box('mbx_instrument_gear', -7.7, 1.2, 31.6, 0.16, 0.16, 0.12, MAT.iron);
+  box('mbx_instrument_log', -8.35, 1.15, 31.6, 0.16, 0.22, 0.03, MAT.parchment);
+  box('mbx_shelterbench', -11.5, 0.225, 31.0, 1.6, 0.45, 0.45, MAT.wood);
+  // L03: Lira's map table by the Spire steps, and the east-row drain cover; later the sealed detailed roll
+  box('mbx_maptable', -28.5, 0.42, 22.5, 0.9, 0.84, 1.4, MAT.wood);
+  box('mbx_maptable_map', -28.5, 0.85, 22.5, 0.75, 0.01, 1.2, MAT.parchment);
+  box('mbx_maptable_roll', -28.7, 0.92, 23.05, 0.12, 0.12, 0.5, MAT.paper);
+  box('mbx_drain', 20.5, 0.02, -0.5, 0.5, 0.02, 0.5, MAT.iron);
+  // L04: the town map board in the square, its correction box, and later the revision slip
+  box('mbx_mapboard', 8.5, 1.55, -0.6, 1.4, 1.0, 0.06, MAT.wood);
+  box('mbx_mapboard_map', 8.5, 1.6, -0.56, 1.2, 0.8, 0.01, MAT.parchment);
+  for (const x of [7.85, 9.15]) box('mbx_mapboard_post' + x, x, 0.75, -0.62, 0.08, 1.5, 0.08, MAT.timber);
+  box('mbx_mapboard_box', 8.5, 0.95, -0.5, 0.36, 0.22, 0.2, MAT.woodLight);
+  box('mbx_mapboard_slip', 9.0, 1.3, -0.55, 0.2, 0.14, 0.01, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -93,6 +127,14 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_worksheet', open); show('mbx_lapboard', d('mbx_t03') === 2 && later('t03'));
       show('mbx_backlog', open); for (let i = 0; i < 3; i++) show('mbx_backlog_case' + i, open);
       show('mbx_deskcard', d('mbx_t04') > 0 && later('t04'));
+      show('mbx_wetdip_pool', open); show('mbx_wetdip', open); show('mbx_wetdip_sign', d('mbx_l01') === 1 && later('l01'));
+      show('mbx_restlog', open); show('mbx_restlog_sign', d('mbx_l01') === 2 && later('l01'));
+      show('mbx_instrument', open); show('mbx_instrument_face', open); show('mbx_shelterbench', open);
+      show('mbx_instrument_gear', d('mbx_l02') === 1 && later('l02')); show('mbx_instrument_log', d('mbx_l02') === 2 && later('l02'));
+      show('mbx_maptable', open); show('mbx_maptable_map', open); show('mbx_maptable_roll', d('mbx_l03') === 2);
+      show('mbx_drain', open);
+      const board = pr.mbx_mapboard; show('mbx_mapboard', board); show('mbx_mapboard_map', board); show('mbx_mapboard_box', board);
+      show('mbx_mapboard_post7.85', board); show('mbx_mapboard_post9.15', board); show('mbx_mapboard_slip', board && C.knows(s, 'revisionAccepted'));
     },
   };
 }

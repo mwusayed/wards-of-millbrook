@@ -1297,8 +1297,22 @@ const charter = buildCharter(world);
 /** Using one of them: a short look, then what the sim says it shows. */
 function charterInteract(it: Interactable): boolean {
   if (!it.id.startsWith('mbx_')) return false;
+  if (it.id === 'mbx_shelterbench' && CQ.watchOffer(s).ok) { openWatch(); return true; }
   station(it, { clip: 'interact', dur: 1.2, fp: 'interact', then: () => { const line = CQ.useCharterProp(s, it.id); if (line) G.log(s, line, 'info'); S.updateQuests(s); charter.sync(s); save(); } });
   return true;
+}
+/** N04 (mbx_l02): watching the gauge for a full cycle, a stated length of time the player chooses or declines. */
+function openWatch() {
+  const m = CQ.watchOffer(s).minutes;
+  openModal('', (root, close) => {
+    root.innerHTML = `<h2>Watch the gauge</h2><p class="sub">From the bench you can see the needle. A full cycle takes ${m} minutes. You can say no now and come back whenever you like.</p>
+      <p><button class="btn primary" data-watch>Watch for ${m} minutes</button> <button class="btn" data-close>Not now</button></p>`;
+    root.querySelector('[data-close]')!.addEventListener('click', () => { sfx.ui(); close(); });
+    root.querySelector('[data-watch]')!.addEventListener('click', () => {
+      sfx.ui(); close();
+      simFade('You watch the needle…', 1200, () => { const line = CQ.watchCycle(s); if (line) G.log(s, line, 'info'); S.updateQuests(s); charter.sync(s); save(); });
+    });
+  }, relock);
 }
 const coastProps: Record<string, THREE.Object3D | undefined> = {};
 for (const n of ['wreckBell', 'wreckBellYoke', 'signalLantern', 'wrenBell']) coastProps[n] = world.scene.getObjectByName(n);

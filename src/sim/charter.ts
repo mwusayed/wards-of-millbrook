@@ -86,6 +86,9 @@ export function pay(s: GameState, quest: string, reward: (s: GameState) => void)
 }
 /** Crowns paid as a fee (counted like any earning). */
 export function fee(s: GameState, n: number) { s.crowns += n; G.count(s, 'crownsEarned', n); }
+/** A dated note, written once (e.g. the day a correction was received). 0 until then. */
+export const noted = (s: GameState, key: string) => K(s, 'mbx:n:' + key);
+export function note(s: GameState, key: string): boolean { if (noted(s, key)) return false; put(s, 'mbx:n:' + key, stamp(s)); return true; }
 export const shown = (s: GameState, id: string) => K(s, 'mbx:c:' + id) > 0;
 /** Show a later consequence once. */
 export function show(s: GameState, id: string, line: string, kind: 'info' | 'good' = 'info'): boolean {
@@ -114,7 +117,8 @@ export const HOURS: Record<string, [number, number, string]> = {
   tolan: [7, 19, 'the Counting House counter'], lira: [7, 20, 'the Spire steps'], brannic: [8, 17, 'the ledger desk'],
   bram: [6, 20, 'his market stall'], sera: [7, 19, 'her store, or the square at midday'], dorran: [7, 18, 'the forge'],
   yara: [12, 18, 'her market table'], vole: [17.5, 34, 'the South Gate, on the night watch'],
-  petch: [8, 18, 'his bench in the square'],
+  petch: [8, 18, 'his bench in the square'], fenn: [9, 23, 'the Gilded Tankard'], maren: [6, 22, 'the chapel of the Quiet Flame'],
+  cael: [8, 19, 'her door on the east row'], renn: [6, 23, 'the South Gate (the square from 10:00 to 14:00)'],
 };
 export function onDuty(s: GameState, npc: string): boolean {
   const w = HOURS[npc]; if (!w) return false;
