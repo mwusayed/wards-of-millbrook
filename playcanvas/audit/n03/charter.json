@@ -1,0 +1,1119 @@
+{
+  "results": [
+    {
+      "route": "A",
+      "name": "the real post-game save opens with Continue",
+      "ok": true,
+      "detail": {
+        "day": 49,
+        "min": 71378.26666669035,
+        "crowns": 176,
+        "debt": 0,
+        "ember": "tower",
+        "censer": "tower",
+        "ending": "tower",
+        "base": "{\"mq0\":{\"stage\":5,\"state\":\"done\",\"startDay\":1,\"doneDay\":1},\"mq1\":{\"stage\":5,\"state\":\"done\",\"startDay\":1,\"doneDay\":1},\"mq2\":{\"stage\":3,\"state\":\"done\",\"startDay\":1,\"doneDay\":2},\"mq3\":{\"stage\":5,\"state\":\"done\",\"startDay\":2,\"doneDay\":48},\"herbs\":{\"stage\":0,\"state\":\"active\",\"startDay\":2,\"doneDay\":0},\"bakers\":{\"stage\":2,\"state\":\"done\",\"startDay\":9,\"doneDay\":11},\"cart\":{\"stage\":2,\"state\":\"done\",\"startDay\":10,\"doneDay\":14},\"sq1\":{\"stage\":1,\"state\":\"active\",\"startDay\":10,\"doneDay\":0},\"eq1\":{\"stage\":0,\"state\":\"active\",\"startDay\":10,\"doneDay\":0},\"well\":{\"stage\":1,\"state\":\"active\",\"startDay\":10,\"doneDay\":0},\"wq1\":{\"stage\":1,\"state\":\"active\",\"startDay\":10,\"doneDay\":0},\"coat\":{\"stage\":1,\"state\":\"done\",\"startDay\":10,\"doneDay\":14},\"lure\":{\"stage\":2,\"state\":\"done\",\"startDay\":13,\"doneDay\":14},\"ring\":{\"stage\":0,\"state\":\"active\",\"startDay\":13,\"doneDay\":0},\"mq4\":{\"stage\":4,\"state\":\"done\",\"startDay\":48,\"doneDay\":49}}",
+        "inv": "{\"bread\":1,\"ration\":3,\"soap\":0,\"bandage\":2,\"medkit\":1,\"ammo\":2,\"tonic\":1,\"flour\":2,\"onion\":1,\"saltfish\":2,\"honey\":2,\"herbs\":11,\"stew\":0,\"tea\":0,\"honeycake\":1,\"fishsupper\":0,\"ember\":0,\"pelt\":4,\"tags\":6,\"dust\":34,\"cinder\":17,\"moonpetal\":0,\"draught\":0,\"manadraught\":0,\"oil\":1,\"book\":0,\"censer\":0,\"lure\":0,\"auditfile\":0,\"ring\":0,\"eggs\":0,\"milk\":0,\"apple\":0,\"cheese\":0,\"smokedfish\":0,\"eelpie\":0,\"mushrooms\":0,\"berries\":0,\"boarmeat\":0,\"trout\":0,\"eel\":0,\"mushroomstew\":0,\"roastboar\":0,\"grilledtrout\":0,\"omelette\":0,\"berrytart\":0,\"salve\":0,\"salts\":0,\"carbineammo\":0,\"wolfpelt\":0,\"tusk\":0,\"copper\":0,\"wardcopper\":0,\"charmHare\":0,\"charmIron\":0,\"charmOwl\":0,\"charmCopper\":0,\"charmSalt\":0,\"charmClover\":0,\"rod\":0,\"pickaxe\":0,\"dispatch\":1,\"journal\":0,\"liftkey\":0,\"wardcore\":0,\"ledgerpage\":0,\"perch\":0,\"pike\":0,\"heather\":0,\"bilberries\":0,\"friedperch\":0,\"pikepie\":0,\"bilberrycake\":0,\"heathertea\":0,\"charmRowan\":0,\"charmHag\":0,\"charmOrm\":0,\"barrowgold\":0,\"westkey\":1,\"barrowkey\":0,\"rowanward\":0,\"ormcrown\":0,\"reedring\":0,\"mussels\":0,\"samphire\":0,\"crabmeat\":0,\"mackerel\":0,\"musselbroth\":0,\"crabcakes\":0,\"samphiresalad\":0,\"grilledmackerel\":0,\"charmShell\":0,\"blastcharge\":1,\"wrenlog\":0,\"signallantern\":0,\"customsledger\":0,\"shipsbell\":0,\"shells\":0,\"riflerounds\":0,\"silverammo\":0}"
+      }
+    },
+    {
+      "route": "A",
+      "name": "each object's standing spot can be walked to from the square (the town's own route finder)",
+      "ok": true,
+      "detail": [
+        {
+          "id": "mbx_receipt",
+          "ok": true,
+          "reason": null,
+          "length": 38
+        },
+        {
+          "id": "mbx_notice",
+          "ok": true,
+          "reason": null,
+          "length": 13
+        },
+        {
+          "id": "mbx_toolmark",
+          "ok": true,
+          "reason": null,
+          "length": 6
+        },
+        {
+          "id": "mbx_shelf",
+          "ok": true,
+          "reason": null,
+          "length": 4
+        }
+      ]
+    },
+    {
+      "route": "A",
+      "name": "free play is noted, nothing starts the same day",
+      "ok": true,
+      "detail": {
+        "mbx:fp": 49
+      }
+    },
+    {
+      "route": "A",
+      "name": "M01 starts the next morning",
+      "ok": true,
+      "detail": "active:0"
+    },
+    {
+      "route": "A",
+      "name": "E by the hearth picks the receipt",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+          "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the receipt reads, and M01 moves on",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+          "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the receipt is gone from the floor",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "A",
+      "name": "E at the board post picks the old notice",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+          "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+          "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the seal matches, and M01 asks for the clerk",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+          "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+          "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan registers the receipt",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"That form was withdrawn before I was born.\" Tolan holds it to the window. \"It is not asking you for money. The ward protocol behind it was never told the job was finished, so it keeps reading the order back. It wants to know who did the work.\" He writes it in the anomalies book.",
+        "first": null,
+        "offered": [
+          "◆ This receipt came with no worker's name. Will you register it?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "both custody previews show what happens and change nothing",
+      "ok": true,
+      "detail": {
+        "pv1": "Tolan: \"The receipt stays in your drawer and a copy goes in the public file. Anyone who wants the paper itself has to as",
+        "pv2": "Tolan: \"It stays here, in the strongbox, and anyone with a reason can inspect it at this counter. You keep a certified c"
+      }
+    },
+    {
+      "route": "A",
+      "name": "a final choice asks to be pressed again before anything is written",
+      "ok": true,
+      "detail": {
+        "line": "This cannot be undone: Keep it at home. File a copy.. Press it again to confirm, or choose something else.",
+        "decided": "{\"mbx:e:receipt\":1,\"mbx:fp\":49,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:w:watchOilClaim\":50}"
+      }
+    },
+    {
+      "route": "A",
+      "name": "kept at home: acknowledged, and M01 is done",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+        "first": {
+          "line": "This cannot be undone: Keep it at home. File a copy.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:e:receipt\":1,\"mbx:fp\":49,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if I keep it at home and file a copy?",
+          "? What happens if it goes into public custody?",
+          "⚑ Keep it at home. File a copy. (final)",
+          "⚑ Place it in public custody. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "next morning: the Spire clerk comes for the receipt, the kept copy lies on the counter, and M02 has begun",
+      "ok": true,
+      "detail": {
+        "shown": true,
+        "kept": true,
+        "m02": "active:0"
+      }
+    },
+    {
+      "route": "A",
+      "name": "Brannic: the wage entry",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Two hours, signed, paid.\" Brannic turns the book so you can copy the line. \"The protocol wants a third. Somebody always wants a third.\"",
+        "first": null,
+        "offered": [
+          "◆ Can I see the wage entry for that repair shift?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Dorran: the tool checkout",
+      "ok": true,
+      "detail": {
+        "line": "Dorran Kade: \"Three hours on the chit. Tools out at noon, back at three.\" Dorran wipes his hands. \"The book says two. One of them is wrong, and it isn't my chit.\"",
+        "first": null,
+        "offered": [
+          "◆ What does your tool checkout say for that shift?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "M02 asks about the third hour",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "A",
+      "name": "Yara gives times without names",
+      "ok": true,
+      "detail": {
+        "line": "Yara Fen: \"I can tell you when a person came in hurt and when they walked out. I won't tell you who.\" She writes two times and nothing else. \"That's all a ledger needs.\"",
+        "first": null,
+        "offered": [
+          "◆ Could you say how long someone was with you that day, without saying who?",
+          "◆ I'd rather not ask about anyone's treatment at all."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "E at the post pins the shift",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (Yara's times). Laid out in a row, the missing hour was plainly worked.",
+          "The Unpaid Hour: Take the correction to Brannic (ledger desk, 08:00–17:00) and decide how it is published."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the timeline is up and M02 asks for Brannic",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (Yara's times). Laid out in a row, the missing hour was plainly worked.",
+          "The Unpaid Hour: Take the correction to Brannic (ledger desk, 08:00–17:00) and decide how it is published."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Brannic publishes the correction",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Posted.\" He blots the line. \"That bell should stop now.\"",
+        "first": {
+          "line": "This cannot be undone: Publish the correction with a general explanation.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":1,\"mbx:dd:mbx_m01\":50,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:timeline\":8,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:p:mbx_m01\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if the correction is published?",
+          "? And if the supporting note is sealed?",
+          "⚑ Publish the correction with a general explanation. (final)",
+          "⚑ Post the hour and seal the supporting note. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "M02 done, the 24-crown fee paid once, the correction posted",
+      "ok": true,
+      "detail": {
+        "c1": 176,
+        "c2": 200,
+        "line": "Brannic: \"Posted.\" He blots the line. \"That bell should stop now.\""
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan offers The Correct Copy",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"I made a fair copy of the well-winch note. Clean, official. I left out a scrawl in the margin because it looked like nothing.\" He slides the copy over. \"The protocol keeps sending the same carpenter back to that winch. I think the scrawl was her name.\"",
+        "first": null,
+        "offered": [
+          "◆ You look like a man with a page that bothers him."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Brannic shows the original note",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Margins are where the truth goes to hide.\" Brannic shows you the original. In the margin, cramped: \"winch rehung, H. — 14th\".",
+        "first": null,
+        "offered": [
+          "◆ May I see the original well-winch note?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "E at the well post picks the winch mark, not the well",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Under the bracket of the well winch, cut small into the timber: \"H. 14\". A carpenter's mark and a day.",
+          "The Correct Copy: Bring both back to Tolan (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the mark reads and T01 asks to go back to Tolan",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Under the bracket of the well winch, cut small into the timber: \"H. 14\". A carpenter's mark and a day.",
+          "The Correct Copy: Bring both back to Tolan (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan compares the pages",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"The fourteenth, and an H.\" Tolan lays the two pages side by side and is quiet for a while. \"I copied what looked official. That is not the same as copying what is true.\"",
+        "first": null,
+        "offered": [
+          "◆ Here is the original, and the mark under the winch matches its margin."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan amends it himself",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Done.\" The new line has the margin's name in it, and his initials. \"Thank you for not making a show of it.\"",
+        "first": {
+          "line": "This cannot be undone: Amend it in your own hand.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":1,\"mbx:d:mbx_m02\":1,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":51,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:marginNamesWorker\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:thirdHour\":51,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_t01_mark\":51,\"mbx:o:mbx_t01_orig\":51,\"mbx:o:mbx_t01_return\":51,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":51,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would it mean if you amend it yourself?",
+          "? And if I sign the correction beside you?",
+          "⚑ Amend it in your own hand. (final)",
+          "⚑ I'll co-sign the correction beside you. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "T01 done, the 11-crown fee paid once",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "A",
+      "name": "Tolan offers An Error in Someone's Favor",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"The opposite, this time: a credit entered twice, in Sera's favour. She has already planned what to buy with it.\" He rubs his eyes. \"Correcting it is easy. Correcting it without leaving someone short is the work.\"",
+        "first": null,
+        "offered": [
+          "◆ Anything else the margins are hiding?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the two entries, reconciled",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Same amount, same day, two hands.\" You find it together: the second clerk copied the first entry instead of the delivery slip. One credit is real. One never happened.",
+        "first": null,
+        "offered": [
+          "◆ Show me the two entries."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Sera: the lamp oil",
+      "ok": true,
+      "detail": {
+        "line": "Sera Vint: \"Lamp oil. A winter's worth, before the price goes up.\" Sera folds her arms. \"I didn't make the mistake. I'd rather not be the one who pays for it.\"",
+        "first": null,
+        "offered": [
+          "◆ About the credit on your account: what was it going to buy?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the Watch claim read earlier on the notice counts at once",
+      "ok": true,
+      "detail": {
+        "mbx:c:m01": 51,
+        "mbx:d:mbx_m01": 1,
+        "mbx:d:mbx_m02": 1,
+        "mbx:d:mbx_t01": 1,
+        "mbx:dd:mbx_m01": 50,
+        "mbx:dd:mbx_m02": 51,
+        "mbx:dd:mbx_t01": 51,
+        "mbx:e:hour": 4,
+        "mbx:e:receipt": 1,
+        "mbx:e:timeline": 8,
+        "mbx:e:toolMark": 7,
+        "mbx:e:tools": 6,
+        "mbx:e:wage": 6,
+        "mbx:e:winchNote": 6,
+        "mbx:fp": 49,
+        "mbx:k:anomaliesBook": 50,
+        "mbx:k:duplicateCredit": 51,
+        "mbx:k:marginNamesWorker": 51,
+        "mbx:k:noDebt": 50,
+        "mbx:k:noticeSeal": 50,
+        "mbx:k:receiptIsReplay": 50,
+        "mbx:k:thirdHour": 51,
+        "mbx:o:mbx_m01_read": 50,
+        "mbx:o:mbx_m01_registered": 50,
+        "mbx:o:mbx_m01_seal": 50,
+        "mbx:o:mbx_m02_hour": 51,
+        "mbx:o:mbx_m02_timeline": 51,
+        "mbx:o:mbx_m02_tools": 51,
+        "mbx:o:mbx_m02_wage": 51,
+        "mbx:o:mbx_t01_mark": 51,
+        "mbx:o:mbx_t01_orig": 51,
+        "mbx:o:mbx_t01_return": 51,
+        "mbx:o:mbx_t02_claim": 51,
+        "mbx:o:mbx_t02_rec": 51,
+        "mbx:o:mbx_t02_sera": 51,
+        "mbx:p:mbx_m01": 50,
+        "mbx:p:mbx_m02": 51,
+        "mbx:p:mbx_t01": 51,
+        "mbx:w:seraLampOil": 51,
+        "mbx:w:watchOilClaim": 50
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan stages the settlement",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Three weeks, two deliveries, one honest book.\" He writes it, then a line underneath: what each change means, and for whom.",
+        "first": {
+          "line": "This cannot be undone: Stage the settlement from her ordinary takings.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":1,\"mbx:d:mbx_m02\":1,\"mbx:d:mbx_t01\":1,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":51,\"mbx:dd:mbx_t01\":51,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":51,\"mbx:k:marginNamesWorker\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:thirdHour\":51,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_t01_mark\":51,\"mbx:o:mbx_t01_orig\":51,\"mbx:o:mbx_t01_return\":51,\"mbx:o:mbx_t02_claim\":51,\"mbx:o:mbx_t02_rec\":51,\"mbx:o:mbx_t02_sera\":51,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":51,\"mbx:p:mbx_t01\":51,\"mbx:w:seraLampOil\":51,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would a staged settlement look like?",
+          "? And a supply transfer?",
+          "⚑ Stage the settlement from her ordinary takings. (final)",
+          "⚑ Arrange one approved supply transfer. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "T02 done with no crowns asked, a bandage given",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "A",
+      "name": "Bram offers The Six-Crown Loaf",
+      "ok": true,
+      "detail": {
+        "line": "Bram Thatch: \"The protocol's put a loaf on my account from years back. Six crowns, unpaid. I remember the loaf.\" He slaps the shelf behind him. \"Dorran remembers fixing this shelf. Neither of us remembers anyone saying that made us square.\"",
+        "first": null,
+        "offered": [
+          "◆ You're frowning at your stall."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Brannic finds the bread entry",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"One loaf, six crowns, the year of the flood. Marked delivered, never marked paid.\" He taps a floury thumbprint on the page. \"Somebody touched this with dough on his hands.\"",
+        "first": null,
+        "offered": [
+          "◆ Is there an old bread entry for Bram, six crowns?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "E at the stall end picks the shelf, not the stall",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "At the end of Bram's stall, the bread shelf hangs on a forged bracket stamped with Dorran's mark. Under the shelf, an old floury handprint on the plank.",
+          "The Six-Crown Loaf: Ask Bram (his stall, 06:00–20:00) and Dorran (the forge, 07:00–18:00) whether the shelf settled the price."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the shelf reads and S01 asks both parties",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "At the end of Bram's stall, the bread shelf hangs on a forged bracket stamped with Dorran's mark. Under the shelf, an old floury handprint on the plank.",
+          "The Six-Crown Loaf: Ask Bram (his stall, 06:00–20:00) and Dorran (the forge, 07:00–18:00) whether the shelf settled the price."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Bram's account",
+      "ok": true,
+      "detail": {
+        "line": "Bram Thatch: \"He fixed it the week after I gave him the loaf.\" Bram shrugs. \"If you'd asked me then, I'd have said yes. Nobody asked.\"",
+        "first": null,
+        "offered": [
+          "◆ Did the shelf settle the loaf?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Dorran's account",
+      "ok": true,
+      "detail": {
+        "line": "Dorran Kade: \"That was the deal, more or less. More, if you count the bracket I made.\" Dorran snorts. \"Six crowns for a loaf. Bram's prices have always been brave.\"",
+        "first": null,
+        "offered": [
+          "◆ Did mending Bram's shelf pay for a loaf?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Brannic records the barter",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Settled in kind.\" He writes it in and leaves a space for two marks.",
+        "first": {
+          "line": "This cannot be undone: Record the barter: a loaf for a mended shelf.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":1,\"mbx:d:mbx_m02\":1,\"mbx:d:mbx_t01\":1,\"mbx:d:mbx_t02\":1,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":51,\"mbx:dd:mbx_t01\":51,\"mbx:dd:mbx_t02\":51,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:shelfMark\":7,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":51,\"mbx:k:marginNamesWorker\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:k:thirdHour\":51,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":51,\"mbx:o:mbx_s01_dorran\":51,\"mbx:o:mbx_s01_entry\":51,\"mbx:o:mbx_s01_shelf\":51,\"mbx:o:mbx_t01_mark\":51,\"mbx:o:mbx_t01_orig\":51,\"mbx:o:mbx_t01_return\":51,\"mbx:o:mbx_t02_claim\":51,\"mbx:o:mbx_t02_rec\":51,\"mbx:o:mbx_t02_sera\":51,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":51,\"mbx:p:mbx_t01\":51,\"mbx:p:mbx_t02\":51,\"mbx:w:bramSquare\":51,\"mbx:w:dorranSquare\":51,\"mbx:w:seraLampOil\":51,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What if we record it as a barter?",
+          "? And if we close it as it stands, with a note?",
+          "⚑ Record the barter: a loaf for a mended shelf. (final)",
+          "⚑ Close it as it stands, with a joint note. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "S01 done, a loaf given, the bakers quest as it was",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "A",
+      "name": "next morning: four consequences, a scrap on the notice, a checked mark, oil by the stall, a second shelf",
+      "ok": true,
+      "detail": {
+        "shown": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "scrap": true,
+        "mark": true,
+        "oil": true,
+        "gate": false,
+        "shelf2": true,
+        "note": false
+      }
+    },
+    {
+      "route": "A",
+      "name": "the shelf, looked at again",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "At the end of Bram's stall, the bread shelf hangs on a forged bracket stamped with Dorran's mark. Under the shelf, an old floury handprint on the plank. A second shelf hangs above it now, on the same bracket."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the shelf now tells of the second shelf (object consequence)",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "At the end of Bram's stall, the bread shelf hangs on a forged bracket stamped with Dorran's mark. Under the shelf, an old floury handprint on the plank. A second shelf hangs above it now, on the same bracket."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "debt, stones, ending and every base quest exactly as loaded; fees total 35",
+      "ok": true,
+      "detail": {
+        "start": {
+          "day": 49,
+          "min": 71378.26666669035,
+          "crowns": 176,
+          "debt": 0,
+          "ember": "tower",
+          "censer": "tower",
+          "ending": "tower"
+        },
+        "end": {
+          "crowns": 211,
+          "debt": 0,
+          "ember": "tower",
+          "censer": "tower",
+          "ending": "tower"
+        }
+      }
+    },
+    {
+      "route": "A",
+      "name": "after a reload: every expansion key, quest and changed object is back",
+      "ok": true,
+      "detail": {
+        "q": [
+          "done:4",
+          "done:4",
+          "done:3",
+          "done:3",
+          "done:3"
+        ],
+        "objs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "M01 started; the receipt waits by the hearth",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "B",
+      "name": "without going home, Tolan issues a dated duplicate",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Repairs were filed twice, in those days.\" Tolan finds the copy and stamps today's date across the top: a hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank.",
+        "first": null,
+        "offered": [
+          "◆ Is there a filed copy of an old repair receipt for my house?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the duplicate counts; the hearth copy is no longer offered",
+      "ok": true,
+      "detail": "Tolan: \"Repairs were filed twice, in those days.\" Tolan finds the copy and stamps today's date across the top: a hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank."
+    },
+    {
+      "route": "B",
+      "name": "the old notice",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+          "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+          "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "registered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"That form was withdrawn before I was born.\" Tolan holds it to the window. \"It is not asking you for money. The ward protocol behind it was never told the job was finished, so it keeps reading the order back. It wants to know who did the work.\" He writes it in the anomalies book.",
+        "first": null,
+        "offered": [
+          "◆ This receipt came with no worker's name. Will you register it?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "a pending final choice is dropped when something else is pressed (press, preview, press: still undecided)",
+      "ok": true,
+      "detail": {
+        "a": false,
+        "b": false
+      }
+    },
+    {
+      "route": "B",
+      "name": "public custody",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Into the strongbox, then.\" The receipt goes in; a certified copy comes back across the counter.",
+        "first": {
+          "line": "This cannot be undone: Place it in public custody.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:e:receipt\":2,\"mbx:fp\":49,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if I keep it at home and file a copy?",
+          "? What happens if it goes into public custody?",
+          "⚑ Keep it at home. File a copy. (final)",
+          "⚑ Place it in public custody. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "M01 done with public custody",
+      "ok": true,
+      "detail": "Tolan: \"Into the strongbox, then.\" The receipt goes in; a certified copy comes back across the counter."
+    },
+    {
+      "route": "B",
+      "name": "next morning: the strongbox on the counter and the custody slip on the notice",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "B",
+      "name": "wage entry",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Two hours, signed, paid.\" Brannic turns the book so you can copy the line. \"The protocol wants a third. Somebody always wants a third.\"",
+        "first": null,
+        "offered": [
+          "◆ Can I see the wage entry for that repair shift?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "tool checkout",
+      "ok": true,
+      "detail": {
+        "line": "Dorran Kade: \"Three hours on the chit. Tools out at noon, back at three.\" Dorran wipes his hands. \"The book says two. One of them is wrong, and it isn't my chit.\"",
+        "first": null,
+        "offered": [
+          "◆ What does your tool checkout say for that shift?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "privacy refusal: the player will not ask about anyone's treatment",
+      "ok": true,
+      "detail": {
+        "line": "Yara Fen: \"Then don't.\" She almost smiles. \"The South Gate logs every crew that goes out and comes back. Vole keeps it, and there are no patients in his book.\"",
+        "first": null,
+        "offered": [
+          "◆ Could you say how long someone was with you that day, without saying who?",
+          "◆ I'd rather not ask about anyone's treatment at all."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the refusal is a valid route: it names the gate log",
+      "ok": true,
+      "detail": "Yara Fen: \"Then don't.\" She almost smiles. \"The South Gate logs every crew that goes out and comes back. Vole keeps it, and there are no patients in his book.\""
+    },
+    {
+      "route": "B",
+      "name": "Vole is asleep at the barracks in the afternoon: not offered until his night watch",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "route": "B",
+      "name": "Vole reads the gate log on his night watch (from 17:30)",
+      "ok": true,
+      "detail": {
+        "line": "Sergeant Vole: \"Out at noon, back at three.\" Vole runs a thick finger down the page. \"Somebody stopped on the road. The log doesn't say why. Logs never do.\"",
+        "first": null,
+        "offered": [
+          "◆ Does the gate log show the repair crew that afternoon?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the shift pinned up",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (the gate log). Laid out in a row, the missing hour was plainly worked.",
+          "The Unpaid Hour: Take the correction to Brannic (ledger desk, 08:00–17:00) and decide how it is published."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the hour posted, the note sealed",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Posted, and sealed.\" The note goes into an envelope with his mark across the fold. \"That bell should stop now.\"",
+        "first": {
+          "line": "This cannot be undone: Post the hour and seal the supporting note.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:dd:mbx_m01\":50,\"mbx:e:hour\":5,\"mbx:e:receipt\":2,\"mbx:e:timeline\":8,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:gateSource\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:p:mbx_m01\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if the correction is published?",
+          "? And if the supporting note is sealed?",
+          "⚑ Publish the correction with a general explanation. (final)",
+          "⚑ Post the hour and seal the supporting note. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "T01 offered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"I made a fair copy of the well-winch note. Clean, official. I left out a scrawl in the margin because it looked like nothing.\" He slides the copy over. \"The protocol keeps sending the same carpenter back to that winch. I think the scrawl was her name.\"",
+        "first": null,
+        "offered": [
+          "◆ You look like a man with a page that bothers him."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the original note",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Margins are where the truth goes to hide.\" Brannic shows you the original. In the margin, cramped: \"winch rehung, H. — 14th\".",
+        "first": null,
+        "offered": [
+          "◆ May I see the original well-winch note?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the winch mark",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "Under the bracket of the well winch, cut small into the timber: \"H. 14\". A carpenter's mark and a day.",
+          "The Correct Copy: Bring both back to Tolan (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "back to Tolan",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"The fourteenth, and an H.\" Tolan lays the two pages side by side and is quiet for a while. \"I copied what looked official. That is not the same as copying what is true.\"",
+        "first": null,
+        "offered": [
+          "◆ Here is the original, and the mark under the winch matches its margin."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "co-signed",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: You sign under his line. Tolan blots both signatures carefully, as if they might run into each other.",
+        "first": {
+          "line": "This cannot be undone: I'll co-sign the correction beside you.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:d:mbx_m02\":2,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":52,\"mbx:e:hour\":5,\"mbx:e:receipt\":2,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:gateSource\":51,\"mbx:k:marginNamesWorker\":52,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_t01_mark\":52,\"mbx:o:mbx_t01_orig\":52,\"mbx:o:mbx_t01_return\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":52,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would it mean if you amend it yourself?",
+          "? And if I sign the correction beside you?",
+          "⚑ Amend it in your own hand. (final)",
+          "⚑ I'll co-sign the correction beside you. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "T02 offered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"The opposite, this time: a credit entered twice, in Sera's favour. She has already planned what to buy with it.\" He rubs his eyes. \"Correcting it is easy. Correcting it without leaving someone short is the work.\"",
+        "first": null,
+        "offered": [
+          "◆ Anything else the margins are hiding?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "reconciled",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Same amount, same day, two hands.\" You find it together: the second clerk copied the first entry instead of the delivery slip. One credit is real. One never happened.",
+        "first": null,
+        "offered": [
+          "◆ Show me the two entries."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Sera",
+      "ok": true,
+      "detail": {
+        "line": "Sera Vint: \"Lamp oil. A winter's worth, before the price goes up.\" Sera folds her arms. \"I didn't make the mistake. I'd rather not be the one who pays for it.\"",
+        "first": null,
+        "offered": [
+          "◆ About the credit on your account: what was it going to buy?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "one approved transfer",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"One delivery, two entries.\" He writes it, then a second line: who receives what, and when.",
+        "first": {
+          "line": "This cannot be undone: Arrange one approved supply transfer.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:d:mbx_m02\":2,\"mbx:d:mbx_t01\":2,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":52,\"mbx:dd:mbx_t01\":52,\"mbx:e:hour\":5,\"mbx:e:receipt\":2,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":52,\"mbx:k:gateSource\":51,\"mbx:k:marginNamesWorker\":52,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_t01_mark\":52,\"mbx:o:mbx_t01_orig\":52,\"mbx:o:mbx_t01_return\":52,\"mbx:o:mbx_t02_claim\":52,\"mbx:o:mbx_t02_rec\":52,\"mbx:o:mbx_t02_sera\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":52,\"mbx:p:mbx_t01\":52,\"mbx:w:seraLampOil\":52,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would a staged settlement look like?",
+          "? And a supply transfer?",
+          "⚑ Stage the settlement from her ordinary takings. (final)",
+          "⚑ Arrange one approved supply transfer. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "S01 offered",
+      "ok": true,
+      "detail": {
+        "line": "Bram Thatch: \"The protocol's put a loaf on my account from years back. Six crowns, unpaid. I remember the loaf.\" He slaps the shelf behind him. \"Dorran remembers fixing this shelf. Neither of us remembers anyone saying that made us square.\"",
+        "first": null,
+        "offered": [
+          "◆ You're frowning at your stall."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "bread entry",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"One loaf, six crowns, the year of the flood. Marked delivered, never marked paid.\" He taps a floury thumbprint on the page. \"Somebody touched this with dough on his hands.\"",
+        "first": null,
+        "offered": [
+          "◆ Is there an old bread entry for Bram, six crowns?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the shelf",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "At the end of Bram's stall, the bread shelf hangs on a forged bracket stamped with Dorran's mark. Under the shelf, an old floury handprint on the plank.",
+          "The Six-Crown Loaf: Ask Bram (his stall, 06:00–20:00) and Dorran (the forge, 07:00–18:00) whether the shelf settled the price."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Bram",
+      "ok": true,
+      "detail": {
+        "line": "Bram Thatch: \"He fixed it the week after I gave him the loaf.\" Bram shrugs. \"If you'd asked me then, I'd have said yes. Nobody asked.\"",
+        "first": null,
+        "offered": [
+          "◆ Did the shelf settle the loaf?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Dorran",
+      "ok": true,
+      "detail": {
+        "line": "Dorran Kade: \"That was the deal, more or less. More, if you count the bracket I made.\" Dorran snorts. \"Six crowns for a loaf. Bram's prices have always been brave.\"",
+        "first": null,
+        "offered": [
+          "◆ Did mending Bram's shelf pay for a loaf?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "closed with a joint note",
+      "ok": true,
+      "detail": {
+        "line": "Brannic: \"Closed, with a note.\" The note is short. Most of it is Dorran's opinion of the price.",
+        "first": {
+          "line": "This cannot be undone: Close it as it stands, with a joint note.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:d:mbx_m02\":2,\"mbx:d:mbx_t01\":2,\"mbx:d:mbx_t02\":2,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":52,\"mbx:dd:mbx_t01\":52,\"mbx:dd:mbx_t02\":52,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":5,\"mbx:e:receipt\":2,\"mbx:e:shelfMark\":7,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":52,\"mbx:k:gateSource\":51,\"mbx:k:marginNamesWorker\":52,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":52,\"mbx:o:mbx_s01_dorran\":52,\"mbx:o:mbx_s01_entry\":52,\"mbx:o:mbx_s01_shelf\":52,\"mbx:o:mbx_t01_mark\":52,\"mbx:o:mbx_t01_orig\":52,\"mbx:o:mbx_t01_return\":52,\"mbx:o:mbx_t02_claim\":52,\"mbx:o:mbx_t02_rec\":52,\"mbx:o:mbx_t02_sera\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":52,\"mbx:p:mbx_t01\":52,\"mbx:p:mbx_t02\":52,\"mbx:w:bramSquare\":52,\"mbx:w:dorranSquare\":52,\"mbx:w:seraLampOil\":52,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What if we record it as a barter?",
+          "? And if we close it as it stands, with a note?",
+          "⚑ Record the barter: a loaf for a mended shelf. (final)",
+          "⚑ Close it as it stands, with a joint note. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "a zero-crown player finishes all five on the other choices, and holds only the fees",
+      "ok": true,
+      "detail": {
+        "q": [
+          "done:4",
+          "done:4",
+          "done:3",
+          "done:3",
+          "done:3"
+        ],
+        "crowns": 35,
+        "d": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "next morning: the sealed hour (no scrap), the bell quiet, oil at the stall and the South Gate, the joint note",
+      "ok": true,
+      "detail": {
+        "scrap": false,
+        "posted": true,
+        "mark": true,
+        "store": true,
+        "gate": true,
+        "shelf2": false,
+        "note": true,
+        "bell": true
+      }
+    },
+    {
+      "route": "C",
+      "name": "the receipt",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+          "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+        ]
+      }
+    },
+    {
+      "route": "C",
+      "name": "the notice",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+          "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+          "A Receipt for Warmth: Ask Lira, who keeps the Counting House book now (the Spire steps, 07:00–20:00) to register the receipt."
+        ]
+      }
+    },
+    {
+      "route": "C",
+      "name": "Lira registers it",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"A municipal repair form. They stopped issuing those years ago.\" Lira enters it in the anomalies book. \"It is replaying an old order, not billing you. Nobody can bill you for that house now.\"",
+        "first": null,
+        "offered": [
+          "◆ This receipt came with no worker's name. Will you register it?"
+        ]
+      }
+    },
+    {
+      "route": "C",
+      "name": "Lira speaks as the keeper of the book",
+      "ok": true,
+      "detail": "Lira Voss: \"A municipal repair form. They stopped issuing those years ago.\" Lira enters it in the anomalies book. \"It is replaying an old order, not billing you. Nobody can bill you for that house now.\""
+    },
+    {
+      "route": "C",
+      "name": "kept at home, through Lira",
+      "ok": true,
+      "detail": {
+        "line": "Lira Voss: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+        "first": {
+          "line": "This cannot be undone: Keep it at home. File a copy.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:e:receipt\":1,\"mbx:fp\":49,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What happens if I keep it at home and file a copy?",
+          "? What happens if it goes into public custody?",
+          "⚑ Keep it at home. File a copy. (final)",
+          "⚑ Place it in public custody. (final)"
+        ]
+      }
+    },
+    {
+      "route": "C",
+      "name": "M01 done; nobody offers Tolan's corrections",
+      "ok": true,
+      "detail": {
+        "off": 0
+      }
+    },
+    {
+      "route": "all",
+      "name": "no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errs": []
+}

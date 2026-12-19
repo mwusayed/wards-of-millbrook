@@ -6,14 +6,14 @@ import { mem, learn } from './memory';
 import { areaAt } from './nav';
 import { bind, tap } from './input';
 import { say } from './overlay';
-import { click, enemiesNear, folkById, itPos, night, objectives, resolve, rounds } from './world';
+import { click, enemiesNear, folkById, itPos, night, objectives, pressable, resolve, rounds } from './world';
 import { ledgerTask, payTask, prepFor, prepTask, shopping, shopTask, talkTask, useTask } from './actions';
 import type { Decision, PlanCtx, Planner } from './planner';
 
 /** Pick among talk choices: the stage's own subject first; for the ward-stones, the Tower (debt relief) unless
  *  stalls taught otherwise. */
 export function chooseKeys(g: any, npc: string, questId: string | null): string[] {
-  const all: { key: string; label: string }[] = g.S.talkChoices(g.s, npc);
+  const all: { key: string; label: string }[] = (g.S.talkChoices(g.s, npc) as { key: string; label: string }[]).filter(c => pressable(g, c.key, c.label));
   let mine = questId ? all.filter(c => c.key.includes(':' + questId + ':') || c.key === 'offer:' + questId) : all;
   if (!mine.length) mine = all;
   const shift = mem.stalls[npc + ':' + (questId ?? '')] ?? 0;
@@ -47,7 +47,7 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   const r = resolve(g, where);
   // the gate wants us after dark: from late afternoon, get ready and wait by it rather than wander the Vale
   if (o.id === 'mq4' && /After 20:00/.test(o.text) && !night(h) && h >= 16) { const gp = g.world.places.gate; return prepTask(g, want, label + ' (waiting for 20:00)', { x: gp.x + 1.5, z: gp.z - 5 }); }
-  const has = (f: any) => f.present && ready('talk:' + f.def.id) && g.S.talkChoices(s, f.def.id).some((c: any) => c.key.startsWith(`stage:${o.id}:${o.stage}:`) || c.key === 'offer:' + o.id);
+  const has = (f: any) => f.present && ready('talk:' + f.def.id) && g.S.talkChoices(s, f.def.id).some((c: any) => (c.key.startsWith(`stage:${o.id}:${o.stage}:`) || c.key === 'offer:' + o.id) && pressable(g, c.key, c.label));
   // who gets a ward-stone: the Tower (debt relief; both there and Aldric voids the debt) unless stalls taught otherwise
   const stone = /Decide who gets the/.test(o.text), towerFirst = stoneFate() === 'tower';
   const order = stone ? (towerFirst ? ['tolan', 'maren'] : ['maren', 'tolan']) : null;
@@ -174,6 +174,7 @@ function storyButtons(m: HTMLElement): HTMLElement[] {
     if (/Give the .* to the/.test(l)) return stoneFate() === 'tower' ? /Tower/.test(l) : /Chapel/.test(l);
     if (/When do you need me/.test(l)) return false;
     const qid = b.dataset.story!.split(':')[1], q = W.__game.S.quest(qid);
+    if (!pressable(W.__game, b.dataset.story!, l)) return false;     // N03: never a preview, never an unaccepted one-way choice
     return qid.startsWith('mq') || q?.kind === 'side';                // the roads beyond the Vale are not the ending's road
   }).sort((a, b) => (/stage:mq|offer:mq/.test(b.dataset.story!) ? 1 : 0) - (/stage:mq|offer:mq/.test(a.dataset.story!) ? 1 : 0));
 }

@@ -1,0 +1,273 @@
+// N03: the Charter slice played in the real game, from a real post-game save.
+// The save is tests/fixtures/charter-post-v5.json ("free": the true ending, after the ending screen's "continue"), made by
+// a seeded auto-play run of the candidate-5 build (narrative/tools/capture_post_save.cjs). It goes into the browser's
+// save slot before the page loads and is opened with the title screen's own Continue button. The slice's world objects
+// are used with the interact key (E) from a spot beside each one, so the test also shows E picks that object and not a
+// neighbour; every conversation choice is pressed as a button in the real talk window, final choices twice.
+// FIXTURE SETUP (labelled): the player is moved with the teleport hook (walking is not what this tests); time passes by
+// stepping the game (waiting), with the body's needs topped up during long waits; a conversation opens through the
+// talkTo hook (the same openTalk the E key calls next to a person). Route B also starts with no crowns.
+// Run: node playcanvas/tests/charter.cjs [outDir]       (BUNDLE=… for another build; SHOTS=0 to skip screenshots)
+const fs = require('fs'), path = require('path');
+const { launch, URL, newPage } = require('./browser.cjs');
+const OUT = process.argv[2] || '/home/claude/evidence/n03';
+const SHOTS = process.env.SHOTS !== '0';
+const FIX = JSON.parse(fs.readFileSync(path.join(__dirname, '../../tests/fixtures/charter-post-v5.json'), 'utf8'));
+const KEY = 'wards-of-millbrook-save-v1';
+
+async function open(b, saveStr, seed) {
+  const p = await newPage(b, { viewport: { width: 960, height: 540 } });
+  const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300)));
+  await p.addInitScript(([sd, save, key]) => {
+    let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { if (!sessionStorage.getItem('charter-loaded')) { localStorage.removeItem('wards-autoplay-memory'); localStorage.setItem(key, save); sessionStorage.setItem('charter-loaded', '1'); } } catch { }
+  }, [seed, saveStr, KEY]);
+  await p.goto(URL); await p.waitForFunction(() => window.__game && window.__game.S, null, { timeout: 120000 });
+  await p.evaluate(async () => {
+    const g = window.__game; (document.querySelector('#go'))?.click(); await new Promise(r => setTimeout(r, 1500));
+    const st = document.createElement('style'); st.id = 'shotcss'; st.textContent = '#crosshair,#autoplay-banner,.toast{display:none!important}'; document.head.append(st);
+    const H = window.__ch = {};
+    const C = () => g.S.flag;   // story flags through the game's own reader
+    H.top = () => { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; n.fatigue = 10; n.bladder = 0; n.bowel = 0; };
+    H.calm = () => { let k = 0; while (g.modalOpen() && k++ < 5) g.closeModal(); };
+    H.steps = n => { for (let i = 0; i < n; i++) { if (i % 300 === 0) { H.top(); H.calm(); } g.step(0.1); } };
+    H.state = q => g.s.quests[q] ? `${g.s.quests[q].state}:${g.s.quests[q].stage}` : 'none';
+    H.flags = () => Object.fromEntries(Object.entries(g.s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+    H.lastLog = () => g.s.log[g.s.log.length - 1]?.text ?? '';
+    H.press = () => { H.calm(); dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true })); g.step(0.1); g.step(0.1); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyE', bubbles: true })); for (let i = 0; i < 20; i++) g.step(0.1); H.calm(); };
+    H.talk = id => { H.calm(); g.talkTo(id); return g.modalOpen(); };
+    H.holster = () => { if (!g.holstered()) { dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyH', bubbles: true })); g.step(0.1); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyH', bubbles: true })); g.step(0.1); } return g.holstered(); };
+    H.buttons = () => [...document.querySelectorAll('[data-story]')].map(b => b.textContent.trim());
+    H.line = () => document.querySelector('.doc')?.textContent ?? '';
+    H.click = part => { const b = [...document.querySelectorAll('[data-story]')].find(x => x.textContent.includes(part)); if (!b) return null; b.click(); return H.line(); };
+    H.visible = n => !!g.world.scene.getObjectByName(n)?.visible;
+    H.hidden = id => g.world.interactables.find(i => i.id === id)?.hidden;
+    H.holster();                    // in town with the revolver put away, as a player would talk to people
+  });
+  return { p, errs };
+}
+const ev = (p, fn, arg) => p.evaluate(fn, arg);
+/** Wait (step the game) until day d, hour h. In slices, so the page stays responsive. */
+async function until(p, d, h) {
+  for (let k = 0; k < 200; k++) {
+    const left = await ev(p, ([d, h]) => { const g = window.__game, tgt = d * 1440 + h * 60; if (g.s.minutes >= tgt) return 0; window.__ch.steps(Math.min(3000, Math.ceil((tgt - g.s.minutes) * 10))); return tgt - g.s.minutes; }, [d, h]);
+    if (left <= 0) return;
+  }
+  throw new Error(`clock did not reach day ${d} ${h}:00`);
+}
+const day = p => ev(p, () => window.__game.GS.day(window.__game.s));
+const hour = p => ev(p, () => window.__game.GS.hour(window.__game.s));
+/** Stand beside a world object (its spot, 0.3 m further out) facing it, and press E. Returns what was logged. */
+async function use(p, id, shotDir, shotName) {
+  return ev(p, ([id]) => {
+    const g = window.__game, it = g.world.interactables.find(i => i.id === id); if (!it) return { err: 'no ' + id };
+    if (it.hidden) return { err: id + ' is hidden' };
+    g.teleport(it.pos.x + 0.3 * Math.sin(it.facing ?? 0), it.pos.z + 0.3 * Math.cos(it.facing ?? 0), it.facing ?? 0);
+    const last = g.s.log[g.s.log.length - 1]; window.__ch.press();   // the log keeps 120 lines: find what came after the last one
+    return { logged: g.s.log.slice(g.s.log.lastIndexOf(last) + 1).map(l => l.text) };
+  }, [id]);
+}
+async function shot(p, name, cam) {
+  if (!SHOTS) return;
+  const back = await ev(p, c => { const g = window.__game, was = { x: g.player.pos.x, z: g.player.pos.z, yaw: g.player.yaw }; window.__ch.calm(); g.teleport(c.x, c.z, Math.atan2(-(c.tx - c.x), -(c.tz - c.z))); g.player.pitch = c.pitch ?? -0.25; g.view('first');
+    document.getElementById('shotcss').textContent = '.hud,#hud,.panel,#rightcol,#weapons,#log,#feed,#compass,#minimap,#crosshair,#autoplay-banner,.toast,#hitarc,#prompt,.prompt{display:none!important}'; return was; }, cam);
+  await p.waitForTimeout(900);
+  await p.screenshot({ path: path.join(OUT, name + '.png') });
+  await ev(p, w => { document.getElementById('shotcss').textContent = '#crosshair,#autoplay-banner,.toast{display:none!important}'; window.__game.teleport(w.x, w.z, w.yaw); }, back);
+}
+/** Talk to someone and press a button (twice for a final choice). Returns the line shown after. */
+async function talk(p, npc, part, final = false) {
+  return ev(p, ([npc, part, final]) => {
+    const H = window.__ch; if (!H.talk(npc)) return { err: 'no talk window with ' + npc };
+    const offered = H.buttons(); let line = H.click(part);
+    if (line === null) { H.calm(); return { err: `no "${part}" with ${npc}`, offered }; }
+    let first = null;
+    if (final) { first = { line, decided: JSON.stringify(H.flags()) }; line = H.click(part); }
+    const out = { line, first, offered }; H.calm(); return out;
+  }, [npc, part, final]);
+}
+
+const results = [];
+const check = (route, name, ok, detail) => { results.push({ route, name, ok: !!ok, detail }); console.log(`${ok ? 'ok  ' : 'FAIL'} [${route}] ${name}${ok ? '' : ' ' + JSON.stringify(detail).slice(0, 600)}`); };
+const must = (r, route, name) => { const ok = r && !r.err; check(route, name, ok, r); return r; };
+
+/** Route A: hearth original; keep at home; Yara's statement; publish; Tolan amends; staged settlement; barter. */
+async function routeA(b) {
+  const R = 'A';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 101);
+  const start = await ev(p, () => { const g = window.__game, s = g.s; return { day: g.GS.day(s), min: s.minutes, crowns: s.crowns, debt: s.debt, ember: s.story.ember, censer: s.story.censer, ending: g.S.ending(s).id, base: JSON.stringify(Object.fromEntries(Object.entries(s.quests).filter(([k]) => !k.startsWith('mbx_')))), inv: JSON.stringify(s.inventory) }; });
+  check(R, 'the real post-game save opens with Continue', Math.abs(start.min - FIX.free.s.minutes) < 30 && start.debt === 0, start);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_receipt', 'mbx_notice', 'mbx_toolmark', 'mbx_shelf'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'town', x: 0, z: 6 }, { floor: 'town', x, z }); return { id, ok: r.ok, reason: r.reason ?? null, length: r.ok ? Math.round(r.length) : null }; }); });
+  check(R, "each object's standing spot can be walked to from the square (the town's own route finder)", walk.every(w => w.ok), walk);
+  const d0 = start.day;
+  await until(p, d0, Math.min(23, (await hour(p)) + 1));
+  check(R, 'free play is noted, nothing starts the same day', (await ev(p, () => window.__ch.state('mbx_m01'))) === 'none' && (await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:fp'))) === d0, await ev(p, () => window.__ch.flags()));
+  // ── M01 ──
+  await until(p, d0 + 1, 7);
+  check(R, 'M01 starts the next morning', (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:0', await ev(p, () => window.__ch.state('mbx_m01')));
+  if (SHOTS) await shot(p, 'A01-receipt-by-hearth', { x: -32.2, z: -8.6, tx: -33.62, tz: -7.45, pitch: -0.55 });
+  let u = must(await use(p, 'mbx_receipt'), R, 'E by the hearth picks the receipt');
+  check(R, 'the receipt reads, and M01 moves on', /municipal repair receipt/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:1', u);
+  check(R, 'the receipt is gone from the floor', !(await ev(p, () => window.__ch.visible('mbx_receipt'))) && (await ev(p, () => window.__ch.hidden('mbx_receipt'))), null);
+  if (SHOTS) await shot(p, 'A02-notice-on-post', { x: 8.9, z: -2.6, tx: 6.8, tz: -4.0, pitch: -0.12 });
+  u = must(await use(p, 'mbx_notice'), R, 'E at the board post picks the old notice');
+  check(R, 'the seal matches, and M01 asks for the clerk', /seal on the receipt matches/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:2', u);
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'Tolan registers the receipt');
+  const before = await ev(p, () => JSON.stringify({ f: window.__game.s.story.flags, q: window.__game.s.quests, c: window.__game.s.crowns }));
+  const pv1 = await talk(p, 'tolan', 'keep it at home and file a copy'), pv2 = await talk(p, 'tolan', 'goes into public custody');
+  const after = await ev(p, () => JSON.stringify({ f: window.__game.s.story.flags, q: window.__game.s.quests, c: window.__game.s.crowns }));
+  check(R, 'both custody previews show what happens and change nothing', /Nothing is written yet/.test(pv1.line) && /Nothing is written yet/.test(pv2.line) && before === after, { pv1: pv1.line?.slice(0, 120), pv2: pv2.line?.slice(0, 120) });
+  const kept = await talk(p, 'tolan', 'Keep it at home. File', true);
+  check(R, 'a final choice asks to be pressed again before anything is written', /cannot be undone/.test(kept.first?.line) && !/mbx:d:mbx_m01/.test(kept.first?.decided ?? ''), kept.first);
+  check(R, 'kept at home: acknowledged, and M01 is done', /Copy filed/.test(kept.line) && (await ev(p, () => window.__ch.state('mbx_m01'))) === 'done:4' && /hearth catches/.test((await ev(p, () => window.__game.s.log.slice(-6).map(l => l.text).join(' ')))), kept);
+  // ── M02 ──
+  await until(p, d0 + 2, 9);
+  const m01later = await ev(p, () => ({ shown: window.__game.S.flag(window.__game.s, 'mbx:c:m01') > 0, kept: window.__ch.visible('mbx_receipt_kept'), m02: window.__ch.state('mbx_m02') }));
+  check(R, 'next morning: the Spire clerk comes for the receipt, the kept copy lies on the counter, and M02 has begun', m01later.shown && m01later.kept && m01later.m02 === 'active:0', m01later);
+  if (SHOTS) await shot(p, 'A03-receipt-kept-on-counter', { x: -32.6, z: -4.2, tx: -34.15, tz: -4.85, pitch: -0.5 });
+  must(await talk(p, 'brannic', 'wage entry'), R, 'Brannic: the wage entry');
+  must(await talk(p, 'dorran', 'tool checkout'), R, 'Dorran: the tool checkout');
+  check(R, 'M02 asks about the third hour', (await ev(p, () => window.__ch.state('mbx_m02'))) === 'active:1', null);
+  await until(p, d0 + 2, 13);
+  must(await talk(p, 'yara', 'how long someone'), R, 'Yara gives times without names');
+  u = must(await use(p, 'mbx_notice'), R, 'E at the post pins the shift');
+  check(R, 'the timeline is up and M02 asks for Brannic', /pin the shift up/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_m02'))) === 'active:3', u);
+  const c1 = await ev(p, () => window.__game.s.crowns);
+  const pub = must(await talk(p, 'brannic', 'Publish the correction', true), R, 'Brannic publishes the correction');
+  const c2 = await ev(p, () => window.__game.s.crowns);
+  check(R, 'M02 done, the 24-crown fee paid once, the correction posted', (await ev(p, () => window.__ch.state('mbx_m02'))) === 'done:4' && c2 - c1 === 24 && (await ev(p, () => window.__ch.visible('mbx_notice_posted'))), { c1, c2, line: pub.line });
+  // ── T01 ──
+  must(await talk(p, 'tolan', 'page that bothers him'), R, 'Tolan offers The Correct Copy');
+  must(await talk(p, 'brannic', 'original well-winch note'), R, 'Brannic shows the original note');
+  if (SHOTS) await shot(p, 'A04-winch-mark', { x: 2.4, z: 0.8, tx: 0.98, tz: 0, pitch: -0.1 });
+  u = must(await use(p, 'mbx_toolmark'), R, 'E at the well post picks the winch mark, not the well');
+  check(R, 'the mark reads and T01 asks to go back to Tolan', /H\. 14/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t01'))) === 'active:1', u);
+  must(await talk(p, 'tolan', 'Here is the original'), R, 'Tolan compares the pages');
+  const c3 = await ev(p, () => window.__game.s.crowns);
+  must(await talk(p, 'tolan', 'Amend it in your own hand', true), R, 'Tolan amends it himself');
+  check(R, 'T01 done, the 11-crown fee paid once', (await ev(p, () => window.__ch.state('mbx_t01'))) === 'done:3' && (await ev(p, () => window.__game.s.crowns)) - c3 === 11, null);
+  // ── T02 ──
+  must(await talk(p, 'tolan', 'Anything else the margins'), R, 'Tolan offers An Error in Someone\'s Favor');
+  must(await talk(p, 'tolan', 'Show me the two entries'), R, 'the two entries, reconciled');
+  must(await talk(p, 'sera', 'going to buy'), R, 'Sera: the lamp oil');
+  check(R, 'the Watch claim read earlier on the notice counts at once', (await ev(p, () => window.__ch.state('mbx_t02'))) === 'active:2', await ev(p, () => window.__ch.flags()));
+  const band = await ev(p, () => window.__game.s.inventory.bandage);
+  must(await talk(p, 'tolan', 'Stage the settlement', true), R, 'Tolan stages the settlement');
+  check(R, 'T02 done with no crowns asked, a bandage given', (await ev(p, () => window.__ch.state('mbx_t02'))) === 'done:3' && (await ev(p, () => window.__game.s.inventory.bandage)) - band === 1, null);
+  // ── S01 (Bram's stall; the bakers quest is untouched) ──
+  const bakers = await ev(p, () => JSON.stringify(window.__game.s.quests.bakers ?? null));
+  must(await talk(p, 'bram', 'frowning at your stall'), R, 'Bram offers The Six-Crown Loaf');
+  must(await talk(p, 'brannic', 'old bread entry'), R, 'Brannic finds the bread entry');
+  if (SHOTS) await shot(p, 'A05-mended-shelf', { x: -3.4, z: 6.6, tx: -5.12, tz: 5.35, pitch: -0.2 });
+  u = must(await use(p, 'mbx_shelf'), R, 'E at the stall end picks the shelf, not the stall');
+  check(R, 'the shelf reads and S01 asks both parties', /forged bracket/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_s01'))) === 'active:1', u);
+  must(await talk(p, 'bram', 'Did the shelf settle'), R, 'Bram\'s account');
+  must(await talk(p, 'dorran', 'pay for a loaf'), R, 'Dorran\'s account');
+  const bread = await ev(p, () => window.__game.s.inventory.bread);
+  must(await talk(p, 'brannic', 'Record the barter', true), R, 'Brannic records the barter');
+  check(R, 'S01 done, a loaf given, the bakers quest as it was', (await ev(p, () => window.__ch.state('mbx_s01'))) === 'done:3' && (await ev(p, () => window.__game.s.inventory.bread)) - bread === 1 && (await ev(p, () => JSON.stringify(window.__game.s.quests.bakers ?? null))) === bakers, null);
+  // ── the morning after: one consequence each, and the objects that change ──
+  await until(p, d0 + 3, 9);
+  const later = await ev(p, () => ({ shown: ['m02', 't01', 't02', 's01'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0), scrap: window.__ch.visible('mbx_notice_scrap'), mark: window.__ch.visible('mbx_toolmark_checked'), oil: window.__ch.visible('mbx_oil_store'), gate: window.__ch.visible('mbx_oil_gate'), shelf2: window.__ch.visible('mbx_shelf2'), note: window.__ch.visible('mbx_jointnote') }));
+  check(R, 'next morning: four consequences, a scrap on the notice, a checked mark, oil by the stall, a second shelf', later.shown.every(Boolean) && later.scrap && later.mark && later.oil && !later.gate && later.shelf2 && !later.note, later);
+  if (SHOTS) { await shot(p, 'A06-notice-later', { x: 8.6, z: -3.0, tx: 6.8, tz: -4.0, pitch: -0.15 }); await shot(p, 'A07-second-shelf-and-oil', { x: -3.2, z: 7.4, tx: -6.6, tz: 4.0, pitch: -0.18 }); }
+  u = must(await use(p, 'mbx_shelf'), R, 'the shelf, looked at again');
+  check(R, 'the shelf now tells of the second shelf (object consequence)', /second shelf hangs above/.test(u.logged?.join(' ')), u);
+  const end = await ev(p, () => { const g = window.__game, s = g.s; return { crowns: s.crowns, debt: s.debt, ember: s.story.ember, censer: s.story.censer, ending: g.S.ending(s).id, base: JSON.stringify(Object.fromEntries(Object.entries(s.quests).filter(([k]) => !k.startsWith('mbx_')))), flags: window.__ch.flags() }; });
+  check(R, 'debt, stones, ending and every base quest exactly as loaded; fees total 35', end.debt === start.debt && end.ember === start.ember && end.censer === start.censer && end.ending === start.ending && end.base === start.base && end.crowns - start.crowns === 35, { start: { ...start, base: undefined, inv: undefined }, end: { ...end, base: undefined, flags: undefined } });
+  // ── the game's own save, reloaded in a fresh page ──
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  await p.close();
+  const r2 = await open(b, saved, 101);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(window.__ch.state), objs: ['mbx_receipt_kept', 'mbx_notice_posted', 'mbx_notice_scrap', 'mbx_toolmark_checked', 'mbx_oil_store', 'mbx_shelf2'].map(window.__ch.visible) }));
+  check(R, 'after a reload: every expansion key, quest and changed object is back', JSON.stringify(back.flags) === JSON.stringify(end.flags) && back.q.every(x => x.startsWith('done')) && back.objs.every(Boolean), { q: back.q, objs: back.objs });
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
+/** Route B: no crowns; never touches the hearth (the clerk's duplicate); public custody; privacy refusal and the gate
+ *  log; sealed; co-signed; one transfer; closed with a joint note. */
+async function routeB(b) {
+  const R = 'B';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 102);
+  await ev(p, () => { window.__game.s.crowns = 0; });   // FIXTURE: a player with no crowns at all
+  const d0 = await day(p);
+  await until(p, d0 + 1, 9);
+  check(R, 'M01 started; the receipt waits by the hearth', (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:0' && (await ev(p, () => window.__ch.visible('mbx_receipt'))), null);
+  const dup = must(await talk(p, 'tolan', 'filed copy of an old repair receipt'), R, 'without going home, Tolan issues a dated duplicate');
+  check(R, 'the duplicate counts; the hearth copy is no longer offered', /stamps today's date/.test(dup.line) && (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:1' && (await ev(p, () => window.__ch.hidden('mbx_receipt'))), dup.line);
+  must(await use(p, 'mbx_notice'), R, 'the old notice');
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'registered');
+  const pend = await ev(p, () => { const H = window.__ch; H.talk('tolan'); H.click('Place it in public custody'); const a = H.flags(); H.click('goes into public custody'); H.click('Place it in public custody'); const b2 = H.flags(); H.calm(); return { a: !!a['mbx:d:mbx_m01'], b: !!b2['mbx:d:mbx_m01'] }; });
+  check(R, 'a pending final choice is dropped when something else is pressed (press, preview, press: still undecided)', !pend.a && !pend.b, pend);
+  const cust = must(await talk(p, 'tolan', 'Place it in public custody', true), R, 'public custody');
+  check(R, 'M01 done with public custody', /strongbox/.test(cust.line) && (await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:d:mbx_m01'))) === 2, cust.line);
+  await until(p, d0 + 2, 9);
+  check(R, 'next morning: the strongbox on the counter and the custody slip on the notice', (await ev(p, () => window.__ch.visible('mbx_strongbox'))) && (await ev(p, () => window.__ch.visible('mbx_notice_slip'))), null);
+  if (SHOTS) await shot(p, 'B01-strongbox', { x: 15.6, z: -11.6, tx: 17.5, tz: -10.95, pitch: -0.35 });
+  must(await talk(p, 'brannic', 'wage entry'), R, 'wage entry'); must(await talk(p, 'dorran', 'tool checkout'), R, 'tool checkout');
+  await until(p, d0 + 2, 13);
+  const refuse = must(await talk(p, 'yara', 'rather not ask'), R, 'privacy refusal: the player will not ask about anyone\'s treatment');
+  check(R, 'the refusal is a valid route: it names the gate log', /South Gate logs/.test(refuse.line) && (await ev(p, () => window.__ch.state('mbx_m02'))) === 'active:1', refuse.line);
+  check(R, 'Vole is asleep at the barracks in the afternoon: not offered until his night watch', !(await ev(p, () => window.__game.S.talkChoices(window.__game.s, 'vole').some(c => /gate log/.test(c.label)))), null);
+  await until(p, d0 + 2, 18);
+  must(await talk(p, 'vole', 'gate log show'), R, 'Vole reads the gate log on his night watch (from 17:30)');
+  must(await use(p, 'mbx_notice'), R, 'the shift pinned up');
+  await until(p, d0 + 3, 9);
+  must(await talk(p, 'brannic', 'seal the supporting note', true), R, 'the hour posted, the note sealed');
+  must(await talk(p, 'tolan', 'page that bothers him'), R, 'T01 offered');
+  must(await talk(p, 'brannic', 'original well-winch note'), R, 'the original note');
+  must(await use(p, 'mbx_toolmark'), R, 'the winch mark');
+  must(await talk(p, 'tolan', 'Here is the original'), R, 'back to Tolan');
+  must(await talk(p, 'tolan', 'co-sign the correction', true), R, 'co-signed');
+  must(await talk(p, 'tolan', 'Anything else the margins'), R, 'T02 offered');
+  must(await talk(p, 'tolan', 'Show me the two entries'), R, 'reconciled');
+  must(await talk(p, 'sera', 'going to buy'), R, 'Sera');
+  must(await talk(p, 'tolan', 'Arrange one approved', true), R, 'one approved transfer');
+  must(await talk(p, 'bram', 'frowning at your stall'), R, 'S01 offered');
+  must(await talk(p, 'brannic', 'old bread entry'), R, 'bread entry');
+  must(await use(p, 'mbx_shelf'), R, 'the shelf');
+  must(await talk(p, 'bram', 'Did the shelf settle'), R, 'Bram'); must(await talk(p, 'dorran', 'pay for a loaf'), R, 'Dorran');
+  must(await talk(p, 'brannic', 'Close it as it stands', true), R, 'closed with a joint note');
+  const all = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(window.__ch.state), crowns: window.__game.s.crowns, d: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(q => window.__game.S.flag(window.__game.s, 'mbx:d:' + q)) }));
+  check(R, 'a zero-crown player finishes all five on the other choices, and holds only the fees', all.q.every(x => x.startsWith('done')) && all.crowns === 35 && all.d.every(x => x === 2), all);
+  await until(p, d0 + 4, 9);
+  const later = await ev(p, () => ({ scrap: window.__ch.visible('mbx_notice_scrap'), posted: window.__ch.visible('mbx_notice_posted'), mark: window.__ch.visible('mbx_toolmark_checked'), store: window.__ch.visible('mbx_oil_store'), gate: window.__ch.visible('mbx_oil_gate'), shelf2: window.__ch.visible('mbx_shelf2'), note: window.__ch.visible('mbx_jointnote'), bell: window.__game.s.log.some(l => /forge bell has been quiet/.test(l.text)) }));
+  check(R, 'next morning: the sealed hour (no scrap), the bell quiet, oil at the stall and the South Gate, the joint note', !later.scrap && later.posted && later.mark && later.store && later.gate && !later.shelf2 && later.note && later.bell, later);
+  if (SHOTS) { await shot(p, 'B02-joint-note', { x: -3.6, z: 4.0, tx: -5.33, tz: 4.5, pitch: -0.2 }); await shot(p, 'B03-oil-at-gate', { x: -1.4, z: 27.4, tx: -3.4, tz: 29.2, pitch: -0.25 }); }
+  await p.close();
+  return errs;
+}
+
+/** Route C: Tolan gone (the audit went to Aldric, so Lira keeps the book): M01 runs through Lira at the Spire, and
+ *  Tolan's own corrections are not offered. FIXTURE: the audit flag is set to 3 on the loaded save. */
+async function routeC(b) {
+  const R = 'C';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 103);
+  await ev(p, () => { window.__game.S.setFlag(window.__game.s, 'audit', 3); });
+  const d0 = await day(p);
+  await until(p, d0 + 1, 10);
+  must(await use(p, 'mbx_receipt'), R, 'the receipt'); must(await use(p, 'mbx_notice'), R, 'the notice');
+  const reg = must(await talk(p, 'lira', 'Will you register it'), R, 'Lira registers it');
+  check(R, 'Lira speaks as the keeper of the book', /anomalies book/.test(reg.line) && (await ev(p, () => window.__ch.state('mbx_m01'))) === 'active:3', reg.line);
+  must(await talk(p, 'lira', 'Keep it at home. File', true), R, 'kept at home, through Lira');
+  const off = await ev(p, () => window.__game.S.talkChoices(window.__game.s, 'tolan').length);
+  check(R, 'M01 done; nobody offers Tolan\'s corrections', (await ev(p, () => window.__ch.state('mbx_m01'))) === 'done:4' && off === 0, { off });
+  await p.close();
+  return errs;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const b = await launch();
+  const errs = [];
+  for (const r of [routeA, routeB, routeC]) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  await b.close();
+  check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
+  const failed = results.filter(r => !r.ok);
+  fs.writeFileSync(path.join(OUT, 'charter.json'), JSON.stringify({ results, errs }, null, 2));
+  console.log(`${results.length - failed.length}/${results.length} checks passed`);
+  process.exit(failed.length ? 1 : 0);
+})();

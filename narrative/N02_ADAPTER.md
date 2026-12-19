@@ -100,9 +100,12 @@ fixture is exactly this case).
 
 ## 5. Scene reservations
 
-Every scene's speaker has a window in `HOURS`, taken from their own working stop; a scene is offered only inside it.
-The test walks every hour of every window through the game's stop rule (`sourceStopAt` on `NPCS`) and checks the person
-is at that public place, and checks every talk option in the slice names someone with hours.
+Every scene's speaker has a window in `HOURS`; a scene is offered only inside it. For a resident with a daily life
+(`ROUTINES` in `src/sim/residents.ts`: Bram, Sera, Dorran, Yara, Vole) the window must sit inside their protected work
+windows; for Tolan, Brannic and Lira, inside their own schedule stops (`NPCS`). The test walks each window in 15-minute
+steps against those and checks the place is the public one, and checks every talk option names someone with hours.
+(N03 correction: the first version gave Vole "any hour" from his stops; his daily life puts him on the night watch,
+17:30 to 10:00, asleep at the barracks in between. The test now reads the routines, which caught it.)
 
 | Person | Hours | Place |
 |---|---|---|
@@ -113,7 +116,7 @@ is at that public place, and checks every talk option in the slice names someone
 | Sera | 07:00–19:00 | her store, the square at midday |
 | Dorran | 07:00–18:00 | the forge |
 | Yara | 12:00–18:00 | her market table |
-| Vole | any hour | the South Gate |
+| Vole | 17:30–10:00 (night watch) | the South Gate |
 
 ## 6. Recovery and money
 

@@ -51,6 +51,8 @@ import { WardenEngine } from './render/mine';
 import * as W from './sim/west';
 import * as coast from './sim/south';
 import { inFlats, inDeepFlats, FLATS } from './render/south';
+import { buildCharter } from './render/charter';
+import * as CQ from './sim/charter_quests';
 import { WreckMother } from './render/seacave';
 import { BarrowKing } from './render/barrow';
 
@@ -712,7 +714,7 @@ function interact() {
   if (busy() || s.gameover) return;
   const it = nearestInteractable();
   if (!it) { const t = nearestFolk(); if (t) { sfx.ui(); openTalk(t); } return; }
-  if (southInteract(it) || reachInteract(it) || westInteract(it)) return;
+  if (southInteract(it) || reachInteract(it) || westInteract(it) || charterInteract(it)) return;
   switch (it.id as InteractId) {
     case 'bed': {
       const h = G.hour(s);
@@ -1290,6 +1292,14 @@ const mother = new WreckMother(world.scene, enemies, world.colliders, world.seac
 const caveTags = new Set(['seacave', 'mother_call']);
 world.places.grotto = world.seacave.grotto.clone();                 // sq2's last stage points here (the cave mouth from outside)
 /** Show the quest items that are still in the world, hide the ones you have taken. */
+/** The Charter of the Living (N03): the slice's world objects; shown and used from the sim (charter_quests.ts). */
+const charter = buildCharter(world);
+/** Using one of them: a short look, then what the sim says it shows. */
+function charterInteract(it: Interactable): boolean {
+  if (!it.id.startsWith('mbx_')) return false;
+  station(it, { clip: 'interact', dur: 1.2, fp: 'interact', then: () => { const line = CQ.useCharterProp(s, it.id); if (line) G.log(s, line, 'info'); S.updateQuests(s); charter.sync(s); save(); } });
+  return true;
+}
 const coastProps: Record<string, THREE.Object3D | undefined> = {};
 for (const n of ['wreckBell', 'wreckBellYoke', 'signalLantern', 'wrenBell']) coastProps[n] = world.scene.getObjectByName(n);
 function syncCoastProps() {
@@ -1801,6 +1811,8 @@ function openTalk(t: Townsfolk) {
   if (g.reason === 'gunOut') G.rep(s, f, -1, false);
   t.talkT = 6;
   let line = `${short}: ${g.text}`;
+  /** N03: a one-way choice is pressed twice: the first press names it and asks again (the label already says final). */
+  let confirmKey: string | null = null;
   const services: [string, string, () => void][] = [];
   if (id === 'tomlin') services.push(['food', 'Food and drink', () => P.openTavern(ui)], ['dice', 'Play dice', () => P.openDice(ui)]);
   if (id === 'maren') services.push(['chapel', 'Healing, blessing and draughts', () => P.openChapel(ui)]);
@@ -1832,12 +1844,16 @@ function openTalk(t: Townsfolk) {
     const quests = S.talkChoices(s, id);
     root.innerHTML = `<h2>${escapeHtml(t.def.name)}</h2><p class="sub">${FACTIONS[f].name}: <b>${G.standing(s.factions[f])}</b> (${s.factions[f]})${first ? ' · glad you stopped to talk' : ''}</p>
       <div class="doc" style="font-size:15px">${escapeHtml(line)}</div>
-      ${quests.map(q => `<p><button class="btn primary" style="width:100%;text-align:left" data-story="${q.key}">◆ ${escapeHtml(q.label)}</button></p>`).join('')}
+      ${quests.map(q => `<p><button class="btn${q.preview ? '' : ' primary'}" style="width:100%;text-align:left" data-story="${q.key}">${q.commit ? (confirmKey === q.key ? '✔ Confirm: ' : '⚑ ') : q.preview ? '? ' : '◆ '}${escapeHtml(q.label)}</button></p>`).join('')}
       ${services.length ? `<p>${services.map(([k, l]) => `<button class="btn" data-svc="${k}">${escapeHtml(l)}</button>`).join('')}</p>` : ''}
       <p><button class="btn" data-q="chat">Chat</button><button class="btn" data-q="vale">${(npcDef(id) as any)?.region === 'east' || (npcDef(id) as any)?.region === 'march' ? 'Ask about these parts' : 'Ask about the Vale'}</button><button class="btn" data-q="tip">Ask for advice</button><button class="btn" data-q="work">Ask about work</button><button class="btn" data-close>Goodbye</button></p>`;
     root.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { sfx.ui(); close(); }));
     root.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => {
-      const before = s.debt; const reply = S.chooseTalk(s, (b as HTMLElement).dataset.story!);
+      const key = (b as HTMLElement).dataset.story!, ch = quests.find(q => q.key === key);
+      if (ch?.preview) { confirmKey = null; line = `${short}: ${S.chooseTalk(s, key)}`; sfx.ui(); t.talkT = 6; render(root, close); return; }   // a preview changes nothing
+      if (ch?.commit && confirmKey !== key) { confirmKey = key; line = `This cannot be undone: ${ch.label.replace(/ \(final\)$/, '')}. Press it again to confirm, or choose something else.`; sfx.ui(); render(root, close); return; }
+      confirmKey = null;
+      const before = s.debt; const reply = S.chooseTalk(s, key); charter.sync(s);
       line = `${short}: ${reply}`; sfx.quest(); t.talkT = 8; save();
       if (s.gameover) { close(); return; }
       if (s.debt < before) sfx.coin();
@@ -2111,7 +2127,7 @@ function resetWorldState() {
   // lantern follow the story flags; the Wreck-Mother is back in her pool unless she is dead.
   fuseRemaining = B.BLAST.fuse; tideWarned = -1; slowUntil = 0; caveGuards = false; floodTarget = 0; world.seacave.setFlood(0);
   mother.dead = false; mother.reset(); if (S.flag(s, 'motherDown')) mother.dead = true;
-  syncCoastProps();
+  syncCoastProps(); charter.sync(s);
   barrowKing.dead = false; barrowKing.reset(); if (S.flag(s, 'ormDown')) barrowKing.dead = true; world.barrowDark = false; westNight = -1; gorseSpawned = false; syncBarrow();
   refreshNodes(); // story refresh runs after the position is restored (applySaveString, newGame): P1 load-order fix
 }
@@ -2407,7 +2423,7 @@ function storyTick(quiet = false) {
   const wet = isWet(world.weather) && !world.dungeon;
   sfx.rain(wet ? (player.indoors ? 0.3 : world.weather === 'storm' ? 1.3 : 1) : 0);
   if (world.weather === 'storm' && !world.dungeon) { thunderT -= 0.5; if (thunderT <= 0) { thunderT = 7 + Math.random() * 14; world.flash = 1; setTimeout(() => sfx.thunder(), 600 + Math.random() * 1200); } }
-  refreshNodes(); discoverPlaces(); discoverEast(); discoverWest(); discoverCoast(); syncCoastProps();
+  refreshNodes(); discoverPlaces(); discoverEast(); discoverWest(); discoverCoast(); syncCoastProps(); charter.sync(s);
   if (!music && sfx.ctx) { music = new Music(sfx.ctx, sfx.out); music.setVolume(cfg.musicVolume); }
   music?.setMood(pickMood());
   // the true ending: debt cleared and the wards settled
@@ -2682,7 +2698,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },
   S, T, P, ui, folk, life, reservations, nav, cues: cuesPlayed, navLib: { clearLine, blockedAt, fits, nearestFit, findPath, lastExpanded }, pickups, storyTick, dodge, toggleLantern, openJournal, openInventory, openChest, openShop, openDeskChoice, closeTopModal, cfg: () => cfg, openMap, pickMood, DOOR_EVENTS, get music() { return music; },
   W, barrowKing, goBarrow, lightBrazier, westInteract, discoverWest, syncBarrow, get westNight() { return westNight; },
-  R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it)) { (window as any).__lastInteract = id; } return true; },
+  R, RU, engine, goMine, startFishing, strikeFish, THREE_V: THREE.Vector3, fire: () => fire(), selectSlot: (sl: Slot) => selectSlot(sl), get fishing() { return fishing; }, reachInteract, ewe, discoverEast, interactWith: (id: string) => { const it = world.interactables.find(i => i.id === id); if (!it) return false; player.pos.set(it.pos.x, 0, it.pos.z); if (!southInteract(it) && !reachInteract(it) && !westInteract(it) && !charterInteract(it)) { (window as any).__lastInteract = id; } return true; },
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
   /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
    *  every resident far while the player fights, to show presentation never reaches combat randomness. */

@@ -4,10 +4,10 @@
 // makes no other one-way choice unless the policy table below names it (proposed defaults, for the owner to accept).
 // A quest that will not move is recorded with its reason; after two stalls it waits for the next main-story step
 // (U3). With nothing it can move, it says why and explores; with nothing safe to explore, Self-care (D04, proposed).
-import { bot, ready, type Task } from './state';
+import { bot, ready, W, type Task } from './state';
 import { mem, saveMem, learnFor } from './memory';
 import { say } from './overlay';
-import { folkById, itPos, rounds } from './world';
+import { folkById, itPos, pressable, rounds } from './world';
 import { shopTask, talkTask, useTask } from './actions';
 import { atHome, climbOut, earnInstalment, keepSolvent, plainContext } from './common';
 import { evening, upkeep } from './selfcare';
@@ -55,7 +55,7 @@ function stageTalk(g: any, id: string, stage: number, label: string): Task | nul
   const pol = POLICY[id]?.stage === stage ? POLICY[id] : null;
   if (pol && !pol.choose) return `waiting for you: ${pol.why}`;
   for (const npc of [...new Set(talks.map((t: any) => t.npc))] as string[]) {
-    const keys = (g.S.talkChoices(s, npc) as { key: string; label: string }[]).filter(c => c.key.startsWith(`stage:${id}:${stage}:`) && !NEVER.some(r => r.test(c.label)) && (!pol || pol.choose!.test(c.label)));
+    const keys = (g.S.talkChoices(s, npc) as { key: string; label: string }[]).filter(c => c.key.startsWith(`stage:${id}:${stage}:`) && !NEVER.some(r => r.test(c.label)) && (!pol || pol.choose!.test(c.label)) && pressable(g, c.key, c.label));
     if (!keys.length) continue;
     const f = folkById(g, npc);
     if (!f?.present) return `${npc} is not around`;
@@ -137,6 +137,7 @@ function storyButtons(m: HTMLElement): HTMLElement[] {
   return ([...m.querySelectorAll('[data-story]')] as HTMLElement[]).filter(b => {
     const [kind, id, st] = (b.dataset.story ?? '').split(':'), l = b.textContent?.replace('◆', '').trim() ?? '';
     if (!SIDE.includes(id) || NEVER.some(r => r.test(l))) return false;
+    if (!pressable(W.__game, b.dataset.story ?? '', l)) return false;
     if (kind === 'stage' && POLICY[id]?.stage === Number(st)) return !!POLICY[id].choose && POLICY[id].choose!.test(l);
     return kind === 'offer' || kind === 'stage';
   });

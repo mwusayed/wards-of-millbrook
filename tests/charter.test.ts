@@ -9,11 +9,12 @@ import * as CQ from '../src/sim/charter_quests';
 import * as B from '../src/sim/balance';
 import { NPCS } from '../src/render/npcs';
 import { sourceStopAt } from '../src/sim/source';
+import { ROUTINES } from '../src/sim/residents';
 
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
 const SHIPPED = C.CHARTER.enabled;
-C.CHARTER.enabled = true;   // tests run the slice; the shipped switch is checked separately below
+C.CHARTER.enabled = true;   // the shipped switch is checked separately below
 
 /** FIXTURE (synthetic, labelled): a game past the true ending, in free play, on day 20 at 09:00, with no crowns. */
 function freePlay(seed = 7, crowns = 0): GameState {
@@ -50,9 +51,10 @@ function playM02(s: GameState, route: 'yara' | 'gate' = 'yara', publish = true) 
   choose(s, 'brannic', 'wage entry'); choose(s, 'dorran', 'tool checkout'); assert.equal(st(s, 'mbx_m02'), 'active:1');
   setHour(s, 13);
   if (route === 'yara') choose(s, 'yara', 'how long someone');
-  else { choose(s, 'yara', 'rather not ask'); choose(s, 'vole', 'gate log show'); }
+  else { choose(s, 'yara', 'rather not ask'); setHour(s, 18); choose(s, 'vole', 'gate log show'); }   // Vole: the night watch from 17:30
   assert.equal(st(s, 'mbx_m02'), 'active:2');
   use(s, 'mbx_notice'); assert.equal(st(s, 'mbx_m02'), 'active:3');
+  if (hour(s) >= 17) morning(s, 9);                                                                     // Brannic's desk: 08:00–17:00
   choose(s, 'brannic', publish ? 'Publish the correction' : 'seal the supporting note'); assert.equal(st(s, 'mbx_m02'), 'done:4');
 }
 function toT01Decision(s: GameState) {
@@ -74,8 +76,8 @@ function toS01Decision(s: GameState) {
 // ───────────────────────── save and gating ─────────────────────────
 t('the save key and save version are unchanged', () => { assert.equal(SAVE_KEY, 'wards-of-millbrook-save-v1'); assert.equal(newGame(1).version, 5); });
 
-t('the shipped switch is off until the world objects exist (N03), and off means nothing is written', () => {
-  assert.equal(SHIPPED, false);
+t('the switch is on now the world objects exist (N03), and off means nothing is written', () => {
+  assert.equal(SHIPPED, true);
   C.CHARTER.enabled = false;
   try {
     const s = freePlay(); for (let i = 0; i < 5; i++) morning(s);
@@ -221,21 +223,34 @@ t("scenes are offered only in each person's working hours", () => {
   setHour(s, 9); choose(s, 'brannic', 'wage entry'); choose(s, 'dorran', 'tool checkout');
   setHour(s, 11); assert.ok(!keyOf(s, 'yara', 'how long someone'), 'Yara before her market hours');
   setHour(s, 12); assert.ok(keyOf(s, 'yara', 'how long someone')); choose(s, 'yara', 'rather not ask');
-  for (const h of [0, 3, 12, 23]) { setHour(s, h); assert.ok(keyOf(s, 'vole', 'gate log show'), `Vole at ${h}:00`); }
+  for (const h of [18, 23, 0, 3, 9]) { setHour(s, h); assert.ok(keyOf(s, 'vole', 'gate log show'), `Vole on the night watch at ${h}:00`); }
+  for (const h of [10, 12, 15, 17]) { setHour(s, h); assert.ok(!keyOf(s, 'vole', 'gate log show'), `Vole is off watch (asleep at the barracks) at ${h}:00`); }
+  s.minutes = day(s) * 1440 + 17 * 60 + 29; S.updateQuests(s); assert.ok(!keyOf(s, 'vole', 'gate log show'), 'not at 17:29');
+  s.minutes += 1; S.updateQuests(s); assert.ok(keyOf(s, 'vole', 'gate log show'), 'from 17:30');
 });
 
-t("scene hours match each person's own schedule (src/render/npcs.ts), and every scene's speaker has hours", () => {
+t("scene hours sit inside each person's real working time: a resident's protected work windows, else their own stops", () => {
+  // the public working places, by person: market, store, forge, desk, counter, Spire steps, the South Gate
   const WORK: Record<string, [number, number][]> = {
     tolan: [[18.6, -10]], lira: [[-31.6, 22]], brannic: [[9.2, -11]], bram: [[-7, 6.4]],
     sera: [[-6, 2.6], [2, 3], [-5, 2.4]], dorran: [[26.2, 17.6]], yara: [[-9.2, 3.4]], vole: [[-1.8, 30.5]],
   };
   for (const [npc, [a, b]] of Object.entries(C.HOURS)) {
     const def = NPCS.find(n => n.id === npc); assert.ok(def, npc);
-    for (let h = a; h < b; h++) {
-      const p = sourceStopAt(def!.stops, h);
-      assert.ok(WORK[npc].some(([x, z]) => Math.hypot(p.x - x, p.z - z) < 0.5), `${npc} at ${h}:00 is at (${p.x}, ${p.z})`);
+    const life = ROUTINES[npc];
+    for (let m = a * 60; m < b * 60; m += 15) {
+      if (life) {   // the resident's own day: the minute must fall in a protected work window at one of their working stops
+        const w = life.work.find(w => (m >= w.from && m < w.to) || (m + 1440 >= w.from && m + 1440 < w.to) || (m - 1440 >= w.from && m - 1440 < w.to));
+        assert.ok(w, `${npc} at ${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')} is not in a work window`);
+        const stop = w!.anchor.startsWith('stop:') ? def!.stops[Number(w!.anchor.slice(5))] : sourceStopAt(def!.stops, Math.floor(m / 60) % 24);
+        assert.ok(WORK[npc].some(([x, z]) => Math.hypot(stop.x - x, stop.z - z) < 0.5), `${npc}: window ${w!.anchor} is at (${stop.x}, ${stop.z})`);
+      } else {
+        const p = sourceStopAt(def!.stops, Math.floor(m / 60) % 24);
+        assert.ok(WORK[npc].some(([x, z]) => Math.hypot(p.x - x, p.z - z) < 0.5), `${npc} at ${Math.floor(m / 60)}:00 is at (${p.x}, ${p.z})`);
+      }
     }
   }
+  assert.equal(C.hoursText('vole'), 'the South Gate, on the night watch, 17:30–10:00');
   for (const q of CQ.CHARTER_QUESTS) for (const o of [q.offer, ...q.stages.flatMap(x => x.talks ?? [])]) if (o) assert.ok(C.HOURS[o.npc], `${q.id}: ${o.npc} has hours`);
 });
 

@@ -130,7 +130,7 @@ const M02: Quest = {
           reply: '"Three hours on the chit. Tools out at noon, back at three." Dorran wipes his hands. "The book says two. One of them is wrong, and it isn\'t my chit."',
           then: s => { C.gain(s, 'tools', C.PROV.ledger); } },
       ] }),
-    stage('mbx_m02', 1, { text: s => C.knows(s, 'gateSource') ? 'Ask Sergeant Vole for the gate log of that afternoon (South Gate, any hour), or ask Yara after all (her market table, 12:00–18:00)' : 'Find out where the third hour went: ask Yara for times without names (her market table, 12:00–18:00)',
+    stage('mbx_m02', 1, { text: s => C.knows(s, 'gateSource') ? 'Ask Sergeant Vole for the gate log of that afternoon (the South Gate, on the night watch from 17:30 to 10:00), or ask Yara after all (her market table, 12:00–18:00)' : 'Find out where the third hour went: ask Yara for times without names (her market table, 12:00–18:00)',
       where: s => C.knows(s, 'gateSource') ? 'npc:vole' : 'npc:yara',
       talks: [
         { npc: 'yara', label: 'Could you say how long someone was with you that day, without saying who?', cond: duty('yara'),
@@ -159,7 +159,7 @@ const M02: Quest = {
       ] }, true),
   ],
   reward: s => { C.pay(s, 'mbx_m02', s => C.fee(s, B.MBX_FEE_M02)); },
-  rewardText: `Brannic pays you ${B.MBX_FEE_M02} crowns for the day's questions, at courier rates.`,
+  rewardText: `Brannic pays you ${B.MBX_FEE_M02} crowns for the day's questions: courier rates (a town courier notice pays 22–31).`,
 };
 
 // ───────────── mbx_t01: The Correct Copy (Tolan) ─────────────
@@ -194,7 +194,7 @@ const T01: Quest = {
       ] }, true),
   ],
   reward: s => { C.pay(s, 'mbx_t01', s => C.fee(s, B.MBX_FEE_T01)); },
-  rewardText: `Tolan pays you ${B.MBX_FEE_T01} crowns, the Counting House rate for one correct entry.`,
+  rewardText: `Tolan pays you ${B.MBX_FEE_T01} crowns: the Counting House rate for one correct ledger entry.`,
 };
 
 // ───────────── mbx_t02: An Error in Someone's Favor (Tolan) ─────────────
@@ -299,15 +299,22 @@ export function useCharterProp(s: GameState, id: string): string | null {
       const src = C.evidence(s, 'hour') === C.PROV.gateLog ? 'the gate log' : 'Yara\'s times';
       return `You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (${src}). Laid out in a row, the missing hour was plainly worked.`;
     }
-    return 'An old maintenance notice, pinned under the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch\'s hand: "Lamp oil for the South Gate, delivered, not paid."';
+    const more: string[] = [];
+    if (C.decision(s, 'mbx_m02') === 1) more.push('Pinned above it, Brannic\'s correction: "Third hour of the forge repair shift spent helping an injured worker. Worked, and owed."');
+    if (C.decision(s, 'mbx_m02') === 2) more.push('Pinned above it, in Brannic\'s hand: "Forge repair shift: three hours worked." Nothing else.');
+    if (C.decision(s, 'mbx_m02') === 1 && C.shown(s, 'm02')) more.push('Under the correction, a scrap in another hand: "My hour at the bridge was never counted either."');
+    if (C.decision(s, 'mbx_m01') === 2 && C.shown(s, 'm01')) more.push('A slip at the bottom: "Original repair receipt in public custody at the Counting House. Ask at the counter."');
+    return ['An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch\'s hand: "Lamp oil for the South Gate, delivered, not paid."', ...more].join(' ');
   }
   if (id === 'mbx_toolmark') {
     C.gain(s, 'toolMark', C.PROV.mark);
-    return 'Under the bracket of the well winch, cut small into the timber: "H. 14". A carpenter\'s mark and a day.';
+    const after = C.decision(s, 'mbx_t01') && C.shown(s, 't01') ? (C.decision(s, 'mbx_t01') === 1 ? ' Beside it, a fresh mark: "checked, T."' : ' Beside it, a fresh mark: "checked, T., and a witness".') : '';
+    return 'Under the bracket of the well winch, cut small into the timber: "H. 14". A carpenter\'s mark and a day.' + after;
   }
   if (id === 'mbx_shelf') {
     C.gain(s, 'shelfMark', C.PROV.mark);
-    return 'Behind Bram\'s stall, the bread shelf hangs on a forged bracket stamped with Dorran\'s mark. Under the shelf, an old floury handprint on the plank.';
+    const after = C.decision(s, 'mbx_s01') && C.shown(s, 's01') ? (C.decision(s, 'mbx_s01') === 1 ? ' A second shelf hangs above it now, on the same bracket.' : ' A joint note is pinned to the post beside it: two marks, and the word "brave" underlined.') : '';
+    return 'At the end of Bram\'s stall, the bread shelf hangs on a forged bracket stamped with Dorran\'s mark. Under the shelf, an old floury handprint on the plank.' + after;
   }
   return null;
 }

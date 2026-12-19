@@ -19,9 +19,9 @@
 import type { GameState } from './state';
 import * as G from './state';
 
-/** Master switch. Off until the slice's world staging exists (N03): with it off the expansion never starts and writes
- *  nothing to a save. */
-export const CHARTER = { enabled: false };
+/** Master switch. With it off the expansion never starts and writes nothing to a save. On since N03 staged the slice's
+ *  world objects (src/render/charter.ts). */
+export const CHARTER = { enabled: true };
 
 const K = (s: GameState, k: string) => s.story.flags[k] ?? 0;
 const put = (s: GameState, k: string, v: number) => { s.story.flags[k] = v; };
@@ -105,22 +105,23 @@ export function clerk(s: GameState): 'tolan' | 'lira' | 'brannic' {
 export const CLERK_NAME = { tolan: 'Tolan', lira: 'Lira', brannic: 'Brannic' } as const;
 export const tolanHere = (s: GameState) => clerk(s) === 'tolan';
 
-/** Scene hours: each person's working stop on their own schedule (src/render/npcs.ts NPCS; tests/charter.test.ts checks
- *  every hour of each window against those stops). [from, to) in hours, with the public place. A scene with that person
- *  is offered only then: nobody is woken, kept late or found at home for a story. */
+/** Scene hours: when each person is at a public working place. For a resident with a daily life (src/sim/residents.ts
+ *  ROUTINES) these sit inside their protected work windows; for the others, inside their own schedule stops
+ *  (src/render/npcs.ts). tests/charter.test.ts checks both. [from, to) in hours (fractions allowed); a window past 24 runs
+ *  into the next morning (Vole's night shift). A scene with that person is offered only then: nobody is woken, kept
+ *  late or found at home for a story. */
 export const HOURS: Record<string, [number, number, string]> = {
   tolan: [7, 19, 'the Counting House counter'], lira: [7, 20, 'the Spire steps'], brannic: [8, 17, 'the ledger desk'],
   bram: [6, 20, 'his market stall'], sera: [7, 19, 'her store, or the square at midday'], dorran: [7, 18, 'the forge'],
-  yara: [12, 18, 'her market table'], vole: [0, 24, 'the South Gate'],
+  yara: [12, 18, 'her market table'], vole: [17.5, 34, 'the South Gate, on the night watch'],
 };
 export function onDuty(s: GameState, npc: string): boolean {
   const w = HOURS[npc]; if (!w) return false;
-  const h = G.hour(s);
-  return h >= w[0] && h < w[1];
+  const m = ((s.minutes % 1440) + 1440) % 1440, a = w[0] * 60, b = w[1] * 60;
+  return b > 1440 ? m >= a || m < b - 1440 : m >= a && m < b;
 }
 export function hoursText(npc: string): string {
   const w = HOURS[npc]; if (!w) return '';
-  if (w[0] === 0 && w[1] === 24) return `${w[2]}, any hour`;
-  const f = (x: number) => `${String(x % 24).padStart(2, '0')}:00`;
+  const f = (x: number) => `${String(Math.floor(x) % 24).padStart(2, '0')}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
   return `${w[2]}, ${f(w[0])}–${f(w[1])}`;
 }

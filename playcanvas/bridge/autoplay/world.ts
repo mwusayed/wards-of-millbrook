@@ -28,6 +28,18 @@ export const click = (m: HTMLElement, sel: string) => {
   say(`${title || 'Menu'} → ${what}`); b.click(); return true;
 };
 /** What the game itself says the quest wants: [quest id, stage index, stage text, where]. Main quests first. */
+/** N03: one-way choices marked in the quest data (TalkOpt.commit) are pressed only if COMMIT_POLICY names them, and
+ *  previews (TalkOpt.preview) never: they change nothing. No policy for the Charter's decisions has been accepted, so
+ *  the bot stops at each of them and leaves it to the player. */
+export const COMMIT_POLICY: Record<string, RegExp> = {};
+export function pressable(g: any, key: string, label = ''): boolean {
+  const [kind, id, st, ti] = key.split(':'); if (kind !== 'stage') return true;
+  const t = g.S.quest(id)?.stages?.[Number(st)]?.talks?.[Number(ti)];
+  if (!t) return true;
+  if (t.preview) return false;
+  if (t.commit) return !!COMMIT_POLICY[id]?.test(label.replace(/^[^A-Za-z"']+/, ''));
+  return true;
+}
 export function objectives(g: any) {
   const S = g.S, s = g.s, out: { id: string; kind: string; stage: number; text: string; where: string | null }[] = [];
   for (const q of S.QUESTS) {
