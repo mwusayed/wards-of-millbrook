@@ -1099,18 +1099,124 @@ async function routeQ(b) {
   u = must(await use(p, 'mbx_m_hearing'), R, 'what each policy requires'); check(R, 'four policies, each with costs, and the safety floor', /Custodial Register/.test(u.logged?.join(' ')) && /Living Charter board/.test(u.logged?.join(' ')) && /safety floor/.test(u.logged?.join(' ')), u);
   must(await talk(p, 'tolan', 'roles and budget'), R, 'the planning task: accountable roles and a budget');
   must(await talk(p, 'brannic', 'Anonymised findings only', true), R, 'anonymised findings');
-  await until(p, d0 + 12, 9);
+  // ── M10: drafts are free; one activation ──
+  await until(p, d0 + 12, 10);
+  must(await talk(p, 'brannic', 'board ready for a choice'), R, 'Brannic offers The Rules We Can Keep');
+  u = must(await use(p, 'mbx_m_hearing'), R, 'the duties board');
+  check(R, 'all four policies with authority, weekly work and cost, before any choice', ['Custodial Register', 'Household Consent', 'Separate Circuits', 'Living Charter board'].every(n => u.logged?.join(' ').includes(n)) && /safety floor/.test(u.logged?.join(' ')) && (await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:d:mbx_m10'))) === 0, u);
+  must(await talk(p, 'brannic', 'Draft: Separate Circuits'), R, 'a draft');
+  must(await talk(p, 'brannic', 'Change the draft to Custodial Register'), R, 'the draft changed');
+  u = must(await talk(p, 'brannic', 'public version of the draft'), R, 'the public version read');
+  check(R, 'the warning before activation: permanent for this game', /Activating it is permanent for this game/.test(u.line) && (await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:d:mbx_m10'))) === 0, u.line);
+  must(await talk(p, 'brannic', 'Activate the drafted policy', true), R, 'the Custodial Register, activated');
+  const again = await talk(p, 'brannic', 'Activate the drafted policy', true);
+  check(R, 'a second confirm finds nothing to activate; one policy recorded', !!again.err && (await ev(p, () => window.__game.S.flag(window.__game.s, 'mbx:d:mbx_m10'))) === 1, again);
+  // ── M11: three faults, a retreat, then the projection contained in a real fight ──
+  await until(p, d0 + 13, 10);
+  must(await talk(p, 'lira', 'Something changed'), R, 'Lira offers A System Learns to Stop');
+  must(await talk(p, 'lira', 'isolation plan'), R, 'the plan under the Register'); must(await talk(p, 'tolan', 'Assign the prepared'), R, 'roles assigned');
+  for (const f of ['mbx_m_sluice', 'mbx_m_stone', 'mbx_m_protocol']) { u = must(await use(p, f), R, `fault: ${f}`); }
+  must(await talk(p, 'renn', 'Contain the projection', true), R, 'containment chosen');
+  const fight = await ev(p, async () => {
+    const g = window.__game, H = () => { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; n.fatigue = 10; g.s.hp = 100; };
+    g.teleport(-38.2, 56, 0); for (let i = 0; i < 60; i++) { H(); g.step(0.05); }
+    const pieces = g.enemies.list.filter(e => e.tag === 'mbx_projection' && e.alive);
+    const kinds = pieces.map(e => e.kind);
+    g.enemies.damage(pieces[0], 999, performance.now() / 1000); for (let i = 0; i < 30; i++) { H(); g.step(0.05); }
+    const downOne = g.S.flag(g.s, 'mbx:v:projDown');
+    g.teleport(0, 6, 0); for (let i = 0; i < 60; i++) { H(); g.step(0.05); }   // retreat into town
+    const afterRetreat = { left: g.enemies.list.filter(e => e.tag === 'mbx_projection' && e.alive).length, down: g.S.flag(g.s, 'mbx:v:projDown'), faults: ['mbx_m_sluice', 'mbx_m_stone', 'mbx_m_protocol'].every(f => g.S.flag(g.s, 'mbx:k:fault:' + f) > 0) };
+    g.teleport(-38.2, 56, 0); for (let i = 0; i < 60; i++) { H(); g.step(0.05); }
+    const back = g.enemies.list.filter(e => e.tag === 'mbx_projection' && e.alive);
+    for (const e of back) g.enemies.damage(e, 999, performance.now() / 1000); for (let i = 0; i < 60; i++) { H(); g.step(0.05); }
+    return { kinds, downOne, afterRetreat, back: back.length, isolated: g.S.flag(g.s, 'mbx:k:projectionIsolated') > 0, debt: g.s.debt };
+  });
+  check(R, 'three plain shades rise at the junction; one put down; a retreat settles them and keeps every fault fixed; all three again on return, then isolated; no debt', fight.kinds.length === 3 && fight.kinds.every(k => k === 'shade') && fight.downOne === 1 && fight.afterRetreat.left === 0 && fight.afterRetreat.down === 0 && fight.afterRetreat.faults && fight.back === 3 && fight.isolated && fight.debt === 0, fight);
+  if (SHOTS) await shot(p, 'Q07-service-junction', { x: -36.0, z: 57.6, tx: -38.2, tz: 61.2, pitch: -0.4 });
+  u = must(await use(p, 'mbx_f_junction'), R, 'essential service verified'); check(R, 'water, gates and the clinic steady', /Nothing was cut that people need/.test(u.logged?.join(' ')), u);
+  // ── M12 ──
+  await until(p, d0 + 14, 10);
+  must(await talk(p, 'tolan', 'Is it over'), R, 'Tolan offers The Last Ordinary Morning');
+  u = must(await use(p, 'mbx_m_hearing'), R, 'the morning board'); check(R, 'the board shows the week under the Register: benefit and cost', /Custodial Register/.test(u.logged?.join(' ')) && /Still costing/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'sera', 'How has the week gone'), R, 'Sera: a complaint, written, answered');
+  u = must(await use(p, 'mbx_m_ledgers'), R, 'the regional follow-up'); check(R, 'no region writes as a friend: the record says nobody did, fairly', /nobody there has written to you/.test(u.logged?.join(' ')), u);
+  if (SHOTS) await shot(p, 'Q08-home-notice', { x: -30.5, z: -8.4, tx: -30.5, tz: -10.1, pitch: 0.05 });
+  await ev(p, () => window.__ch.steps(90));                                    // let the ledger station finish
+  u = await ev(p, () => {                                   // E at the notice, as a player; the helper's press closes dialogs, so press here
+    const g = window.__game, it = g.world.interactables.find(i => i.id === 'mbx_m_home'); window.__ch.calm();
+    g.teleport(it.pos.x + 0.3 * Math.sin(it.facing), it.pos.z + 0.3 * Math.cos(it.facing), it.facing);
+    dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE', bubbles: true })); g.step(0.1); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyE', bubbles: true })); g.step(0.1);
+    return { open: document.querySelectorAll('[data-closing]').length };
+  });
+  if (SHOTS) await p.screenshot({ path: path.join(OUT, 'Q09-closing-dialog.png') });
+  const closed = await ev(p, () => { const b = document.querySelector('[data-closing="3"]'); if (!b) return { err: 'no closing modal' }; b.click(); return { ok: true }; });
+  check(R, 'at home, the closing choice is offered as a dialog and chosen (a quiet evening)', !!closed.ok, closed);
+  // ── N10: public work in free play, after the ending ──
+  await until(p, d0 + 15, 10);
+  const vr = n => ev(p, n => window.__game.S.flag(window.__game.s, `mbx:v:k${n}:var`) - 1, n);
+  must(await talk(p, 'brannic', 'Any public repairs'), R, 'K01 offered by Brannic');
+  u = must(await talk(p, 'brannic', 'Read me the order'), R, 'the work order read');
+  check(R, 'K01: fee, materials and the person affected are shown before accepting', /Fee \d+ crowns/.test(u.line) && /costs you nothing/.test(u.line), u.line);
+  must(await talk(p, 'brannic', 'Accept this work order', true), R, 'K01 accepted');
+  const rt = ['mbx_notice', 'mbx_toolmark', 'mbx_shelf'][await vr(1)];
+  u = must(await use(p, rt), R, 'materials drawn at ' + rt); u = must(await use(p, rt), R, 'the repair');
+  await until(p, d0 + 15, 21);                                                  // the client has gone home: the public record
+  let c0 = await ev(p, () => window.__game.s.crowns);
+  u = must(await use(p, 'mbx_m_hearing'), R, 'a public completion record'); await ev(p, () => window.__ch.steps(30));
+  await use(p, 'mbx_m_hearing'); await ev(p, () => window.__ch.steps(30));
+  let paidK = await ev(p, () => ({ c: window.__game.s.crowns, st: window.__ch.state('mbx_k01'), r: window.__game.s.log.filter(l => /Receipt mbx_k01-1/.test(l.text)).length }));
+  check(R, 'K01: one receipt and one fee, though the board was used twice', paidK.st.startsWith('done') && paidK.r === 1 && paidK.c - c0 >= 16 && paidK.c - c0 <= 20, paidK);
+  await until(p, d0 + 16, 10);
+  must(await talk(p, 'fenn', 'reporting trouble'), R, 'K03 offered by Fenn');
+  // the yard is out in the Vale, where hounds roam: the tester is kept on its feet (labelled), as in the M11 fight
+  const heal = () => ev(p, () => { const g = window.__game; for (let i = 0; i < 20; i++) { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; n.fatigue = 10; g.s.hp = 100; g.step(0.1); } });
+  must(await talk(p, 'fenn', 'Take the job', true), R, 'K03 taken');
+  const hz = ['wolves', 'tool', 'tracks'][await vr(3)];
+  await heal(); must(await use(p, 'mbx_k_clue1'), R, 'clue one'); await heal(); must(await use(p, 'mbx_k_clue2'), R, 'clue two');
+  if (SHOTS) await shot(p, 'Q10-work-yard', { x: -30.0, z: 47.6, tx: -30.0, tz: 53.0, pitch: -0.3 });
+  if (hz === 'wolves') {
+    const f = await ev(p, () => { const g = window.__game, H = () => { const n = g.s.needs; n.calories = 2500; n.hydration = 2500; g.s.hp = 100; };
+      for (let i = 0; i < 40; i++) { H(); g.step(0.05); }
+      const w = g.enemies.list.filter(e => e.tag === 'mbx_k03' && e.alive); const kinds = w.map(e => e.kind);
+      for (const e of w) g.enemies.damage(e, 999, performance.now() / 1000); for (let i = 0; i < 40; i++) { H(); g.step(0.05); }
+      return { kinds, remedy: g.S.flag(g.s, 'mbx:v:k3:remedy') }; });
+    check(R, 'K03 (wolves): two wolves rise at the yard and are driven off', f.kinds.length === 2 && f.kinds.every(k => k === 'wolf') && f.remedy === 1, f);
+  } else {
+    const k = await ev(p, () => { const g = window.__game, before = g.enemies.list.filter(e => e.tag === 'mbx_k03').length; g.GS.onKill(g.s, 'wolf', null); g.S.updateQuests(g.s); return { before, st: window.__ch.state('mbx_k03') }; });
+    check(R, `K03 (${hz}): nothing to fight, and a kill elsewhere does not close it`, k.before === 0 && k.st === 'active:2', k);
+    await heal(); must(await use(p, 'mbx_k_site'), R, 'the remedy the clues support');
+  }
+  await heal(); must(await use(p, 'mbx_k_site'), R, 'the work route walked');
+  await ev(p, () => window.__game.teleport(0, 6, 0)); await heal(); c0 = await ev(p, () => window.__game.s.crowns);
+  must(await talk(p, 'fenn', 'yard is usable'), R, 'K03 reported');
+  paidK = await ev(p, () => ({ c: window.__game.s.crowns, st: window.__ch.state('mbx_k03') }));
+  check(R, 'K03: paid once for the cause found', paidK.st.startsWith('done') && paidK.c - c0 === 24, paidK);
+  await until(p, d0 + 17, 10);
+  must(await talk(p, 'brannic', 'Is an inspection due'), R, 'K04 offered');
+  u = must(await talk(p, 'brannic', 'inspection sheet'), R, 'the inspection sheet');
+  check(R, 'K04: the sheet goes through the Custodial Register (the committed policy)', /Custodial Register/.test(u.line), u.line);
+  must(await talk(p, 'brannic', 'Take the inspection', true), R, 'K04 taken');
+  const ic = await vr(4), it = ['mbx_m_sluice', 'mbx_m_stone', 'mbx_f_junction'][ic], nChecks = [3, 2, 3][ic];
+  for (let i = 0; i < nChecks; i++) { await heal(); must(await use(p, it), R, `check ${i + 1}`); }
+  await ev(p, () => window.__ch.steps(20));
+  let filed = { err: 'no clerk' };
+  for (const clerk of ['tolan', 'lira', 'brannic']) { filed = await talk(p, clerk, 'File', true); if (!filed.err) break; }
+  check(R, 'K04: filed with the register keeper at the counter', !filed.err, filed);
+  await heal(); must(await use(p, it), R, 'the tag hung');
+  const k4 = await ev(p, () => ({ st: window.__ch.state('mbx_k04'), pol: window.__game.S.flag(window.__game.s, 'mbx:d:mbx_m10') }));
+  check(R, 'K04 done; the policy is still the one chosen', k4.st.startsWith('done') && k4.pol === 1, k4);
+  await until(p, d0 + 18, 9);
   const leak = await ev(p, () => window.__game.s.log.map(l => l.text).join(' '));
   check(R, 'offline transcription: no later line states what only the supervised read could know', !/41 open orders/.test(leak), null);
-  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09'].map(window.__ch.state), shown: ['m03', 'm04', 'm05', 'm06', 'm08', 'm09'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0), ready: window.__game.S.flag(window.__game.s, 'mbx:k:fourPolicies') > 0,
+  const end = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09', 'mbx_m10', 'mbx_m11', 'mbx_m12'].map(window.__ch.state), shown: ['m03', 'm04', 'm05', 'm06', 'm08', 'm09', 'm10', 'm11'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0), ready: window.__game.S.flag(window.__game.s, 'mbx:k:keepsake') > 0, debt: window.__game.s.debt, free: window.__game.s.story.freePlay, ending: window.__game.s.story.ending,
     optional: Object.keys(window.__game.s.quests).filter(k => k.startsWith('mbx_') && !/^mbx_m\d/.test(k) && window.__game.s.quests[k].state === 'done'),
     ember: window.__game.s.story.ember, censer: window.__game.s.story.censer, mq1: JSON.stringify(window.__game.s.quests.mq1), tag: window.__ch.visible('mbx_m_sluicetag') }));
-  check(R, 'M01–M09 done from POST with no optional quest (ready for M10); the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.ready && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
+  check(R, 'M01–M12 done from POST with no optional quest; the debt still cleared, free play on; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice', end.ready && end.debt === 0 && end.free && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.optional.length && end.ember === base0.ember && end.censer === base0.censer && end.mq1 === base0.mq1 && end.tag, end);
   const saved = await ev(p, k => localStorage.getItem(k), KEY);
   const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
   await p.close();
   const r2 = await open(b, saved, 114);
-  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09'].map(window.__ch.state) }));
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m03', 'mbx_m04', 'mbx_m05', 'mbx_m06', 'mbx_m07', 'mbx_m08', 'mbx_m09', 'mbx_m10', 'mbx_m11', 'mbx_m12'].map(window.__ch.state) }));
   const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
   check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
   await r2.p.close();

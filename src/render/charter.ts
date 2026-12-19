@@ -91,6 +91,13 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_m_trialyard: { at: [9.5, 18.5], label: 'Look at the repair yard job', r: 1.0, face: Math.PI },
   mbx_m_trialrow: { at: [33.5, -4.0], label: 'Look at the shared drain', r: 1.0, face: Math.PI },
   mbx_m_hearing: { at: [4.5, 10.5], label: 'Read the evidence board', r: 1.0, face: Math.PI },
+  // N09: the ward service junction beside the Old Mill's service stone; the new maintenance notice inside the front door at home
+  mbx_f_junction: { at: [-38.2, 60.4], label: 'Look at the service junction', r: 1.1, face: Math.PI },
+  mbx_m_home: { at: [-30.5, -9.5], label: 'Read the new maintenance notice', r: 1.0, face: 0 },
+  // N10 (K03): the north work yard, a short walk past the junction
+  mbx_k_clue1: { at: [-33.0, 50.6], label: 'Look at the ground by the yard gate', r: 1.2, face: Math.PI / 2 },
+  mbx_k_clue2: { at: [-27.4, 54.4], label: 'Look at the feed store by the stack', r: 1.2, face: -Math.PI / 2 },
+  mbx_k_site: { at: [-30.0, 52.5], label: 'Look over the saw-pit and the work route', r: 1.3, face: Math.PI },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -312,6 +319,22 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_m_hearing', 4.5, 1.4, 11.2, 1.8, 1.2, 0.06, MAT.wood);
   for (const dx of [-0.85, 0.85]) box('mbx_m_hearingpost' + dx, 4.5 + dx, 0.75, 11.2, 0.1, 1.5, 0.1, MAT.timber);
   box('mbx_m_hearingsheet', 4.5, 1.45, 11.16, 1.5, 0.9, 0.01, MAT.paper);
+  // N09
+  box('mbx_f_cover', -38.2, 0.06, 61.2, 1.2, 0.12, 1.2, MAT.stone);
+  {
+    const hum = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.02, 0.9), new THREE.MeshBasicMaterial({ color: 0x9fd0ff })); hum.position.set(-38.2, 0.13, 61.2); hum.name = 'mbx_f_hum';
+    w.add(hum, root); hum.visible = false; objects[hum.name] = hum;
+  }
+  box('mbx_f_tag', -37.6, 0.14, 60.65, 0.16, 0.01, 0.12, MAT.paper);
+  box('mbx_m_homenotice', -30.5, 1.35, -10.1, 0.36, 0.48, 0.02, MAT.parchment);
+  // N10 (K03): the north work yard: a gate post, a feed store against a timber stack, a saw-horse by the pit
+  box('mbx_k_gate', -33.6, 0.7, 50.6, 0.18, 1.4, 0.18, MAT.timber);
+  box('mbx_k_mud', -33.0, 0.02, 50.6, 1.0, 0.02, 0.8, MAT.wood);
+  box('mbx_k_stack', -26.6, 0.45, 54.4, 0.9, 0.9, 1.6, MAT.timber);
+  box('mbx_k_sack', -27.2, 0.2, 53.8, 0.4, 0.4, 0.3, MAT.cloth);
+  box('mbx_k_horse', -30.0, 0.45, 51.7, 1.2, 0.12, 0.3, MAT.wood);
+  box('mbx_k_horseleg', -30.4, 0.22, 51.7, 0.1, 0.44, 0.3, MAT.wood);
+  box('mbx_k_horselegB', -29.6, 0.22, 51.7, 0.1, 0.44, 0.3, MAT.wood);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -380,6 +403,9 @@ export function buildCharter(w: World): CharterStage {
       for (const n of ['mbx_m_rack', 'mbx_m_rackrail', 'mbx_m_drain', 'mbx_m_shutoff']) show(n, open);
       show('mbx_m_shutofftag', C.knows(s, 'trialSafety') || C.evidence(s, 'otherTrial') > 0);
       const hb = pr.mbx_m_hearing; show('mbx_m_hearing', hb); show('mbx_m_hearingpost-0.85', hb); show('mbx_m_hearingpost0.85', hb); show('mbx_m_hearingsheet', hb);
+      show('mbx_f_cover', pr.mbx_f_junction); show('mbx_f_hum', pr.mbx_f_junction && !C.knows(s, 'essentialVerified')); show('mbx_f_tag', C.knows(s, 'essentialVerified'));
+      show('mbx_m_homenotice', pr.mbx_m_home);
+      for (const n of ['mbx_k_gate', 'mbx_k_mud', 'mbx_k_stack', 'mbx_k_sack', 'mbx_k_horse', 'mbx_k_horseleg', 'mbx_k_horselegB']) show(n, pr.mbx_k_site);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

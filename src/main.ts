@@ -53,6 +53,7 @@ import * as coast from './sim/south';
 import { inFlats, inDeepFlats, FLATS } from './render/south';
 import { buildCharter } from './render/charter';
 import * as CQ from './sim/charter_quests';
+import * as CC from './sim/charter';
 import { WreckMother } from './render/seacave';
 import { BarrowKing } from './render/barrow';
 
@@ -141,7 +142,7 @@ let now = 0;
 const enemies = new EnemyManager(world.scene, world.colliders, {
   hurtPlayer: (amt, src, from) => hurtPlayer(amt, src, from),
   hour: () => (s.minutes / 60) % 24,              // P17: species habits
-  killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
+  killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); if (e.tag === 'mbx_projection') CQ.projectionDown(s); if (e.tag === CQ.K03_TAG) CQ.hazardDown(s); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   playerShielded: () => player.shield > 0 && absorb(14),
 });
@@ -1295,11 +1296,46 @@ world.places.grotto = world.seacave.grotto.clone();                 // sq2's las
 /** The Charter of the Living (N03): the slice's world objects; shown and used from the sim (charter_quests.ts). */
 const charter = buildCharter(world);
 /** Using one of them: a short look, then what the sim says it shows. */
+/** N09 (M11): the projection's pieces at the ward service junction. Plain shades in look and stats (no Cinder Wraith
+ *  adaptation); a finite set, never respawned beyond what is left. Leaving the junction is a retreat: the pieces settle,
+ *  and the checkpoint keeps every fixed fault. */
+function projectionTick() {
+  const want = CQ.projectionWanted(s), [jx, jz] = CQ.JUNCTION;
+  const alive = enemies.list.filter(e => e.tag === 'mbx_projection' && e.alive);
+  if (!want) { if (alive.length) enemies.clearTag('mbx_projection'); return; }
+  const d = Math.hypot(player.pos.x - jx, player.pos.z - jz), left = CQ.PROJECTION_PARTS - CC.recall(s, 'projDown');
+  if (d > 45 || s.hp <= 0) { if (alive.length) { enemies.clearTag('mbx_projection'); CQ.projectionCheckpoint(s); } return; }
+  if (d < 30 && alive.length === 0 && left > 0) {
+    for (let i = 0; i < left; i++) { const a = i / Math.max(1, left) * Math.PI * 2; const e = enemies.spawn('shade', new THREE.Vector3(jx + Math.cos(a) * 6, 0, jz - 3 + Math.sin(a) * 6), 'mbx_projection', false, true); e.state = 'chase'; }
+  }
+}
+/** N10 (K03): the hostile variant's two wolves at the north work yard. Only these count for the job; loot and
+ *  everything else follow the ordinary rules. Leaving the yard settles them; the clues you read stay read. */
+function hazardTick() {
+  const want = CQ.hazardWanted(s), [hx, hz] = CQ.K03_SITE;
+  const alive = enemies.list.filter(e => e.tag === CQ.K03_TAG && e.alive);
+  if (!want) { if (alive.length) enemies.clearTag(CQ.K03_TAG); return; }
+  const d = Math.hypot(player.pos.x - hx, player.pos.z - hz);
+  if (d > 45 || s.hp <= 0) { if (alive.length) { enemies.clearTag(CQ.K03_TAG); CQ.hazardRetreat(s); } return; }
+  if (d < 30 && alive.length === 0) {
+    for (let i = 0; i < want; i++) { const e = enemies.spawn('wolf', new THREE.Vector3(hx + 5 + i * 2, 0, hz + 6), CQ.K03_TAG, false, false); e.state = 'chase'; }
+  }
+}
 function charterInteract(it: Interactable): boolean {
+  if (it.id === 'mbx_m_home' && CQ.closingOptions(s).length) { openClosing(); return true; }
   if (!it.id.startsWith('mbx_')) return false;
   if (it.id === 'mbx_shelterbench' && CQ.watchOffer(s).ok) { openWatch(); return true; }
   station(it, { clip: 'interact', dur: 1.2, fp: 'interact', then: () => { const line = CQ.useCharterProp(s, it.id); if (line) G.log(s, line, 'info'); S.updateQuests(s); charter.sync(s); save(); } });
   return true;
+}
+/** N09 (M12): how the evening ends. Tone only; the policy is already recorded. */
+function openClosing() {
+  openModal('', (root, close) => {
+    root.innerHTML = `<h2>The last ordinary evening</h2><p class="sub">The notice by the door asks for nothing. How does the evening end? (The policy is already recorded; this changes only the tone.)</p>
+      <p>${CQ.closingOptions(s).map(o => `<button class="btn" data-closing="${o.i}">${o.label}</button>`).join(' ')} <button class="btn" data-close>Not yet</button></p>`;
+    root.querySelector('[data-close]')!.addEventListener('click', () => { sfx.ui(); close(); });
+    root.querySelectorAll<HTMLElement>('[data-closing]').forEach(b => b.addEventListener('click', () => { const line = CQ.chooseClosing(s, Number(b.dataset.closing)); if (line) G.log(s, line, 'good'); S.updateQuests(s); charter.sync(s); save(); close(); }));
+  });
 }
 /** N04 (mbx_l02): watching the gauge for a full cycle, a stated length of time the player chooses or declines. */
 function openWatch() {
@@ -2437,7 +2473,7 @@ function storyTick(quiet = false) {
   const wet = isWet(world.weather) && !world.dungeon;
   sfx.rain(wet ? (player.indoors ? 0.3 : world.weather === 'storm' ? 1.3 : 1) : 0);
   if (world.weather === 'storm' && !world.dungeon) { thunderT -= 0.5; if (thunderT <= 0) { thunderT = 7 + Math.random() * 14; world.flash = 1; setTimeout(() => sfx.thunder(), 600 + Math.random() * 1200); } }
-  refreshNodes(); discoverPlaces(); discoverEast(); discoverWest(); discoverCoast(); syncCoastProps(); charter.sync(s);
+  refreshNodes(); discoverPlaces(); discoverEast(); discoverWest(); discoverCoast(); syncCoastProps(); charter.sync(s); projectionTick(); hazardTick();
   if (!music && sfx.ctx) { music = new Music(sfx.ctx, sfx.out); music.setVolume(cfg.musicVolume); }
   music?.setMood(pickMood());
   // the true ending: debt cleared and the wards settled
