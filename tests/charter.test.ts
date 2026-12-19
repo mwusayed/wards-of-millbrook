@@ -181,6 +181,7 @@ t("scene hours sit inside each person's real working time: a resident's protecte
     sera: [[-6, 2.6], [2, 3], [-5, 2.4]], dorran: [[26.2, 17.6]], yara: [[-9.2, 3.4], [-9.4, -15.4]], vole: [[-1.8, 30.5]], petch: [[-3, 8.6]],
     fenn: [[-18.6, 10.4]], maren: [[-14.5, -19.7]], cael: [[22.4, -2]], renn: [[2.2, 29.6], [6, -1]],
     tomlin: [[-16, 13.4]], pip: [[3.5, 4.5], [-4.5, -3], [7, 8.4]],   // Pip: where Pip is about in the square by day (no work, no home)
+    greta: [[296, 19.2]], harl: [[266, 16.4]], edda: [[219.5, 6.8]], garrow: [[266, -13.6]], tam: [[224.6, 45.2]], corwin: [[280.5, 2.7]],   // N07 east
   };
   for (const [npc, [a, b]] of [...Object.entries(C.HOURS), ...Object.entries(C.MORE_HOURS).flatMap(([n, ws]) => ws.map(w => [n, w] as [string, [number, number, string]]))]) {
     const def = NPCS.find(n => n.id === npc); assert.ok(def, npc);

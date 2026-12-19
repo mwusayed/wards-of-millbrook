@@ -51,6 +51,13 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_wellhook: { at: [-1.4, 0.6], label: 'Look at the well\'s lift', r: 0.9, face: -Math.PI / 2 },                 // the well's west side
   mbx_coatpeg: { at: [-19.4, 11.6], label: 'Look at the hearth peg', r: 1.0, face: Math.PI / 2 },                   // the Tankard's west wall
   mbx_drillnotice: { at: [5.6, -4.9], label: 'Read the drill notice', r: 1.0, face: Math.PI },                      // the back of the contract board
+  // N07 east (Ashford's floor): the old gauge mounting and the new gauge by the Wend bridge, the leat sluice, the lane
+  // grating between the Reeve's Hall and the gunsmith's, the allocation board on the Hall's front
+  mbx_eg_mount: { at: [216.3, 7.0], label: 'Look at the old gauge mounting', r: 1.0, face: Math.PI / 2 },
+  mbx_eg_gauge: { at: [216.3, 0.5], label: 'Read the leat-head gauge', r: 1.0, face: Math.PI / 2 },
+  mbx_eg_sluice: { at: [217.0, -2.5], label: 'Use the leat sluice', r: 1.0, face: Math.PI / 2 },
+  mbx_eg_lane: { at: [276, -6.6], label: 'Look through the culvert grating', r: 1.0, face: 0 },
+  mbx_eg_board: { at: [270, -1.45], label: 'Read the allocation board', r: 1.0, face: 0 },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -197,6 +204,17 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_coatpeg_card', -19.82, 1.95, 11.6, 0.01, 0.12, 0.18, MAT.paper);
   box('mbx_drillnotice', 5.6, 1.5, -4.22, 0.36, 0.46, 0.015, MAT.parchment);
   box('mbx_drillcard', 6.05, 1.45, -4.22, 0.3, 0.36, 0.015, MAT.paper);
+  // N07 east
+  box('mbx_eg_mount', 215.7, 0.9, 7.2, 0.1, 0.5, 0.3, MAT.iron);
+  box('mbx_eg_floodline', 215.72, 1.5, 7.2, 0.05, 0.05, 1.2, MAT.paper);
+  box('mbx_eg_post', 215.7, 0.8, 0.5, 0.18, 1.6, 0.18, MAT.woodLight);
+  box('mbx_eg_scale', 215.82, 0.95, 0.5, 0.03, 1.1, 0.14, MAT.paper);
+  box('mbx_eg_sluice', 216.4, 0.75, -2.5, 0.12, 1.5, 0.12, MAT.timber);
+  box('mbx_eg_wheel', 216.5, 1.35, -2.5, 0.06, 0.6, 0.6, MAT.iron);
+  box('mbx_eg_grate', 276, 0.02, -7.2, 1.0, 0.04, 0.7, MAT.iron);
+  box('mbx_eg_hatchmark', 276.6, 0.05, -7.6, 0.3, 0.01, 0.2, MAT.paper);
+  box('mbx_eg_board', 270, 1.6, -1.72, 1.4, 1.0, 0.05, MAT.wood);
+  box('mbx_eg_sheet', 270, 1.6, -1.69, 1.1, 0.7, 0.01, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -250,6 +268,8 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_wellpost', open); show('mbx_wellsmall', well === 1); show('mbx_wellhookiron', well === 1); show('mbx_wellcrank', well === 2);
       const s07 = later('s07') ? d('mbx_s07') : 0; show('mbx_coatpeg_coat', open && s07 !== 1); show('mbx_coatpeg_coat2', s07 === 1); show('mbx_coatpeg_card', s07 === 2);
       show('mbx_drillnotice', open); show('mbx_drillcard', d('mbx_s08') > 0);
+      for (const n of ['mbx_eg_mount', 'mbx_eg_floodline', 'mbx_eg_post', 'mbx_eg_scale', 'mbx_eg_sluice', 'mbx_eg_wheel', 'mbx_eg_grate', 'mbx_eg_board', 'mbx_eg_sheet']) show(n, open);
+      show('mbx_eg_hatchmark', d('mbx_e02') === 2 && !C.knows(s, 'leatCleared'));
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

@@ -123,6 +123,9 @@ export const HOURS: Record<string, [number, number, string]> = {
   petch: [8, 18, 'his bench in the square'], fenn: [9, 23, 'the Gilded Tankard'], maren: [6, 22, 'the chapel of the Quiet Flame'],
   cael: [8, 19, 'her door on the east row'], renn: [6, 23, 'the South Gate (the square from 10:00 to 14:00)'],
   tomlin: [8, 23, 'the Gilded Tankard'], pip: [9, 18, 'around the square'],
+  // N07 east: Ashford and the Wend bridge (their own source stops; none has a home routine)
+  greta: [6, 22, 'the Ashford bathhouse'], harl: [9, 19, 'his bench on Ashford high street'], edda: [6, 22, 'the Wend bridge watch'],
+  garrow: [8, 17, 'the Reeve\'s Hall in Ashford'], tam: [8, 20, 'the Ashford quay'], corwin: [8, 18, 'his gunsmith\'s shop in Ashford'],
 };
 /** Further public windows some people keep, used only by scenes that name them (N05): Yara works her herb beds by the
  *  chapel in the morning (her protected work window, stop 0). */

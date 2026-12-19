@@ -784,12 +784,89 @@ async function routeW(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route E (N07 East): the Ashford leat, from the real save. M04 is built in N08, so it is marked done here as a labelled
+ *  FIXTURE, exactly as the card's prerequisite asks. Suspend the complaint; the long public route; households first; a
+ *  paid keeper. No item or crown changes; the base quests stay where they were. */
+async function routeE(b) {
+  const R = 'E';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 111);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_eg_mount', 'mbx_eg_gauge', 'mbx_eg_sluice', 'mbx_eg_lane', 'mbx_eg_board'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'east-ashford', x: 250, z: 12.5 }, { floor: 'east-ashford', x, z }); return { id, ok: r.ok, reason: r.reason ?? null }; }); });
+  check(R, "each East object's standing spot can be walked to from Ashford high street", walk.every(w => w.ok), walk);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  await ev(p, () => { const g = window.__game; g.s.quests.mbx_m04 = { stage: 9, state: 'done', startDay: 0, doneDay: 1 }; g.S.updateQuests(g.s); });   // FIXTURE: M04 (N08)
+  const w0 = await ev(p, () => ({ inv: JSON.stringify(window.__game.s.inventory), crowns: window.__game.s.crowns, base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')))) }));
+  // ── E01 ──
+  await until(p, d0 + 1, 10);
+  must(await talk(p, 'greta', 'bathhouse is half empty'), R, 'Greta offers The Upstream Mark');
+  if (SHOTS) await shot(p, 'E01-leat-gauge', { x: 218.6, z: -0.6, tx: 215.7, tz: 0.5, pitch: -0.25 });
+  u = must(await use(p, 'mbx_eg_gauge'), R, 'E at the leat head picks the new gauge');
+  check(R, 'the new gauge reads from a new post; alone it settles nothing', /Reads from the new post/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_e01'))) === 'active:0', u);
+  u = must(await use(p, 'mbx_eg_mount'), R, 'the old mounting, read from the rubbing');
+  must(await talk(p, 'harl', 'allotment takes'), R, 'Harl: two buckets, twenty years'); must(await talk(p, 'greta', 'what the bathhouse gets'), R, 'Greta: four tubs, now two');
+  u = must(await talk(p, 'lira', 'compared with the new one'), R, 'Lira, in Millbrook: not comparable');
+  must(await talk(p, 'garrow', 'Suspend the complaint', true), R, 'suspended pending a joint measurement');
+  // ── E02 ──
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'tam', 'clear Ashford'), R, 'Tam offers A Channel for Two');
+  if (SHOTS) await shot(p, 'E02-culvert-grating', { x: 277.8, z: -5.2, tx: 276, tz: -7.2, pitch: -0.55 });
+  u = must(await use(p, 'mbx_eg_lane'), R, 'E in the lane picks the grating');
+  check(R, 'the culvert is silted, seen from public ground', /choked with silt/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'corwin', 'cross your yard'), R, 'Corwin: Tuesday, range cold, or the lane');
+  must(await use(p, 'mbx_eg_sluice'), R, 'the sluice shut and tagged');
+  must(await talk(p, 'tam', 'The longer public route', true), R, 'the long public route');
+  await until(p, d0 + 4, 10);
+  u = must(await use(p, 'mbx_eg_lane'), R, 'the culvert after two days');
+  check(R, 'the same blockage cleared without anybody\'s yard', /worked back from the lane hatch/.test(u.logged?.join(' ')), u);
+  // ── E03 ──
+  must(await talk(p, 'garrow', 'still lists the ore-wash'), R, 'Garrow offers The Share Nobody Drank');
+  must(await talk(p, 'tam', 'Copper Hollow wash'), R, 'Tam: not a drop');
+  if (SHOTS) await shot(p, 'E03-allocation-board', { x: 270, z: 1.4, tx: 270, tz: -1.72, pitch: 0.05 });
+  must(await use(p, 'mbx_eg_board'), R, 'E at the Hall front picks the allocation board'); u = must(await use(p, 'mbx_eg_board'), R, 'the trial posted');
+  await until(p, d0 + 5, 10);
+  u = must(await use(p, 'mbx_eg_board'), R, 'the trial day recorded');
+  check(R, 'nobody went below a minimum in the trial', /Nobody went below a minimum/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'garrow', 'Every present household', true), R, 'households first');
+  // ── E04 ──
+  await until(p, d0 + 6, 10);
+  must(await talk(p, 'lira', 'leat is running again'), R, 'Lira offers When the Water Returns');
+  must(await use(p, 'mbx_eg_board'), R, 'a full cycle read'); must(await talk(p, 'edda', 'check the leat gauge'), R, 'Edda agrees, paid'); must(await talk(p, 'tam', 'stand in for Edda'), R, 'Tam agrees as backup');
+  must(await talk(p, 'garrow', 'Tam as paid leat-keeper', true), R, 'a paid keeper, a backup, an appeal');
+  await until(p, d0 + 7, 10);
+  u = must(await use(p, 'mbx_eg_board'), R, 'the finished board');
+  const end = await ev(p, () => ({ q: ['mbx_e01', 'mbx_e02', 'mbx_e03', 'mbx_e04'].map(window.__ch.state), shown: ['e01', 'e02', 'e03', 'e04'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    inv: JSON.stringify(window.__game.s.inventory), crowns: window.__game.s.crowns, base: JSON.stringify(Object.fromEntries(Object.entries(window.__game.s.quests).filter(([k]) => !k.startsWith('mbx_')))) }));
+  const i0 = JSON.parse(w0.inv), i1 = JSON.parse(end.inv), moved = Object.keys(i1).filter(k => i0[k] !== i1[k]).map(k => `${k} ${i0[k]}→${i1[k]}`);
+  // being in Ashford moves the base game's own "The Road East" along (it asks the player to reach the town): stages may
+  // move from travel, but no base quest may start, finish or fail because of the East chain
+  const bs0 = JSON.parse(w0.base), bs1 = JSON.parse(end.base), baseSame = Object.keys({ ...bs0, ...bs1 }).every(k => bs0[k]?.state === bs1[k]?.state);
+  // six game days pass here, and the base game's own life goes on meanwhile (meals, rent); the node tests check that no
+  // East step touches an item or a crown. This route checks the base quests and reports what else moved.
+  check(R, 'all four done and shown; keeper and appeal posted; no base quest started, finished or failed', /Leat-keeper: Tam Ferrow/.test(u.logged?.join(' ')) && /Uncertain, not guilty/.test(u.logged?.join(' ')) && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && baseSame, { u: u.logged, end: { q: end.q, shown: end.shown }, moved, crowns: [w0.crowns, end.crowns] });
+  console.log('[E] over six days, besides the quests:', moved.join(', ') || 'no item changed', '; crowns', w0.crowns, '→', end.crowns);
+  { const b0 = JSON.parse(w0.base), b1 = JSON.parse(end.base); console.log('[E] base quests that differ:', JSON.stringify(Object.keys({ ...b0, ...b1 }).filter(k => JSON.stringify(b0[k]) !== JSON.stringify(b1[k])).map(k => [k, b0[k], b1[k]]))); }
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 111);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_e01', 'mbx_e02', 'mbx_e03', 'mbx_e04'].map(window.__ch.state) }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW, routeE].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);
