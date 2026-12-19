@@ -376,11 +376,81 @@ async function routeL(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route M: Maren's care stories (N05 batch A), after M01: the chapel board, the quiet room's door, the donation desk,
+ *  Tomlin and Sera, the donor's morning answer, the rehearsal where the player declines, and a reload. */
+async function routeM(b) {
+  const R = 'M';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 105);
+  let u;
+  const d0 = await day(p);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  // ── MA01 ──
+  must(await talk(p, 'maren', 'You look troubled'), R, 'Maren offers The Quiet Room');
+  if (SHOTS) await shot(p, 'M01-chapel-board', { x: -11.2, z: -13.6, tx: -12.6, tz: -15.82, pitch: -0.1 });
+  u = must(await use(p, 'mbx_chapel_board'), R, 'E outside the chapel picks the board');
+  check(R, 'the old bundled terms are read', /consent to all care offered within/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_ma01'))) === 'active:1', u);
+  if (SHOTS) await shot(p, 'M02-quiet-room-door', { x: -11.4, z: -24.4, tx: -12.8, tz: -22.18, pitch: -0.05 });
+  u = must(await use(p, 'mbx_qr_door'), R, 'E behind the chapel picks the quiet room door');
+  check(R, 'the voice asks only for quiet, declines blessings and draughts, and gives no name', /I am not giving my name/.test(u.logged?.join(' ')) && /do not want a blessing or a draught/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'maren', 'quiet be offered on its own'), R, 'Maren separates the quiet from the care');
+  const pv = await talk(p, 'maren', 'What would a visit to the quiet room be');
+  check(R, 'the preview changes nothing', /Nothing is written yet/.test(pv.line ?? ''), pv.line);
+  must(await talk(p, 'maren', 'Offer a quiet-room visit', true), R, 'a reversible quiet-room visit, nothing else implied');
+  // ── MA02 ──
+  must(await talk(p, 'maren', 'care bell'), R, 'Maren offers The Bell and the Bed');
+  must(await use(p, 'mbx_chapel_board'), R, 'the bell users\' notes on the board');
+  const tom = must(await talk(p, 'tomlin', 'What do your lodgers say'), R, 'Tomlin passes on his lodgers\' notes');
+  check(R, 'nobody\'s room is entered: the lodgers speak through Tomlin\'s board', /won't have you knocking on their doors/.test(tom.line ?? ''), tom.line);
+  must(await talk(p, 'maren', 'reminder that makes no sound'), R, 'a knotted cord'); must(await talk(p, 'sera', 'marks the hour without a bell'), R, 'a sand-glass');
+  must(await talk(p, 'maren', 'Personal reminders', true), R, 'personal reminders; the bell by day only');
+  // ── MA03 ──
+  must(await talk(p, 'maren', 'new box of supplies'), R, 'Maren offers A Gift with Conditions');
+  if (SHOTS) await shot(p, 'M03-donation-desk', { x: -13.4, z: -16.5, tx: -11.6, tz: -16.6, pitch: -0.35 });
+  u = must(await use(p, 'mbx_donation'), R, 'E inside the door picks the donation desk, not the flame');
+  check(R, 'the condition is read in plain words', /named in public, on the chapel door/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'sera', 'bandages another way'), R, 'Sera\'s lawful supply');
+  must(await use(p, 'mbx_donation'), R, 'a reply left for the donor');
+  check(R, 'accepting waits for the donor\'s own answer', !(await ev(p, () => window.__game.S.talkChoices(window.__game.s, 'maren').some(c => /Accept the box/.test(c.label)))), null);
+  await until(p, d0 + 2, 9);
+  u = must(await use(p, 'mbx_donation'), R, 'the donor\'s answer at the desk');
+  check(R, 'the donor accepts an audit with no names, in their own words', /I had not thought about what the names would do/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'maren', 'Accept the box under', true), R, 'the box, under a no-names audit');
+  // ── MA04 ──
+  must(await talk(p, 'maren', 'Something is weighing on you'), R, 'Maren offers The Door Left Open');
+  u = must(await use(p, 'mbx_chapel_board'), R, 'the summary the resident agreed to share');
+  check(R, 'only the agreed summary is shown', /shared with the writer's agreement/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_ma04'))) === 'active:1', u);
+  await until(p, d0 + 2, 13);
+  must(await talk(p, 'yara', 'plain way to say no'), R, 'Yara drafts a plain refusal');
+  const reh = must(await talk(p, 'maren', '(Rehearsal) "No, thank you."'), R, 'in the rehearsal, the player declines');
+  check(R, 'the refusal is accepted and the rehearsal counts as done', /writes "declined"/.test(reh.line ?? '') && (await ev(p, () => window.__ch.state('mbx_ma04'))) === 'active:3', reh.line);
+  must(await talk(p, 'maren', 'An independent reviewer', true), R, 'an independent reviewer on request');
+  await until(p, d0 + 3, 9);
+  const end = await ev(p, () => ({ q: ['mbx_ma01', 'mbx_ma02', 'mbx_ma03', 'mbx_ma04'].map(window.__ch.state), shown: ['ma01', 'ma02', 'ma03', 'ma04'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    objs: { signs: window.__ch.visible('mbx_chapel_signs'), note: window.__ch.visible('mbx_qr_note'), box: window.__ch.visible('mbx_donation_box') } }));
+  check(R, 'all four done; four later consequences; the signs, the note by the door and the kept box are out', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && end.objs.signs && end.objs.note && end.objs.box, end);
+  u = must(await use(p, 'mbx_chapel_board'), R, 'the board, later');
+  check(R, 'the board now carries both signs and the complaints route', /QUIET ROOM\. QUIET ONLY\./.test(u.logged?.join(' ')) && /Complaints may go to Yara Fen/.test(u.logged?.join(' ')), u);
+  if (SHOTS) await shot(p, 'M04-door-note', { x: -11.6, z: -23.6, tx: -12.4, tz: -22.2, pitch: -0.15 });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 105);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_ma01', 'mbx_ma02', 'mbx_ma03', 'mbx_ma04'].map(window.__ch.state) }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key and quest is back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')), back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
-  for (const r of [routeA, routeB, routeC, routeL]) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  const only = (process.env.ROUTES || '').split(',').filter(Boolean);
+  for (const r of [routeA, routeB, routeC, routeL, routeM].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

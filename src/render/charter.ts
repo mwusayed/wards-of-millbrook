@@ -24,6 +24,10 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_maptable: { at: [-27.4, 22.5], label: 'Look at Lira\'s map table', r: 1.2, face: Math.PI / 2 },              // by the Spire steps
   mbx_drain: { at: [20.5, 0.3], label: 'Look at the drain cover', r: 1.0, face: 0 },                               // on the east row
   mbx_mapboard: { at: [8.5, 0.4], label: 'Read the town map board', r: 1.3, face: 0 },                             // in the square
+  // N05, Maren: the chapel of the Quiet Flame (x -18..-11, z -22..-16, door south at x -14.5)
+  mbx_chapel_board: { at: [-12.6, -15.1], label: 'Read the chapel board', r: 1.2, face: 0 },                       // south wall, east of the door
+  mbx_qr_door: { at: [-12.8, -22.9], label: 'Knock at the quiet room\'s door', r: 1.1, face: Math.PI },            // north wall, behind the chapel
+  mbx_donation: { at: [-12.5, -16.6], label: 'Look at the donation desk', r: 1.0, face: -Math.PI / 2 },           // inside, east of the door
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -103,6 +107,14 @@ export function buildCharter(w: World): CharterStage {
   for (const x of [7.85, 9.15]) box('mbx_mapboard_post' + x, x, 0.75, -0.62, 0.08, 1.5, 0.08, MAT.timber);
   box('mbx_mapboard_box', 8.5, 0.95, -0.5, 0.36, 0.22, 0.2, MAT.woodLight);
   box('mbx_mapboard_slip', 9.0, 1.3, -0.55, 0.2, 0.14, 0.01, MAT.paper);
+  // N05, MA: the chapel board (terms, notes, signs), the quiet room's door, the donation desk and its box
+  box('mbx_chapel_board', -12.6, 1.5, -15.82, 1.0, 0.7, 0.04, MAT.wood);
+  box('mbx_chapel_terms', -12.85, 1.5, -15.79, 0.34, 0.44, 0.01, MAT.parchment);
+  box('mbx_chapel_signs', -12.35, 1.55, -15.79, 0.34, 0.36, 0.01, MAT.linen);
+  box('mbx_qr_door', -12.8, 1.0, -22.18, 0.95, 2.0, 0.06, MAT.timber);
+  box('mbx_qr_note', -12.38, 1.1, -22.22, 0.1, 0.14, 0.01, MAT.paper);
+  box('mbx_donation', -11.6, 0.4, -16.6, 0.6, 0.8, 0.5, MAT.woodLight);
+  box('mbx_donation_box', -11.6, 0.92, -16.6, 0.36, 0.24, 0.3, MAT.wood);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -135,6 +147,9 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_drain', open);
       const board = pr.mbx_mapboard; show('mbx_mapboard', board); show('mbx_mapboard_map', board); show('mbx_mapboard_box', board);
       show('mbx_mapboard_post7.85', board); show('mbx_mapboard_post9.15', board); show('mbx_mapboard_slip', board && C.knows(s, 'revisionAccepted'));
+      show('mbx_chapel_board', open); show('mbx_chapel_terms', open); show('mbx_chapel_signs', d('mbx_ma01') > 0);
+      show('mbx_qr_door', open); show('mbx_qr_note', d('mbx_ma01') === 1 && later('ma01'));
+      show('mbx_donation', pr.mbx_donation); show('mbx_donation_box', pr.mbx_donation && d('mbx_ma03') !== 2);
     },
   };
 }
