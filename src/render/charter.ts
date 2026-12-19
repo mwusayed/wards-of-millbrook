@@ -36,6 +36,12 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_lamp: { at: [-21.4, 29.4], label: 'Look at the broken lamp', r: 1.1, face: Math.PI / 2 },                     // the west lane
   mbx_lookout: { at: [-26, 30.9], label: 'Step up and look out between the stakes', r: 1.1, face: Math.PI },        // further along the lane
   mbx_wicket: { at: [-5.5, 30.9], label: 'Look at the wicket', r: 1.0, face: Math.PI },                            // west of the South Gate
+  // N06, Fenn: the wall crew's slate and food crate on the west wall north of the West Gate, the split supply crate in
+  // the yard inside the South Gate, the slate by Fenn's door (outside; nobody goes in)
+  mbx_crewslate: { at: [-41.35, 10], label: 'Read the wall crew\'s slate', r: 1.1, face: Math.PI / 2 },             // on the west palisade
+  mbx_mealcrate: { at: [-40.4, 12.6], label: 'Look in the crew\'s food crate', r: 1.0, face: Math.PI / 2 },          // beside it
+  mbx_splitcrate: { at: [11.5, 30.9], label: 'Look at the split supply crate', r: 1.1, face: Math.PI },              // east of the Watch board
+  mbx_fennslate: { at: [-39.6, -16.5], label: 'Read the slate by Fenn\'s door', r: 1.0, face: 0 },                  // his cottage's south wall
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -147,6 +153,19 @@ export function buildCharter(w: World): CharterStage {
   for (const y of [0.4, 1.3]) box('mbx_wicket_band' + y, -5.5, y, 31.6, 0.92, 0.07, 0.02, MAT.iron);
   box('mbx_wicket_sign', -4.9, 1.6, 31.62, 0.3, 0.22, 0.02, MAT.woodLight);
   box('mbx_wicket_bell', -6.05, 1.5, 31.6, 0.05, 0.5, 0.05, MAT.cloth);
+  // N06, FE: the crew's slate and crate, the split crate (later iron-pegged crates, or the unloading sign), Fenn's slate
+  box('mbx_crewslate', -41.69, 1.5, 10, 0.04, 0.6, 0.85, MAT.ash);
+  box('mbx_crewslate_line', -41.66, 1.24, 10.08, 0.01, 0.06, 0.55, MAT.paper);
+  box('mbx_mealcrate', -40.85, 0.25, 12.6, 0.55, 0.5, 0.7, MAT.wood);
+  box('mbx_mealcrate_pot', -40.85, 0.62, 12.55, 0.34, 0.24, 0.34, MAT.iron);
+  box('mbx_splitcrate', 11.5, 0.22, 31.25, 0.7, 0.44, 0.5, MAT.wood, 0.25);
+  box('mbx_splitcrate_spill', 10.95, 0.015, 30.95, 0.6, 0.02, 0.38, M(0xc9b47c), -0.3);
+  box('mbx_newcrate', 11.5, 0.25, 31.25, 0.66, 0.5, 0.5, MAT.woodLight);
+  for (const dx of [-0.33, 0.33]) box('mbx_newcrate_iron' + dx, 11.5 + dx, 0.25, 31.0, 0.04, 0.5, 0.02, MAT.iron);
+  box('mbx_yardsign', 11.5, 1.5, 31.66, 0.6, 0.4, 0.03, MAT.woodLight);
+  box('mbx_fennslate', -39.6, 1.4, -16.76, 0.45, 0.35, 0.03, MAT.ash);
+  box('mbx_fennslate_letter', -39.78, 1.42, -16.73, 0.17, 0.24, 0.01, MAT.parchment);
+  box('mbx_fennslate_rule', -39.42, 1.38, -16.73, 0.17, 0.2, 0.01, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -187,6 +206,11 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_dryrack', open && !small); show('mbx_dryrack_sack', open && !small); show('mbx_dryrack_small', small); show('mbx_dryrack_oilcloth', small);
       show('mbx_roster', open); show('mbx_roster_sheet', open); show('mbx_roster_orders', open && d('mbx_re01') > 0);
       show('mbx_lamp', open); show('mbx_lamp_head', open); show('mbx_lamp_lit', d('mbx_re02') === 1 && later('re02')); show('mbx_lamp_tag', d('mbx_re02') === 2 && later('re02'));
+      show('mbx_crewslate', open); show('mbx_crewslate_line', d('mbx_fe01') > 0 && later('fe01')); show('mbx_mealcrate', open); show('mbx_mealcrate_pot', open);
+      const mended = d('mbx_fe02') === 1 && later('fe02'), moved = d('mbx_fe02') === 2 && later('fe02');
+      show('mbx_splitcrate', open && !mended && !moved); show('mbx_splitcrate_spill', open && !mended && !moved);
+      show('mbx_newcrate', mended); show('mbx_newcrate_iron-0.33', mended); show('mbx_newcrate_iron0.33', mended); show('mbx_yardsign', moved);
+      show('mbx_fennslate', open); show('mbx_fennslate_letter', open && !!s.quests.mbx_fe04); show('mbx_fennslate_rule', d('mbx_fe03') > 0);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

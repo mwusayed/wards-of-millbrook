@@ -14,6 +14,7 @@ import { LIRA_QUESTS, liraProps, useLiraProp, liraTick, watchOffer, watchCycle, 
 import { CARE_QUESTS, careProps, useCareProp, careTick } from './charter_care';
 import { YARA_QUESTS, yaraProps, useYaraProp, yaraBoardText, yaraTick } from './charter_yara';
 import { RENN_QUESTS, rennProps, useRennProp, rennTick } from './charter_renn';
+import { FENN_QUESTS, fennProps, useFennProp, fennNoticeText, fennRosterText, fennTick } from './charter_fenn';
 export { watchOffer, watchCycle, routeHint };
 import type { GameState } from './state';
 import * as G from './state';
@@ -251,20 +252,21 @@ const S01: Quest = {
   rewardText: 'Bram presses a loaf on you. "Shared. Don\'t tell Dorran."',
 };
 
-export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01, ...N04_QUESTS, ...LIRA_QUESTS, ...CARE_QUESTS, ...YARA_QUESTS, ...RENN_QUESTS];
+export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01, ...N04_QUESTS, ...LIRA_QUESTS, ...CARE_QUESTS, ...YARA_QUESTS, ...RENN_QUESTS, ...FENN_QUESTS];
 
 // ───────────── world objects ─────────────
 /** The expansion's world objects (staged by the renderer in N03): whether each is there now. */
 export type CharterProp = 'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_shelf' | 'mbx_worksheet' | 'mbx_backlog'
   | 'mbx_wetdip' | 'mbx_restlog' | 'mbx_instrument' | 'mbx_shelterbench' | 'mbx_maptable' | 'mbx_drain' | 'mbx_mapboard'
   | 'mbx_chapel_board' | 'mbx_qr_door' | 'mbx_donation' | 'mbx_herb_bench' | 'mbx_dryrack'
-  | 'mbx_roster' | 'mbx_lamp' | 'mbx_lookout' | 'mbx_wicket';
+  | 'mbx_roster' | 'mbx_lamp' | 'mbx_lookout' | 'mbx_wicket'
+  | 'mbx_crewslate' | 'mbx_mealcrate' | 'mbx_splitcrate' | 'mbx_fennslate';
 export function charterProps(s: GameState): Record<CharterProp, boolean> {
   const open = C.open(s);
   return {
     mbx_receipt: open && s.quests.mbx_m01?.state === 'active' && s.quests.mbx_m01.stage === 0 && !has('receipt')(s),
     mbx_notice: open, mbx_toolmark: open, mbx_shelf: open,
-    ...n04Props(s), ...liraProps(s), ...careProps(s), ...yaraProps(s), ...rennProps(s),
+    ...n04Props(s), ...liraProps(s), ...careProps(s), ...yaraProps(s), ...rennProps(s), ...fennProps(s),
   };
 }
 /** Using one of those objects: changes only facts the player holds, and returns what they see (null: nothing there). */
@@ -275,7 +277,9 @@ export function useCharterProp(s: GameState, id: string): string | null {
   if (id === 'mbx_chapel_board') { const a = useCareProp(s, id), b = yaraBoardText(s); return a && b ? `${a} ${b}` : a ?? b; }
   if (id in careProps(s)) return useCareProp(s, id);
   if (id in yaraProps(s)) return useYaraProp(s, id);
+  if (id === 'mbx_roster') { const a = useRennProp(s, id), b = fennRosterText(s); return a && b ? `${a} ${b}` : a ?? b; }
   if (id in rennProps(s)) return useRennProp(s, id);
+  if (id in fennProps(s)) return useFennProp(s, id);
   if (id === 'mbx_receipt') {
     if (!charterProps(s).mbx_receipt) return null;
     C.gain(s, 'receipt', C.PROV.original);
@@ -292,6 +296,7 @@ export function useCharterProp(s: GameState, id: string): string | null {
     if (C.decision(s, 'mbx_m02') === 2) more.push('Pinned above it, in Brannic\'s hand: "Forge repair shift: three hours worked." Nothing else.');
     if (C.decision(s, 'mbx_m02') === 1 && C.shown(s, 'm02')) more.push('Under the correction, a scrap in another hand: "My hour at the bridge was never counted either."');
     if (C.decision(s, 'mbx_m01') === 2 && C.shown(s, 'm01')) more.push('A slip at the bottom: "Original repair receipt in public custody at the Counting House. Ask at the counter."');
+    const fenn = fennNoticeText(s); if (fenn) more.push(fenn);
     return ['An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch\'s hand: "Lamp oil for the South Gate, delivered, not paid."', ...more].join(' ');
   }
   if (id === 'mbx_toolmark') {
@@ -336,5 +341,5 @@ export function charterTick(s: GameState) {
   if (later('mbx_s01')) C.show(s, 's01', C.decision(s, 'mbx_s01') === 1
     ? 'Bram has hung a second shelf on Dorran\'s bracket. "Paid for in bread," he tells anyone who asks.'
     : 'The joint note is pinned beside Bram\'s prices. Someone has underlined "brave".');
-  n04Tick(s); liraTick(s); careTick(s); yaraTick(s); rennTick(s);
+  n04Tick(s); liraTick(s); careTick(s); yaraTick(s); rennTick(s); fennTick(s);
 }

@@ -575,12 +575,89 @@ async function routeR(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route F (N06 batch A): Fenn's four stories, from the real save (he has his lure back: he hunts). Paid supper; iron
+ *  pegs; the favor rota; the hunt put off with notice. Inventory, crowns and kills are watched throughout. */
+async function routeF(b) {
+  const R = 'F';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 108);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_crewslate', 'mbx_mealcrate', 'mbx_splitcrate', 'mbx_fennslate'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'town', x: 0, z: 6 }, { floor: 'town', x, z }); return { id, ok: r.ok, reason: r.reason ?? null, length: r.ok ? Math.round(r.length) : null }; }); });
+  check(R, "each Fenn object's standing spot can be walked to from the square", walk.every(w => w.ok), walk);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  const inv0 = await ev(p, () => ({ inv: { ...window.__game.s.inventory }, crowns: window.__game.s.crowns, kills: window.__game.s.stats.kills }));
+  // ── FE01 ──
+  await until(p, d0 + 1, 10);
+  u = must(await talk(p, 'fenn', 'owes you a supper'), R, 'Fenn offers The Supper Nobody Counted');
+  check(R, 'Fenn has his lure back in this save: the slate credits a hare', /brought them a hare/.test(u.line), u.line);
+  if (SHOTS) await shot(p, 'F01-crew-slate', { x: -39.2, z: 9.0, tx: -41.69, tz: 10, pitch: -0.1 });
+  u = must(await use(p, 'mbx_crewslate'), R, 'E on the west wall picks the crew\'s slate');
+  check(R, 'the slate: bread and nails paid, "Fenn: one hare", nothing about who cooked', /"Fenn: one hare\."/.test(u.logged?.join(' ')) && /Nothing about who cooked/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'bram', 'meal account'), R, 'Bram: the stew was never written down');
+  if (SHOTS) await shot(p, 'F02-food-crate', { x: -39.0, z: 11.6, tx: -40.85, tz: 12.6, pitch: -0.45 });
+  u = must(await use(p, 'mbx_mealcrate'), R, 'E picks the food crate, not the slate');
+  check(R, 'the crate: his pot and three strokes; nothing in it is food, and nothing is eaten', /Three strokes/.test(u.logged?.join(' ')) && JSON.stringify(await ev(p, () => window.__game.s.inventory)) === JSON.stringify(inv0.inv), u);
+  must(await talk(p, 'fenn', 'want on the record'), R, 'Fenn: the hours, not the hare');
+  must(await talk(p, 'fenn', 'Propose the supper as paid work', true), R, 'paid work, priced before the fire');
+  check(R, 'one ration from the next supper, once', (await ev(p, () => window.__game.s.inventory.ration)) === inv0.inv.ration + 1, null);
+  // ── FE02 ──
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'fenn', 'bounty on the board'), R, 'Fenn offers Tracks Around the Trap');
+  if (SHOTS) await shot(p, 'F03-split-crate', { x: 10.0, z: 29.2, tx: 11.5, tz: 31.25, pitch: -0.4 });
+  u = must(await use(p, 'mbx_splitcrate'), R, 'E in the gate yard picks the split crate');
+  check(R, 'the peg sheared, drag grooves, fox prints round the crate and none under it', /peg sheared clean/.test(u.logged?.join(' ')) && /None run under it/.test(u.logged?.join(' ')), u);
+  u = must(await use(p, 'mbx_roster'), R, 'the Watch board: the gate\'s entry');
+  check(R, 'the crate split unloading at 19:10, before any night visitor', /19:10\. One crate split unloading/.test(u.logged?.join(' ')), u);
+  u = must(await use(p, 'mbx_splitcrate'), R, 'the joint shown failing, safely');
+  check(R, 'the demonstration needs no lifting and nobody under it', /Nobody had to be under it/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'fenn', 'Mend the crates', true), R, 'mend the crates; leave the fox alone');
+  check(R, 'four crowns for the report, and no kill', (await ev(p, () => window.__game.s.crowns)) === inv0.crowns + 4 && (await ev(p, () => window.__game.s.stats.kills)) === inv0.kills, null);
+  // ── FE03 ──
+  await until(p, d0 + 3, 10);
+  must(await talk(p, 'fenn', 'busier than a man'), R, 'Fenn offers A Favor with a Price');
+  for (const n of ['sera', 'petch', 'maren']) must(await talk(p, n, 'what you ask Fenn for'), R, `${n} agrees to have the request written`);
+  u = must(await talk(p, 'brannic', 'by the work book'), R, 'Brannic times them from the work book');
+  check(R, 'three hours twenty a day, a third of a working day', /3 h 20 a day/.test(u.line), u.line);
+  must(await talk(p, 'fenn', 'Post a favor rota', true), R, 'the favor rota, with his right to say no');
+  u = must(await use(p, 'mbx_notice'), R, 'the contract board shows his rule');
+  check(R, 'the board says Fenn can say no; the bounty is down', /Fenn can say no/.test(u.logged?.join(' ')) && /No hound/.test(u.logged?.join(' ')) && !/Wanted: the hound/.test(u.logged?.join(' ')), u);
+  // ── FE04 ──
+  await until(p, d0 + 4, 10);
+  must(await talk(p, 'fenn', 'eating at you'), R, 'Fenn offers The Hunt He Declined');
+  if (SHOTS) await shot(p, 'F04-fenn-slate', { x: -38.6, z: -15.0, tx: -39.6, tz: -16.76, pitch: -0.05 });
+  u = must(await use(p, 'mbx_fennslate'), R, 'E by his door picks the slate (nobody goes in)');
+  check(R, 'the riders\' letter: the beat across the Drowned Road, nothing about the hurt', /Drowned Road in the wet season/.test(u.logged?.join(' ')) && /Fenn can say no/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'renn', 'west ditch be walked'), R, 'Renn: inside the week; a reserve consents');
+  u = must(await talk(p, 'fenn', 'which would you pick'), R, 'asked to choose for him, Fenn declines');
+  check(R, 'the plans are laid out and Fenn picks', /You lay them out; I pick/.test(u.line), u.line);
+  must(await talk(p, 'fenn', 'puts the hunt off', true), R, 'Fenn puts the hunt off four days, with notice');
+  await until(p, d0 + 5, 11);
+  u = must(await use(p, 'mbx_roster'), R, 'the Watch board says who walked the ditch');
+  const end = await ev(p, () => ({ q: ['mbx_fe01', 'mbx_fe02', 'mbx_fe03', 'mbx_fe04'].map(window.__ch.state), shown: ['fe01', 'fe02', 'fe03', 'fe04'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    objs: { line: window.__ch.visible('mbx_crewslate_line'), iron: window.__ch.visible('mbx_newcrate'), split: window.__ch.visible('mbx_splitcrate'), rule: window.__ch.visible('mbx_fennslate_rule') }, kills: window.__game.s.stats.kills }));
+  check(R, 'all four done and shown once; the slate line, iron-pegged crates and his rule are out; still no kill', /walked by F\. Marlow and the guards, as promised\./.test(u.logged?.join(' ')) && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && end.objs.line && end.objs.iron && !end.objs.split && end.objs.rule && end.kills === inv0.kills, { u: u.logged, end });
+  if (SHOTS) await shot(p, 'F05-iron-pegged-crates', { x: 10.0, z: 29.2, tx: 11.5, tz: 31.25, pitch: -0.4 });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 108);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_fe01', 'mbx_fe02', 'mbx_fe03', 'mbx_fe04'].map(window.__ch.state), iron: window.__ch.visible('mbx_newcrate') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the new crates are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.iron, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);
