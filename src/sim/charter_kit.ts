@@ -28,6 +28,8 @@ export function stage(q: string, st: number, def: Omit<Stage, 'done' | 'enter'>,
 // ───────────── conversation helpers ─────────────
 export const has = (id: string) => (s: GameState) => C.evidence(s, id) > 0;
 export const duty = (npc: string) => (s: GameState) => C.onDuty(s, npc);
+/** In any of the person's public windows (main and MORE_HOURS). */
+export const dutyAny = (npc: string) => (s: GameState) => C.onDutyAny(s, npc);
 export const both = (...f: ((s: GameState) => boolean)[]) => (s: GameState) => f.every(g => g(s));
 export const not = (f: (s: GameState) => boolean) => (s: GameState) => !f(s);
 export const qDone = (s: GameState, id: string) => s.quests[id]?.state === 'done';

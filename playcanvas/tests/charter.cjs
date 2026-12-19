@@ -445,12 +445,72 @@ async function routeM(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route Y: Yara's care stories (N05 batch B), after M01: Maren's nameless timeline (and a refused request for the
+ *  name), the workbench and the rack by E, Sera's shelf, the private label and the two-reader code, Dorran's stick,
+ *  Maren's visits, the approved notice on the chapel board, the next day's consequences, and a reload. */
+async function routeY(b) {
+  const R = 'Y';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 106);
+  let u;
+  const d0 = await day(p);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  // ── YA01 ──
+  must(await talk(p, 'yara', 'People are talking about your moonpetal'), R, 'Yara, at her herb beds in the morning, offers A Remedy and a Rumor');
+  const nm = must(await talk(p, 'maren', 'Could I know who it was'), R, 'asking Maren for the name');
+  check(R, 'the name is refused, plainly', /They said times, not names/.test(nm.line ?? ''), nm.line);
+  must(await talk(p, 'maren', 'without their name'), R, 'Maren gives the nameless timeline');
+  if (SHOTS) await shot(p, 'Y01-workbench', { x: -6.6, z: -15.4, tx: -8.0, tz: -17.05, pitch: -0.35 });
+  u = must(await use(p, 'mbx_herb_bench'), R, 'E by the cottage picks the workbench, not Yara');
+  check(R, 'the batch log shows two damp days for batch three', /two days on the rack in wet weather/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'yara', 'what we know, and what people are guessing'), R, 'known from guessed');
+  must(await talk(p, 'yara', 'Post a narrow warning', true), R, 'a narrow warning');
+  // ── YA02 ──
+  must(await talk(p, 'yara', 'Did you find out why batch three'), R, 'Yara offers The Drying Rack');
+  if (SHOTS) await shot(p, 'Y02-drying-rack', { x: -3.2, z: -15.4, tx: -4.6, tz: -17.05, pitch: -0.25 });
+  u = must(await use(p, 'mbx_dryrack'), R, 'E by the cottage picks the rack');
+  check(R, 'the log, not today\'s weather, is the cause', /that proves nothing; the log says/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'sera', 'Your back shelf'), R, 'Sera on her back shelf');
+  must(await talk(p, 'yara', 'Could the rack be smaller'), R, 'a smaller rack, nobody else\'s space');
+  must(await talk(p, 'yara', 'A smaller rack under a proper cover', true), R, 'the smaller covered rack');
+  // ── YA03 ──
+  must(await talk(p, 'yara', 'Something on your mind'), R, 'Yara offers The Name on the Label');
+  const lab = must(await talk(p, 'yara', 'May I see the label'), R, 'the label, privately');
+  check(R, 'the label\'s words are not shown, even here', /says, in plain words, what the remedy is for/.test(lab.line ?? ''), lab.line);
+  must(await talk(p, 'yara', 'short code instead'), R, 'a letters-and-number code'); must(await talk(p, 'maren', 'read Yara\'s code'), R, 'Maren reads it');
+  must(await talk(p, 'yara', 'A code the owner holds', true), R, 'a code the owner holds');
+  // ── YA04 ──
+  must(await talk(p, 'yara', 'asked for too much'), R, 'Yara offers What the Garden Cannot Give');
+  must(await talk(p, 'yara', 'What did they say they want'), R, 'their own goals, shared with leave');
+  must(await talk(p, 'dorran', 'walking stick fitted'), R, 'Dorran, a fitted stick'); must(await talk(p, 'maren', 'once a month'), R, 'Maren, a monthly visit');
+  must(await talk(p, 'yara', 'Start with comfort', true), R, 'comfort first, revisable');
+  u = must(await use(p, 'mbx_chapel_board'), R, 'the chapel board');
+  check(R, 'only the approved notice is posted; YA04 done', /approved by the person it helps/.test(u.logged?.join(' ')) && /No names\./.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_ya04'))) === 'done:4', u);
+  await until(p, d0 + 2, 9);
+  const end = await ev(p, () => ({ q: ['mbx_ya01', 'mbx_ya02', 'mbx_ya03', 'mbx_ya04'].map(window.__ch.state), shown: ['ya01', 'ya02', 'ya03', 'ya04'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    rack: { big: window.__ch.visible('mbx_dryrack'), small: window.__ch.visible('mbx_dryrack_small') }, slate: window.__ch.visible('mbx_herb_slate') }));
+  check(R, 'all four done; four later scenes; the slate up and the rack halved under oilcloth', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.rack.big && end.rack.small && end.slate, end);
+  if (SHOTS) await shot(p, 'Y03-rack-halved', { x: -3.2, z: -15.4, tx: -4.6, tz: -17.05, pitch: -0.25 });
+  u = must(await use(p, 'mbx_herb_bench'), R, 'the workbench, later');
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 106);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_ya01', 'mbx_ya02', 'mbx_ya03', 'mbx_ya04'].map(window.__ch.state), small: window.__ch.visible('mbx_dryrack_small') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the halved rack are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.small, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

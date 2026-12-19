@@ -50,3 +50,37 @@ and walking routes from the square (24 m, 33 m and 28 m).
   succeeds; no retelling; Tomlin's hours and the desk appearing only with the box).
 - `playcanvas/tests/charter.cjs` route M: **40/40** from the real post-game save, E picking each chapel object, the
   real talk window, the donor's morning answer, the rehearsal declined, and a reload.
+
+## Batch B: Yara
+
+Code: `src/sim/charter_yara.ts`; objects in `src/render/charter.ts`; tests `tests/charter_yara.test.ts`; browser
+route Y. Moonpetal is the game's own herb. No illness is named, no remedy is called a cure, and the person Yara helps
+stays anonymous: they speak only through what they agreed Yara or Maren may share. The label's words are shown to
+nobody, the player included.
+
+**Yara's two places.** Her resident routine keeps two protected work windows: her herb beds by the chapel (06:00–12:00,
+outdoors between the chapel and her cottage) and her market table (12:00–18:00). Her new scenes may happen at either
+(`MORE_HOURS`, `dutyAny`); the scenes written earlier keep the market table only, unchanged (tested).
+
+| Object | Where (x, z) | Shown |
+|---|---|---|
+| Yara's workbench, batch log, later her slate | against her cottage's south wall (-8.0, -17.05); stand at (-8.0, -16.2) | from free play on |
+| The drying rack under sacking; later half the size under oilcloth | same wall, east of the door (-4.6, -17.05); stand at (-4.6, -16.2) | from free play on |
+
+Both sit in the lane between the cottage and the house south of it, clear of both doors, out of reach when talking to
+Yara at her beds, and 24 m and 26 m from the square by the town's route finder.
+
+| Quest | Objectives | Decision | Later |
+|---|---|---|---|
+| YA01 A Remedy and a Rumor | a nameless timeline through Maren (asking for the name is refused, and changes nothing); the batch log; known sorted from guessed | a narrow warning on batch three's storage, or withdrawal with fresh moonpetal promised in a week | Yara tells the market only what is known |
+| YA02 The Drying Rack | the rack (the log, not today's weather, shows the cause); Sera's shelf; an arrangement agreed by whoever it affects | Sera's shelf on a timed schedule (only with Sera's yes), or a smaller covered rack and a longer wait, said openly | the shared shelf, or the slate about the wait |
+| YA03 The Name on the Label | the label seen privately, with its owner's leave; a letters-and-number code (not colours) readable by Yara and Maren | a code the owner holds, or a sealed slip; either way loss is replaced the same day and never blocks care | a remedy crosses the square saying nothing |
+| YA04 What the Garden Cannot Give | their own goals, shared with leave; a fitted stick from Dorran; a monthly visit from Maren if wanted | comfort first (stick and a bench), or a longer change (benches, seated collection at stalls); both "to be changed when they say so" | the aid in use, and a limit still there; the approved notice on the chapel board |
+
+**Scenarios.** Privacy refusal (YA01's name; YA03's label); no cure promised (no option mentions cure, healing, blessing
+or spells in YA04, and its ending calls the plan a success); consent of the third party (Sera's shelf only with her
+yes); accessibility (a code in letters, not colours); unrelated people never mention the label or the remedy.
+
+**Validation.** `tests/charter_yara.test.ts`: 8 tests. Route Y: **35/35** from the real post-game save, E picking the
+workbench and rack (not Yara), the refused name, the private label, the board notice, the halved rack the next day,
+and a reload.

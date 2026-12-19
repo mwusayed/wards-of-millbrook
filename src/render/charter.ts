@@ -28,6 +28,9 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_chapel_board: { at: [-12.6, -15.1], label: 'Read the chapel board', r: 1.2, face: 0 },                       // south wall, east of the door
   mbx_qr_door: { at: [-12.8, -22.9], label: 'Knock at the quiet room\'s door', r: 1.1, face: Math.PI },            // north wall, behind the chapel
   mbx_donation: { at: [-12.5, -16.6], label: 'Look at the donation desk', r: 1.0, face: -Math.PI / 2 },           // inside, east of the door
+  // N05, Yara: along the south wall of her herb cottage, by the herb beds (lane between the cottage and the house south of it)
+  mbx_herb_bench: { at: [-8.0, -16.5], label: 'Look at Yara\'s workbench', r: 1.0, face: 0 },
+  mbx_dryrack: { at: [-4.6, -16.5], label: 'Look at the drying rack', r: 1.0, face: 0 },
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -115,6 +118,14 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_qr_note', -12.38, 1.1, -22.22, 0.1, 0.14, 0.01, MAT.paper);
   box('mbx_donation', -11.6, 0.4, -16.6, 0.6, 0.8, 0.5, MAT.woodLight);
   box('mbx_donation_box', -11.6, 0.92, -16.6, 0.36, 0.24, 0.3, MAT.wood);
+  // N05, YA: Yara's workbench with its batch log and the slate; the drying rack under sacking, later halved under oilcloth
+  box('mbx_herb_bench', -8.0, 0.42, -17.05, 1.2, 0.84, 0.5, MAT.wood);
+  box('mbx_herb_log', -8.2, 0.86, -17.0, 0.3, 0.03, 0.22, MAT.parchment);
+  box('mbx_herb_slate', -7.55, 1.05, -17.22, 0.4, 0.3, 0.03, MAT.ash);
+  box('mbx_dryrack', -4.6, 0.65, -17.05, 1.4, 1.3, 0.4, MAT.timber);
+  box('mbx_dryrack_sack', -4.6, 1.32, -17.0, 1.5, 0.04, 0.5, MAT.cloth);
+  box('mbx_dryrack_small', -4.6, 0.5, -16.95, 0.7, 1.0, 0.36, MAT.woodLight);
+  box('mbx_dryrack_oilcloth', -4.6, 1.02, -16.92, 0.8, 0.04, 0.46, M(0x4f5236));
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -150,6 +161,9 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_chapel_board', open); show('mbx_chapel_terms', open); show('mbx_chapel_signs', d('mbx_ma01') > 0);
       show('mbx_qr_door', open); show('mbx_qr_note', d('mbx_ma01') === 1 && later('ma01'));
       show('mbx_donation', pr.mbx_donation); show('mbx_donation_box', pr.mbx_donation && d('mbx_ma03') !== 2);
+      show('mbx_herb_bench', open); show('mbx_herb_log', open); show('mbx_herb_slate', d('mbx_ya01') > 0);
+      const small = d('mbx_ya02') === 2 && later('ya02');
+      show('mbx_dryrack', open && !small); show('mbx_dryrack_sack', open && !small); show('mbx_dryrack_small', small); show('mbx_dryrack_oilcloth', small);
     },
   };
 }

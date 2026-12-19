@@ -121,11 +121,18 @@ export const HOURS: Record<string, [number, number, string]> = {
   cael: [8, 19, 'her door on the east row'], renn: [6, 23, 'the South Gate (the square from 10:00 to 14:00)'],
   tomlin: [8, 23, 'the Gilded Tankard'],
 };
-export function onDuty(s: GameState, npc: string): boolean {
-  const w = HOURS[npc]; if (!w) return false;
+/** Further public windows some people keep, used only by scenes that name them (N05): Yara works her herb beds by the
+ *  chapel in the morning (her protected work window, stop 0). */
+export const MORE_HOURS: Record<string, [number, number, string][]> = {
+  yara: [[6, 12, 'her herb beds by the chapel']],
+};
+export function inWindow(s: GameState, w: [number, number, string]): boolean {
   const m = ((s.minutes % 1440) + 1440) % 1440, a = w[0] * 60, b = w[1] * 60;
   return b > 1440 ? m >= a || m < b - 1440 : m >= a && m < b;
 }
+/** In their main window (HOURS). Scenes that may also happen in a person's other windows say so with onDutyAny. */
+export function onDuty(s: GameState, npc: string): boolean { const w = HOURS[npc]; return !!w && inWindow(s, w); }
+export function onDutyAny(s: GameState, npc: string): boolean { return onDuty(s, npc) || (MORE_HOURS[npc] ?? []).some(w => inWindow(s, w)); }
 export function hoursText(npc: string): string {
   const w = HOURS[npc]; if (!w) return '';
   const f = (x: number) => `${String(Math.floor(x) % 24).padStart(2, '0')}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
