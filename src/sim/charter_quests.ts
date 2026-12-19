@@ -7,7 +7,9 @@
 // is done when all its objective events are recorded. settle() runs at every quest update and whenever a stage begins,
 // so something the player looked at earlier counts as soon as the quest reaches it, and nothing counts from merely
 // walking into a place. Decision stages are done by a commitment (C.commit), which is written once.
-import type { Quest, Stage, TalkOpt } from './story';
+import type { Quest } from './story';
+import * as K from './charter_kit';
+import { N04_QUESTS, n04Props, useN04Prop, n04Tick } from './charter_n04';
 import type { GameState } from './state';
 import * as G from './state';
 import * as B from './balance';
@@ -23,10 +25,10 @@ export const FACTS = {
   breadForShelf: 'Bram\'s loaf and Dorran\'s shelf repair were a fair trade that nobody wrote down.',
 } as const;
 
+const { stage, has, duty, both, not, qDone, atCounter, clerkName, counterText, final, NOTHING_YET, at } = K;
+
 // ───────────── objectives ─────────────
-interface Objective { id: string; q: string; st: number; holds: (s: GameState) => boolean; line?: (s: GameState) => string }
-const has = (id: string) => (s: GameState) => C.evidence(s, id) > 0;
-const OBJECTIVES: Objective[] = [
+K.objectives([
   { id: 'mbx_m01_read', q: 'mbx_m01', st: 0, holds: has('receipt') },
   { id: 'mbx_m01_seal', q: 'mbx_m01', st: 1, holds: s => has('receipt')(s) && C.knows(s, 'noticeSeal'),
     line: () => 'The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.' },
@@ -45,38 +47,9 @@ const OBJECTIVES: Objective[] = [
   { id: 'mbx_s01_shelf', q: 'mbx_s01', st: 0, holds: has('shelfMark') },
   { id: 'mbx_s01_bram', q: 'mbx_s01', st: 1, holds: s => C.heard(s, 'bramSquare') },
   { id: 'mbx_s01_dorran', q: 'mbx_s01', st: 1, holds: s => C.heard(s, 'dorranSquare') },
-];
-export const objectiveIds = () => OBJECTIVES.map(o => o.id);
-/** Record the objective events that now hold for the stage each expansion quest is on. Idempotent. */
-export function settle(s: GameState) {
-  for (const o of OBJECTIVES) {
-    const p = s.quests[o.q];
-    if (p?.state === 'active' && p.stage === o.st && !C.done(s, o.id) && o.holds(s)) C.complete(s, o.id, o.line?.(s));
-  }
-}
-const allDone = (q: string, st: number) => (s: GameState) => OBJECTIVES.filter(o => o.q === q && o.st === st).every(o => C.done(s, o.id));
-const decided = (q: string) => (s: GameState) => C.decision(s, q) > 0;
-/** A stage whose completion is its objective events (or, for a decision stage, its commitment). */
-function stage(q: string, st: number, def: Omit<Stage, 'done' | 'enter'>, decision = false): Stage {
-  return { ...def, done: decision ? decided(q) : allDone(q, st), enter: settle };
-}
-
-// ───────────── talk helpers ─────────────
-const duty = (npc: string) => (s: GameState) => C.onDuty(s, npc);
-const both = (...f: ((s: GameState) => boolean)[]) => (s: GameState) => f.every(g => g(s));
-const not = (f: (s: GameState) => boolean) => (s: GameState) => !f(s);
-const qDone = (s: GameState, id: string) => s.quests[id]?.state === 'done';
-/** The same conversation with whoever keeps the Counting House book now (Tolan, or Lira or Brannic: C.clerk). */
-function atCounter(opt: Omit<TalkOpt, 'npc'>): TalkOpt[] {
-  return (['tolan', 'lira', 'brannic'] as const).map(npc => ({
-    ...opt, npc, cond: (s: GameState) => C.clerk(s) === npc && C.onDuty(s, npc) && (!opt.cond || opt.cond(s)),
-  }));
-}
-const clerkName = (s: GameState) => C.CLERK_NAME[C.clerk(s)];
-const counterText = (s: GameState) => C.tolanHere(s) ? 'Tolan (Counting House counter, 07:00–19:00)' : `${clerkName(s)}, who keeps the Counting House book now (${C.hoursText(C.clerk(s))})`;
-const final = (label: string) => `${label} (final)`;
-const NOTHING_YET = ' Nothing is written yet.';
-
+]);
+export const objectiveIds = K.objectiveIds;
+export const settle = K.settle;
 // ───────────── mbx_m01: A Receipt for Warmth ─────────────
 const M01: Quest = {
   id: 'mbx_m01', name: 'A Receipt for Warmth', kind: 'main', auto: true,
@@ -273,21 +246,23 @@ const S01: Quest = {
   rewardText: 'Bram presses a loaf on you. "Shared. Don\'t tell Dorran."',
 };
 
-export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01];
+export const CHARTER_QUESTS: Quest[] = [M01, M02, T01, T02, S01, ...N04_QUESTS];
 
 // ───────────── world objects ─────────────
 /** The expansion's world objects (staged by the renderer in N03): whether each is there now. */
-export function charterProps(s: GameState): Record<'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_shelf', boolean> {
+export type CharterProp = 'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_shelf' | 'mbx_worksheet' | 'mbx_backlog';
+export function charterProps(s: GameState): Record<CharterProp, boolean> {
   const open = C.open(s);
   return {
     mbx_receipt: open && s.quests.mbx_m01?.state === 'active' && s.quests.mbx_m01.stage === 0 && !has('receipt')(s),
     mbx_notice: open, mbx_toolmark: open, mbx_shelf: open,
+    ...n04Props(s),
   };
 }
-const at = (s: GameState, q: string, st: number) => s.quests[q]?.state === 'active' && s.quests[q].stage === st;
 /** Using one of those objects: changes only facts the player holds, and returns what they see (null: nothing there). */
 export function useCharterProp(s: GameState, id: string): string | null {
   if (!C.open(s)) return null;
+  if (id === 'mbx_worksheet' || id === 'mbx_backlog') return useN04Prop(s, id);
   if (id === 'mbx_receipt') {
     if (!charterProps(s).mbx_receipt) return null;
     C.gain(s, 'receipt', C.PROV.original);
@@ -326,10 +301,11 @@ export function charterTick(s: GameState) {
   if (!C.open(s)) return;
   C.noteFreePlay(s);
   settle(s);
-  if (!C.tolanHere(s)) for (const id of ['mbx_t01', 'mbx_t02']) {
-    const p = s.quests[id]; if (p?.state !== 'active') continue;
+  // Tolan's corrections need Tolan until their decision is made; after it, what is left is readable in public
+  if (!C.tolanHere(s)) for (const q of CHARTER_QUESTS.filter(q => /^mbx_t0[1-4]$/.test(q.id))) {
+    const p = s.quests[q.id]; if (p?.state !== 'active' || C.decision(s, q.id) > 0) continue;
     p.state = 'failed'; p.doneDay = G.day(s);
-    G.log(s, `${id === 'mbx_t01' ? 'The Correct Copy' : 'An Error in Someone\'s Favor'}: Tolan has left the Counting House. His correction stays unfinished.`, 'info');
+    G.log(s, `${q.name}: Tolan has left the Counting House. His correction stays unfinished.`, 'info');
   }
   const later = (q: string) => C.decision(s, q) > 0 && G.day(s) > C.decidedDay(s, q) && G.hour(s) >= 8;
   if (later('mbx_m01')) C.show(s, 'm01', C.decision(s, 'mbx_m01') === 1
@@ -347,4 +323,5 @@ export function charterTick(s: GameState) {
   if (later('mbx_s01')) C.show(s, 's01', C.decision(s, 'mbx_s01') === 1
     ? 'Bram has hung a second shelf on Dorran\'s bracket. "Paid for in bread," he tells anyone who asks.'
     : 'The joint note is pinned beside Bram\'s prices. Someone has underlined "brave".');
+  n04Tick(s);
 }

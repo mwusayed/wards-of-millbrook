@@ -175,13 +175,37 @@ async function routeA(b) {
   if (SHOTS) { await shot(p, 'A06-notice-later', { x: 8.6, z: -3.0, tx: 6.8, tz: -4.0, pitch: -0.15 }); await shot(p, 'A07-second-shelf-and-oil', { x: -3.2, z: 7.4, tx: -6.6, tz: 4.0, pitch: -0.18 }); }
   u = must(await use(p, 'mbx_shelf'), R, 'the shelf, looked at again');
   check(R, 'the shelf now tells of the second shelf (object consequence)', /second shelf hangs above/.test(u.logged?.join(' ')), u);
+  // ── N04: T03 witnessed, T04 in full ──
+  must(await talk(p, 'tolan', 'holding the work sheet'), R, 'Tolan offers A Signature Without a Hand');
+  const t03b = await ev(p, () => { window.__ch.talk('tolan'); const b = window.__ch.buttons(); window.__ch.calm(); return b; });
+  check(R, 'there is no button to sign for Petch; only the question to Tolan', t03b.some(b => /Did he\?/.test(b)) && !t03b.some(b => /^\W*Sign/.test(b)), t03b);
+  must(await talk(p, 'tolan', 'If you sign'), R, 'Tolan sees what his signature would say');
+  must(await talk(p, 'petch', 'How would you like to give it'), R, 'Petch names two ways to answer');
+  await until(p, d0 + 3, 13);
+  must(await talk(p, 'yara', 'witness Old Petch'), R, 'Yara agrees to witness');
+  const pa = must(await talk(p, 'petch', 'Give your answer to Yara', true), R, 'Petch answers before his witness');
+  check(R, 'his answer is a refusal, given in his own words', /Not this week/.test(pa.line ?? ''), pa.line);
+  if (SHOTS) await shot(p, 'A08-work-sheet', { x: 2.4, z: -3.2, tx: 4.41, tz: -4.0, pitch: -0.15 });
+  u = must(await use(p, 'mbx_worksheet'), R, 'E at the board\'s west post picks the work sheet');
+  check(R, 'the sheet records the refusal as his own answer, and no proxy', /DECLINED for now, by his own spoken statement/.test(u.logged?.join(' ')) && /Signed for by another: no/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t03'))) === 'done:5', u);
+  must(await talk(p, 'tolan', 'too many folders'), R, 'Tolan offers What the Ledger Owes');
+  if (SHOTS) await shot(p, 'A09-backlog-board', { x: 15.3, z: -2.2, tx: 15.3, tz: -4.83, pitch: -0.05 });
+  u = must(await use(p, 'mbx_backlog'), R, 'E at the Counting House front picks the backlog board');
+  check(R, 'the three cases are read and T04 asks for a routine', /Three cases are pinned/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t04'))) === 'active:1', u);
+  const c4 = await ev(p, () => window.__game.s.crowns);
+  must(await talk(p, 'tolan', 'Fewer cases a day, each in full', true), R, 'four a day, in full');
+  u = must(await use(p, 'mbx_backlog'), R, 'the board, the same day');
+  check(R, 'the result is not readable until a day of the routine has passed', /starts tomorrow/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t04'))) === 'active:2', u);
+  await until(p, d0 + 4, 9);
+  u = must(await use(p, 'mbx_backlog'), R, 'the board, the next day');
+  check(R, 'next day: four cases cleared in full, T04 done, 33 crowns paid once, the desk card out', /four cases cleared in full/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t04'))) === 'done:3' && (await ev(p, () => window.__game.s.crowns)) - c4 === 33 && (await ev(p, () => window.__ch.visible('mbx_deskcard'))), u);
   const end = await ev(p, () => { const g = window.__game, s = g.s; return { crowns: s.crowns, debt: s.debt, ember: s.story.ember, censer: s.story.censer, ending: g.S.ending(s).id, base: JSON.stringify(Object.fromEntries(Object.entries(s.quests).filter(([k]) => !k.startsWith('mbx_')))), flags: window.__ch.flags() }; });
-  check(R, 'debt, stones, ending and every base quest exactly as loaded; fees total 35', end.debt === start.debt && end.ember === start.ember && end.censer === start.censer && end.ending === start.ending && end.base === start.base && end.crowns - start.crowns === 35, { start: { ...start, base: undefined, inv: undefined }, end: { ...end, base: undefined, flags: undefined } });
+  check(R, 'debt, stones, ending and every base quest exactly as loaded; fees total 68', end.debt === start.debt && end.ember === start.ember && end.censer === start.censer && end.ending === start.ending && end.base === start.base && end.crowns - start.crowns === 68, { start: { ...start, base: undefined, inv: undefined }, end: { ...end, base: undefined, flags: undefined } });
   // ── the game's own save, reloaded in a fresh page ──
   const saved = await ev(p, k => localStorage.getItem(k), KEY);
   await p.close();
   const r2 = await open(b, saved, 101);
-  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(window.__ch.state), objs: ['mbx_receipt_kept', 'mbx_notice_posted', 'mbx_notice_scrap', 'mbx_toolmark_checked', 'mbx_oil_store', 'mbx_shelf2'].map(window.__ch.visible) }));
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01', 'mbx_t03', 'mbx_t04'].map(window.__ch.state), objs: ['mbx_receipt_kept', 'mbx_notice_posted', 'mbx_notice_scrap', 'mbx_toolmark_checked', 'mbx_oil_store', 'mbx_shelf2', 'mbx_deskcard'].map(window.__ch.visible) }));
   check(R, 'after a reload: every expansion key, quest and changed object is back', JSON.stringify(back.flags) === JSON.stringify(end.flags) && back.q.every(x => x.startsWith('done')) && back.objs.every(Boolean), { q: back.q, objs: back.objs });
   await r2.p.close();
   return [...errs, ...r2.errs];
@@ -192,6 +216,7 @@ async function routeA(b) {
 async function routeB(b) {
   const R = 'B';
   const { p, errs } = await open(b, JSON.stringify(FIX.free), 102);
+  let u;
   await ev(p, () => { window.__game.s.crowns = 0; });   // FIXTURE: a player with no crowns at all
   const d0 = await day(p);
   await until(p, d0 + 1, 9);
@@ -231,9 +256,18 @@ async function routeB(b) {
   must(await use(p, 'mbx_shelf'), R, 'the shelf');
   must(await talk(p, 'bram', 'Did the shelf settle'), R, 'Bram'); must(await talk(p, 'dorran', 'pay for a loaf'), R, 'Dorran');
   must(await talk(p, 'brannic', 'Close it as it stands', true), R, 'closed with a joint note');
-  const all = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(window.__ch.state), crowns: window.__game.s.crowns, d: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01'].map(q => window.__game.S.flag(window.__game.s, 'mbx:d:' + q)) }));
-  check(R, 'a zero-crown player finishes all five on the other choices, and holds only the fees', all.q.every(x => x.startsWith('done')) && all.crowns === 35 && all.d.every(x => x === 2), all);
+  must(await talk(p, 'tolan', 'holding the work sheet'), R, 'T03 offered'); must(await talk(p, 'tolan', 'If you sign'), R, 'Tolan challenged');
+  must(await talk(p, 'petch', 'How would you like to give it'), R, 'Petch asked'); must(await talk(p, 'tolan', 'write on sitting down'), R, 'the lap board borrowed');
+  must(await talk(p, 'petch', 'Hand Petch the lap board', true), R, 'Petch writes his own answer');
+  u = must(await use(p, 'mbx_worksheet'), R, 'the work sheet');
+  check(R, 'the sheet: declined, in his own hand', /in his own hand \(lap board\)/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t03'))) === 'done:5', u);
+  must(await talk(p, 'tolan', 'too many folders'), R, 'T04 offered'); must(await use(p, 'mbx_backlog'), R, 'the backlog board');
+  must(await talk(p, 'tolan', 'Shorter public summaries', true), R, 'short summaries, detail on request');
+  const all = await ev(p, () => ({ q: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01', 'mbx_t03'].map(window.__ch.state), crowns: window.__game.s.crowns, d: ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01', 'mbx_t03', 'mbx_t04'].map(q => window.__game.S.flag(window.__game.s, 'mbx:d:' + q)) }));
+  check(R, 'a zero-crown player finishes every quest so far on the other choices, holding only the fees', all.q.every(x => x.startsWith('done')) && all.crowns === 35 && all.d.slice(0, 6).every(x => x === 2) && all.d[6] === 1, all);
   await until(p, d0 + 4, 9);
+  u = must(await use(p, 'mbx_backlog'), R, 'the board after a day of summaries');
+  check(R, 'T04 done on summaries; 33 crowns; the lap board hangs by the sheet', /ten cases cleared, one line each/.test(u.logged?.join(' ')) && (await ev(p, () => window.__ch.state('mbx_t04'))) === 'done:3' && (await ev(p, () => window.__game.s.crowns)) === 68 && (await ev(p, () => window.__ch.visible('mbx_lapboard'))), u);
   const later = await ev(p, () => ({ scrap: window.__ch.visible('mbx_notice_scrap'), posted: window.__ch.visible('mbx_notice_posted'), mark: window.__ch.visible('mbx_toolmark_checked'), store: window.__ch.visible('mbx_oil_store'), gate: window.__ch.visible('mbx_oil_gate'), shelf2: window.__ch.visible('mbx_shelf2'), note: window.__ch.visible('mbx_jointnote'), bell: window.__game.s.log.some(l => /forge bell has been quiet/.test(l.text)) }));
   check(R, 'next morning: the sealed hour (no scrap), the bell quiet, oil at the stall and the South Gate, the joint note', !later.scrap && later.posted && later.mark && later.store && later.gate && !later.shelf2 && later.note && later.bell, later);
   if (SHOTS) { await shot(p, 'B02-joint-note', { x: -3.6, z: 4.0, tx: -5.33, tz: 4.5, pitch: -0.2 }); await shot(p, 'B03-oil-at-gate', { x: -1.4, z: 27.4, tx: -3.4, tz: 29.2, pitch: -0.25 }); }

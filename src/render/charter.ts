@@ -9,11 +9,13 @@ import * as CQ from '../sim/charter_quests';
 import type { GameState } from '../sim/state';
 
 /** Where each usable object is, and its prompt. Checked in the browser for reach and a path from the square. */
-export const CHARTER_SPOTS: Record<'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_shelf', { at: [number, number]; label: string; r: number; face: number }> = {
+export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label: string; r: number; face: number }> = {
   mbx_receipt: { at: [-33.0, -7.5], label: 'Pick up the folded receipt', r: 1.3, face: Math.PI / 2 },          // by the hearth, at home
   mbx_notice: { at: [7.6, -4.0], label: 'Read the old notice on the post', r: 1.3, face: Math.PI / 2 },        // the contract board's east post
   mbx_toolmark: { at: [1.8, 0.0], label: 'Look under the winch bracket', r: 1.2, face: Math.PI / 2 },          // the well's east post
   mbx_shelf: { at: [-4.3, 5.35], label: 'Look at the mended shelf', r: 1.2, face: Math.PI / 2 },               // the east end of Bram's stall
+  mbx_worksheet: { at: [3.6, -4.0], label: 'Read the work sheet on the post', r: 1.2, face: -Math.PI / 2 },     // the contract board's west post (N04)
+  mbx_backlog: { at: [15.3, -3.9], label: 'Read the backlog board', r: 1.3, face: 0 },                            // outside the Counting House (N04)
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -60,6 +62,13 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_jointnote', -5.33, 1.62, 4.5, 0.015, 0.2, 0.16, MAT.paper);
   // T02: lamp oil arrives by the market crates; with the transfer, at the South Gate too
   barrel('mbx_oil_store', -9.75, 2.45); barrel('mbx_oil_gate', -3.4, 29.2);
+  // N04, T03: the maintenance work sheet on the board's west post; later the lap board hangs beside it (if used)
+  box('mbx_worksheet', 4.41, 1.1, -4.0, 0.015, 0.42, 0.3, MAT.paper);
+  box('mbx_lapboard', 4.41, 0.72, -3.86, 0.02, 0.25, 0.35, MAT.woodLight);
+  // N04, T04: the backlog board on the Counting House's front wall, its three pinned cases, and later a card on Tolan's counter
+  box('mbx_backlog', 15.3, 1.5, -4.83, 1.0, 0.7, 0.04, MAT.wood);
+  for (const [i, dx] of [[0, -0.3], [1, 0], [2, 0.3]] as const) box('mbx_backlog_case' + i, 15.3 + dx, 1.5 + (i === 1 ? 0.05 : -0.02), -4.805, 0.22, 0.3, 0.01, i === 1 ? MAT.parchment : MAT.paper);
+  box('mbx_deskcard', 17.5, 1.11, -8.75, 0.03, 0.11, 0.16, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -81,6 +90,9 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_bracket', open); show('mbx_shelf', open); show('mbx_shelf_loaf0', open); show('mbx_shelf_loaf1', open);
       show('mbx_shelf2', d('mbx_s01') === 1 && later('s01')); show('mbx_jointnote', d('mbx_s01') === 2 && later('s01'));
       show('mbx_oil_store', d('mbx_t02') > 0 && later('t02')); show('mbx_oil_gate', d('mbx_t02') === 2 && later('t02'));
+      show('mbx_worksheet', open); show('mbx_lapboard', d('mbx_t03') === 2 && later('t03'));
+      show('mbx_backlog', open); for (let i = 0; i < 3; i++) show('mbx_backlog_case' + i, open);
+      show('mbx_deskcard', d('mbx_t04') > 0 && later('t04'));
     },
   };
 }

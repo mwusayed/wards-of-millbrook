@@ -114,6 +114,7 @@ export const HOURS: Record<string, [number, number, string]> = {
   tolan: [7, 19, 'the Counting House counter'], lira: [7, 20, 'the Spire steps'], brannic: [8, 17, 'the ledger desk'],
   bram: [6, 20, 'his market stall'], sera: [7, 19, 'her store, or the square at midday'], dorran: [7, 18, 'the forge'],
   yara: [12, 18, 'her market table'], vole: [17.5, 34, 'the South Gate, on the night watch'],
+  petch: [8, 18, 'his bench in the square'],
 };
 export function onDuty(s: GameState, npc: string): boolean {
   const w = HOURS[npc]; if (!w) return false;

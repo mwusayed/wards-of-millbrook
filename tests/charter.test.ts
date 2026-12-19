@@ -16,62 +16,7 @@ let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed
 const SHIPPED = C.CHARTER.enabled;
 C.CHARTER.enabled = true;   // the shipped switch is checked separately below
 
-/** FIXTURE (synthetic, labelled): a game past the true ending, in free play, on day 20 at 09:00, with no crowns. */
-function freePlay(seed = 7, crowns = 0): GameState {
-  const s = newGame(seed);
-  for (const id of ['mq0', 'mq1', 'mq2', 'mq3', 'mq4']) s.quests[id] = { stage: 9, state: 'done', startDay: 0, doneDay: 1 };
-  Object.assign(s.story, { wardsDone: true, debtCleared: true, freePlay: true, ember: 'tower', censer: 'chapel', ending: 'mixed' });
-  s.debt = 0; s.gameover = null; s.crowns = crowns; s.minutes = 20 * 1440 + 9 * 60;
-  S.updateQuests(s);
-  return s;
-}
-const setHour = (s: GameState, h: number) => { s.minutes = day(s) * 1440 + h * 60; S.updateQuests(s); };
-const morning = (s: GameState, h = 9) => { s.minutes = (day(s) + 1) * 1440 + h * 60; S.updateQuests(s); };
-const st = (s: GameState, q: string) => s.quests[q] ? `${s.quests[q].state}:${s.quests[q].stage}` : 'none';
-const keyOf = (s: GameState, npc: string, part: string) => S.talkChoices(s, npc).find(x => x.label.includes(part))?.key;
-function choose(s: GameState, npc: string, part: string): string {
-  const cs = S.talkChoices(s, npc), c = cs.find(x => x.label.includes(part));
-  assert.ok(c, `no "${part}" with ${npc} at ${hour(s)}:00; offered: ${cs.map(x => x.label).join(' | ') || 'nothing'}`);
-  return S.chooseTalk(s, c!.key);
-}
-function use(s: GameState, id: string) { const r = CQ.useCharterProp(s, id); S.updateQuests(s); return r; }
-const logged = (s: GameState, re: RegExp) => s.log.filter(l => re.test(l.text)).length;
-const mbx = (s: GameState) => Object.fromEntries(C.keys(s).sort().map(k => [k, s.story.flags[k]]));
-
-// ── the slice, played through the game's own conversation and world-object calls ──
-function playM01(s: GameState, opt: 1 | 2 = 1) {
-  morning(s); assert.equal(st(s, 'mbx_m01'), 'active:0');
-  use(s, 'mbx_receipt'); assert.equal(st(s, 'mbx_m01'), 'active:1');
-  use(s, 'mbx_notice'); assert.equal(st(s, 'mbx_m01'), 'active:2');
-  choose(s, C.clerk(s), 'Will you register it'); assert.equal(st(s, 'mbx_m01'), 'active:3');
-  choose(s, C.clerk(s), opt === 1 ? 'Keep it at home. File' : 'Place it in public custody'); assert.equal(st(s, 'mbx_m01'), 'done:4');
-}
-function playM02(s: GameState, route: 'yara' | 'gate' = 'yara', publish = true) {
-  morning(s); assert.equal(st(s, 'mbx_m02'), 'active:0');
-  choose(s, 'brannic', 'wage entry'); choose(s, 'dorran', 'tool checkout'); assert.equal(st(s, 'mbx_m02'), 'active:1');
-  setHour(s, 13);
-  if (route === 'yara') choose(s, 'yara', 'how long someone');
-  else { choose(s, 'yara', 'rather not ask'); setHour(s, 18); choose(s, 'vole', 'gate log show'); }   // Vole: the night watch from 17:30
-  assert.equal(st(s, 'mbx_m02'), 'active:2');
-  use(s, 'mbx_notice'); assert.equal(st(s, 'mbx_m02'), 'active:3');
-  if (hour(s) >= 17) morning(s, 9);                                                                     // Brannic's desk: 08:00–17:00
-  choose(s, 'brannic', publish ? 'Publish the correction' : 'seal the supporting note'); assert.equal(st(s, 'mbx_m02'), 'done:4');
-}
-function toT01Decision(s: GameState) {
-  setHour(s, 10); choose(s, 'tolan', 'page that bothers him'); assert.equal(st(s, 'mbx_t01'), 'active:0');
-  choose(s, 'brannic', 'original well-winch note'); use(s, 'mbx_toolmark'); assert.equal(st(s, 'mbx_t01'), 'active:1');
-  choose(s, 'tolan', 'Here is the original'); assert.equal(st(s, 'mbx_t01'), 'active:2');
-}
-function playT02(s: GameState, staged = true) {
-  setHour(s, 10); choose(s, 'tolan', 'Anything else the margins'); choose(s, 'tolan', 'Show me the two entries');
-  setHour(s, 14); choose(s, 'sera', 'going to buy'); use(s, 'mbx_notice'); assert.equal(st(s, 'mbx_t02'), 'active:2');
-  choose(s, 'tolan', staged ? 'Stage the settlement' : 'Arrange one approved'); assert.equal(st(s, 'mbx_t02'), 'done:3');
-}
-function toS01Decision(s: GameState) {
-  setHour(s, 10); choose(s, 'bram', 'frowning at your stall');
-  choose(s, 'brannic', 'old bread entry'); use(s, 'mbx_shelf'); assert.equal(st(s, 'mbx_s01'), 'active:1');
-  choose(s, 'bram', 'Did the shelf settle'); choose(s, 'dorran', 'pay for a loaf'); assert.equal(st(s, 'mbx_s01'), 'active:2');
-}
+import { freePlay, setHour, morning, st, keyOf, choose, use, logged, mbx, playM01, playM02, toT01Decision, playT02, toS01Decision } from './charter_helpers';
 
 // ───────────────────────── save and gating ─────────────────────────
 t('the save key and save version are unchanged', () => { assert.equal(SAVE_KEY, 'wards-of-millbrook-save-v1'); assert.equal(newGame(1).version, 5); });
@@ -121,7 +66,7 @@ t('the whole slice can be finished with zero crowns, and pays only its two fees'
   playM01(s); playM02(s); toT01Decision(s); choose(s, 'tolan', 'Amend it in your own hand'); playT02(s); toS01Decision(s); choose(s, 'brannic', 'Record the barter');
   for (const q of ['mbx_m01', 'mbx_m02', 'mbx_t01', 'mbx_t02', 'mbx_s01']) assert.equal(s.quests[q].state, 'done', q);
   assert.equal(s.crowns, B.MBX_FEE_M02 + B.MBX_FEE_T01);
-  for (const id of CQ.objectiveIds()) assert.ok(C.done(s, id), `objective ${id} recorded`);
+  for (const id of CQ.objectiveIds().filter(id => /^mbx_(m01|m02|t01|t02|s01)_/.test(id))) assert.ok(C.done(s, id), `objective ${id} recorded`);
 });
 
 t('every commitment is acknowledged at once and shows one later consequence, from the next morning, once', () => {
@@ -233,7 +178,7 @@ t("scene hours sit inside each person's real working time: a resident's protecte
   // the public working places, by person: market, store, forge, desk, counter, Spire steps, the South Gate
   const WORK: Record<string, [number, number][]> = {
     tolan: [[18.6, -10]], lira: [[-31.6, 22]], brannic: [[9.2, -11]], bram: [[-7, 6.4]],
-    sera: [[-6, 2.6], [2, 3], [-5, 2.4]], dorran: [[26.2, 17.6]], yara: [[-9.2, 3.4]], vole: [[-1.8, 30.5]],
+    sera: [[-6, 2.6], [2, 3], [-5, 2.4]], dorran: [[26.2, 17.6]], yara: [[-9.2, 3.4]], vole: [[-1.8, 30.5]], petch: [[-3, 8.6]],
   };
   for (const [npc, [a, b]] of Object.entries(C.HOURS)) {
     const def = NPCS.find(n => n.id === npc); assert.ok(def, npc);

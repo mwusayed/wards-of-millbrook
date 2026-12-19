@@ -6,7 +6,7 @@
       "ok": true,
       "detail": {
         "day": 49,
-        "min": 71378.26666669035,
+        "min": 71378.133333357,
         "crowns": 176,
         "debt": 0,
         "ember": "tower",
@@ -588,12 +588,210 @@
     },
     {
       "route": "A",
-      "name": "debt, stones, ending and every base quest exactly as loaded; fees total 35",
+      "name": "Tolan offers A Signature Without a Hand",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Petch's line says refused. He never refused anything: the pen is chained at standing height and he works the day from his bench.\" Tolan uncaps his own pen. \"He'd want the awning mended. I could just sign for him and save everyone the walk.\"",
+        "first": null,
+        "offered": [
+          "◆ You're holding the work sheet like it bit you."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "there is no button to sign for Petch; only the question to Tolan",
+      "ok": true,
+      "detail": [
+        "◆ If you sign, the sheet says Petch agreed. Did he?"
+      ]
+    },
+    {
+      "route": "A",
+      "name": "Tolan sees what his signature would say",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: Tolan stops with the pen above the paper. \"No. It would say I agreed, wearing his name.\" He caps the pen. \"Ask him, then. Ask him how he wants to answer, too. I was about to decide that for him as well.\"",
+        "first": null,
+        "offered": [
+          "◆ If you sign, the sheet says Petch agreed. Did he?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Petch names two ways to answer",
+      "ok": true,
+      "detail": {
+        "line": "Old Petch: \"Not by somebody signing my name, however kindly.\" Petch thinks. \"Say it out loud in front of somebody honest. Yara, say. Or give me a board I can write on sitting here, and I'll write it myself.\"",
+        "first": null,
+        "offered": [
+          "◆ The work sheet wants your answer. How would you like to give it?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Yara agrees to witness",
+      "ok": true,
+      "detail": {
+        "line": "Yara Fen: \"Gladly. I witness what he says, not what I think he should say.\" She looks across the square. \"I'm at my table until six.\"",
+        "first": null,
+        "offered": [
+          "◆ Would you witness Old Petch's answer to the work sheet?"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Petch answers before his witness",
+      "ok": true,
+      "detail": {
+        "line": "Old Petch: Yara comes over from her table. Petch says it plainly: \"No. Not this week. The awning comes down for six days and I lose the only dry seat in the square. After the frost, yes.\" Yara repeats it back to him word for word, and he nods.",
+        "first": {
+          "line": "This cannot be undone: Give your answer to Yara, as your witness.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:c:m02\":52,\"mbx:c:s01\":52,\"mbx:c:t01\":52,\"mbx:c:t02\":52,\"mbx:d:mbx_m01\":1,\"mbx:d:mbx_m02\":1,\"mbx:d:mbx_s01\":1,\"mbx:d:mbx_t01\":1,\"mbx:d:mbx_t02\":1,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":51,\"mbx:dd:mbx_s01\":51,\"mbx:dd:mbx_t01\":51,\"mbx:dd:mbx_t02\":51,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:shelfMark\":7,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":51,\"mbx:k:marginNamesWorker\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:proxyIsNotConsent\":52,\"mbx:k:receiptIsReplay\":50,\"mbx:k:thirdHour\":51,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":51,\"mbx:o:mbx_s01_dorran\":51,\"mbx:o:mbx_s01_entry\":51,\"mbx:o:mbx_s01_shelf\":51,\"mbx:o:mbx_t01_mark\":51,\"mbx:o:mbx_t01_orig\":51,\"mbx:o:mbx_t01_return\":51,\"mbx:o:mbx_t02_claim\":51,\"mbx:o:mbx_t02_rec\":51,\"mbx:o:mbx_t02_sera\":51,\"mbx:o:mbx_t03_ask\":52,\"mbx:o:mbx_t03_challenge\":52,\"mbx:o:mbx_t03_prep\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":51,\"mbx:p:mbx_s01\":51,\"mbx:p:mbx_t01\":51,\"mbx:p:mbx_t02\":51,\"mbx:w:bramSquare\":51,\"mbx:w:dorranSquare\":51,\"mbx:w:petchPrefers\":52,\"mbx:w:seraLampOil\":51,\"mbx:w:watchOilClaim\":50,\"mbx:w:yaraWitness\":52}"
+        },
+        "offered": [
+          "? How would a witnessed answer go on the sheet?",
+          "? Not now. I'll come back when it suits you.",
+          "⚑ Give your answer to Yara, as your witness. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "his answer is a refusal, given in his own words",
+      "ok": true,
+      "detail": "Old Petch: Yara comes over from her table. Petch says it plainly: \"No. Not this week. The awning comes down for six days and I lose the only dry seat in the square. After the frost, yes.\" Yara repeats it back to him word for word, and he nods."
+    },
+    {
+      "route": "A",
+      "name": "E at the board's west post picks the work sheet",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The maintenance work sheet, pinned to the board's west post. Well winch: rehung. Counting House gutter: pending. Bench awning repair, Old Petch: DECLINED for now, by his own spoken statement, witnessed by Yara Fen. \"After the frost, yes.\" Signed for by another: no.",
+          "Task complete: A Signature Without a Hand. Petch's statement goes in your folder for the hearing, and the work sheet now takes more than one kind of answer."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the sheet records the refusal as his own answer, and no proxy",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The maintenance work sheet, pinned to the board's west post. Well winch: rehung. Counting House gutter: pending. Bench awning repair, Old Petch: DECLINED for now, by his own spoken statement, witnessed by Yara Fen. \"After the frost, yes.\" Signed for by another: no.",
+          "Task complete: A Signature Without a Hand. Petch's statement goes in your folder for the hearing, and the work sheet now takes more than one kind of answer."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "Tolan offers What the Ledger Owes",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Brannic sent down a faster reconciliation: tick the totals, drop the notes. I'd be done by noon.\" He taps three folders. \"And these three would read as plain numbers. The winch, Sera's credit, Petch. Every one of them needed its note.\"",
+        "first": null,
+        "offered": [
+          "◆ You look like a man with too many folders."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "E at the Counting House front picks the backlog board",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A backlog board outside the Counting House. Three cases are pinned with long notes: the well winch's missing name, Sera's double credit, Old Petch's answer. A slip from Brannic proposes \"totals only\" from next week.",
+          "What the Ledger Owes: Choose a routine Tolan can keep up with him (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the three cases are read and T04 asks for a routine",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A backlog board outside the Counting House. Three cases are pinned with long notes: the well winch's missing name, Sera's double credit, Old Petch's answer. A slip from Brannic proposes \"totals only\" from next week.",
+          "What the Ledger Owes: Choose a routine Tolan can keep up with him (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "four a day, in full",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Then I say so on the board: this desk does four a day, in full, and the waiting list is public.\" He writes the card himself.",
+        "first": {
+          "line": "This cannot be undone: Fewer cases a day, each in full.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:c:m02\":52,\"mbx:c:s01\":52,\"mbx:c:t01\":52,\"mbx:c:t02\":52,\"mbx:d:mbx_m01\":1,\"mbx:d:mbx_m02\":1,\"mbx:d:mbx_s01\":1,\"mbx:d:mbx_t01\":1,\"mbx:d:mbx_t02\":1,\"mbx:d:mbx_t03\":1,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":51,\"mbx:dd:mbx_s01\":51,\"mbx:dd:mbx_t01\":51,\"mbx:dd:mbx_t02\":51,\"mbx:dd:mbx_t03\":52,\"mbx:e:backlog\":8,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":4,\"mbx:e:receipt\":1,\"mbx:e:shelfMark\":7,\"mbx:e:supportStatement\":4,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:accessibleFiling\":52,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":51,\"mbx:k:marginNamesWorker\":51,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:petchDeclines\":52,\"mbx:k:proxyIsNotConsent\":52,\"mbx:k:receiptIsReplay\":50,\"mbx:k:recordDistinguishes\":52,\"mbx:k:thirdHour\":51,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":51,\"mbx:o:mbx_s01_dorran\":51,\"mbx:o:mbx_s01_entry\":51,\"mbx:o:mbx_s01_shelf\":51,\"mbx:o:mbx_t01_mark\":51,\"mbx:o:mbx_t01_orig\":51,\"mbx:o:mbx_t01_return\":51,\"mbx:o:mbx_t02_claim\":51,\"mbx:o:mbx_t02_rec\":51,\"mbx:o:mbx_t02_sera\":51,\"mbx:o:mbx_t03_ask\":52,\"mbx:o:mbx_t03_challenge\":52,\"mbx:o:mbx_t03_prep\":52,\"mbx:o:mbx_t03_test\":52,\"mbx:o:mbx_t04_cases\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":51,\"mbx:p:mbx_s01\":51,\"mbx:p:mbx_t01\":51,\"mbx:p:mbx_t02\":51,\"mbx:p:mbx_t03\":52,\"mbx:w:bramSquare\":51,\"mbx:w:dorranSquare\":51,\"mbx:w:petchPrefers\":52,\"mbx:w:seraLampOil\":51,\"mbx:w:watchOilClaim\":50,\"mbx:w:yaraWitness\":52}"
+        },
+        "offered": [
+          "? What would shorter public summaries look like?",
+          "? And fewer cases a day, each done in full?",
+          "? Let me think about it.",
+          "⚑ Shorter public summaries, the detail kept on request. (final)",
+          "⚑ Fewer cases a day, each in full. (final)"
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the board, the same day",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board has a fresh card in Tolan's hand: the routine starts tomorrow. Today's list is still the old one."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the result is not readable until a day of the routine has passed",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board has a fresh card in Tolan's hand: the routine starts tomorrow. Today's list is still the old one."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "the board, the next day",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board, in Tolan's hand: \"Yesterday: four cases cleared in full. Waiting: six, listed by date. This desk does four a day.\" The winch, the credit and Petch's answer are among the four, each with its note.",
+          "Task complete: What the Ledger Owes. Tolan pays you 33 crowns for the three cases: the Counting House rate for one correct ledger entry, three times.",
+          "A card on Tolan's counter: \"Four cases a day, in full. Yours is on the board.\" The waiting list outside is shorter than yesterday."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "next day: four cases cleared in full, T04 done, 33 crowns paid once, the desk card out",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board, in Tolan's hand: \"Yesterday: four cases cleared in full. Waiting: six, listed by date. This desk does four a day.\" The winch, the credit and Petch's answer are among the four, each with its note.",
+          "Task complete: What the Ledger Owes. Tolan pays you 33 crowns for the three cases: the Counting House rate for one correct ledger entry, three times.",
+          "A card on Tolan's counter: \"Four cases a day, in full. Yours is on the board.\" The waiting list outside is shorter than yesterday."
+        ]
+      }
+    },
+    {
+      "route": "A",
+      "name": "debt, stones, ending and every base quest exactly as loaded; fees total 68",
       "ok": true,
       "detail": {
         "start": {
           "day": 49,
-          "min": 71378.26666669035,
+          "min": 71378.133333357,
           "crowns": 176,
           "debt": 0,
           "ember": "tower",
@@ -601,7 +799,7 @@
           "ending": "tower"
         },
         "end": {
-          "crowns": 211,
+          "crowns": 244,
           "debt": 0,
           "ember": "tower",
           "censer": "tower",
@@ -619,9 +817,12 @@
           "done:4",
           "done:3",
           "done:3",
+          "done:3",
+          "done:5",
           "done:3"
         ],
         "objs": [
+          true,
           true,
           true,
           true,
@@ -1006,7 +1207,136 @@
     },
     {
       "route": "B",
-      "name": "a zero-crown player finishes all five on the other choices, and holds only the fees",
+      "name": "T03 offered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Petch's line says refused. He never refused anything: the pen is chained at standing height and he works the day from his bench.\" Tolan uncaps his own pen. \"He'd want the awning mended. I could just sign for him and save everyone the walk.\"",
+        "first": null,
+        "offered": [
+          "◆ You're holding the work sheet like it bit you."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Tolan challenged",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: Tolan stops with the pen above the paper. \"No. It would say I agreed, wearing his name.\" He caps the pen. \"Ask him, then. Ask him how he wants to answer, too. I was about to decide that for him as well.\"",
+        "first": null,
+        "offered": [
+          "◆ If you sign, the sheet says Petch agreed. Did he?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Petch asked",
+      "ok": true,
+      "detail": {
+        "line": "Old Petch: \"Not by somebody signing my name, however kindly.\" Petch thinks. \"Say it out loud in front of somebody honest. Yara, say. Or give me a board I can write on sitting here, and I'll write it myself.\"",
+        "first": null,
+        "offered": [
+          "◆ The work sheet wants your answer. How would you like to give it?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the lap board borrowed",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"We keep one for the clerks with bad backs.\" He hands over a lap board with a pen on a short cord. \"It is the counter's. It comes back.\"",
+        "first": null,
+        "offered": [
+          "◆ Do you have a board someone can write on sitting down?"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "Petch writes his own answer",
+      "ok": true,
+      "detail": {
+        "line": "Old Petch: Petch writes slowly and well: \"Not this week. The awning comes down for six days and I lose the only dry seat in the square. After the frost, yes. Petch.\" He hands the board back. \"There. My words.\"",
+        "first": {
+          "line": "This cannot be undone: Hand Petch the lap board to write his own answer.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:d:mbx_m02\":2,\"mbx:d:mbx_s01\":2,\"mbx:d:mbx_t01\":2,\"mbx:d:mbx_t02\":2,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":52,\"mbx:dd:mbx_s01\":52,\"mbx:dd:mbx_t01\":52,\"mbx:dd:mbx_t02\":52,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":5,\"mbx:e:lapBoard\":1,\"mbx:e:receipt\":2,\"mbx:e:shelfMark\":7,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":52,\"mbx:k:gateSource\":51,\"mbx:k:marginNamesWorker\":52,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:proxyIsNotConsent\":52,\"mbx:k:receiptIsReplay\":50,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":52,\"mbx:o:mbx_s01_dorran\":52,\"mbx:o:mbx_s01_entry\":52,\"mbx:o:mbx_s01_shelf\":52,\"mbx:o:mbx_t01_mark\":52,\"mbx:o:mbx_t01_orig\":52,\"mbx:o:mbx_t01_return\":52,\"mbx:o:mbx_t02_claim\":52,\"mbx:o:mbx_t02_rec\":52,\"mbx:o:mbx_t02_sera\":52,\"mbx:o:mbx_t03_ask\":52,\"mbx:o:mbx_t03_challenge\":52,\"mbx:o:mbx_t03_prep\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":52,\"mbx:p:mbx_s01\":52,\"mbx:p:mbx_t01\":52,\"mbx:p:mbx_t02\":52,\"mbx:w:bramSquare\":52,\"mbx:w:dorranSquare\":52,\"mbx:w:petchPrefers\":52,\"mbx:w:seraLampOil\":52,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? How would the lap board go on the sheet?",
+          "? Not now. I'll come back when it suits you.",
+          "⚑ Hand Petch the lap board to write his own answer. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the work sheet",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The maintenance work sheet, pinned to the board's west post. Well winch: rehung. Counting House gutter: pending. Bench awning repair, Old Petch: DECLINED for now, in his own hand (lap board). \"After the frost, yes.\" Signed for by another: no.",
+          "Task complete: A Signature Without a Hand. Petch's statement goes in your folder for the hearing, and the work sheet now takes more than one kind of answer."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the sheet: declined, in his own hand",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The maintenance work sheet, pinned to the board's west post. Well winch: rehung. Counting House gutter: pending. Bench awning repair, Old Petch: DECLINED for now, in his own hand (lap board). \"After the frost, yes.\" Signed for by another: no.",
+          "Task complete: A Signature Without a Hand. Petch's statement goes in your folder for the hearing, and the work sheet now takes more than one kind of answer."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "T04 offered",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Brannic sent down a faster reconciliation: tick the totals, drop the notes. I'd be done by noon.\" He taps three folders. \"And these three would read as plain numbers. The winch, Sera's credit, Petch. Every one of them needed its note.\"",
+        "first": null,
+        "offered": [
+          "◆ You look like a man with too many folders."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the backlog board",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "A backlog board outside the Counting House. Three cases are pinned with long notes: the well winch's missing name, Sera's double credit, Old Petch's answer. A slip from Brannic proposes \"totals only\" from next week.",
+          "What the Ledger Owes: Choose a routine Tolan can keep up with him (Counting House counter, 07:00–19:00)."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "short summaries, detail on request",
+      "ok": true,
+      "detail": {
+        "line": "Tolan: \"Then I say so on the board: this desk does ten a day, in one line each, and the long answer for anyone who asks.\" He writes the card himself.",
+        "first": {
+          "line": "This cannot be undone: Shorter public summaries, the detail kept on request.. Press it again to confirm, or choose something else.",
+          "decided": "{\"mbx:c:m01\":51,\"mbx:d:mbx_m01\":2,\"mbx:d:mbx_m02\":2,\"mbx:d:mbx_s01\":2,\"mbx:d:mbx_t01\":2,\"mbx:d:mbx_t02\":2,\"mbx:d:mbx_t03\":2,\"mbx:dd:mbx_m01\":50,\"mbx:dd:mbx_m02\":52,\"mbx:dd:mbx_s01\":52,\"mbx:dd:mbx_t01\":52,\"mbx:dd:mbx_t02\":52,\"mbx:dd:mbx_t03\":52,\"mbx:e:backlog\":8,\"mbx:e:breadEntry\":6,\"mbx:e:hour\":5,\"mbx:e:lapBoard\":1,\"mbx:e:receipt\":2,\"mbx:e:shelfMark\":7,\"mbx:e:supportStatement\":4,\"mbx:e:timeline\":8,\"mbx:e:toolMark\":7,\"mbx:e:tools\":6,\"mbx:e:wage\":6,\"mbx:e:winchNote\":6,\"mbx:fp\":49,\"mbx:k:accessibleFiling\":52,\"mbx:k:anomaliesBook\":50,\"mbx:k:duplicateCredit\":52,\"mbx:k:gateSource\":51,\"mbx:k:marginNamesWorker\":52,\"mbx:k:noDebt\":50,\"mbx:k:noticeSeal\":50,\"mbx:k:petchDeclines\":52,\"mbx:k:proxyIsNotConsent\":52,\"mbx:k:receiptIsReplay\":50,\"mbx:k:recordDistinguishes\":52,\"mbx:o:mbx_m01_read\":50,\"mbx:o:mbx_m01_registered\":50,\"mbx:o:mbx_m01_seal\":50,\"mbx:o:mbx_m02_hour\":51,\"mbx:o:mbx_m02_timeline\":51,\"mbx:o:mbx_m02_tools\":51,\"mbx:o:mbx_m02_wage\":51,\"mbx:o:mbx_s01_bram\":52,\"mbx:o:mbx_s01_dorran\":52,\"mbx:o:mbx_s01_entry\":52,\"mbx:o:mbx_s01_shelf\":52,\"mbx:o:mbx_t01_mark\":52,\"mbx:o:mbx_t01_orig\":52,\"mbx:o:mbx_t01_return\":52,\"mbx:o:mbx_t02_claim\":52,\"mbx:o:mbx_t02_rec\":52,\"mbx:o:mbx_t02_sera\":52,\"mbx:o:mbx_t03_ask\":52,\"mbx:o:mbx_t03_challenge\":52,\"mbx:o:mbx_t03_prep\":52,\"mbx:o:mbx_t03_test\":52,\"mbx:o:mbx_t04_cases\":52,\"mbx:p:mbx_m01\":50,\"mbx:p:mbx_m02\":52,\"mbx:p:mbx_s01\":52,\"mbx:p:mbx_t01\":52,\"mbx:p:mbx_t02\":52,\"mbx:p:mbx_t03\":52,\"mbx:w:bramSquare\":52,\"mbx:w:dorranSquare\":52,\"mbx:w:petchPrefers\":52,\"mbx:w:seraLampOil\":52,\"mbx:w:watchOilClaim\":50}"
+        },
+        "offered": [
+          "? What would shorter public summaries look like?",
+          "? And fewer cases a day, each done in full?",
+          "? Let me think about it.",
+          "⚑ Shorter public summaries, the detail kept on request. (final)",
+          "⚑ Fewer cases a day, each in full. (final)"
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "a zero-crown player finishes every quest so far on the other choices, holding only the fees",
       "ok": true,
       "detail": {
         "q": [
@@ -1014,7 +1344,8 @@
           "done:4",
           "done:3",
           "done:3",
-          "done:3"
+          "done:3",
+          "done:5"
         ],
         "crowns": 35,
         "d": [
@@ -1022,7 +1353,33 @@
           2,
           2,
           2,
-          2
+          2,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "the board after a day of summaries",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board, in Tolan's hand: \"Yesterday: ten cases cleared, one line each. The long answers are at the counter for anyone who asks. This desk does ten a day.\" The three old cases each have their line, and a mark: detail on request.",
+          "Task complete: What the Ledger Owes. Tolan pays you 33 crowns for the three cases: the Counting House rate for one correct ledger entry, three times.",
+          "A card on Tolan's counter: \"Short answers today. Ask for the long ones.\" Somebody already has."
+        ]
+      }
+    },
+    {
+      "route": "B",
+      "name": "T04 done on summaries; 33 crowns; the lap board hangs by the sheet",
+      "ok": true,
+      "detail": {
+        "logged": [
+          "The backlog board, in Tolan's hand: \"Yesterday: ten cases cleared, one line each. The long answers are at the counter for anyone who asks. This desk does ten a day.\" The three old cases each have their line, and a mark: detail on request.",
+          "Task complete: What the Ledger Owes. Tolan pays you 33 crowns for the three cases: the Counting House rate for one correct ledger entry, three times.",
+          "A card on Tolan's counter: \"Short answers today. Ask for the long ones.\" Somebody already has."
         ]
       }
     },

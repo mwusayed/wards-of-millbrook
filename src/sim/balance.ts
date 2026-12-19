@@ -564,3 +564,5 @@ export const COVER_HOLD_S = 2, COVER_RING_M = 3, COVER_WALL_H = 1.2;
 export const MBX_FEE_M02 = 24;
 /** mbx_t01: one careful correction, paid at the Counting House rate for one correct entry. */
 export const MBX_FEE_T01 = PAY_PER_CORRECT;
+/** mbx_t04: three cases reviewed, each paid at the Counting House rate for one correct entry. */
+export const MBX_FEE_T04 = 3 * PAY_PER_CORRECT;
