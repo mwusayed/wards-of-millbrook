@@ -113,4 +113,48 @@ t('S02–S05: no base item or quest touched, no reward beyond the fix, consequen
   for (const q of CQ.CHARTER_QUESTS.filter(q => SQ.includes(q.id))) assert.ok(q.stages.some(st => st.talks?.some(t => t.commit)), `${q.id} has a decision`);
 });
 
+
+t('S06: the base well stays as it was; a second way is added the next morning, and gives no water by itself', () => {
+  const s = ready();
+  s.quests.well = { stage: 9, state: 'done', startDay: 0, doneDay: 3 }; s.story.flags.wellTainted = 0;     // FIXTURE: base well done
+  const wellBefore = JSON.stringify([s.quests.well, s.story.flags.wellTainted]);
+  choose(s, 'dorran', 'new well bucket'); assert.match(use(s, 'mbx_wellhook')!, /hook is at head height/);
+  choose(s, 'petch', 'hard for you'); setHour(s, 13); choose(s, 'yara', 'hard for you'); assert.equal(st(s, 'mbx_s06'), 'active:2');
+  previewsPure(s, ['dorran']);
+  choose(s, 'dorran', 'A small bucket'); assert.match(use(s, 'mbx_wellhook')!, /goes on tomorrow/); assert.equal(st(s, 'mbx_s06'), 'active:3');
+  const thirst = s.needs.hydration; morning(s, 9);
+  assert.match(use(s, 'mbx_wellhook')!, /pour without holding the weight.*drinking still happens at the well/); assert.equal(s.needs.hydration, thirst, 'no water from the prop');
+  assert.equal(st(s, 'mbx_s06'), 'done:4'); assert.equal(JSON.stringify([s.quests.well, s.story.flags.wellTainted]), wellBefore, 'base well untouched');
+  assert.equal(logged(s, /pours without sitting down/), 1);
+  const r = ready(); choose(r, 'dorran', 'new well bucket'); use(r, 'mbx_wellhook'); choose(r, 'petch', 'hard for you'); setHour(r, 7); choose(r, 'yara', 'hard for you');
+  setHour(r, 10); choose(r, 'dorran', 'A hand winch'); morning(r); assert.match(use(r, 'mbx_wellhook')!, /Checked Monday/);
+});
+
+t('S07: the coat is never touched or taken; the player\'s own coat is never mistaken for it', () => {
+  const s = ready(); s.gear.coat = true;                            // FIXTURE: a coat from Dorran's pelts quest
+  choose(s, 'tomlin', 'Whose coat'); setHour(s, 12); assert.ok(!keyOf(s, 'vole', 'hearth peg'), 'Vole sleeps by day');
+  setHour(s, 19); choose(s, 'vole', 'hearth peg'); assert.match(use(s, 'mbx_coatpeg')!, /Nobody needs to touch the coat/);
+  assert.equal(st(s, 'mbx_s07'), 'active:2'); previewsPure(s, ['vole', 'tomlin']);
+  choose(s, 'vole', 'A peg of its own'); assert.equal(s.gear.coat, true);
+  morning(s); assert.equal(logged(s, /knocked a peg into the chimney breast/), 1); assert.match(use(s, 'mbx_coatpeg')!, /dripping on nobody/);
+  for (const q of CQ.CHARTER_QUESTS.filter(q => q.id === 'mbx_s07')) for (const stg of q.stages) for (const tk of stg.talks ?? []) assert.doesNotMatch(tk.label, /take the coat|steal|throw|burn/i);
+});
+
+t('S08: Pip is credited and claimed by nobody; an adult can stand in; the official text is kept', () => {
+  const s = ready();
+  choose(s, 'petch', 'back of the contract board'); choose(s, 'tolan', 'test the Watch\'s drill notice');
+  assert.match(use(s, 'mbx_drillnotice')!, /tertiary signal/); assert.equal(st(s, 'mbx_s08'), 'active:1');
+  choose(s, 'petch', 'designated muster point'); setHour(s, 19); assert.ok(!keyOf(s, 'pip', 'little mark'), 'Pip is not asked after dark');
+  setHour(s, 11); choose(s, 'pip', 'little mark'); assert.equal(st(s, 'mbx_s08'), 'active:2');
+  previewsPure(s, ['tolan']); choose(s, 'tolan', 'short route card');
+  const card = use(s, 'mbx_drillnotice')!; assert.match(card, /spotted by Pip/); assert.match(card, /tertiary signal/, 'the official text stays');
+  morning(s); assert.equal(logged(s, /that's the gate/), 1);
+  const all = JSON.stringify(s.story.flags) + s.log.map(l => l.text).join(' ') + card;
+  assert.doesNotMatch(all, /pip:?home|pipHome|adopt|Pip's (mother|father|parents|home|house)|lives with Pip/i);
+  assert.ok(!Object.keys(s.story.flags).some(k => /pip.*(home|house|family|parent)|(home|house).*pip/i.test(k)), 'no Pip home flag');
+  const r = ready(); choose(r, 'petch', 'back of the contract board'); choose(r, 'tolan', 'test the Watch'); use(r, 'mbx_drillnotice'); choose(r, 'petch', 'muster point');
+  setHour(r, 8); choose(r, 'sera', 'little mark'); assert.equal(st(r, 'mbx_s08'), 'active:2', 'an adult stands in for Pip');
+  setHour(r, 10); choose(r, 'tolan', 'Read it aloud'); assert.match(use(r, 'mbx_drillnotice')!, /spotted by Sera.*|Read aloud at the well/);
+});
+
 console.log(`${passed} passed`);

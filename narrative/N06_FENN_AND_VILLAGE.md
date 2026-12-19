@@ -61,3 +61,39 @@ night shelter is hers already (N05).
 without leave, a missed time never noticed) and both were caught. The earlier suites caught two wording slips, and both were fixed: Cael's hours, which N04 keeps as "by day", and an objective that said "listen", which the no-sound rule forbids. Browser route V: 40/40 from the real post-game save on build `edd21a14bbf58bfe`, including a missed appointment, a reload, and no item or crown changed. The first screenshots
 showed the song sheet buried in the Tankard's wall (the shell is 0.3 m thick, the collider is not). It was moved to the
 inner face and rechecked. Screenshots V01–V04 in `playcanvas/audit/n06`.
+
+## Batch C: village standalones S06–S08
+
+Same module (`charter_village.ts`) and test file; browser route W. Pip is given daytime hours for these scenes only
+(09:00–18:00, around the square, matching where Pip is by day). No work, home or household is implied.
+
+| Object | Where (x, z) | Shown |
+|---|---|---|
+| The well's frame post (later: a small bucket and a hip-height hook, or a crank and catch) | the well's west side (-1.15, 0.6); stand at (-1.7, 0.6) | from free play on |
+| Vole's watch coat on the Tankard's hearth peg (later: on its own peg by the kegs, or a card on the peg) | the west wall inside (-19.78, 11.6); stand at (-19.1, 11.6) | from free play on |
+| The Watch's drill notice (later: a route card beside it) | the back of the contract board (5.6, -4.22); stand at (5.6, -5.2) | from free play on |
+
+| Quest | Objectives | Decision | Later |
+|---|---|---|---|
+| S06 The Well's Second Bucket | the lift and the one high hook; Petch and Yara on what makes it hard; the new way tried the next morning | a small bucket with a hip-height hook, or a hand crank with a catch and a weekly check. Dorran's big bucket stays | the well shows it; the text says drinking still happens at the well, and the prop gives no water |
+| S07 The Coat on the Peg | Vole, on his watch: nobody said; the peg, the empty seat and the warm chimney breast, all looked at without touching the coat | a peg of its own by the kegs, or the hearth peg until noon and then the seat is anyone's; the coat stays his | the coat moves or the card goes up; someone sits in the warm seat |
+| S08 A Place on the Noticeboard | leave from the counter; the official notice; Petch: the Watch yard; Pip by day (or Sera, an adult, instead): the little mark is the gate | a short route card, or plain words read at the well on market-day noons by whoever keeps the book; the official text stays up either way | people read the card; Pip or Sera is credited for the gate mark. No flag or line about Pip's home or family |
+
+**Continuity.** The base well quest's state and `wellTainted` are never read or written; tested with the base well done,
+and in the browser. The player's coat, the Three Pelts quest's gear, is never touched; tested with it worn. Pip is never
+asked after dark and is never needed: Sera can stand in.
+
+**Validation.** `tests/charter_village.test.ts`: 9 tests, passing. Two more guards were broken on purpose (water from the
+well prop, the player's coat taken) and both were caught. `tests/charter.test.ts` now records where Pip is by day for its
+hours check. Browser route W: 29/29 from the real post-game save on build `9c36d8d8a80bc02b`. Screenshots W01–W04 in
+`playcanvas/audit/n06`.
+
+## N06 acceptance
+
+| Requirement | Evidence |
+|---|---|
+| Post-game only, `mbx_` ids, save key and version unchanged | every quest's `available` requires `C.open` and M01; reload checks in routes F, V and W |
+| Each decision shown before it is made; previews change nothing | every quest has previews and a "later" choice; `previewsPure` checks every preview offered |
+| No base quest, item or reward altered | lure, coat, bakers and well checked by name; inventories and crowns compared before and after |
+| Fixtures labelled | every synthetic state in the tests is marked `FIXTURE` |
+| No publication of this content | The live 0.9.9 is candidate 5 (`a81465b`), which predates N02 and has no charter code. `CHARTER.enabled` is on in the branch, so any future publish built from it would include the expansion. That needs an owner decision first. |

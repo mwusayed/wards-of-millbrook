@@ -47,6 +47,10 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_songsheet: { at: [-12.6, 10.2], label: 'Read the song sheet', r: 1.0, face: -Math.PI / 2 },                   // the Tankard's east wall, inside
   mbx_awning: { at: [-21.3, 18.4], label: 'Test the awning with a pail', r: 1.0, face: Math.PI / 2 },               // Sera's door, north side
   mbx_grindcorner: { at: [-21.1, 15.0], label: 'Measure from Dorran\'s corner', r: 1.0, face: Math.PI / 2 },         // the door's south side
+  // N06 batch C: the well's frame post, the Tankard's hearth peg, the drill notice on the back of the contract board
+  mbx_wellhook: { at: [-1.4, 0.6], label: 'Look at the well\'s lift', r: 0.9, face: -Math.PI / 2 },                 // the well's west side
+  mbx_coatpeg: { at: [-19.4, 11.6], label: 'Look at the hearth peg', r: 1.0, face: Math.PI / 2 },                   // the Tankard's west wall
+  mbx_drillnotice: { at: [5.6, -4.9], label: 'Read the drill notice', r: 1.0, face: Math.PI },                      // the back of the contract board
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -183,6 +187,16 @@ export function buildCharter(w: World): CharterStage {
   for (const dz of [-0.8, 0.8]) box('mbx_diverter' + dz, -20.95, 2.42, 17.2 + dz, 0.14, 0.1, 0.18, MAT.iron);
   box('mbx_grindstone', -21.45, 0.55, 15.0, 0.25, 0.7, 0.7, MAT.stone);
   box('mbx_grindpuddle', -21.2, 0.012, 15.6, 0.7, 0.01, 0.6, M(0x5a6e78));
+  // N06 batch C
+  box('mbx_wellpost', -1.15, 1.1, 0.6, 0.12, 2.2, 0.12, MAT.timber);
+  box('mbx_wellsmall', -1.28, 0.62, 0.6, 0.22, 0.22, 0.22, MAT.woodLight);
+  box('mbx_wellhookiron', -1.24, 0.9, 0.6, 0.08, 0.05, 0.05, MAT.iron);
+  box('mbx_wellcrank', -1.24, 1.5, 0.6, 0.06, 0.06, 0.4, MAT.iron);
+  box('mbx_coatpeg_coat', -19.78, 1.35, 11.6, 0.12, 0.9, 0.5, M(0x3b4a3a));
+  box('mbx_coatpeg_coat2', -19.76, 1.35, 14.68, 0.12, 0.9, 0.3, M(0x3b4a3a));
+  box('mbx_coatpeg_card', -19.82, 1.95, 11.6, 0.01, 0.12, 0.18, MAT.paper);
+  box('mbx_drillnotice', 5.6, 1.5, -4.22, 0.36, 0.46, 0.015, MAT.parchment);
+  box('mbx_drillcard', 6.05, 1.45, -4.22, 0.3, 0.36, 0.015, MAT.paper);
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -232,6 +246,10 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_songsheet', open); show('mbx_songsheet_new', d('mbx_s03') > 0);
       show('mbx_awning', open); show('mbx_rainbarrel', open); show('mbx_grindstone', open);
       const s04 = later('s04') ? d('mbx_s04') : 0; show('mbx_gutter', s04 === 1); show('mbx_diverter-0.8', s04 === 2); show('mbx_diverter0.8', s04 === 2); show('mbx_grindpuddle', open && !s04);
+      const well = open && C.decision(s, 'mbx_s06') > 0 && s.minutes >= (C.decidedDay(s, 'mbx_s06') + 1) * 1440 ? C.decision(s, 'mbx_s06') : 0;
+      show('mbx_wellpost', open); show('mbx_wellsmall', well === 1); show('mbx_wellhookiron', well === 1); show('mbx_wellcrank', well === 2);
+      const s07 = later('s07') ? d('mbx_s07') : 0; show('mbx_coatpeg_coat', open && s07 !== 1); show('mbx_coatpeg_coat2', s07 === 1); show('mbx_coatpeg_card', s07 === 2);
+      show('mbx_drillnotice', open); show('mbx_drillcard', d('mbx_s08') > 0);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };

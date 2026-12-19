@@ -122,7 +122,7 @@ export const HOURS: Record<string, [number, number, string]> = {
   yara: [12, 18, 'her market table'], vole: [17.5, 34, 'the South Gate, on the night watch'],
   petch: [8, 18, 'his bench in the square'], fenn: [9, 23, 'the Gilded Tankard'], maren: [6, 22, 'the chapel of the Quiet Flame'],
   cael: [8, 19, 'her door on the east row'], renn: [6, 23, 'the South Gate (the square from 10:00 to 14:00)'],
-  tomlin: [8, 23, 'the Gilded Tankard'],
+  tomlin: [8, 23, 'the Gilded Tankard'], pip: [9, 18, 'around the square'],
 };
 /** Further public windows some people keep, used only by scenes that name them (N05): Yara works her herb beds by the
  *  chapel in the morning (her protected work window, stop 0). */

@@ -720,12 +720,76 @@ async function routeV(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route W (N06 batch C): the well's second way (a small bucket and low hook), Vole's coat given its own peg, and the
+ *  drill notice made readable with Pip's observation credited. The base well quest and the player's gear stay as they are. */
+async function routeW(b) {
+  const R = 'W';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 110);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_wellhook', 'mbx_coatpeg', 'mbx_drillnotice'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'town', x: 0, z: 6 }, { floor: 'town', x, z }); return { id, ok: r.ok, reason: r.reason ?? null }; }); });
+  check(R, "each object's standing spot can be walked to from the square", walk.every(w => w.ok), walk);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  const base = await ev(p, () => JSON.stringify([window.__game.s.quests.well, window.__game.S.flag(window.__game.s, 'wellTainted'), window.__game.s.gear]));
+  // ── S06 ──
+  await until(p, d0 + 1, 10);
+  must(await talk(p, 'dorran', 'new well bucket'), R, 'Dorran offers The Well\'s Second Bucket');
+  if (SHOTS) await shot(p, 'W01-well-frame', { x: -3.4, z: -0.6, tx: -1.2, tz: 0.6, pitch: -0.2 });
+  u = must(await use(p, 'mbx_wellhook'), R, 'E by the well picks the frame post, not the well');
+  check(R, 'the lift: a heavy bucket and one high hook', /hook is at head height/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'petch', 'hard for you'), R, 'Petch: the swing at the lip');
+  await until(p, d0 + 1, 13);
+  must(await talk(p, 'yara', 'hard for you'), R, 'Yara: her wrist, the high hook');
+  must(await talk(p, 'dorran', 'A small bucket', true), R, 'a small bucket and a low hook');
+  // ── S07 ──
+  must(await talk(p, 'tomlin', 'Whose coat'), R, 'Tomlin offers The Coat on the Peg');
+  await until(p, d0 + 1, 19);
+  must(await talk(p, 'vole', 'hearth peg'), R, 'Vole, on his watch: nobody said');
+  if (SHOTS) await shot(p, 'W02-hearth-peg', { x: -17.4, z: 11.0, tx: -19.78, tz: 11.6, pitch: -0.1 });
+  u = must(await use(p, 'mbx_coatpeg'), R, 'E in the Tankard picks the hearth peg');
+  check(R, 'the coat is looked at, not touched', /Nobody needs to touch the coat/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'vole', 'A peg of its own', true), R, 'a peg of its own by the kegs');
+  // ── S06 test, next morning ──
+  await until(p, d0 + 2, 9);
+  u = must(await use(p, 'mbx_wellhook'), R, 'the new way, tried');
+  check(R, 'a small bucket on the low hook; the water is the same and the well is still where you drink', /pour without holding the weight/.test(u.logged?.join(' ')) && /drinking still happens at the well/.test(u.logged?.join(' ')), u);
+  // ── S08 ──
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'petch', 'back of the contract board'), R, 'Petch offers A Place on the Noticeboard');
+  must(await talk(p, 'tolan', 'test the Watch\'s drill notice'), R, 'leave to test the notice');
+  if (SHOTS) await shot(p, 'W03-drill-notice', { x: 5.0, z: -6.6, tx: 5.6, tz: -4.22, pitch: 0.05 });
+  u = must(await use(p, 'mbx_drillnotice'), R, 'E behind the board picks the drill notice, not the board');
+  check(R, 'the official words and the little mark', /tertiary signal/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'petch', 'muster point'), R, 'Petch: the Watch yard'); must(await talk(p, 'pip', 'little mark'), R, 'Pip, by day: it is the gate');
+  must(await talk(p, 'tolan', 'short route card', true), R, 'a short route card');
+  await until(p, d0 + 3, 9);
+  u = must(await use(p, 'mbx_drillnotice'), R, 'the new card');
+  const end = await ev(p, () => ({ q: ['mbx_s06', 'mbx_s07', 'mbx_s08'].map(window.__ch.state), shown: ['s06', 's07', 's08'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    objs: { small: window.__ch.visible('mbx_wellsmall'), peg: window.__ch.visible('mbx_coatpeg_coat2'), card: window.__ch.visible('mbx_drillcard') },
+    base: JSON.stringify([window.__game.s.quests.well, window.__game.S.flag(window.__game.s, 'wellTainted'), window.__game.s.gear]), pipFlags: Object.keys(window.__ch.flags()).filter(k => /pip.*(home|house|family|parent)/i.test(k)) }));
+  check(R, 'all three done and shown once; Pip credited and claimed by nobody; the base well and the gear unchanged', /spotted by Pip/.test(u.logged?.join(' ')) && end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && end.objs.small && end.objs.peg && end.objs.card && end.base === base && !end.pipFlags.length, { u: u.logged, end });
+  if (SHOTS) await shot(p, 'W04-small-bucket', { x: -3.4, z: -0.6, tx: -1.2, tz: 0.6, pitch: -0.2 });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 110);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_s06', 'mbx_s07', 'mbx_s08'].map(window.__ch.state), small: window.__ch.visible('mbx_wellsmall') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the small bucket are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.small, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV, routeW].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

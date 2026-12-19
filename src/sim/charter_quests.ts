@@ -262,7 +262,7 @@ export type CharterProp = 'mbx_receipt' | 'mbx_notice' | 'mbx_toolmark' | 'mbx_s
   | 'mbx_chapel_board' | 'mbx_qr_door' | 'mbx_donation' | 'mbx_herb_bench' | 'mbx_dryrack'
   | 'mbx_roster' | 'mbx_lamp' | 'mbx_lookout' | 'mbx_wicket'
   | 'mbx_crewslate' | 'mbx_mealcrate' | 'mbx_splitcrate' | 'mbx_fennslate'
-  | 'mbx_chair' | 'mbx_songsheet' | 'mbx_awning' | 'mbx_grindcorner';
+  | 'mbx_chair' | 'mbx_songsheet' | 'mbx_awning' | 'mbx_grindcorner' | 'mbx_wellhook' | 'mbx_coatpeg' | 'mbx_drillnotice';
 export function charterProps(s: GameState): Record<CharterProp, boolean> {
   const open = C.open(s);
   return {
