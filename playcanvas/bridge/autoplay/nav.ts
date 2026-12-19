@@ -4,8 +4,28 @@ import { mem } from './memory';
 export interface Area { id: string; X0: number; Z0: number; GW: number; GH: number; cells?: Uint8Array; at?: number; g?: Float32Array; st?: Uint32Array; shut?: Uint32Array; from?: Int32Array; stamp: number; temp: Map<number, number> }
 export const CS = 0.25, R = 0.30;   // quarter-metre cells; clearance just under the player's 0.35 m (the bathroom door is 0.93 m)
 export const mk = (id: string, x0: number, x1: number, z0: number, z1: number): Area => ({ id, X0: x0, Z0: z0, GW: Math.round((x1 - x0) / CS), GH: Math.round((z1 - z0) / CS), stamp: 0, temp: new Map() });
-export const AREAS: Area[] = [mk('vale', -72, 100, -36, 140), mk('mill', -40, 40, -385, -285), mk('chapel', 120, 200, -385, -285)];
-export const areaAt = (x: number, z: number) => AREAS.find(a => x >= a.X0 && x < a.X0 + a.GW * CS && z >= a.Z0 && z < a.Z0 + a.GH * CS) ?? null;
+// Playtest pass (Dec 2026): the regions and the roads to them have walk grids too. Before this the bot had grids for
+// Millbrook and the Vale and the two dungeons only, and anywhere else it let go of every key and stood still (seen in
+// the baseline: placed in Ashford it stood for five game hours with "Needs the privy"). Each regional grid overlaps the
+// Vale's on its road, so a walk between them passes through a point that both grids contain (PORTALS).
+export const AREAS: Area[] = [mk('vale', -72, 100, -36, 140), mk('mill', -40, 40, -385, -285), mk('chapel', 120, 200, -385, -285),
+  mk('east', 90, 320, -120, 130), mk('west', -320, -62, -100, 130), mk('south', -110, 170, 130, 400)];
+export const inArea = (a: Area, x: number, z: number) => x >= a.X0 && x < a.X0 + a.GW * CS && z >= a.Z0 && z < a.Z0 + a.GH * CS;
+export const areaAt = (x: number, z: number) => AREAS.find(a => inArea(a, x, z)) ?? null;
+/** Where two grids meet, on the road between them (inside both): the east road at the Vale's edge, the West Road
+ *  outside the West Gate, the Saltway track north of the Salt Gap. The gap itself is a story-locked crossing: the
+ *  grid sees its rockfall as walls until the charge has opened it, so a walk south ends at the rockfall until then. */
+export const PORTALS: Record<string, { x: number; z: number }> = { 'vale>east': { x: 96, z: 5 }, 'vale>west': { x: -66, z: 4.3 }, 'vale>south': { x: 2.5, z: 134 } };
+const id2 = (a: string, b: string) => PORTALS[`${a}>${b}`] ?? PORTALS[`${b}>${a}`];
+/** The grid to walk in, and the point to walk to in it, for a target that may lie in another region's grid. */
+export function leg(px: number, pz: number, tx: number, tz: number): { a: Area; x: number; z: number; via: string | null } | null {
+  const here = AREAS.filter(a => inArea(a, px, pz)); if (!here.length) return null;
+  const both = here.find(a => inArea(a, tx, tz)); if (both) return { a: both, x: tx, z: tz, via: null };
+  const there = areaAt(tx, tz); if (!there) return { a: here[0], x: tx, z: tz, via: null };
+  for (const a of here) { const p = id2(a.id, there.id); if (p) return { a, x: p.x, z: p.z, via: `${a.id}>${there.id}` }; }
+  const a = here[0], p = a.id === 'vale' ? null : id2(a.id, 'vale');                     // region to region: by the Vale
+  return p ? { a, x: p.x, z: p.z, via: `${a.id}>vale` } : { a, x: tx, z: tz, via: null };
+}
 export function buildGrid(g: any, a: Area, useMem = true) {
   const c = new Uint8Array(a.GW * a.GH);
   for (const b of g.world.colliders) {

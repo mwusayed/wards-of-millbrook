@@ -2752,6 +2752,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
   /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
    *  every resident far while the player fights, to show presentation never reaches combat randomness. */
+  /** Playtest pass (trace): seconds each walker passed through walls in view, and where (read-only). */
+  ghosts: () => JSON.parse(JSON.stringify(Townsfolk.ghost)),
   folkEye: (pt: [number, number] | null) => { folkEye = pt ? new THREE.Vector3(pt[0], 0, pt[1]) : null; },
   /** TEST HOOK (labelled, P13): which enemy kinds walk by navigation (null: the shipped list in balance.ts). */
   enemyNav: (kinds: EnemyKind[] | null) => { enemies.nav!.kinds = new Set(kinds ?? B.ENEMY_NAV_KINDS); for (const e of enemies.list) e.agent?.reset(); },

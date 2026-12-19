@@ -12,7 +12,7 @@
 // then the plan) · combat · menus · this loop.
 import { bot, ready, W } from './state';
 import { mem, learn, saveMem, reloadMem, forget, lessonsFor } from './memory';
-import { areaAt, buildGrid, cellOf, findPath } from './nav';
+import { areaAt, buildGrid, cellOf, findPath, leg } from './nav';
 import { bind, flushTaps, held, key, releaseAll, releaseInputs, tap, taps } from './input';
 import { lines, preview, say, stoppedNotice, toast, ui } from './overlay';
 import { canReload, click, enemiesNear } from './world';
@@ -64,7 +64,7 @@ function tick(dt: number) {
   if (g.modalOpen()) { releaseAll(); if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
   const a = areaAt(P.pos.x, P.pos.z); if (a) bot.lastArea = a.id;
   if (a?.id === 'vale') { bot.fellHere = false; bot.retreating = ''; }
-  if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'vale' ? 30000 : 8000))) buildGrid(g, a);
+  if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'mill' || a.id === 'chapel' ? 8000 : 30000))) buildGrid(g, a);
   if (P.action && !P.action.upper) { releaseAll(); return; }     // sleeping, washing, sitting: wait
   if (bot.pending && bot.bt > bot.pendingUntil) { if (bot.pending.menu && !bot.menuSeen) end(bot.pending, 'menu-timeout', 'no menu answered'); bot.pending = null; }
   // falling back out of a dungeon: run for the exit, only turning on what is right on top of us
@@ -90,7 +90,7 @@ function tick(dt: number) {
     if (bot.task.use) {
       const off = face(g, bot.task.faceX ?? bot.task.x, 1.0, bot.task.faceZ ?? bot.task.z, dt);
       if (off < 0.25 && bot.bt > bot.usedAt + 1.2) {
-        bot.usedAt = bot.bt; tap(bind(g, 'interact'));
+        bot.usedAt = bot.bt; tap(bind(g, 'interact')); bot.lastUsed = bot.task.cd?.startsWith('q:') ? bot.task.cd.slice(2) : ''; bot.lastUsedAt = g.s.minutes;
         if (bot.task.cd) bot.cooldown[bot.task.cd] = bot.bt + (bot.task.cdFor ?? 12);
         bot.task.after?.(); end(bot.task, 'done', 'used'); bot.pending = bot.task; bot.pendingUntil = bot.bt + 4; bot.menuStep = 0; bot.menuSeen = false; bot.task = null; bot.nextThink = bot.bt + 1.2;
       }
@@ -100,15 +100,18 @@ function tick(dt: number) {
   }
   if (bot.bt < bot.escEnd) { key(bind(g, 'forward'), false); key(bind(g, 'back'), bot.bt < bot.escMid); key(bot.escSide, bot.bt >= bot.escMid); return; }
   if (bot.escSide) { key(bind(g, 'back'), false); key(bot.escSide, false); bot.escSide = ''; }
-  // walk the path (in this area; a target elsewhere is reached through its door, which the plan names)
-  const want = `${a.id}:${Math.round(bot.task.x)}:${Math.round(bot.task.z)}`;
+  // walk the path (in this area; a target in another region's grid is reached through the portal between them; a target
+  // inside a building is reached through its door, which the plan names)
+  const lg = leg(P.pos.x, P.pos.z, bot.task.x, bot.task.z) ?? { a, x: bot.task.x, z: bot.task.z, via: null };
+  const ga = lg.a; if (!ga.cells) buildGrid(g, ga);
+  const want = `${ga.id}:${Math.round(lg.x)}:${Math.round(lg.z)}`;
   if (!bot.path.length || bot.pathFor !== want) {
     // no way through: forget the temporary blocks, then the learned ones; failing that, head straight for it
-    let pth = findPath(a, P.pos.x, P.pos.z, bot.task.x, bot.task.z);
-    if (!pth) { a.temp.clear(); pth = findPath(a, P.pos.x, P.pos.z, bot.task.x, bot.task.z); }
-    if (!pth) { buildGrid(g, a, false); pth = findPath(a, P.pos.x, P.pos.z, bot.task.x, bot.task.z); }
-    if (!pth) { bot.navFailures++; bot.lastNavFailure = { x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), tx: +bot.task.x.toFixed(1), tz: +bot.task.z.toFixed(1), area: a.id, at: +bot.bt.toFixed(1) }; pth = [{ x: bot.task.x, z: bot.task.z }]; }
-    bot.path = pth; bot.pathFor = want;
+    let pth = findPath(ga, P.pos.x, P.pos.z, lg.x, lg.z);
+    if (!pth) { ga.temp.clear(); pth = findPath(ga, P.pos.x, P.pos.z, lg.x, lg.z); }
+    if (!pth) { buildGrid(g, ga, false); pth = findPath(ga, P.pos.x, P.pos.z, lg.x, lg.z); }
+    if (!pth) { bot.navFailures++; bot.lastNavFailure = { x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), tx: +lg.x.toFixed(1), tz: +lg.z.toFixed(1), area: ga.id, at: +bot.bt.toFixed(1) }; pth = [{ x: lg.x, z: lg.z }]; }
+    bot.path = pth; bot.pathFor = want; bot.legVia = lg.via;
   }
   while (bot.path.length > 1 && Math.hypot(bot.path[0].x - P.pos.x, bot.path[0].z - P.pos.z) < 0.7) bot.path.shift();
   const wp = bot.path[0], off = face(g, wp.x, P.pos.y + 1.62, wp.z, dt, 4);
@@ -228,7 +231,9 @@ function diag() {
     pending: p && { id: p.id, label: p.label, for: r(bot.pendingUntil - bot.bt), menuStep: bot.menuStep, menuSeen: bot.menuSeen },
     held: [...held], taps: taps.map(([code, at]) => ({ code, in: r(at - bot.bt) })),
     packUse: bot.packUse, retreating: bot.retreating, fleeing: bot.fleeing, strafing: bot.strafing, backing: bot.backing, escaping: !!bot.escSide,
-    nav: { failures: bot.navFailures, last: bot.lastNavFailure && { ...bot.lastNavFailure }, stuckEvents: bot.stuckEvents },
+    nav: { failures: bot.navFailures, last: bot.lastNavFailure && { ...bot.lastNavFailure }, stuckEvents: bot.stuckEvents, via: bot.legVia },
+    /** playtest pass: why the bot is idle or holding (a decision left for the player), and the last task's outcome */
+    waiting: bot.waitWhy || null, lastOutcome: bot.history.length ? `${bot.history[bot.history.length - 1].outcome}: ${bot.history[bot.history.length - 1].why}` : null,
     history: bot.history.slice(-12).map(h => ({ ...h })),
   };
 }

@@ -1,0 +1,8987 @@
+{
+ "revision": {
+  "commit": "819f80ac454c",
+  "dirty": true,
+  "game": "0.9.4"
+ },
+ "A": [
+  {
+   "day": 49,
+   "clock": "13:51",
+   "x": 0.9,
+   "z": 68.2,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1728,
+    "hydration": 1852,
+    "bladder": 122,
+    "bowel": 77,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 60,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 12.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:02",
+   "x": 3.5,
+   "z": 95.9,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1687,
+    "hydration": 1810,
+    "bladder": 131,
+    "bowel": 83,
+    "hygiene": 55,
+    "comfort": 14,
+    "fatigue": 62,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 2.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:13",
+   "x": -0.6,
+   "z": 50.9,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1634,
+    "hydration": 1758,
+    "bladder": 140,
+    "bowel": 88,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 65,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 13.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:24",
+   "x": -4.9,
+   "z": 4.9,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1603,
+    "hydration": 1724,
+    "bladder": 149,
+    "bowel": 94,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 67,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 24.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:34",
+   "x": 0.3,
+   "z": 48.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1564,
+    "hydration": 1685,
+    "bladder": 158,
+    "bowel": 99,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 69,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:45",
+   "x": 5.1,
+   "z": 95.6,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1527,
+    "hydration": 1647,
+    "bladder": 167,
+    "bowel": 104,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 71,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 19.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:56",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1502,
+    "hydration": 1621,
+    "bladder": 176,
+    "bowel": 110,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 73,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.8,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:07",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1484,
+    "hydration": 1602,
+    "bladder": 186,
+    "bowel": 115,
+    "hygiene": 51,
+    "comfort": 12,
+    "fatigue": 74,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:18",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1465,
+    "hydration": 1584,
+    "bladder": 195,
+    "bowel": 121,
+    "hygiene": 51,
+    "comfort": 12,
+    "fatigue": 75,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.5,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:30",
+   "x": -3.3,
+   "z": 81.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1424,
+    "hydration": 1542,
+    "bladder": 204,
+    "bowel": 126,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 77,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 10.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:46",
+   "x": -5.5,
+   "z": 43.6,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 2082,
+    "hydration": 1494,
+    "bladder": 218,
+    "bowel": 175,
+    "hygiene": 49,
+    "comfort": 11,
+    "fatigue": 80,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 1.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:57",
+   "x": -12.9,
+   "z": 5.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 2046,
+    "hydration": 1354,
+    "bladder": 227,
+    "bowel": 180,
+    "hygiene": 49,
+    "comfort": 10,
+    "fatigue": 82,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 12.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:06",
+   "x": -32.2,
+   "z": -12.4,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1955,
+    "hydration": 1273,
+    "bladder": 270,
+    "bowel": 205,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 61,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0.1,
+    "pending": "Exhausted: going to bed",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:20",
+   "x": -27.6,
+   "z": -11.8,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1927,
+    "hydration": 1944,
+    "bladder": 69,
+    "bowel": 5,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 63,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 0.7,
+    "pending": "Thirsty: drinking from the cistern",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:31",
+   "x": 15.5,
+   "z": 15.8,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1891,
+    "hydration": 1906,
+    "bladder": 78,
+    "bowel": 11,
+    "hygiene": 45,
+    "comfort": 9,
+    "fatigue": 65,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 9.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:43",
+   "x": -9.5,
+   "z": -1.7,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1865,
+    "hydration": 1879,
+    "bladder": 88,
+    "bowel": 17,
+    "hygiene": 45,
+    "comfort": 9,
+    "fatigue": 67,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 3.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:54",
+   "x": 0.3,
+   "z": -4.7,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1840,
+    "hydration": 1852,
+    "bladder": 97,
+    "bowel": 22,
+    "hygiene": 44,
+    "comfort": 9,
+    "fatigue": 69,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 1.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:05",
+   "x": -15.8,
+   "z": 4.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1815,
+    "hydration": 1825,
+    "bladder": 106,
+    "bowel": 28,
+    "hygiene": 43,
+    "comfort": 8,
+    "fatigue": 70,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 0.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:14",
+   "x": -6.3,
+   "z": 2.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1793,
+    "hydration": 1802,
+    "bladder": 114,
+    "bowel": 32,
+    "hygiene": 43,
+    "comfort": 8,
+    "fatigue": 72,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 0.6,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:25",
+   "x": 19,
+   "z": 16.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1767,
+    "hydration": 1774,
+    "bladder": 123,
+    "bowel": 38,
+    "hygiene": 42,
+    "comfort": 8,
+    "fatigue": 74,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the tavern",
+    "age": 0.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:37",
+   "x": -16.1,
+   "z": -0.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1730,
+    "hydration": 1737,
+    "bladder": 133,
+    "bowel": 44,
+    "hygiene": 42,
+    "comfort": 7,
+    "fatigue": 76,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 3.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:02",
+   "x": -25.4,
+   "z": -8.6,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1315,
+    "hydration": 1383,
+    "bladder": 343,
+    "bowel": 161,
+    "hygiene": 30,
+    "comfort": 7,
+    "fatigue": 0,
+    "stress": 84
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 2.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:21",
+   "x": -4.8,
+   "z": 6.7,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1967,
+    "hydration": 1243,
+    "bladder": 15,
+    "bowel": 49,
+    "hygiene": 29,
+    "comfort": 7,
+    "fatigue": 3,
+    "stress": 82
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 1.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:32",
+   "x": -13.9,
+   "z": 2.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1931,
+    "hydration": 1891,
+    "bladder": 84,
+    "bowel": 94,
+    "hygiene": 28,
+    "comfort": 6,
+    "fatigue": 5,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 4.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:01",
+   "x": -13.6,
+   "z": 4.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1869,
+    "hydration": 1828,
+    "bladder": 108,
+    "bowel": 109,
+    "hygiene": 82,
+    "comfort": 24,
+    "fatigue": 9,
+    "stress": 81
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 3.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:12",
+   "x": 3.2,
+   "z": 54.7,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1827,
+    "hydration": 1786,
+    "bladder": 118,
+    "bowel": 115,
+    "hygiene": 82,
+    "comfort": 23,
+    "fatigue": 11,
+    "stress": 82
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 14.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:23",
+   "x": 4.5,
+   "z": 95,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1784,
+    "hydration": 1741,
+    "bladder": 127,
+    "bowel": 120,
+    "hygiene": 81,
+    "comfort": 23,
+    "fatigue": 14,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 25.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:35",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1752,
+    "hydration": 1709,
+    "bladder": 136,
+    "bowel": 126,
+    "hygiene": 80,
+    "comfort": 23,
+    "fatigue": 15,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.3,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:45",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1734,
+    "hydration": 1691,
+    "bladder": 145,
+    "bowel": 131,
+    "hygiene": 80,
+    "comfort": 22,
+    "fatigue": 17,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:56",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1716,
+    "hydration": 1673,
+    "bladder": 154,
+    "bowel": 137,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 18,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:07",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1698,
+    "hydration": 1655,
+    "bladder": 163,
+    "bowel": 142,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 19,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:18",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1680,
+    "hydration": 1637,
+    "bladder": 172,
+    "bowel": 147,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 20,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:29",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1661,
+    "hydration": 1618,
+    "bladder": 181,
+    "bowel": 153,
+    "hygiene": 78,
+    "comfort": 22,
+    "fatigue": 21,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:40",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1643,
+    "hydration": 1600,
+    "bladder": 190,
+    "bowel": 158,
+    "hygiene": 78,
+    "comfort": 22,
+    "fatigue": 22,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.88,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:51",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1625,
+    "hydration": 1582,
+    "bladder": 200,
+    "bowel": 164,
+    "hygiene": 78,
+    "comfort": 21,
+    "fatigue": 23,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.5,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:02",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1607,
+    "hydration": 1564,
+    "bladder": 209,
+    "bowel": 169,
+    "hygiene": 77,
+    "comfort": 21,
+    "fatigue": 24,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.5,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:13",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1589,
+    "hydration": 1546,
+    "bladder": 218,
+    "bowel": 175,
+    "hygiene": 77,
+    "comfort": 21,
+    "fatigue": 25,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.6,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:23",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1571,
+    "hydration": 1528,
+    "bladder": 227,
+    "bowel": 180,
+    "hygiene": 77,
+    "comfort": 21,
+    "fatigue": 26,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:34",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1553,
+    "hydration": 1510,
+    "bladder": 236,
+    "bowel": 185,
+    "hygiene": 76,
+    "comfort": 21,
+    "fatigue": 27,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:45",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1535,
+    "hydration": 1492,
+    "bladder": 245,
+    "bowel": 191,
+    "hygiene": 76,
+    "comfort": 20,
+    "fatigue": 29,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:56",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1517,
+    "hydration": 1474,
+    "bladder": 254,
+    "bowel": 196,
+    "hygiene": 75,
+    "comfort": 20,
+    "fatigue": 30,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.68,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:06",
+   "x": 2.6,
+   "z": 110,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1493,
+    "hydration": 1450,
+    "bladder": 263,
+    "bowel": 202,
+    "hygiene": 75,
+    "comfort": 20,
+    "fatigue": 31,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 2.58,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:18",
+   "x": -8,
+   "z": 53.3,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1450,
+    "hydration": 1406,
+    "bladder": 272,
+    "bowel": 207,
+    "hygiene": 74,
+    "comfort": 20,
+    "fatigue": 33,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 13.48,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:29",
+   "x": -21.2,
+   "z": 9.3,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1411,
+    "hydration": 1366,
+    "bladder": 281,
+    "bowel": 213,
+    "hygiene": 74,
+    "comfort": 19,
+    "fatigue": 36,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 24.38,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:48",
+   "x": -19.7,
+   "z": -4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2069,
+    "hydration": 1316,
+    "bladder": 10,
+    "bowel": 46,
+    "hygiene": 73,
+    "comfort": 19,
+    "fatigue": 38,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:59",
+   "x": 0.4,
+   "z": 25.5,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2031,
+    "hydration": 1877,
+    "bladder": 80,
+    "bowel": 92,
+    "hygiene": 72,
+    "comfort": 19,
+    "fatigue": 40,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 4.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:10",
+   "x": 3.4,
+   "z": 81.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1990,
+    "hydration": 1836,
+    "bladder": 89,
+    "bowel": 97,
+    "hygiene": 71,
+    "comfort": 18,
+    "fatigue": 43,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 15.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:21",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1961,
+    "hydration": 1805,
+    "bladder": 98,
+    "bowel": 103,
+    "hygiene": 71,
+    "comfort": 18,
+    "fatigue": 45,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:33",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1943,
+    "hydration": 1787,
+    "bladder": 107,
+    "bowel": 108,
+    "hygiene": 70,
+    "comfort": 18,
+    "fatigue": 46,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:44",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1924,
+    "hydration": 1769,
+    "bladder": 117,
+    "bowel": 114,
+    "hygiene": 70,
+    "comfort": 17,
+    "fatigue": 47,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:55",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1906,
+    "hydration": 1750,
+    "bladder": 126,
+    "bowel": 120,
+    "hygiene": 70,
+    "comfort": 17,
+    "fatigue": 48,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:06",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1887,
+    "hydration": 1732,
+    "bladder": 135,
+    "bowel": 125,
+    "hygiene": 69,
+    "comfort": 17,
+    "fatigue": 49,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.3,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:17",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1869,
+    "hydration": 1713,
+    "bladder": 144,
+    "bowel": 131,
+    "hygiene": 69,
+    "comfort": 17,
+    "fatigue": 50,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:28",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1850,
+    "hydration": 1695,
+    "bladder": 154,
+    "bowel": 136,
+    "hygiene": 68,
+    "comfort": 17,
+    "fatigue": 51,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.5,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:39",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1832,
+    "hydration": 1676,
+    "bladder": 163,
+    "bowel": 142,
+    "hygiene": 68,
+    "comfort": 17,
+    "fatigue": 52,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.6,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:50",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1813,
+    "hydration": 1658,
+    "bladder": 172,
+    "bowel": 147,
+    "hygiene": 68,
+    "comfort": 16,
+    "fatigue": 53,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:01",
+   "x": 3.5,
+   "z": 113.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1790,
+    "hydration": 1635,
+    "bladder": 181,
+    "bowel": 153,
+    "hygiene": 67,
+    "comfort": 16,
+    "fatigue": 55,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:12",
+   "x": -7,
+   "z": 54.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1746,
+    "hydration": 1590,
+    "bladder": 191,
+    "bowel": 158,
+    "hygiene": 66,
+    "comfort": 16,
+    "fatigue": 57,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 12.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:24",
+   "x": -6.3,
+   "z": 8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1714,
+    "hydration": 1556,
+    "bladder": 200,
+    "bowel": 164,
+    "hygiene": 66,
+    "comfort": 15,
+    "fatigue": 59,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 23.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:34",
+   "x": -0.1,
+   "z": 43.8,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1676,
+    "hydration": 1517,
+    "bladder": 208,
+    "bowel": 169,
+    "hygiene": 65,
+    "comfort": 15,
+    "fatigue": 61,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 8.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:45",
+   "x": 5.1,
+   "z": 97,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1637,
+    "hydration": 1477,
+    "bladder": 218,
+    "bowel": 175,
+    "hygiene": 64,
+    "comfort": 15,
+    "fatigue": 64,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 19,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:56",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1614,
+    "hydration": 1453,
+    "bladder": 227,
+    "bowel": 180,
+    "hygiene": 64,
+    "comfort": 14,
+    "fatigue": 65,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:06",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1596,
+    "hydration": 1435,
+    "bladder": 236,
+    "bowel": 185,
+    "hygiene": 64,
+    "comfort": 14,
+    "fatigue": 66,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.97,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:17",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1578,
+    "hydration": 1417,
+    "bladder": 245,
+    "bowel": 191,
+    "hygiene": 63,
+    "comfort": 14,
+    "fatigue": 67,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.38,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:28",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1560,
+    "hydration": 1400,
+    "bladder": 253,
+    "bowel": 196,
+    "hygiene": 63,
+    "comfort": 14,
+    "fatigue": 68,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.98,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:39",
+   "x": 3.7,
+   "z": 115.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1539,
+    "hydration": 1378,
+    "bladder": 262,
+    "bowel": 201,
+    "hygiene": 62,
+    "comfort": 14,
+    "fatigue": 70,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 1.68,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:50",
+   "x": -5.9,
+   "z": 69.9,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1498,
+    "hydration": 1336,
+    "bladder": 272,
+    "bowel": 207,
+    "hygiene": 62,
+    "comfort": 13,
+    "fatigue": 72,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 12.58,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:01",
+   "x": -2.6,
+   "z": 31.6,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1463,
+    "hydration": 1300,
+    "bladder": 281,
+    "bowel": 213,
+    "hygiene": 61,
+    "comfort": 13,
+    "fatigue": 74,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 23.48,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:12",
+   "x": -21.2,
+   "z": 2.9,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1431,
+    "hydration": 1267,
+    "bladder": 290,
+    "bowel": 218,
+    "hygiene": 60,
+    "comfort": 13,
+    "fatigue": 76,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 34.38,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:26",
+   "x": -26.6,
+   "z": -10,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1402,
+    "hydration": 1236,
+    "bladder": 6,
+    "bowel": 4,
+    "hygiene": 60,
+    "comfort": 12,
+    "fatigue": 78,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking from the cistern",
+    "age": 2.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:43",
+   "x": -10.7,
+   "z": 8.7,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 2056,
+    "hydration": 1783,
+    "bladder": 80,
+    "bowel": 52,
+    "hygiene": 59,
+    "comfort": 12,
+    "fatigue": 81,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 6.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:54",
+   "x": 2.8,
+   "z": 43.6,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 2021,
+    "hydration": 1747,
+    "bladder": 90,
+    "bowel": 58,
+    "hygiene": 58,
+    "comfort": 11,
+    "fatigue": 83,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 17.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:05",
+   "x": 2.2,
+   "z": 61.9,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1987,
+    "hydration": 1712,
+    "bladder": 99,
+    "bowel": 63,
+    "hygiene": 58,
+    "comfort": 11,
+    "fatigue": 85,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 3.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:16",
+   "x": -5.6,
+   "z": 23.1,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1952,
+    "hydration": 1676,
+    "bladder": 108,
+    "bowel": 69,
+    "hygiene": 57,
+    "comfort": 11,
+    "fatigue": 87,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 14.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:27",
+   "x": -24.2,
+   "z": -7.7,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1922,
+    "hydration": 1643,
+    "bladder": 117,
+    "bowel": 74,
+    "hygiene": 56,
+    "comfort": 10,
+    "fatigue": 89,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 25,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "19:36",
+   "x": -17.6,
+   "z": 3.3,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1831,
+    "hydration": 1562,
+    "bladder": 161,
+    "bowel": 99,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 68,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the tavern",
+    "age": 6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "19:47",
+   "x": 5.7,
+   "z": 14.8,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1796,
+    "hydration": 1526,
+    "bladder": 170,
+    "bowel": 105,
+    "hygiene": 53,
+    "comfort": 10,
+    "fatigue": 70,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 6.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "19:58",
+   "x": 6.1,
+   "z": 6,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1770,
+    "hydration": 1499,
+    "bladder": 180,
+    "bowel": 110,
+    "hygiene": 53,
+    "comfort": 9,
+    "fatigue": 72,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the board",
+    "age": 6.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:10",
+   "x": -15.6,
+   "z": -4.3,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1742,
+    "hydration": 1469,
+    "bladder": 189,
+    "bowel": 116,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 74,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 7.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:21",
+   "x": -11.8,
+   "z": -2.8,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1712,
+    "hydration": 1438,
+    "bladder": 198,
+    "bowel": 121,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 76,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:01",
+   "x": -28,
+   "z": -9.9,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1323,
+    "hydration": 1107,
+    "bladder": 395,
+    "bowel": 231,
+    "hygiene": 41,
+    "comfort": 8,
+    "fatigue": 0,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 1.5,
+    "pending": "Exhausted: going to bed",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:20",
+   "x": -22.8,
+   "z": -6.6,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1984,
+    "hydration": 1761,
+    "bladder": 74,
+    "bowel": 48,
+    "hygiene": 40,
+    "comfort": 8,
+    "fatigue": 3,
+    "stress": 84
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.8,
+    "pending": "Thirsty: drinking from the cistern",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:32",
+   "x": 2.9,
+   "z": 43.8,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1940,
+    "hydration": 1615,
+    "bladder": 83,
+    "bowel": 54,
+    "hygiene": 39,
+    "comfort": 7,
+    "fatigue": 5,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 12.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:43",
+   "x": 4.5,
+   "z": 97.2,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1901,
+    "hydration": 1575,
+    "bladder": 93,
+    "bowel": 60,
+    "hygiene": 38,
+    "comfort": 7,
+    "fatigue": 7,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 23.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:54",
+   "x": -0.3,
+   "z": 50.9,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1853,
+    "hydration": 1527,
+    "bladder": 102,
+    "bowel": 65,
+    "hygiene": 37,
+    "comfort": 7,
+    "fatigue": 10,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 9.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:05",
+   "x": -4.9,
+   "z": 4.7,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1821,
+    "hydration": 1494,
+    "bladder": 111,
+    "bowel": 71,
+    "hygiene": 37,
+    "comfort": 6,
+    "fatigue": 12,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 20.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:15",
+   "x": 0.3,
+   "z": 49.8,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1782,
+    "hydration": 1454,
+    "bladder": 120,
+    "bowel": 76,
+    "hygiene": 36,
+    "comfort": 6,
+    "fatigue": 14,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 9.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:26",
+   "x": 5.1,
+   "z": 102.4,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1744,
+    "hydration": 1415,
+    "bladder": 129,
+    "bowel": 81,
+    "hygiene": 35,
+    "comfort": 6,
+    "fatigue": 16,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 20,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:37",
+   "x": 5.1,
+   "z": 122.1,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1723,
+    "hydration": 1393,
+    "bladder": 138,
+    "bowel": 87,
+    "hygiene": 35,
+    "comfort": 5,
+    "fatigue": 18,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:48",
+   "x": 2.5,
+   "z": 107.6,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1697,
+    "hydration": 1367,
+    "bladder": 147,
+    "bowel": 92,
+    "hygiene": 35,
+    "comfort": 5,
+    "fatigue": 19,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 2.88,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:59",
+   "x": -6.8,
+   "z": 51.1,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1654,
+    "hydration": 1323,
+    "bladder": 157,
+    "bowel": 98,
+    "hygiene": 34,
+    "comfort": 5,
+    "fatigue": 22,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 13.78,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:10",
+   "x": -1.1,
+   "z": 5.7,
+   "hp": 100,
+   "crowns": 148,
+   "debt": 0,
+   "needs": {
+    "calories": 1622,
+    "hydration": 1290,
+    "bladder": 166,
+    "bowel": 104,
+    "hygiene": 33,
+    "comfort": 4,
+    "fatigue": 24,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 3.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:21",
+   "x": -1.6,
+   "z": 31.4,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1588,
+    "hydration": 1955,
+    "bladder": 235,
+    "bowel": 149,
+    "hygiene": 33,
+    "comfort": 4,
+    "fatigue": 26,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 5.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:32",
+   "x": 3.3,
+   "z": 84.4,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1549,
+    "hydration": 1915,
+    "bladder": 244,
+    "bowel": 154,
+    "hygiene": 32,
+    "comfort": 4,
+    "fatigue": 28,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 16.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:43",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1520,
+    "hydration": 1885,
+    "bladder": 253,
+    "bowel": 160,
+    "hygiene": 31,
+    "comfort": 3,
+    "fatigue": 30,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:54",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1502,
+    "hydration": 1867,
+    "bladder": 262,
+    "bowel": 165,
+    "hygiene": 31,
+    "comfort": 3,
+    "fatigue": 31,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:05",
+   "x": 4.4,
+   "z": 118.2,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1482,
+    "hydration": 1846,
+    "bladder": 272,
+    "bowel": 171,
+    "hygiene": 30,
+    "comfort": 3,
+    "fatigue": 32,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 1.2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:17",
+   "x": -7.8,
+   "z": 60.7,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1437,
+    "hydration": 1801,
+    "bladder": 281,
+    "bowel": 177,
+    "hygiene": 30,
+    "comfort": 3,
+    "fatigue": 34,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 12.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:28",
+   "x": -19.5,
+   "z": 16.3,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1398,
+    "hydration": 1761,
+    "bladder": 290,
+    "bowel": 182,
+    "hygiene": 29,
+    "comfort": 2,
+    "fatigue": 37,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 23,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:37",
+   "x": -24.6,
+   "z": -12.8,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1374,
+    "hydration": 1736,
+    "bladder": 298,
+    "bowel": 187,
+    "hygiene": 28,
+    "comfort": 2,
+    "fatigue": 38,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:58",
+   "x": 2.5,
+   "z": 31.5,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 2015,
+    "hydration": 1570,
+    "bladder": 17,
+    "bowel": 50,
+    "hygiene": 27,
+    "comfort": 1,
+    "fatigue": 42,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 9.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:09",
+   "x": -17.4,
+   "z": 18.1,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1976,
+    "hydration": 1530,
+    "bladder": 26,
+    "bowel": 56,
+    "hygiene": 27,
+    "comfort": 1,
+    "fatigue": 44,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 7.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:38",
+   "x": -23.6,
+   "z": -11.6,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1921,
+    "hydration": 1473,
+    "bladder": 51,
+    "bowel": 70,
+    "hygiene": 81,
+    "comfort": 19,
+    "fatigue": 47,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "Grubby: taking a shower",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:49",
+   "x": 2.6,
+   "z": 36.5,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1876,
+    "hydration": 1428,
+    "bladder": 60,
+    "bowel": 76,
+    "hygiene": 80,
+    "comfort": 18,
+    "fatigue": 50,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 11,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:00",
+   "x": 4.3,
+   "z": 90.1,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1837,
+    "hydration": 1388,
+    "bladder": 69,
+    "bowel": 81,
+    "hygiene": 79,
+    "comfort": 18,
+    "fatigue": 52,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 21.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:11",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1811,
+    "hydration": 1360,
+    "bladder": 78,
+    "bowel": 87,
+    "hygiene": 78,
+    "comfort": 17,
+    "fatigue": 54,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:22",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1792,
+    "hydration": 1342,
+    "bladder": 88,
+    "bowel": 93,
+    "hygiene": 78,
+    "comfort": 17,
+    "fatigue": 55,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:33",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1774,
+    "hydration": 1323,
+    "bladder": 97,
+    "bowel": 98,
+    "hygiene": 78,
+    "comfort": 17,
+    "fatigue": 56,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:44",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1755,
+    "hydration": 1305,
+    "bladder": 106,
+    "bowel": 104,
+    "hygiene": 77,
+    "comfort": 17,
+    "fatigue": 57,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:56",
+   "x": 0.1,
+   "z": 82.8,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1718,
+    "hydration": 1267,
+    "bladder": 115,
+    "bowel": 109,
+    "hygiene": 77,
+    "comfort": 17,
+    "fatigue": 59,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 7.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:07",
+   "x": 0.1,
+   "z": 29.2,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1679,
+    "hydration": 1227,
+    "bladder": 125,
+    "bowel": 115,
+    "hygiene": 76,
+    "comfort": 16,
+    "fatigue": 61,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 18.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:18",
+   "x": 0.7,
+   "z": 13.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1648,
+    "hydration": 1895,
+    "bladder": 194,
+    "bowel": 161,
+    "hygiene": 75,
+    "comfort": 16,
+    "fatigue": 63,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 2.4,
+    "pending": "Thirsty: drinking at the well",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:29",
+   "x": 3.2,
+   "z": 71.4,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1605,
+    "hydration": 1851,
+    "bladder": 203,
+    "bowel": 166,
+    "hygiene": 75,
+    "comfort": 16,
+    "fatigue": 66,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 13.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:40",
+   "x": 5.1,
+   "z": 118.1,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1572,
+    "hydration": 1817,
+    "bladder": 213,
+    "bowel": 172,
+    "hygiene": 74,
+    "comfort": 15,
+    "fatigue": 68,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 24.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:52",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1553,
+    "hydration": 1798,
+    "bladder": 222,
+    "bowel": 177,
+    "hygiene": 74,
+    "comfort": 15,
+    "fatigue": 69,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:03",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1535,
+    "hydration": 1780,
+    "bladder": 231,
+    "bowel": 183,
+    "hygiene": 73,
+    "comfort": 15,
+    "fatigue": 70,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:14",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1516,
+    "hydration": 1761,
+    "bladder": 240,
+    "bowel": 188,
+    "hygiene": 73,
+    "comfort": 15,
+    "fatigue": 71,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:25",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1498,
+    "hydration": 1743,
+    "bladder": 250,
+    "bowel": 194,
+    "hygiene": 72,
+    "comfort": 14,
+    "fatigue": 72,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.9,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:36",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1479,
+    "hydration": 1724,
+    "bladder": 259,
+    "bowel": 199,
+    "hygiene": 72,
+    "comfort": 14,
+    "fatigue": 73,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:47",
+   "x": -2.9,
+   "z": 83.5,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1439,
+    "hydration": 1683,
+    "bladder": 268,
+    "bowel": 205,
+    "hygiene": 71,
+    "comfort": 14,
+    "fatigue": 76,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 9.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:58",
+   "x": -5.9,
+   "z": 45.2,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1405,
+    "hydration": 1648,
+    "bladder": 278,
+    "bowel": 211,
+    "hygiene": 71,
+    "comfort": 13,
+    "fatigue": 78,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 20.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:09",
+   "x": -21,
+   "z": 14.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1370,
+    "hydration": 1612,
+    "bladder": 287,
+    "bowel": 216,
+    "hygiene": 70,
+    "comfort": 13,
+    "fatigue": 80,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 31.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:20",
+   "x": -24.6,
+   "z": -12.7,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1344,
+    "hydration": 1584,
+    "bladder": 296,
+    "bowel": 221,
+    "hygiene": 70,
+    "comfort": 13,
+    "fatigue": 82,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:37",
+   "x": -19.2,
+   "z": -2.9,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1935,
+    "hydration": 1376,
+    "bladder": 50,
+    "bowel": 69,
+    "hygiene": 67,
+    "comfort": 12,
+    "fatigue": 61,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 2.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:48",
+   "x": 2.9,
+   "z": 46.7,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1892,
+    "hydration": 1332,
+    "bladder": 60,
+    "bowel": 74,
+    "hygiene": 66,
+    "comfort": 12,
+    "fatigue": 64,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 13.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:00",
+   "x": 3.9,
+   "z": 82.2,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1853,
+    "hydration": 1292,
+    "bladder": 69,
+    "bowel": 80,
+    "hygiene": 65,
+    "comfort": 12,
+    "fatigue": 66,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 2.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:11",
+   "x": 1.4,
+   "z": 28,
+   "hp": 100,
+   "crowns": 142,
+   "debt": 0,
+   "needs": {
+    "calories": 1814,
+    "hydration": 1252,
+    "bladder": 78,
+    "bowel": 85,
+    "hygiene": 65,
+    "comfort": 11,
+    "fatigue": 68,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:21",
+   "x": -5.8,
+   "z": 3.3,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1790,
+    "hydration": 1927,
+    "bladder": 147,
+    "bowel": 131,
+    "hygiene": 64,
+    "comfort": 11,
+    "fatigue": 70,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:32",
+   "x": 18.4,
+   "z": -7.9,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1765,
+    "hydration": 1900,
+    "bladder": 156,
+    "bowel": 136,
+    "hygiene": 64,
+    "comfort": 11,
+    "fatigue": 72,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "Tolan, Aldric's clerk has something to say",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:43",
+   "x": -3.4,
+   "z": 8,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1737,
+    "hydration": 1871,
+    "bladder": 165,
+    "bowel": 141,
+    "hygiene": 63,
+    "comfort": 10,
+    "fatigue": 73,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the tavern",
+    "age": 2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:54",
+   "x": -8.1,
+   "z": -0.6,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1707,
+    "hydration": 1840,
+    "bladder": 174,
+    "bowel": 147,
+    "hygiene": 62,
+    "comfort": 10,
+    "fatigue": 75,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 1.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:00",
+   "x": -32.2,
+   "z": -12.4,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1267,
+    "hydration": 1465,
+    "bladder": 397,
+    "bowel": 271,
+    "hygiene": 50,
+    "comfort": 10,
+    "fatigue": 0,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0.1,
+    "pending": "Exhausted: going to bed",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:18",
+   "x": -12.8,
+   "z": 5.9,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1921,
+    "hydration": 1378,
+    "bladder": 12,
+    "bowel": 47,
+    "hygiene": 49,
+    "comfort": 9,
+    "fatigue": 3,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 4.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:29",
+   "x": 0.4,
+   "z": 7.4,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1888,
+    "hydration": 1278,
+    "bladder": 21,
+    "bowel": 53,
+    "hygiene": 48,
+    "comfort": 9,
+    "fatigue": 5,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 5.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:41",
+   "x": 2.1,
+   "z": 44.7,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1848,
+    "hydration": 1937,
+    "bladder": 91,
+    "bowel": 98,
+    "hygiene": 48,
+    "comfort": 8,
+    "fatigue": 7,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:52",
+   "x": 4.3,
+   "z": 96.7,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1809,
+    "hydration": 1897,
+    "bladder": 100,
+    "bowel": 104,
+    "hygiene": 47,
+    "comfort": 8,
+    "fatigue": 9,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 18.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:03",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1762,
+    "hydration": 1850,
+    "bladder": 109,
+    "bowel": 110,
+    "hygiene": 46,
+    "comfort": 8,
+    "fatigue": 12,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:14",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1743,
+    "hydration": 1831,
+    "bladder": 118,
+    "bowel": 115,
+    "hygiene": 46,
+    "comfort": 8,
+    "fatigue": 13,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.3,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:25",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1725,
+    "hydration": 1813,
+    "bladder": 128,
+    "bowel": 121,
+    "hygiene": 45,
+    "comfort": 7,
+    "fatigue": 14,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.8,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:36",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1707,
+    "hydration": 1795,
+    "bladder": 137,
+    "bowel": 126,
+    "hygiene": 45,
+    "comfort": 7,
+    "fatigue": 15,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:47",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1689,
+    "hydration": 1777,
+    "bladder": 146,
+    "bowel": 131,
+    "hygiene": 45,
+    "comfort": 7,
+    "fatigue": 16,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.48,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:57",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1671,
+    "hydration": 1759,
+    "bladder": 155,
+    "bowel": 137,
+    "hygiene": 44,
+    "comfort": 7,
+    "fatigue": 17,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:08",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1653,
+    "hydration": 1741,
+    "bladder": 164,
+    "bowel": 142,
+    "hygiene": 44,
+    "comfort": 7,
+    "fatigue": 18,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.2,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:19",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1635,
+    "hydration": 1723,
+    "bladder": 173,
+    "bowel": 148,
+    "hygiene": 44,
+    "comfort": 7,
+    "fatigue": 19,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:30",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1616,
+    "hydration": 1704,
+    "bladder": 182,
+    "bowel": 153,
+    "hygiene": 43,
+    "comfort": 6,
+    "fatigue": 20,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:41",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1598,
+    "hydration": 1686,
+    "bladder": 191,
+    "bowel": 159,
+    "hygiene": 43,
+    "comfort": 6,
+    "fatigue": 21,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:52",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1580,
+    "hydration": 1668,
+    "bladder": 200,
+    "bowel": 164,
+    "hygiene": 43,
+    "comfort": 6,
+    "fatigue": 23,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.9,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:03",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1562,
+    "hydration": 1650,
+    "bladder": 209,
+    "bowel": 169,
+    "hygiene": 42,
+    "comfort": 6,
+    "fatigue": 24,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:14",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1544,
+    "hydration": 1632,
+    "bladder": 218,
+    "bowel": 175,
+    "hygiene": 42,
+    "comfort": 6,
+    "fatigue": 25,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.6,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:25",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1526,
+    "hydration": 1614,
+    "bladder": 227,
+    "bowel": 180,
+    "hygiene": 42,
+    "comfort": 5,
+    "fatigue": 26,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:35",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1508,
+    "hydration": 1596,
+    "bladder": 236,
+    "bowel": 186,
+    "hygiene": 41,
+    "comfort": 5,
+    "fatigue": 27,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.3,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:46",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1490,
+    "hydration": 1577,
+    "bladder": 245,
+    "bowel": 191,
+    "hygiene": 41,
+    "comfort": 5,
+    "fatigue": 28,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.8,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:57",
+   "x": 5.1,
+   "z": 122.2,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1471,
+    "hydration": 1559,
+    "bladder": 254,
+    "bowel": 197,
+    "hygiene": 40,
+    "comfort": 5,
+    "fatigue": 29,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:08",
+   "x": 1.9,
+   "z": 106.8,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1445,
+    "hydration": 1533,
+    "bladder": 263,
+    "bowel": 202,
+    "hygiene": 40,
+    "comfort": 5,
+    "fatigue": 31,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 3.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:19",
+   "x": -7.6,
+   "z": 52,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1403,
+    "hydration": 1490,
+    "bladder": 273,
+    "bowel": 208,
+    "hygiene": 39,
+    "comfort": 4,
+    "fatigue": 33,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 14,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:30",
+   "x": -21.1,
+   "z": 9,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1365,
+    "hydration": 1451,
+    "bladder": 282,
+    "bowel": 213,
+    "hygiene": 38,
+    "comfort": 4,
+    "fatigue": 35,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 24.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:49",
+   "x": -19.4,
+   "z": -3.8,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 2023,
+    "hydration": 1399,
+    "bladder": 10,
+    "bowel": 46,
+    "hygiene": 38,
+    "comfort": 3,
+    "fatigue": 38,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:00",
+   "x": -0.2,
+   "z": 7.5,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1986,
+    "hydration": 1264,
+    "bladder": 19,
+    "bowel": 52,
+    "hygiene": 37,
+    "comfort": 3,
+    "fatigue": 40,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 4.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:12",
+   "x": 2,
+   "z": 44.7,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1946,
+    "hydration": 1923,
+    "bladder": 89,
+    "bowel": 97,
+    "hygiene": 36,
+    "comfort": 3,
+    "fatigue": 42,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 7.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:23",
+   "x": 4.4,
+   "z": 98,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1907,
+    "hydration": 1883,
+    "bladder": 98,
+    "bowel": 103,
+    "hygiene": 36,
+    "comfort": 2,
+    "fatigue": 44,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 18.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:34",
+   "x": 5.1,
+   "z": 122,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1884,
+    "hydration": 1859,
+    "bladder": 107,
+    "bowel": 108,
+    "hygiene": 35,
+    "comfort": 2,
+    "fatigue": 46,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.38,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:45",
+   "x": 5.1,
+   "z": 122,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1866,
+    "hydration": 1841,
+    "bladder": 116,
+    "bowel": 114,
+    "hygiene": 35,
+    "comfort": 2,
+    "fatigue": 47,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.88,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:56",
+   "x": 5.1,
+   "z": 122,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1848,
+    "hydration": 1823,
+    "bladder": 125,
+    "bowel": 119,
+    "hygiene": 34,
+    "comfort": 2,
+    "fatigue": 48,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.08,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:06",
+   "x": 5.1,
+   "z": 122,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1830,
+    "hydration": 1805,
+    "bladder": 134,
+    "bowel": 125,
+    "hygiene": 34,
+    "comfort": 2,
+    "fatigue": 49,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.58,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:17",
+   "x": 5.1,
+   "z": 122,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1812,
+    "hydration": 1787,
+    "bladder": 143,
+    "bowel": 130,
+    "hygiene": 34,
+    "comfort": 1,
+    "fatigue": 50,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.08,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:28",
+   "x": 2.5,
+   "z": 107.7,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1786,
+    "hydration": 1761,
+    "bladder": 152,
+    "bowel": 135,
+    "hygiene": 33,
+    "comfort": 1,
+    "fatigue": 52,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 2.9,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:39",
+   "x": -6.9,
+   "z": 51.9,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1744,
+    "hydration": 1718,
+    "bladder": 162,
+    "bowel": 141,
+    "hygiene": 32,
+    "comfort": 1,
+    "fatigue": 54,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 13.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:50",
+   "x": -5.4,
+   "z": 6.7,
+   "hp": 100,
+   "crowns": 136,
+   "debt": 0,
+   "needs": {
+    "calories": 1712,
+    "hydration": 1684,
+    "bladder": 171,
+    "bowel": 147,
+    "hygiene": 32,
+    "comfort": 0,
+    "fatigue": 56,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 24.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:00",
+   "x": 0.1,
+   "z": 46.3,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1674,
+    "hydration": 1646,
+    "bladder": 179,
+    "bowel": 152,
+    "hygiene": 31,
+    "comfort": 0,
+    "fatigue": 58,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 8.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:12",
+   "x": 5.1,
+   "z": 98.3,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1635,
+    "hydration": 1606,
+    "bladder": 189,
+    "bowel": 157,
+    "hygiene": 30,
+    "comfort": 0,
+    "fatigue": 60,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 19.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:23",
+   "x": 0.3,
+   "z": 99.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1600,
+    "hydration": 1570,
+    "bladder": 198,
+    "bowel": 163,
+    "hygiene": 30,
+    "comfort": 0,
+    "fatigue": 63,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 4.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:34",
+   "x": -6.4,
+   "z": 47,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1560,
+    "hydration": 1529,
+    "bladder": 207,
+    "bowel": 168,
+    "hygiene": 29,
+    "comfort": 0,
+    "fatigue": 65,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 15.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:45",
+   "x": -21.2,
+   "z": 6.2,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1523,
+    "hydration": 1491,
+    "bladder": 217,
+    "bowel": 174,
+    "hygiene": 28,
+    "comfort": 0,
+    "fatigue": 67,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 26.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:14",
+   "x": -17.1,
+   "z": -0.8,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1462,
+    "hydration": 1429,
+    "bladder": 241,
+    "bowel": 188,
+    "hygiene": 82,
+    "comfort": 18,
+    "fatigue": 71,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 3.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:25",
+   "x": 2.5,
+   "z": 33.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1425,
+    "hydration": 1391,
+    "bladder": 250,
+    "bowel": 194,
+    "hygiene": 81,
+    "comfort": 17,
+    "fatigue": 73,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 14.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:41",
+   "x": 3.2,
+   "z": 66.2,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 2083,
+    "hydration": 1329,
+    "bladder": 263,
+    "bowel": 242,
+    "hygiene": 81,
+    "comfort": 17,
+    "fatigue": 75,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:52",
+   "x": -5.3,
+   "z": 28.8,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 2048,
+    "hydration": 1204,
+    "bladder": 273,
+    "bowel": 248,
+    "hygiene": 80,
+    "comfort": 16,
+    "fatigue": 78,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 11.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:04",
+   "x": -21.3,
+   "z": -0.3,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 2017,
+    "hydration": 1171,
+    "bladder": 282,
+    "bowel": 253,
+    "hygiene": 79,
+    "comfort": 16,
+    "fatigue": 80,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 22.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:17",
+   "x": -28.1,
+   "z": -12.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1988,
+    "hydration": 1141,
+    "bladder": 7,
+    "bowel": 4,
+    "hygiene": 79,
+    "comfort": 16,
+    "fatigue": 82,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Thirsty: drinking from the cistern",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "18:27",
+   "x": -10.2,
+   "z": 0.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1894,
+    "hydration": 1757,
+    "bladder": 111,
+    "bowel": 29,
+    "hygiene": 76,
+    "comfort": 15,
+    "fatigue": 61,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 5.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "18:38",
+   "x": -14.4,
+   "z": -3.5,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1868,
+    "hydration": 1730,
+    "bladder": 120,
+    "bowel": 35,
+    "hygiene": 76,
+    "comfort": 15,
+    "fatigue": 62,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the tavern",
+    "age": 3.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "18:49",
+   "x": -3.2,
+   "z": -3.8,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1843,
+    "hydration": 1703,
+    "bladder": 130,
+    "bowel": 40,
+    "hygiene": 75,
+    "comfort": 15,
+    "fatigue": 64,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 2.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:00",
+   "x": -5.3,
+   "z": -3.2,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1818,
+    "hydration": 1676,
+    "bladder": 139,
+    "bowel": 46,
+    "hygiene": 75,
+    "comfort": 14,
+    "fatigue": 66,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 4.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:11",
+   "x": -5.3,
+   "z": -3.9,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1793,
+    "hydration": 1649,
+    "bladder": 148,
+    "bowel": 51,
+    "hygiene": 74,
+    "comfort": 14,
+    "fatigue": 68,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:23",
+   "x": -1.8,
+   "z": 5.1,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1759,
+    "hydration": 1615,
+    "bladder": 158,
+    "bowel": 57,
+    "hygiene": 73,
+    "comfort": 14,
+    "fatigue": 70,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 3.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:34",
+   "x": 7.4,
+   "z": 7.8,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1726,
+    "hydration": 1580,
+    "bladder": 167,
+    "bowel": 63,
+    "hygiene": 73,
+    "comfort": 13,
+    "fatigue": 72,
+    "stress": 92
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 3.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:45",
+   "x": -10.9,
+   "z": -9.5,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1694,
+    "hydration": 1547,
+    "bladder": 176,
+    "bowel": 68,
+    "hygiene": 72,
+    "comfort": 13,
+    "fatigue": 74,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 0.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "19:56",
+   "x": -7.2,
+   "z": -5.5,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1656,
+    "hydration": 1508,
+    "bladder": 186,
+    "bowel": 74,
+    "hygiene": 71,
+    "comfort": 13,
+    "fatigue": 76,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 3.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "07:00",
+   "x": -31.9,
+   "z": -12.1,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1253,
+    "hydration": 1165,
+    "bladder": 389,
+    "bowel": 187,
+    "hygiene": 60,
+    "comfort": 12,
+    "fatigue": 0,
+    "stress": 80
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0.2,
+    "pending": "Exhausted: going to bed",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "07:12",
+   "x": -28.1,
+   "z": -12.5,
+   "hp": 100,
+   "crowns": 138,
+   "debt": 0,
+   "needs": {
+    "calories": 1228,
+    "hydration": 1139,
+    "bladder": 7,
+    "bowel": 4,
+    "hygiene": 60,
+    "comfort": 12,
+    "fatigue": 2,
+    "stress": 77
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Thirsty: drinking from the cistern",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "07:28",
+   "x": -3.8,
+   "z": 12.1,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1890,
+    "hydration": 1691,
+    "bladder": 81,
+    "bowel": 52,
+    "hygiene": 59,
+    "comfort": 12,
+    "fatigue": 4,
+    "stress": 78
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.9,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "07:40",
+   "x": 2.7,
+   "z": 69.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1846,
+    "hydration": 1647,
+    "bladder": 90,
+    "bowel": 58,
+    "hygiene": 58,
+    "comfort": 11,
+    "fatigue": 6,
+    "stress": 79
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 12.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "07:51",
+   "x": 5.1,
+   "z": 106.2,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1800,
+    "hydration": 1600,
+    "bladder": 99,
+    "bowel": 64,
+    "hygiene": 57,
+    "comfort": 11,
+    "fatigue": 9,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 23.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:02",
+   "x": 5.1,
+   "z": 121.8,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1775,
+    "hydration": 1575,
+    "bladder": 109,
+    "bowel": 69,
+    "hygiene": 57,
+    "comfort": 11,
+    "fatigue": 10,
+    "stress": 84
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:13",
+   "x": -0.8,
+   "z": 90.4,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1740,
+    "hydration": 1540,
+    "bladder": 118,
+    "bowel": 75,
+    "hygiene": 56,
+    "comfort": 10,
+    "fatigue": 12,
+    "stress": 84
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 5.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:24",
+   "x": -3.7,
+   "z": 37.7,
+   "hp": 100,
+   "crowns": 130,
+   "debt": 0,
+   "needs": {
+    "calories": 1701,
+    "hydration": 1500,
+    "bladder": 127,
+    "bowel": 80,
+    "hygiene": 55,
+    "comfort": 10,
+    "fatigue": 15,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 16.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:34",
+   "x": -6.1,
+   "z": 3.7,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1676,
+    "hydration": 1473,
+    "bladder": 136,
+    "bowel": 85,
+    "hygiene": 55,
+    "comfort": 10,
+    "fatigue": 16,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.5,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:45",
+   "x": 1.5,
+   "z": 59.3,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1631,
+    "hydration": 1428,
+    "bladder": 145,
+    "bowel": 91,
+    "hygiene": 54,
+    "comfort": 9,
+    "fatigue": 19,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 11.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "08:57",
+   "x": 5.1,
+   "z": 108.7,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1595,
+    "hydration": 1391,
+    "bladder": 154,
+    "bowel": 96,
+    "hygiene": 53,
+    "comfort": 9,
+    "fatigue": 21,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 22.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "09:08",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1575,
+    "hydration": 1369,
+    "bladder": 163,
+    "bowel": 102,
+    "hygiene": 53,
+    "comfort": 9,
+    "fatigue": 22,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "09:19",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1556,
+    "hydration": 1351,
+    "bladder": 173,
+    "bowel": 108,
+    "hygiene": 53,
+    "comfort": 8,
+    "fatigue": 23,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "09:30",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1538,
+    "hydration": 1332,
+    "bladder": 182,
+    "bowel": 113,
+    "hygiene": 52,
+    "comfort": 8,
+    "fatigue": 24,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "09:41",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1519,
+    "hydration": 1314,
+    "bladder": 191,
+    "bowel": 119,
+    "hygiene": 52,
+    "comfort": 8,
+    "fatigue": 26,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.9,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "09:52",
+   "x": 2.7,
+   "z": 109,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1493,
+    "hydration": 1288,
+    "bladder": 200,
+    "bowel": 124,
+    "hygiene": 51,
+    "comfort": 8,
+    "fatigue": 27,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 2.7,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "10:03",
+   "x": 0.2,
+   "z": 53.2,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1451,
+    "hydration": 1245,
+    "bladder": 210,
+    "bowel": 130,
+    "hygiene": 51,
+    "comfort": 7,
+    "fatigue": 29,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 13.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "10:15",
+   "x": 0.1,
+   "z": 6.7,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1419,
+    "hydration": 1211,
+    "bladder": 219,
+    "bowel": 135,
+    "hygiene": 50,
+    "comfort": 7,
+    "fatigue": 31,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 24.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "10:26",
+   "x": -24.8,
+   "z": -9.5,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1391,
+    "hydration": 1882,
+    "bladder": 289,
+    "bowel": 181,
+    "hygiene": 49,
+    "comfort": 7,
+    "fatigue": 33,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 8.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "10:45",
+   "x": -2.3,
+   "z": 22.1,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 2038,
+    "hydration": 1722,
+    "bladder": 15,
+    "bowel": 49,
+    "hygiene": 48,
+    "comfort": 6,
+    "fatigue": 36,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 7.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "10:56",
+   "x": 3.8,
+   "z": 73.8,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1999,
+    "hydration": 1682,
+    "bladder": 24,
+    "bowel": 55,
+    "hygiene": 48,
+    "comfort": 6,
+    "fatigue": 38,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 18.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "11:07",
+   "x": 5.1,
+   "z": 119.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1967,
+    "hydration": 1649,
+    "bladder": 33,
+    "bowel": 60,
+    "hygiene": 47,
+    "comfort": 6,
+    "fatigue": 41,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 29.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "11:18",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1949,
+    "hydration": 1630,
+    "bladder": 43,
+    "bowel": 66,
+    "hygiene": 47,
+    "comfort": 5,
+    "fatigue": 42,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "11:30",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1930,
+    "hydration": 1611,
+    "bladder": 52,
+    "bowel": 71,
+    "hygiene": 46,
+    "comfort": 5,
+    "fatigue": 43,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.4,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "11:41",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1911,
+    "hydration": 1593,
+    "bladder": 61,
+    "bowel": 77,
+    "hygiene": 46,
+    "comfort": 5,
+    "fatigue": 44,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.9,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "11:52",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1893,
+    "hydration": 1574,
+    "bladder": 71,
+    "bowel": 82,
+    "hygiene": 46,
+    "comfort": 5,
+    "fatigue": 45,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "12:03",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1874,
+    "hydration": 1556,
+    "bladder": 80,
+    "bowel": 88,
+    "hygiene": 45,
+    "comfort": 5,
+    "fatigue": 46,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 0.6,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 53,
+   "clock": "12:14",
+   "x": 5.1,
+   "z": 121.9,
+   "hp": 100,
+   "crowns": 126,
+   "debt": 0,
+   "needs": {
+    "calories": 1856,
+    "hydration": 1537,
+    "bladder": 89,
+    "bowel": 93,
+    "hygiene": 45,
+    "comfort": 4,
+    "fatigue": 47,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 1.1,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  }
+ ],
+ "B": [
+  {
+   "day": 49,
+   "clock": "13:50",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1758,
+    "hydration": 1883,
+    "bladder": 121,
+    "bowel": 77,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 58,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 12.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:01",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1739,
+    "hydration": 1864,
+    "bladder": 131,
+    "bowel": 82,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 59,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 23,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:13",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1721,
+    "hydration": 1845,
+    "bladder": 140,
+    "bowel": 88,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 60,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 33.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:24",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1702,
+    "hydration": 1827,
+    "bladder": 149,
+    "bowel": 94,
+    "hygiene": 55,
+    "comfort": 14,
+    "fatigue": 62,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 44.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:35",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1683,
+    "hydration": 1808,
+    "bladder": 159,
+    "bowel": 99,
+    "hygiene": 55,
+    "comfort": 14,
+    "fatigue": 63,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 55.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:46",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1665,
+    "hydration": 1789,
+    "bladder": 168,
+    "bowel": 105,
+    "hygiene": 55,
+    "comfort": 13,
+    "fatigue": 64,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 66.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:57",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1646,
+    "hydration": 1771,
+    "bladder": 177,
+    "bowel": 110,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 65,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 77.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:08",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1628,
+    "hydration": 1752,
+    "bladder": 186,
+    "bowel": 116,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 66,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 88.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:20",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1609,
+    "hydration": 1734,
+    "bladder": 196,
+    "bowel": 121,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 67,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 99.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:31",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1590,
+    "hydration": 1715,
+    "bladder": 205,
+    "bowel": 127,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 68,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 110.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:42",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1572,
+    "hydration": 1696,
+    "bladder": 214,
+    "bowel": 133,
+    "hygiene": 53,
+    "comfort": 12,
+    "fatigue": 69,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 121.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:53",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1553,
+    "hydration": 1678,
+    "bladder": 224,
+    "bowel": 138,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 71,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 132,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "16:04",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1535,
+    "hydration": 1659,
+    "bladder": 233,
+    "bowel": 144,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 72,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 142.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "16:15",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1516,
+    "hydration": 1641,
+    "bladder": 242,
+    "bowel": 149,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 73,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 153.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "16:26",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1497,
+    "hydration": 1622,
+    "bladder": 252,
+    "bowel": 155,
+    "hygiene": 51,
+    "comfort": 12,
+    "fatigue": 74,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 164.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "16:38",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1479,
+    "hydration": 1603,
+    "bladder": 261,
+    "bowel": 161,
+    "hygiene": 51,
+    "comfort": 12,
+    "fatigue": 75,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 175.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "16:49",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1460,
+    "hydration": 1585,
+    "bladder": 270,
+    "bowel": 166,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 76,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 10.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:00",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1442,
+    "hydration": 1566,
+    "bladder": 279,
+    "bowel": 172,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 77,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 10.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:11",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1423,
+    "hydration": 1548,
+    "bladder": 289,
+    "bowel": 177,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 78,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 21.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:22",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1404,
+    "hydration": 1529,
+    "bladder": 298,
+    "bowel": 183,
+    "hygiene": 49,
+    "comfort": 11,
+    "fatigue": 79,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 32.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:33",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1386,
+    "hydration": 1510,
+    "bladder": 307,
+    "bowel": 188,
+    "hygiene": 49,
+    "comfort": 11,
+    "fatigue": 81,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 43.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:45",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1367,
+    "hydration": 1492,
+    "bladder": 317,
+    "bowel": 194,
+    "hygiene": 49,
+    "comfort": 10,
+    "fatigue": 82,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 54,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:56",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1349,
+    "hydration": 1473,
+    "bladder": 326,
+    "bowel": 200,
+    "hygiene": 48,
+    "comfort": 10,
+    "fatigue": 83,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 64.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:07",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1330,
+    "hydration": 1455,
+    "bladder": 335,
+    "bowel": 205,
+    "hygiene": 48,
+    "comfort": 10,
+    "fatigue": 84,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 75.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:18",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1311,
+    "hydration": 1436,
+    "bladder": 345,
+    "bowel": 211,
+    "hygiene": 47,
+    "comfort": 10,
+    "fatigue": 85,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 86.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:29",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1293,
+    "hydration": 1417,
+    "bladder": 354,
+    "bowel": 216,
+    "hygiene": 47,
+    "comfort": 10,
+    "fatigue": 86,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 97.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:40",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1274,
+    "hydration": 1399,
+    "bladder": 363,
+    "bowel": 222,
+    "hygiene": 47,
+    "comfort": 9,
+    "fatigue": 87,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 108.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:52",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1255,
+    "hydration": 1380,
+    "bladder": 372,
+    "bowel": 227,
+    "hygiene": 46,
+    "comfort": 9,
+    "fatigue": 88,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 119.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:03",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1237,
+    "hydration": 1362,
+    "bladder": 382,
+    "bowel": 233,
+    "hygiene": 46,
+    "comfort": 9,
+    "fatigue": 90,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 130.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:14",
+   "x": 262,
+   "z": 8,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1218,
+    "hydration": 1343,
+    "bladder": 391,
+    "bowel": 239,
+    "hygiene": 46,
+    "comfort": 9,
+    "fatigue": 91,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 141.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  }
+ ],
+ "continue": "ContinueDay 49, 13:36",
+ "modeAtStart": "story",
+ "A_history": [
+  {
+   "id": 749,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2337.6,
+   "to": 2338.8
+  },
+  {
+   "id": 750,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2338.9,
+   "to": 2340.1
+  },
+  {
+   "id": 751,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2340.2,
+   "to": 2341.4
+  },
+  {
+   "id": 752,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2341.5,
+   "to": 2342.7
+  },
+  {
+   "id": 753,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2342.8,
+   "to": 2344
+  },
+  {
+   "id": 754,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2344.1,
+   "to": 2345.3
+  },
+  {
+   "id": 755,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2345.4,
+   "to": 2346.6
+  },
+  {
+   "id": 756,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2346.7,
+   "to": 2347.9
+  },
+  {
+   "id": 757,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2348,
+   "to": 2349.2
+  },
+  {
+   "id": 758,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2349.3,
+   "to": 2350.5
+  },
+  {
+   "id": 759,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2350.6,
+   "to": 2351.8
+  },
+  {
+   "id": 760,
+   "label": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 2351.9,
+   "to": 2353.1
+  }
+ ],
+ "A_log": [
+  "Ate a loaf from the pack",
+  "◇ Search the tallest of the Whisper Stones for a ring",
+  "Needs the privy",
+  "Thirsty: drinking from the cistern",
+  "Exhausted: going to bed",
+  "Strolling to the well",
+  "Strolling to the chapel",
+  "Strolling to the tavern",
+  "Strolling to the board",
+  "Strolling to the home",
+  "Strolling to the chapel",
+  "Strolling to the well",
+  "Strolling to the chapel",
+  "Strolling to the well",
+  "Strolling to the home",
+  "Strolling to the smithy",
+  "Strolling to the chapel",
+  "Strolling to the gate",
+  "Strolling to the chapel",
+  "Strolling to the smithy",
+  "Exhausted: going to bed",
+  "Needs the privy",
+  "Thirsty: drinking from the cistern",
+  "A quiet knock → Sell him one box of rounds (+8 crowns)",
+  "A quiet knock → Go on with the day",
+  "Ate a loaf from the pack",
+  "Restocking at the market",
+  "Market stall → Buy · 4",
+  "Market stall → Done",
+  "◇ Search the tallest of the Whisper Stones for a ring",
+  "Fighting a shade",
+  "◇ Search the tallest of the Whisper Stones for a ring",
+  "Restocking at the market",
+  "Market stall → Buy · 2",
+  "Market stall → Done",
+  "◇ Search the tallest of the Whisper Stones for a ring",
+  "Thirsty: drinking at the well",
+  "Needs the privy",
+  "Ate a loaf from the pack",
+  "◇ Search the tallest of the Whisper Stones for a ring"
+ ],
+ "A_errors": [],
+ "B_log": [
+  "Auto play on",
+  "◇ Search the tallest of the Whisper Stones for a ring",
+  "Exhausted: going to bed",
+  "Needs the privy"
+ ],
+ "B_errors": []
+}

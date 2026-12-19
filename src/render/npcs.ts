@@ -114,6 +114,10 @@ export class Townsfolk {
    *  the source walker always has). The game sets it to its navigation (sim/nav detourVia), so a walk whose straight
    *  line meets a wall goes round by the door instead of sliding along the wall. Never asked for Stage B life stops. */
   static router: ((from: [number, number], to: [number, number]) => [number, number][] | null) | null = null;
+  /** Playtest pass (trace, read-only for the game): seconds each walker spent passing through walls in the player's
+   *  sight (the F5 walk-through or walk() giving up), and the first few places it happened. Evidence only. */
+  static ghost: Record<string, { s: number; at: [number, number][] }> = {};
+  private noteGhost(dt: number) { const r = Townsfolk.ghost[this.def.id] ??= { s: 0, at: [] }; r.s += dt; const p: [number, number] = [+this.pos.x.toFixed(1), +this.pos.z.toFixed(1)]; if (r.at.length < 6 && !r.at.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 4)) r.at.push(p); }
   constructor(public def: NpcDef) {
     this.h = new Humanoid(def.look); this.root = this.h.root;
     if (def.id === 'bram') this.h.handLSlot.add(makeLoaf());
@@ -180,9 +184,9 @@ export class Townsfolk {
       if (goal !== this.goal) { this.goal = goal; this.bestD = dist; this.noGainT = 0; }
       else if (dist < this.bestD - 0.25) { this.bestD = dist; this.noGainT = 0; } else this.noGainT += dt;
       const through = this.noGainT > 2 && !this.noGhost && !hold;
-      if (far || through) { const dx = target.x - this.pos.x, dz = target.z - this.pos.z; this.pos.x += dx / dist * step; this.pos.z += dz / dist * step; heading = Math.atan2(dx, dz); }
+      if (far || through) { if (through && !far) this.noteGhost(dt); const dx = target.x - this.pos.x, dz = target.z - this.pos.z; this.pos.x += dx / dist * step; this.pos.z += dz / dist * step; heading = Math.atan2(dx, dz); }
       else heading = this.walk(target, step);
-      if (heading === null) { this.stuckT += dt; if (this.stuckT > 3 && !this.noGhost) { this.pos.x += (target.x - this.pos.x) / dist * step; this.pos.z += (target.z - this.pos.z) / dist * step; } }
+      if (heading === null) { this.stuckT += dt; if (this.stuckT > 3 && !this.noGhost) { if (!far) this.noteGhost(dt); this.pos.x += (target.x - this.pos.x) / dist * step; this.pos.z += (target.z - this.pos.z) / dist * step; } }
       else this.stuckT = 0;
       const want = heading === null ? this.yaw : heading + Math.PI;
       let dl = want - this.yaw; while (dl > Math.PI) dl -= 2 * Math.PI; while (dl < -Math.PI) dl += 2 * Math.PI; this.yaw += dl * Math.min(1, dt * 7);

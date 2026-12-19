@@ -33,8 +33,12 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   bot.stageSeen[key] = bot.stageSeen[key] ?? s.minutes;
   if (s.minutes - bot.stageSeen[key] > 2 * 1440 && !bot.cooldown['stall:' + key]) { mem.stalls[key] = (mem.stalls[key] ?? 0) + 1; bot.cooldown['stall:' + key] = bot.bt + 600; learn(`"${o.text.slice(0, 60)}" stalled: trying something different`); }
   const label = (o.kind === 'main' ? '◆ ' : '◇ ') + o.text;
-  if (o.kind === 'main' && !o.id.startsWith('mq')) return null;
-  if (!o.id.startsWith('mq') && (/at night|after dark|after 20:00/i.test(o.text) || h >= 18 || h < 6 || s.hp < 60 || (mem.stalls[key] ?? 0) >= 2)) return null;
+  // Playtest pass: after the true ending (free play) the main line is the Charter's (mbx_m01–mbx_m12). Before this
+  // the Story plan skipped every main quest that was not mq*, so from a post-ending save it patrolled forever.
+  const charterMain = o.kind === 'main' && o.id.startsWith('mbx_') && !!s.story.freePlay;
+  if (o.kind === 'main' && !o.id.startsWith('mq') && !charterMain) return null;
+  if (!o.id.startsWith('mq') && !charterMain && (/at night|after dark|after 20:00/i.test(o.text) || h >= 18 || h < 6 || s.hp < 60 || (mem.stalls[key] ?? 0) >= 2)) return null;
+  if (charterMain && (s.hp < 45 || h >= 22 || h < 6)) return null;                 // the Charter's people keep day hours
   // the very first stage: eat and drink at home (bread counts as eating)
   if (o.id === 'mq0' && o.stage === 0) {
     if (!g.GS.tally(s, 'ate')) { if ((s.inventory.bread ?? 0) > 0) { if (ready('eat')) { tap(bind(g, 'quickEat')); bot.cooldown.eat = bot.bt + 4; say('Ate a loaf (first quest)'); } return null; } return shopTask(g, ['bread', 'bread'], label + ': buying bread'); }
@@ -53,7 +57,20 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   const order = stone ? (towerFirst ? ['tolan', 'maren'] : ['maren', 'tolan']) : null;
   const anyTalk = order ? order.map(id => folkById(g, id)).find((f: any) => f && has(f)) : g.folk.find(has);
   if (stone && !anyTalk) { const f = folkById(g, order![0]); if (f && f.present && areaAt(f.pos.x, f.pos.z)) return { label: label + ' (finding ' + f.def.name + ')', x: f.pos.x, z: f.pos.z, near: 2.5 }; }
+  // Playtest pass: a stage whose only step left is a one-way choice (TalkOpt.commit) is the player's to make. The bot
+  // goes to the person, says so once, and waits there; it never presses it (world.ts pressable) and never wanders off
+  // to retry it. Answering it in the normal talk window (two presses) moves the stage on and the bot carries on.
+  if (!anyTalk && charterMain) {
+    const wait = decisionWaiting(g, o);
+    if (wait) {
+      const f = folkById(g, wait.npc);
+      if (bot.waitWhy !== wait.label) { bot.waitWhy = wait.label; say(`Waiting for you: ${wait.label} (${f?.def?.name ?? wait.npc})`); learn(`Left a decision for the player: ${wait.label}`); }
+      if (f && f.present && areaAt(f.pos.x, f.pos.z)) return { label: `Waiting for your decision: ${wait.label}`, x: f.pos.x, z: f.pos.z, near: 3, hold: () => decisionWaiting(g, o)?.label === wait.label };
+      return null;
+    }
+  }
   if (anyTalk) {
+    bot.waitWhy = '';
     // a night-time subject (the gate): wait for the dark, ready and rested
     if (/After 20:00|after dark/i.test(o.text)) {
       const gp = g.world.places.gate, waitAt = { x: gp.x + 1.5, z: gp.z - 5 };
@@ -65,7 +82,8 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   }
   if (!r) return null;
   if (r.npc) return null;                                                     // they have nothing to say yet
-  if (areaAt(r.x, r.z)?.id !== 'vale') return null;                           // beyond Millbrook and the Vale: not on the ending's road
+  if (!charterMain && areaAt(r.x, r.z)?.id !== 'vale') return null;           // beyond Millbrook and the Vale: not on the ending's road
+  if (charterMain && !areaAt(r.x, r.z)) return null;
   // the big fights: ready first
   if (big && want && /mill_door|chapel_door|gate/.test(where)) {
     const p = prepTask(g, want, label); if (!p || !p.label.endsWith('ready')) return p;
@@ -73,8 +91,39 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   }
   if (where === 'gate') return { label, x: r.x, z: r.z + 4, near: 3, hold: () => !g.S.flag(g.s, 'gateHeld'), fightR: 40 };
   if (o.id === 'well' && /After dark/.test(o.text) && !night(h)) return null;
-  if (r.use) return useTask(g, label, r.use, undefined, undefined, 'q:' + r.use, 20);
+  if (r.use) { const id = productiveUse(g, key, r.use); return id ? useTask(g, label + (id !== r.use ? ' (looking nearby)' : ''), id, undefined, undefined, 'q:' + id, 20) : null; }
   return { label, x: r.x, z: r.z, near: 3 };
+}
+
+/** Playtest pass: the one-way choice a Charter stage is waiting on, if that is all that is left of it: the person who
+ *  offers it is on hand, and nothing else for this stage can be pressed. */
+export function decisionWaiting(g: any, o: { id: string; stage: number }): { npc: string; label: string } | null {
+  const q = g.S.quest(o.id), st = q?.stages?.[o.stage]; if (!st?.talks) return null;
+  const open = st.talks.map((t: any, i: number) => ({ t, key: `stage:${o.id}:${o.stage}:${i}` })).filter(({ t }: any) => !t.cond || t.cond(g.s));
+  const pressNow = open.filter(({ t, key }: any) => pressable(g, key, t.label));
+  const commit = open.find(({ t }: any) => t.commit);
+  if (!commit || pressNow.some(({ t }: any) => !t.preview && !/another day|not today|later|withdraw/i.test(t.label))) return null;
+  const all = open.filter(({ t }: any) => t.commit && t.npc === commit.t.npc).map(({ t }: any) => t.label.replace(/ \(final\)$/, '').replace(/\.$/, ''));
+  return { npc: commit.t.npc, label: all.join(' / ') };
+}
+
+/** Playtest pass: bounded retries for a quest's "use this" step. The baseline showed the bot using the Whisper Stones'
+ *  cairn every 1.2 s for four game days: Widow Cael's ring stage points its compass at the cairn, but the ring is
+ *  under the offering stone beside it. A use that leaves the quests, the pack and the story flags exactly as they were
+ *  counts as a miss; after two misses the bot tries the other things within 8 m of it, nearest first; when those
+ *  miss too it leaves the stage alone until something changes (the next game day, or the stage). */
+const useTrack: { key: string; id: string; sig: string; misses: number; tried: string[]; restUntil: number; at0: number } = { key: '', id: '', sig: '', misses: 0, tried: [], restUntil: 0, at0: 0 };
+const sigOf = (g: any) => { const s = g.s; return JSON.stringify([Object.entries(s.quests).map(([k, v]: any) => k + v.state + v.stage), Object.values(s.inventory).reduce((a: number, b: any) => a + b, 0), Object.keys(s.story.flags).length, s.flags.notesRead.length, s.carryingCrate]); };
+export function productiveUse(g: any, key: string, id: string): string | null {
+  const t = useTrack, now = g.s.minutes;
+  if (t.key !== key) Object.assign(t, { key, id, sig: sigOf(g), misses: 0, tried: [id], restUntil: 0, at0: bot.lastUsedAt });
+  if (now < t.restUntil) return null;
+  const sig = sigOf(g);
+  if (bot.lastUsed === t.id && bot.lastUsedAt > t.at0) { if (sig === t.sig) t.misses++; else t.misses = 0; t.sig = sig; t.at0 = bot.lastUsedAt; }
+  if (t.misses < 2) return t.id;
+  const it = g.world.interactables.find((i: any) => i.id === id), near = it ? g.world.interactables.filter((i: any) => !i.hidden && !t.tried.includes(i.id) && i.pos.distanceTo(it.pos) < 8).sort((a: any, b: any) => a.pos.distanceTo(it.pos) - b.pos.distanceTo(it.pos)) : [];
+  if (near.length) { t.id = near[0].id; t.tried.push(t.id); t.misses = 0; say(`Using ${id} changed nothing twice: trying ${t.id} beside it`); return t.id; }
+  t.restUntil = now + 1440; t.id = id; t.tried = [id]; t.misses = 0; learn(`"${key}": nothing here answers; leaving it for a day`); return null;
 }
 
 /** What the Story needs from safety: the main quest, whether it is a night stage, the big fight ahead and what to
@@ -175,7 +224,7 @@ function storyButtons(m: HTMLElement): HTMLElement[] {
     if (/When do you need me/.test(l)) return false;
     const qid = b.dataset.story!.split(':')[1], q = W.__game.S.quest(qid);
     if (!pressable(W.__game, b.dataset.story!, l)) return false;     // N03: never a preview, never an unaccepted one-way choice
-    return qid.startsWith('mq') || q?.kind === 'side';                // the roads beyond the Vale are not the ending's road
+    return qid.startsWith('mq') || q?.kind === 'side' || (qid.startsWith('mbx_') && !!W.__game.s.story.freePlay);   // the Charter after the ending
   }).sort((a, b) => (/stage:mq|offer:mq/.test(b.dataset.story!) ? 1 : 0) - (/stage:mq|offer:mq/.test(a.dataset.story!) ? 1 : 0));
 }
 

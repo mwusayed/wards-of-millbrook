@@ -48,7 +48,8 @@ export function objectives(g: any) {
     const text = typeof st.text === 'function' ? st.text(s) : st.text, where = typeof st.where === 'function' ? st.where(s) : (st.where ?? null);
     out.push({ id: q.id, kind: q.kind, stage: p.stage, text, where });
   }
-  const rank = (o: { id: string; kind: string }) => o.id.startsWith('mq') ? 0 : o.kind === 'main' ? 2 : 1;
+  // the base main line first, then (playtest pass) the Charter's main line once the game is in free play, then side stories
+  const rank = (o: { id: string; kind: string }) => o.id.startsWith('mq') ? 0 : o.kind === 'main' ? (s.story.freePlay ? 0.5 : 2) : 1;
   return out.sort((a, b) => rank(a) - rank(b));
 }
 /** Where a quest's "where" is on the map (as the game's compass resolves it): a person, a place or a thing to use. */
