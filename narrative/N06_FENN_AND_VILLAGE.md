@@ -36,3 +36,28 @@ labor, their own included. Fenn makes his own decisions. His help later is one a
 a reserve always available, a kill counting as evidence); each was caught. Browser route F: 44/44 from the real post-game
 save on build `01e186ceeb8eae0c`. FE04's slate gained a line for Fenn's copied answer after that run, and the node suites
 cover it. Screenshots F01–F05 in `playcanvas/audit/n06`.
+
+## Batch B: village standalones S02–S05
+
+Code: `src/sim/charter_village.ts`; tests `tests/charter_village.test.ts`; browser route V. None of these has a villain or a
+reward beyond the thing put right (the cards say "reward: none"). The recipient role in S05 is Maren; the chapel's
+night shelter is hers already (N05).
+
+| Object | Where (x, z) | Shown |
+|---|---|---|
+| The Tankard chair on Widow Cael's step | by her door, outside (23.45, -0.3); stand at (22.7, -0.3) | until the chair is settled |
+| The Wardbreak song sheet (later: the restored verse beneath) | inside the Tankard, on the east wall (-12.17, 10.2); stand at (-12.9, 10.2) | from free play on |
+| Sera's awning and rain barrel (later: a gutter, or two diverters) | her door on the store's east side (-21.35, 17.2); stand at (-21.0, 18.4) | from free play on |
+| Dorran's grindstone corner, its puddle (gone once fixed) | south of her door (-21.45, 15.0); stand at (-20.8, 15.0) | from free play on |
+
+| Quest | Objectives | Decision | Later |
+|---|---|---|---|
+| S02 The Chair at Supper | Cael's leave (outside only: nothing needs her interior); Tomlin on the chair; the chalk under the seat, "HEAD OF TABLE", from the wake; how Cael lays her table | wipe the chalk and keep it as a reading chair, or one quiet evening and back to the Tankard. Neither summons anyone | her table seen laid her way; the chair inside or returned with a note |
+| S03 The Song with a Missing Verse | Tomlin's and Petch's verses (original words), neither called wrong; the sheet with the repeated line | one joined verse or both as alternatives, both credited; the player only listens | that evening the song is sung, with its words in the log, so it works muted |
+| S04 A Window for the Rain | a pail poured over the awning (no rain or weather system needed); two routes paced from the grindstone; Dorran's brackets | a shared gutter with cleaning in turns, or two diverters each cleaned by its own side; the step stays clear in both | the gutter or the lips are seen; the puddle is gone |
+| S05 The Parcel That Could Wait | the courier notice; the sealed parcel's manifest (never opened); Maren: the stove damper first, before 18:00 | carry the damper yourself, or Bram on his 07:00 round if he agrees; the framed copy is scheduled | a missed time is moved on, never failed, and the parcel is never lost; the notice is rewritten as urgent (safety) and ceremonial |
+
+**Validation.** `tests/charter_village.test.ts`: 6 tests, passing. Two guards were broken on purpose (the chair read
+without leave, a missed time never noticed) and both were caught. The earlier suites caught two wording slips, and both were fixed: Cael's hours, which N04 keeps as "by day", and an objective that said "listen", which the no-sound rule forbids. Browser route V: 40/40 from the real post-game save on build `edd21a14bbf58bfe`, including a missed appointment, a reload, and no item or crown changed. The first screenshots
+showed the song sheet buried in the Tankard's wall (the shell is 0.3 m thick, the collider is not). It was moved to the
+inner face and rechecked. Screenshots V01–V04 in `playcanvas/audit/n06`.

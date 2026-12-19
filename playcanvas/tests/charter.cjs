@@ -652,12 +652,80 @@ async function routeF(b) {
   return [...errs, ...r2.errs];
 }
 
+/** Route V (N06 batch B): four village standalones from the real save: the chair kept, a joined verse, a shared gutter,
+ *  and the damper carried by hand after the first time is missed. No crowns, items or base quests change. */
+async function routeV(b) {
+  const R = 'V';
+  const { p, errs } = await open(b, JSON.stringify(FIX.free), 109);
+  let u;
+  const d0 = await day(p);
+  const walk = await ev(p, () => { const g = window.__game; return ['mbx_chair', 'mbx_songsheet', 'mbx_awning', 'mbx_grindcorner'].map(id => { const it = g.world.interactables.find(i => i.id === id), x = it.pos.x + 0.3 * Math.sin(it.facing), z = it.pos.z + 0.3 * Math.cos(it.facing);
+    const r = g.nav.route({ floor: 'town', x: 0, z: 6 }, { floor: 'town', x, z }); return { id, ok: r.ok, reason: r.reason ?? null, length: r.ok ? Math.round(r.length) : null }; }); });
+  check(R, "each village object's standing spot can be walked to from the square", walk.every(w => w.ok), walk);
+  await until(p, d0 + 1, 7);
+  must(await use(p, 'mbx_receipt'), R, 'M01: the receipt'); must(await use(p, 'mbx_notice'), R, 'M01: the notice');
+  await until(p, d0 + 1, 9);
+  must(await talk(p, 'tolan', 'Will you register it'), R, 'M01: registered'); must(await talk(p, 'tolan', 'Keep it at home. File', true), R, 'M01: kept at home');
+  const w0 = await ev(p, () => ({ inv: JSON.stringify(window.__game.s.inventory), crowns: window.__game.s.crowns }));
+  // ── S02 ──
+  await until(p, d0 + 1, 10);
+  must(await talk(p, 'cael', 'Tankard chair on your step'), R, 'Cael offers The Chair at Supper');
+  if (SHOTS) await shot(p, 'V01-chair-on-step', { x: 21.6, z: -1.2, tx: 23.45, tz: -0.3, pitch: -0.35 });
+  u = must(await use(p, 'mbx_chair'), R, 'E on her step picks the chair');
+  check(R, 'without her leave the chair tells nothing', /you would ask before/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'cael', 'May I look the chair over'), R, 'leave given, outside only'); must(await talk(p, 'tomlin', 'One of your chairs'), R, 'Tomlin: keep it or send it');
+  u = must(await use(p, 'mbx_chair'), R, 'the chair turned over');
+  check(R, 'the old chalk says HEAD OF TABLE', /HEAD OF TABLE/.test(u.logged?.join(' ')), u);
+  must(await talk(p, 'cael', 'How do you mean the table'), R, 'the table plan'); must(await talk(p, 'cael', 'Wipe the chalk', true), R, 'the chair stays, by her window');
+  // ── S03 ──
+  must(await talk(p, 'tomlin', 'sing that one line twice'), R, 'Tomlin offers The Song with a Missing Verse');
+  must(await talk(p, 'tomlin', 'How does the verse go'), R, 'Tomlin\'s verse'); must(await talk(p, 'petch', 'missing verse'), R, 'Petch\'s verse');
+  if (SHOTS) await shot(p, 'V02-song-sheet', { x: -14.5, z: 9.4, tx: -12.08, tz: 10.2, pitch: 0 });
+  must(await use(p, 'mbx_songsheet'), R, 'E inside the Tankard picks the song sheet');
+  must(await talk(p, 'tomlin', 'One joined verse', true), R, 'one joined verse, both credited');
+  // ── S04 ──
+  must(await talk(p, 'sera', 'New awning'), R, 'Sera offers A Window for the Rain');
+  if (SHOTS) await shot(p, 'V03-awning', { x: -18.2, z: 16.0, tx: -21.4, tz: 17.2, pitch: 0.12 });
+  u = must(await use(p, 'mbx_awning'), R, 'E at her door picks the awning');
+  check(R, 'the poured pail shows the runoff onto Dorran\'s corner (no rain needed)', /straight onto the corner/.test(u.logged?.join(' ')), u);
+  must(await use(p, 'mbx_grindcorner'), R, 'both routes measured from the corner');
+  must(await talk(p, 'dorran', 'brackets'), R, 'Dorran: brackets, and who cleans'); must(await talk(p, 'sera', 'A shared gutter', true), R, 'a shared gutter');
+  // ── S05: the first time is missed ──
+  await until(p, d0 + 1, 11);
+  must(await talk(p, 'maren', 'waiting on anything'), R, 'Maren offers The Parcel That Could Wait');
+  must(await use(p, 'mbx_notice'), R, 'the courier notice'); must(await talk(p, 'tolan', 'by its manifest'), R, 'the manifest, unopened');
+  must(await talk(p, 'maren', 'Which do you need first'), R, 'the damper first, before six');
+  must(await talk(p, 'maren', 'You carry the damper', true), R, 'the player carries the damper');
+  await until(p, d0 + 1, 19);
+  u = must(await talk(p, 'maren', 'I missed the time'), R, 'missed: rescheduled, not failed');
+  check(R, 'a new time is offered and the quest is still open', /Tomorrow, before six/.test(u.line) && (await ev(p, () => window.__ch.state('mbx_s05'))).startsWith('active'), u.line);
+  await until(p, d0 + 2, 10);
+  must(await talk(p, 'dorran', 'damper ready'), R, 'the damper from the forge'); must(await talk(p, 'maren', 'Here\'s the damper'), R, 'delivered in time');
+  must(await talk(p, 'tolan', 'isn\'t urgent'), R, 'the priority corrected');
+  u = must(await use(p, 'mbx_notice'), R, 'the board shows the two columns');
+  check(R, 'urgent safety work and ceremonial errands are told apart', /Urgent \(safety\)/.test(u.logged?.join(' ')) && /Ceremonial/.test(u.logged?.join(' ')), u);
+  await until(p, d0 + 3, 20);
+  const end = await ev(p, () => ({ q: ['mbx_s02', 'mbx_s03', 'mbx_s04', 'mbx_s05'].map(window.__ch.state), shown: ['s02', 's03', 's04', 's05'].map(k => window.__game.S.flag(window.__game.s, 'mbx:c:' + k) > 0),
+    objs: { chair: window.__ch.visible('mbx_chair_seat'), gutter: window.__ch.visible('mbx_gutter'), verse: window.__ch.visible('mbx_songsheet_new') }, inv: JSON.stringify(window.__game.s.inventory), crowns: window.__game.s.crowns }));
+  check(R, 'all four done and shown once; the chair is in, the gutter and the new verse are up; no item or crown changed', end.q.every(x => x.startsWith('done')) && end.shown.every(Boolean) && !end.objs.chair && end.objs.gutter && end.objs.verse && end.inv === w0.inv && end.crowns === w0.crowns, end);
+  if (SHOTS) await shot(p, 'V04-gutter', { x: -18.2, z: 16.0, tx: -21.4, tz: 17.2, pitch: 0.12 });
+  const saved = await ev(p, k => localStorage.getItem(k), KEY);
+  const flags = Object.fromEntries(Object.entries(JSON.parse(saved).s.story.flags).filter(([k]) => k.startsWith('mbx:')).sort());
+  await p.close();
+  const r2 = await open(b, saved, 109);
+  const back = await ev(r2.p, () => ({ flags: window.__ch.flags(), q: ['mbx_s02', 'mbx_s03', 'mbx_s04', 'mbx_s05'].map(window.__ch.state), gutter: window.__ch.visible('mbx_gutter') }));
+  const sub = Object.fromEntries(Object.entries(back.flags).filter(([k]) => k in flags));
+  check(R, 'after a reload: every saved key, quest and the gutter are back', JSON.stringify(sub) === JSON.stringify(flags) && back.q.every(x => x.startsWith('done')) && back.gutter, back.q);
+  await r2.p.close();
+  return [...errs, ...r2.errs];
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await launch();
   const errs = [];
   const only = (process.env.ROUTES || '').split(',').filter(Boolean);
-  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
+  for (const r of [routeA, routeB, routeC, routeL, routeM, routeY, routeR, routeF, routeV].filter(r => !only.length || only.includes(r.name.slice(5)))) { try { errs.push(...await r(b)); } catch (e) { check(r.name, 'route ran to the end', false, String(e).slice(0, 400)); } }
   await b.close();
   check('all', 'no page errors', errs.length === 0, errs.slice(0, 5));
   const failed = results.filter(r => !r.ok);

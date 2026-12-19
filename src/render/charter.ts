@@ -42,6 +42,11 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
   mbx_mealcrate: { at: [-40.4, 12.6], label: 'Look in the crew\'s food crate', r: 1.0, face: Math.PI / 2 },          // beside it
   mbx_splitcrate: { at: [11.5, 30.9], label: 'Look at the split supply crate', r: 1.1, face: Math.PI },              // east of the Watch board
   mbx_fennslate: { at: [-39.6, -16.5], label: 'Read the slate by Fenn\'s door', r: 1.0, face: 0 },                  // his cottage's south wall
+  // N06 batch B: Cael's borrowed chair on her step, the Tankard's song sheet, Sera's awning and Dorran's corner
+  mbx_chair: { at: [23.0, -0.3], label: 'Look at the chair on the step', r: 1.0, face: -Math.PI / 2 },              // west of Cael's door
+  mbx_songsheet: { at: [-12.6, 10.2], label: 'Read the song sheet', r: 1.0, face: -Math.PI / 2 },                   // the Tankard's east wall, inside
+  mbx_awning: { at: [-21.3, 18.4], label: 'Test the awning with a pail', r: 1.0, face: Math.PI / 2 },               // Sera's door, north side
+  mbx_grindcorner: { at: [-21.1, 15.0], label: 'Measure from Dorran\'s corner', r: 1.0, face: Math.PI / 2 },         // the door's south side
 };
 
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
@@ -166,6 +171,18 @@ export function buildCharter(w: World): CharterStage {
   box('mbx_fennslate', -39.6, 1.4, -16.76, 0.45, 0.35, 0.03, MAT.ash);
   box('mbx_fennslate_letter', -39.78, 1.42, -16.73, 0.17, 0.24, 0.01, MAT.parchment);
   box('mbx_fennslate_rule', -39.42, 1.38, -16.73, 0.17, 0.2, 0.01, MAT.paper);
+  // N06 batch B
+  box('mbx_chair_seat', 23.45, 0.45, -0.3, 0.45, 0.06, 0.45, MAT.woodLight);
+  box('mbx_chair_back', 23.66, 0.8, -0.3, 0.05, 0.7, 0.45, MAT.woodLight);
+  for (const [dx, dz] of [[-0.19, -0.19], [-0.19, 0.19], [0.19, -0.19], [0.19, 0.19]]) box('mbx_chair_leg' + dx + dz, 23.45 + dx, 0.21, -0.3 + dz, 0.05, 0.42, 0.05, MAT.woodLight);
+  box('mbx_songsheet', -12.17, 1.5, 10.2, 0.015, 0.5, 0.36, MAT.parchment);
+  box('mbx_songsheet_new', -12.16, 1.15, 10.2, 0.015, 0.18, 0.36, MAT.paper);
+  box('mbx_awning', -21.35, 2.45, 17.2, 0.9, 0.06, 1.6, MAT.cloth, 0);
+  box('mbx_rainbarrel', -21.2, 0.4, 18.6, 0.55, 0.8, 0.55, MAT.wood);
+  box('mbx_gutter', -20.88, 2.36, 17.2, 0.16, 0.14, 1.9, MAT.brass);
+  for (const dz of [-0.8, 0.8]) box('mbx_diverter' + dz, -20.95, 2.42, 17.2 + dz, 0.14, 0.1, 0.18, MAT.iron);
+  box('mbx_grindstone', -21.45, 0.55, 15.0, 0.25, 0.7, 0.7, MAT.stone);
+  box('mbx_grindpuddle', -21.2, 0.012, 15.6, 0.7, 0.01, 0.6, M(0x5a6e78));
 
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
@@ -211,6 +228,10 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_splitcrate', open && !mended && !moved); show('mbx_splitcrate_spill', open && !mended && !moved);
       show('mbx_newcrate', mended); show('mbx_newcrate_iron-0.33', mended); show('mbx_newcrate_iron0.33', mended); show('mbx_yardsign', moved);
       show('mbx_fennslate', open); show('mbx_fennslate_letter', open && !!s.quests.mbx_fe04); show('mbx_fennslate_rule', d('mbx_fe03') > 0);
+      const chair = open && !(d('mbx_s02') > 0); for (const n of ['mbx_chair_seat', 'mbx_chair_back', ...[-0.19, 0.19].flatMap(a => [-0.19, 0.19].map(b => 'mbx_chair_leg' + a + b))]) show(n, chair);
+      show('mbx_songsheet', open); show('mbx_songsheet_new', d('mbx_s03') > 0);
+      show('mbx_awning', open); show('mbx_rainbarrel', open); show('mbx_grindstone', open);
+      const s04 = later('s04') ? d('mbx_s04') : 0; show('mbx_gutter', s04 === 1); show('mbx_diverter-0.8', s04 === 2); show('mbx_diverter0.8', s04 === 2); show('mbx_grindpuddle', open && !s04);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
     },
   };
