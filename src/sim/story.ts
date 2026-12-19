@@ -6,8 +6,13 @@ import * as G from './state';
 import type { GameState, Fate } from './state';
 import * as W from './west';
 import * as SO from './south';
+import { CHARTER_QUESTS, charterTick } from './charter_quests';
 
-export interface TalkOpt { npc: string; label: string; reply: string | ((s: GameState) => string); cond?: (s: GameState) => boolean; then?: (s: GameState) => void }
+export interface TalkOpt { npc: string; label: string; reply: string | ((s: GameState) => string); cond?: (s: GameState) => boolean; then?: (s: GameState) => void;
+  /** N02: a pure preview. Choosing it only shows the reply: no side effect, no stage flag, no quest update. */
+  preview?: true;
+  /** N02: a one-way commitment. Bots never press it unless an accepted policy names it (see the autoplay guard). */
+  commit?: true }
 export interface Stage { text: string | ((s: GameState) => string); done?: (s: GameState) => boolean; where?: string | ((s: GameState) => string); enter?: (s: GameState) => void; talks?: TalkOpt[] }
 export interface Quest {
   id: string; name: string; kind: 'main' | 'side'; blurb: string;
@@ -442,6 +447,8 @@ export const QUESTS: Quest[] = [
     rewardText: 'Keeper Trewin gave you his brass spyglass (or 30 crowns if you have one).',
   },
 ];
+// The Charter of the Living (N02): its quests use this same model; they start only in free play after the true ending.
+QUESTS.push(...CHARTER_QUESTS);
 const QMAP = new Map(QUESTS.map(q => [q.id, q]));
 export const quest = (id: string) => QMAP.get(id)!;
 
@@ -500,6 +507,7 @@ export function startQuest(s: GameState, id: string) {
 const stageDone = (s: GameState, q: Quest, i: number) => { const st = q.stages[i]; return st.done ? st.done(s) : F(s, `q:${q.id}:${i}`) > 0; };
 /** Advance every active quest as far as the state allows; start automatic quests. Cheap; call a few times a second. */
 export function updateQuests(s: GameState): boolean {
+  charterTick(s);   // N02: the expansion's bookkeeping (does nothing before free play)
   let any = false;
   for (let i = 0; i < 4; i++) { if (!updateOnce(s)) break; any = true; }
   return any;
@@ -521,14 +529,14 @@ function updateOnce(s: GameState): boolean {
   }
   return changed;
 }
-export interface TalkChoice { key: string; label: string }
+export interface TalkChoice { key: string; label: string; preview?: boolean; commit?: boolean }
 /** What you can raise with this person right now: quest offers and the current stage's conversation. */
 export function talkChoices(s: GameState, npc: string): TalkChoice[] {
   const out: TalkChoice[] = [];
   for (const q of QUESTS) {
     const p = s.quests[q.id];
     if (!p && q.offer && q.offer.npc === npc && q.available(s) && (!q.offer.cond || q.offer.cond(s))) out.push({ key: `offer:${q.id}`, label: q.offer.label });
-    if (p?.state === 'active') q.stages[p.stage]?.talks?.forEach((t, i) => { if (t.npc === npc && (!t.cond || t.cond(s))) out.push({ key: `stage:${q.id}:${p.stage}:${i}`, label: t.label }); });
+    if (p?.state === 'active') q.stages[p.stage]?.talks?.forEach((t, i) => { if (t.npc === npc && (!t.cond || t.cond(s))) out.push({ key: `stage:${q.id}:${p.stage}:${i}`, label: t.label, ...(t.preview ? { preview: true } : {}), ...(t.commit ? { commit: true } : {}) }); });
   }
   return out;
 }
@@ -537,7 +545,11 @@ export function chooseTalk(s: GameState, key: string): string {
   const [kind, id, st, ti] = key.split(':'); const q = quest(id); if (!q) return '';
   let t: TalkOpt;
   if (kind === 'offer') { t = q.offer!; startQuest(s, id); t.then?.(s); }
-  else { t = q.stages[Number(st)].talks![Number(ti)]; t.then?.(s); setFlag(s, `q:${id}:${st}`); }   // port fix: stages with their own test (Petch, mq1) read this flag too
+  else {
+    t = q.stages[Number(st)].talks![Number(ti)];
+    if (t.preview) return typeof t.reply === 'function' ? t.reply(s) : t.reply;   // N02: a preview changes nothing
+    t.then?.(s); setFlag(s, `q:${id}:${st}`);   // port fix: stages with their own test (Petch, mq1) read this flag too
+  }
   const reply = typeof t.reply === 'function' ? t.reply(s) : t.reply;
   updateQuests(s);
   return reply;

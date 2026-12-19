@@ -556,3 +556,11 @@ export const FEAR_KINDS: readonly string[] = ['raider', 'bandit', 'smuggler', 'w
 /** P16 cover: a gunner that would fire takes a hidden point COVER_RING_M away (8 candidates), holds it COVER_HOLD_S, then
  *  comes out to fire, which shows its normal tell. Tall walls for occlusion are above COVER_WALL_H. */
 export const COVER_HOLD_S = 2, COVER_RING_M = 3, COVER_WALL_H = 1.2;
+
+// ---- The Charter of the Living (narrative expansion, N02/N03) ----
+// Fees are priced against short jobs that already exist: a town courier notice pays 22–31 (src/sim/contracts.ts), and
+// the Counting House pays PAY_PER_CORRECT for each correct ledger entry.
+/** mbx_m02: a day of questions across the square, paid at a town courier notice's rate. */
+export const MBX_FEE_M02 = 24;
+/** mbx_t01: one careful correction, paid at the Counting House rate for one correct entry. */
+export const MBX_FEE_T01 = PAY_PER_CORRECT;
