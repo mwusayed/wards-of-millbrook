@@ -18,7 +18,13 @@ loads too (`playcanvas/tests/fixtures.cjs`).
 | Candidate 4 (P17) | record `e32de6c` | 13 Dec | 0.9.8 | 802542 | yes (primary until 19 Dec) | P24 §9, `evidence/rc4/` |
 | Candidate 5 | bundle from `a81465b`; loader fix and publish record `a4fc6aa` | 19 Dec | 0.9.9 | **804814 (primary)**; 804813 broken, kept | **yes: the public build** at https://playcanv.as/p/C17x3tGW/ | P24 §10, `evidence/rc5/` (sha256 `3714c6b9…`) |
 | N-pack (the Charter) | `819f80a` | 19–20 Dec | — | — | no (development branch) | `narrative/N11_HANDOVER.md` |
-| This pass's candidate | `ea1b52a` and later on `playcanvas-port` | 20 Dec | — | — | **no** | [test records](TESTS.md#playtest-pass-december-2026) |
+| Candidate 6 (the Charter) | `1da55cb`, built clean (`dirty: false`) | 20 Dec | 0.9.10 | 804921 (https://playcanv.as/b/c4e4ec3c), **not primary** | published, not public: 804814 stays primary | `playcanvas/audit/evidence/rc6/` (sha256 `1a247b2f…`) |
+
+**Candidate 6 notes.** Asset 319178817's file was replaced in place with the 537,517 B bundle (served bytes checked against the
+hash, gzip magic present), with the loader unchanged since `a4fc6aa`. Checked locally before upload: it boots to the title and starts a
+new game with no page errors. Not yet checked on the published build URL (the browser disconnected right after it opened).
+The playtest pass is unfinished, so don't make 804921 primary until it is done. **The Editor now holds the 0.9.10 bundle:** any new
+publish ships it. To put 0.9.9 back in the Editor, rebuild it from `a81465b` in a clean checkout (`node playcanvas/build.mjs`), check sha256 `3714c6b9…` and 431,566 B, then upload it the same way (the `evidence/rc5/` folder is not in the repo).
 
 **Unverified mappings.** Which PlayCanvas build id carried 0.9.5 is not recorded (799017 is the likely one); marked as
 such rather than guessed. The candidate rows' bundle hashes are in
