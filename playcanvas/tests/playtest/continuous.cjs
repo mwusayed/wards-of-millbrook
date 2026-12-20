@@ -32,7 +32,9 @@ const R = [
   ['at', 5, 10], ['talk', 'lira', 'leat is running again'], ['use', 'mbx_eg_board'], ['talk', 'edda', 'check the leat gauge'], ['talk', 'tam', 'stand in for Edda'], ['talk', 'garrow', 'Tam as paid leat-keeper', true], ['at', 6, 10], ['use', 'mbx_eg_board'],
   ['expect', 'E done', 'mbx_e04'],
   // ── Fernhollow (on foot, by the West Road) ──
-  ['chain', 'W'], ['use', 'west_gate'], ['go', -258, 14, 'Fernhollow'],     // the save holds Renn's key (wq1 stage 1): unbar the gate ['at', 0, 10], ['talk', 'nettle', 'off the road'], ['use', 'mbx_wr_detour'], ['use', 'mbx_wr_culvert'], ['talk', 'hesk', 'road wage pay'], ['talk', 'nettle', 'really go'], ['talk', 'hesk', 'Mark the detour officially', true],
+  // the save holds Renn's key (wq1 stage 1): the West Gate is unbarred by 'use' below
+  ['chain', 'W'], ['use', 'west_gate'], ['go', -258, 14, 'Fernhollow'],
+  ['at', 0, 10], ['talk', 'nettle', 'off the road'], ['use', 'mbx_wr_detour'], ['use', 'mbx_wr_culvert'], ['talk', 'hesk', 'road wage pay'], ['talk', 'nettle', 'really go'], ['talk', 'hesk', 'Mark the detour officially', true],
   ['at', 1, 10], ['talk', 'nettle', "Where's your cart"], ['use', 'mbx_wr_cart'], ['talk', 'dorran', 'read a cart joint'], ['talk', 'hesk', 'Release the cart with a temporary wheel', true],
   ['at', 2, 10], ['talk', 'marra', 'marsh boardwalk safe'], ['use', 'mbx_wr_trestle'], ['use', 'mbx_wr_cert'], ['talk', 'marra', 'safely take'], ['talk', 'renn', 'Fernhollow boardwalk'], ['talk', 'hesk', 'reduced-load permit with Marra', true],
   ['at', 3, 10], ['talk', 'hesk', 'How will the road be paid'], ['talk', 'tobin', 'cost to keep the road'], ['talk', 'nettle', 'how would you pay'], ['talk', 'hesk', 'A capped levy', true], ['at', 4, 9], ['use', 'mbx_wr_board'],
@@ -55,7 +57,9 @@ const R = [
 const HOURS = { tolan: [7, 19], lira: [7, 20], brannic: [8, 17] };
 
 async function main() {
-  const first = prog.i === 0 && !prog.segments.length;
+  // A fresh run starts from the seeded save. RESUME_CONTINUE=1 resumes from the game's autosave (Continue),
+  // used once when a previous segment's manual slot save failed and slot 1 is empty.
+  const first = (prog.i === 0 && !prog.segments.length) || process.env.RESUME_CONTINUE === '1';
   const { ctx, p, errs, how } = await openProfile(path.join(DIR, 'profile'), 401, first);
   const seg = { n: prog.segments.length + 1, opened: how, startStep: prog.i, start: await snap(p), wall0: Date.now() };
   console.log('segment', seg.n, how);

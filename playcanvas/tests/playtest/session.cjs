@@ -73,10 +73,16 @@ async function saveSlot1(p) {
   await p.evaluate(() => { const A = window.__autoplay; if (A?.on) { A.driver(false); A.stop(); } });   // the bot lets go first
   for (let k = 0; k < 6 && await p.evaluate(() => window.__game.modalOpen()); k++) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
   await p.keyboard.press('Escape'); await p.waitForSelector('.modal [data-save]', { timeout: 5000 });
-  await p.click('.modal [data-save]'); await p.waitForTimeout(300);
-  const b = '.modal [data-slot="1"]'; await p.waitForSelector(b, { timeout: 5000 }); await p.click(b); await p.waitForTimeout(150);
-  if (await p.evaluate(sel => document.querySelector(sel)?.textContent.includes('again'), b)) await p.click(b);
-  await p.waitForTimeout(200);
+  // Playwright's click waits on a stability check that the swiftshader frame rate stalls, so the
+  // buttons are clicked in the page; each click is followed by a wait for the modal to update.
+  const clickIn = sel => p.evaluate(s => { const el = document.querySelector(s); if (!el) return false; el.click(); return true; }, sel);
+  if (!await clickIn('.modal [data-save]')) throw new Error('save button missing');
+  await p.waitForTimeout(300);
+  await p.waitForSelector('.modal [data-slot="1"]', { state: 'attached', timeout: 5000 });
+  const b = '.modal [data-slot="1"]';
+  await clickIn(b); await p.waitForTimeout(150);
+  if (await p.evaluate(sel => document.querySelector(sel)?.textContent.includes('again'), b)) await clickIn(b);
+  await p.waitForTimeout(400);
   const msg = await p.evaluate(() => document.querySelector('#slotmsg')?.textContent ?? '');
   await p.evaluate(() => { const c = [...document.querySelectorAll('.modal [data-back],.modal [data-close]')].pop(); c?.click(); });
   return msg;

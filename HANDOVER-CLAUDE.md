@@ -37,3 +37,20 @@ Regions: Millbrook and the Vale, the Eastern Reach, the Westmarch, and the Saltw
 What changed, the player route, pass counts and failures, budget numbers, and decisions Waiz needs to make.
 Update STATUS, ROADMAP, CHANGELOG, PROVENANCE and the evidence folder after each accepted milestone, and package
 source, lockfile, build, prompts and evidence together.
+
+## Playtest pass: where it stands (20 Dec 2026, paused until Thursday)
+
+Done and committed: bot regional grids and decision waits, walker detours, navmesh pilot (not adopted), docs set and `millbrook-docs` skill, labelled fixtures, gap-check script.
+
+Fixed today (this commit):
+- `session.cjs#saveSlot1`: slot buttons are clicked in the page. Playwright's actionability check timed out under swiftshader even though the button was visible and topmost. Verified on a profile copy: "Saved to slot 1." and `wards-of-millbrook-slot-1` written (30 KB).
+- `continuous.cjs`: a `//` comment on the West Gate line swallowed every later Fernhollow step, so the route skipped the West Road dossier. Split onto its own line. `RESUME_CONTINUE=1` added for a one-off resume from the autosave. Don't use it for the real run: the autosave lagged the recorded step by a minute.
+
+Continuous run status: **not complete.** Attempt 1 reached step 47 (Ashford, day 57) with no working slot save (`playcanvas/audit/playtest/continuous-attempt1.json`). Attempt 2 restarted from the seeded save and reached step 28 (M04, day 53, all ok) before the session stopped background processes (`continuous-attempt2.json`). Neither counts as a full playthrough.
+
+How to resume (Thursday):
+1. Fresh run dir. Run in the **foreground**, one segment per call, so nothing is killed when a reply ends:
+   `SEG_MIN=8 timeout 590 node playcanvas/tests/playtest/continuous.cjs /tmp/pt-run3` and repeat. Each segment saves slot 1, and the next one loads it.
+2. One browser at a time (8 GB box; two browsers get OOM-killed). Never `node -e` a harness file (it runs `main()`).
+3. Then `bot-run.cjs`, `gaps.cjs` (A delivery and double claim, B witness fallback, C finale), then `baseline.cjs` and `npc-routes.cjs` for the after numbers. Fill in the results section of `docs/dev/TESTS.md` and the After columns in `WORLD.md` and `AUTOPLAY.md`.
+4. Still to add: regression checks for the door, locked gate, crowded entrance, unreachable target and stairs cases.
