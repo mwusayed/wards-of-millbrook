@@ -122,3 +122,42 @@ marked *Superseded by ADR-n*, not deleted.
   instanced one at the shadow box's centre, so every instanced depth variant exists before play.
 - **Consequences.** Zero programs compiled during the bench route (22 at load, 22 after). A new instanced caster
   material is covered automatically. (v0.8)
+
+### ADR-019 — Auto Play never makes a one-way choice; it waits for the player
+- **Context.** The Charter's final choices (`TalkOpt.commit`) are permanent for a game. N03 added a guard so the bot
+  never presses them. After the ending, the bot also needs to keep playing the Charter's main line without
+  deciding for the player, and without looping on a decision stage's reversible options (M10's drafts).
+- **Options.** (a) A policy table naming choices the bot may make (`COMMIT_POLICY`, empty); (b) skip the quest; (c) stop
+  at the decision and wait.
+- **Decision.** (c). A stage that only a commitment ends is marked `Stage.decision`. The bot presses each of its other
+  steps once, goes to the person (or the place, for a dialog decision), says "Waiting for you: <options>" and holds
+  until the stage moves. The guard (a) stays, empty.
+- **Tradeoffs.** A bot-only playthrough stops at every main-line decision until a human answers; this is the intended
+  behaviour. Sources: `playcanvas/bridge/autoplay/story.ts#decisionWaiting`, `tests/charter_bot.test.ts`. (Dec 2026)
+
+### ADR-020 — Source walkers ask for a detour on their own via legs
+- **Context.** P12b gave walkers a detour router for Millbrook only and deliberately left the source's own `via`
+  waypoints untouched (faithful port). The playtest baseline measured walkers walking through walls in view in all three
+  regions (16.2 s per day in total).
+- **Decision.** The router uses whichever floor holds both ends, and each own via leg (and the last leg to the stop) is
+  checked once as it begins. A clear leg returns `null` and is walked exactly as the source walks it.
+- **Tradeoffs.** The source timetable can run a little late where a detour is longer (the source's own late walkers
+  are recorded in P24). The F5 walk-through stays as the last resort. Sources: `src/render/npcs.ts`, `src/main.ts`,
+  `tests/walker.test.ts`. (Dec 2026)
+
+### ADR-021 — Keep the grid; the navmesh stays a pilot
+- **Context.** The playtest brief asked for a navigation-mesh pilot on representative geometry, compared with the grid.
+- **Evidence.** On a junction, two entrances and a locked door, both planners found every route with no segment through
+  a wall, and both refuse the locked door. Recast was 10–300× faster per query and 0.2–5 % shorter, but passed
+  0.32–0.35 m from walls against the grid's 0.45–0.63 m. One snapped goal passed 0.298 m from a collider. The library
+  costs 130 KB gzipped plus a bake per floor. The shipped geometry has no stairs or steps to test floor handling on.
+- **Decision.** Not adopted in the browser build. The problems found came from coverage, fixed in the grid users
+  (ADR-020) and the bot (regional grids). The pilot stays in `tests/navmesh-pilot/` to re-run on new geometry.
+- **Revisit when** query time becomes a frame-budget problem, or multi-floor buildings arrive. (Dec 2026)
+
+### ADR-022 — Story records are generated from the game data and checked
+- **Context.** A hand-written reference for 89 quests (60 of them new) would drift from the code.
+- **Decision.** `scripts/docs/gen-stories.ts` writes one record per quest from the quest definitions, the narrative
+  catalogue, the source and the tests. `scripts/docs/check.ts` fails on a missing or stale record, a broken link or
+  path, a missing symbol, an unknown npm script, a control binding the guide does not show, or a feature without
+  verification. How each arc was made is written by hand in `docs/reference/STORIES.md`. (Dec 2026)

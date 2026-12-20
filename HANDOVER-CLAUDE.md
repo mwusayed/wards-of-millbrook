@@ -3,6 +3,11 @@
 You are continuing my TypeScript and Three.js browser RPG. Work directly on this source. Preserve every project and
 every previous save. I own the creative sign-off. Deliver playable increments and say exactly what you verified.
 
+**Documentation (Dec 2026):** the docs index is `docs/README.md`; any change to gameplay, quests, dialogue, AI,
+navigation, maps, saves, build tools or releases follows `.claude/skills/millbrook-docs/SKILL.md` (if your environment
+cannot load repository skills, follow that file by hand) and ends with `npx tsx scripts/docs/check.ts` printing
+"no problems". The PlayCanvas port is on the `playcanvas-port` branch.
+
 Read this file, then HANDOVER.md (architecture, conventions, budgets), docs/STATUS.md, docs/gdd/saltway.md (§9 is
 "as built"), docs/WORKFLOW.md and docs/qa/evidence/v0.9.3/INDEX.md. Reusable prompts: docs/WORKFLOW-PROMPTS.md.
 Regions: Millbrook and the Vale, the Eastern Reach, the Westmarch, and the Saltway Coast (live since v0.9.3).

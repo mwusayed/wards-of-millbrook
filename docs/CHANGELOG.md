@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased (development branch `playcanvas-port`)
+**Playtest, navigation and documentation pass (Dec 2026).** Records: [test records](dev/TESTS.md#playtest-pass-december-2026).
+- **Townsfolk:** walkers on source schedules now go round walls on their own via legs in Ashford, Fernhollow and
+  Gullhaven, instead of walking through them in view (detours used to be asked of the Millbrook floor only).
+- **Auto Play:**
+  - Story mode follows the Charter's main line after the ending.
+  - It walks to the person (or the place) at a one-way choice, says "Waiting for you", and never presses it.
+  - It stops repeating a use that changes nothing (e.g. *Widow Cael's Ring*) and looks nearby instead.
+  - It can now walk in Ashford, Fernhollow and Gullhaven and on the roads to them.
+- **Quest data:** `Stage.decision` marks stages that only a commitment ends. No content changed.
+- **Developer tools:**
+  - playtest harnesses (`playcanvas/tests/playtest/`), a geometry dump, a navmesh pilot (`tests/navmesh-pilot/`,
+    dev-only `recast-navigation` 0.44.0), generated story records, and a docs coverage check;
+  - the `millbrook-docs` project skill and the docs index (`docs/README.md`).
+- **Compatibility:** save key and format unchanged; no migration.
+- **Known issues:**
+  - after the debt is cleared, the HUD's debt line still reads "60 more due" (as in the original; wording pending the
+    owner);
+  - the K03 work yard lies in hound country (placement pending the owner);
+  - no alternate delivery routes;
+  - the E03 Ashford household is a letter on the board.
+
+**The Charter of the Living** (N00–N11, 19–20 Dec 2026, not published): 60 quests after the true ending. Records:
+[`narrative/N11_HANDOVER.md`](../narrative/N11_HANDOVER.md) and [story catalogue](reference/STORIES.md).
+
+**The P pack** (P00–P25, 3–13 Dec 2026), published as PlayCanvas 0.9.5–0.9.9 (0.9.9, build 804814, is public):
+Auto Play rebuilt with five modes, homes and daily life for every resident, town navigation, enemy senses, calls,
+cover and packs, animal habits, window lights, quality-of-life batch, regional residents, and the release work.
+Records: [`playcanvas/audit/`](../playcanvas/audit/) (P24_RELEASE.md for builds), [versions](dev/VERSIONS.md).
+
 ## P1 (in review, 25 Nov 2026) — the fixed 30 Hz clock
 Groundwork for the practice mode (Design A). Full record: `docs/ai/P1-record.md`; evidence: `docs/ai/evidence/P1/`.
 - **One clock:** the game simulates in fixed 1/30 s ticks (`stepSim`); frames run up to 4 ticks and draw the player

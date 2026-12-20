@@ -1,0 +1,90 @@
+# Auto Play
+
+Auto Play plays the game for you through the same keys, mouse and buttons a player uses: `playcanvas/tests/legal-audit.cjs`
+audits that it calls no game rule directly. **]** switches it on and off; **[** cycles the mode. Its code is in
+`playcanvas/bridge/autoplay/`. Its memory (lessons, stalls, mode) is stored under a separate key,
+`wards-autoplay-memory`, so a game save never depends on it.
+
+## The loop (one think every ~1.2 s, one move every tick)
+1. **Menus first.** If a dialog is open, `menus.ts#handleMenu` answers it in the name of the task that opened it:
+   - the pause menu → resume;
+   - a conversation → the story choices the plan allows (`planner.storyButtons`); never a final choice;
+   - anything else → its OK/next button, or close.
+2. **Decide.** `index.ts` asks `decide()` for a task when it has none, or when the next think is due:
+   - `arbiter.ts` puts the **safety** layer first (danger, urgent needs, money due: `safety.ts`);
+   - then the current **mode's** planner (`story.ts`, `sidestories.ts`, `fortune.ts`, `selfcare.ts`, `explore.ts`);
+   - a task is `{label, x, z, near, use?, talk?, hold?, menu?}` with a cooldown key, and `lifecycle.ts` records how
+     each ended.
+3. **Fight** if something hostile is close (`combat.ts`).
+4. **Move.** `nav.ts` grid path to the task (or to the portal towards it), then walk the path with the movement keys,
+   jumping low edges. A task that makes no progress counts a stuck event, marks the cell as blocked for a while and
+   replans. Arriving: hold, press E facing the target, or open a conversation.
+
+## Modes
+| Mode | Goal | Planner |
+|---|---|---|
+| Story | the quest chain to the ending; after the ending, the Charter's main line (this pass) | `story.ts` |
+| Side Stories | side quests in the Vale and Millbrook | `sidestories.ts` |
+| Fortune | coin and supplies (keeps the instalment aside) | `fortune.ts` |
+| Self-care | food, water, rest, wounds | `selfcare.ts` |
+| Explore | seeing the Vale and the town | `explore.ts` |
+
+## Final choices are the player's
+- **The guard.** `world.ts#pressable` refuses every `TalkOpt.commit` and preview unless `COMMIT_POLICY` (empty) names
+  it; `tests/charter_bot.test.ts` holds that line.
+- **Decision stages** (this pass). On a stage that only a commitment ends (`Stage.decision`), the bot presses each
+  other step once. It then goes to the person, or to the thing for a dialog decision such as M12's closing, says
+  "Waiting for you: <the options>" and holds there (`story.ts#decisionWaiting`). `diag.waiting` reports it.
+- **Handing back.** The player takes over with **]** (the bot lets go of every key), makes the choice in the normal
+  talk window, and hands back with **]**.
+
+## This pass: what was wrong, and what changed
+Reproduced from the legitimate post-ending save (`playcanvas/tests/playtest/baseline.cjs`, revision `819f80a`,
+evidence `playcanvas/audit/playtest/bot-baseline-819f80a.json`):
+
+| # | Observed (before) | Diagnosis | Change | After |
+|---|---|---|---|---|
+| 1 | Story mode for 36 game hours: never advanced the Charter (only one receipt picked up in passing) | **Unsuitable goal:** `questTask` returned nothing for any main quest that is not `mq*` | In free play the Charter's main line is the Story goal (ranked after `mq*`); its regional targets are allowed; night and health limits suited to day hours | Reads the receipt, compares the notice, asks Tolan, then **waits at M01's choice** ("Keep it at home… / Place it in public custody") (`bot-after-step2a.json`) |
+| 2 | Used the Whisper Stones' cairn every 1.2 s for four game days (*Widow Cael's Ring*) | **Interaction prevents completion:** the stage's compass points at the cairn; the ring is under the offering stone beside it. The bot retried a use that changed nothing | `story.ts#productiveUse`: a use that leaves quests, pack and story flags unchanged is a miss; after two misses it tries the other things within 8 m, nearest first; then it rests the stage for a game day | The quest data is unchanged (faithful port). The browser check of the recovery is recorded in [test records](../dev/TESTS.md#playtest-pass-december-2026) |
+| 3 | Placed on Ashford's high street: stood still for five game hours with "Needs the privy" | **No route:** outside its three grids the bot released every key and returned | `nav.ts`: `east`, `west` and `south` grids, overlapping the Vale's on their roads; `leg()` walks to the portal between grids; the Salt Gap rockfall stays a wall until blasted | Walks home along the East Road |
+| 4 | (found while reading M10) the reversible "Change the draft" options would be pressed round and round | **Bouncing between tasks** | decision-stage rule above | `tests/charter_bot.test.ts` |
+
+**Diagnostics added:** `diag.waiting` (the decision it is leaving), `diag.lastOutcome` (the last task's end and why),
+`diag.nav.via` (the portal it is walking to).
+
+## Reviewed checks (kept, changed or added)
+Original reasons come from code comments and commits. Most bot code arrived whole in `e6ca586` ("Bring the PlayCanvas
+build into the repo"); where no comment states the reason, it is recorded as unknown.
+
+| Check | Where | Original purpose (source) | Callers | Decision |
+|---|---|---|---|---|
+| `kind === 'main' && !id.startsWith('mq')` → skip | `story.ts#questTask` | Keep Story on the base ending's road (comment) | Story planner | **Changed:** the Charter's main line is allowed in free play |
+| Main-story targets must be in the Vale | `story.ts#questTask` | "beyond Millbrook and the Vale: not on the ending's road" (comment) | Story planner | **Kept** for `mq*`; the Charter may go anywhere with a grid |
+| No grid → release keys and return | `index.ts` tick | Unknown (e6ca586) | the move step | **Kept** as a guard; now reached only outside all six grids |
+| Grid refresh every 8 s (non-Vale) | `index.ts` tick | Unknown (e6ca586); cheap for the small dungeon grids | the move step | **Changed:** 30 s for the large regional grids; dungeons keep 8 s |
+| Stage stall: two days on one stage → rotate choices, then skip the quest (`mem.stalls`) | `story.ts`, `memory.ts` | Conversation-level stalls (e6ca586) | Story, Side Stories | **Kept:** complements the new interaction-level `productiveUse` |
+| Commit guard | `world.ts#pressable` | Charter N03 (`df65261`): the player decides | all planners, `menus.ts` | **Kept**; extended by the decision-stage rule (commitment-time revalidation stays: the talk window asks again) |
+| `ready()` cooldowns per talk and use | `state.ts`, all planners | Avoid re-asking every think (e6ca586) | all | **Kept** |
+| Unknown dialogs: OK / next / close | `menus.ts#handleMenu` | Never leave a dialog open (e6ca586) | the loop | **Kept**: it closes M12's closing dialog without choosing, which is correct |
+| Walker F5 walk-through | `src/render/npcs.ts` | Keep the source timetable when `walk()` traps a walker (`a88c346`) | townsfolk | **Kept** as a last resort; the router now prevents the cases measured ([WORLD.md](WORLD.md)) |
+
+## Test driver (harness only)
+Every hook here is labelled as harness-only in the code and in each run's report.
+- `__autoplay.driver(true)` stops planning, safety and menu handling.
+- `__autoplay.drive({x, z, near, use, faceX, faceZ})` walks there (and presses E facing the target) with the bot's
+  own path search, movement keys, facing and stuck recovery, and its combat layer.
+- `__autoplay.talkSpot(id)` is where the bot would stand to talk to a person.
+
+`playcanvas/tests/playtest/drive.cjs` builds a player's hands from these: walk, use, talk (real clicks in the talk
+window), live (the bot's Self-care mode for waiting and upkeep).
+
+## Movement and navigation
+- **Grids:** the Vale with Millbrook (x −72…100, z −36…140), the mill and chapel dungeons, `east` (x 90…320),
+  `west` (x −320…−62) and `south` (z 130…400).
+- **Cells:** 0.25 m; the player's radius is 0.3 m.
+- **Steps and stuck cells:** steps up to 0.62 m are walked over. Cells where the bot got stuck are remembered (Vale
+  only) for a while.
+- **Portals:** `vale>east` (96, 5), `vale>west` (−66, 4.3), `vale>south` (2.5, 134).
+- **Region to region:** goes by the Vale.
+- **The Salt Gap:** a target past it, before it is opened, ends in a nav failure at the rockfall (recorded in
+  `diag.nav.last`).

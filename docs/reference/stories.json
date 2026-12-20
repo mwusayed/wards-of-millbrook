@@ -1,0 +1,1570 @@
+[
+ {
+  "id": "mq0",
+  "name": "A Roof and a Debt",
+  "kind": "main",
+  "arc": "base-main.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts"
+  ],
+  "routes": [],
+  "stages": 5,
+  "finals": 0
+ },
+ {
+  "id": "mq1",
+  "name": "The Wardbreak",
+  "kind": "main",
+  "arc": "base-main.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts",
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 5,
+  "finals": 0
+ },
+ {
+  "id": "mq2",
+  "name": "Ember and Echo",
+  "kind": "main",
+  "arc": "base-main.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts"
+  ],
+  "routes": [],
+  "stages": 3,
+  "finals": 0
+ },
+ {
+  "id": "mq3",
+  "name": "The Sunken Chapel",
+  "kind": "main",
+  "arc": "base-main.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts",
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 5,
+  "finals": 0
+ },
+ {
+  "id": "mq4",
+  "name": "Wardbreak Night",
+  "kind": "main",
+  "arc": "base-main.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts"
+  ],
+  "routes": [],
+  "stages": 4,
+  "finals": 0
+ },
+ {
+  "id": "redink",
+  "name": "Red Ink",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 4,
+  "finals": 0
+ },
+ {
+  "id": "bakers",
+  "name": "Baker's Delivery",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "herbs",
+  "name": "Maren's Herbs",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/balance.ts",
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "cart",
+  "name": "The Missing Cart",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "lure",
+  "name": "Fenn's Lucky Lure",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "ring",
+  "name": "Widow Cael's Ring",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/main.ts",
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "well",
+  "name": "The Cursed Well",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/qol.test.ts",
+   "tests/urgency.test.ts"
+  ],
+  "routes": [],
+  "stages": 3,
+  "finals": 0
+ },
+ {
+  "id": "coat",
+  "name": "Three Pelts",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 1,
+  "finals": 0
+ },
+ {
+  "id": "eq1",
+  "name": "The Road East",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "eq2",
+  "name": "Copper and Silence",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 7,
+  "finals": 0
+ },
+ {
+  "id": "eq3",
+  "name": "Brask's Last Page",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 1,
+  "finals": 0
+ },
+ {
+  "id": "eq4",
+  "name": "Wolves at the Fold",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "eq5",
+  "name": "Bluebell",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "eq6",
+  "name": "The Toll",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 3,
+  "finals": 0
+ },
+ {
+  "id": "wq1",
+  "name": "The Sealed Gate",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 4,
+  "finals": 0
+ },
+ {
+  "id": "wq2",
+  "name": "The King Under the Hill",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 8,
+  "finals": 0
+ },
+ {
+  "id": "wq3",
+  "name": "Smoke on the Heath",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "wq4",
+  "name": "Old Grandmother",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "wq5",
+  "name": "The Drowned Road",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "sq1",
+  "name": "The Salt Gap",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [
+   "tests/sim.test.ts"
+  ],
+  "routes": [],
+  "stages": 4,
+  "finals": 0
+ },
+ {
+  "id": "sq2",
+  "name": "False Lights",
+  "kind": "main",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 8,
+  "finals": 0
+ },
+ {
+  "id": "sq3",
+  "name": "Mussels and Samphire",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 1,
+  "finals": 0
+ },
+ {
+  "id": "sq4",
+  "name": "The Merry Wren's Bell",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "sq5",
+  "name": "The Keeper's Oil",
+  "kind": "side",
+  "arc": "base-side.md",
+  "catalogue": false,
+  "source": [
+   "src/sim/story.ts"
+  ],
+  "tests": [],
+  "routes": [],
+  "stages": 1,
+  "finals": 0
+ },
+ {
+  "id": "mbx_m01",
+  "name": "A Receipt for Warmth",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_quests.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_bot.test.ts",
+   "tests/charter_helpers.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "A",
+   "B",
+   "C",
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 6
+ },
+ {
+  "id": "mbx_m02",
+  "name": "The Unpaid Hour",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_quests.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_bot.test.ts",
+   "tests/charter_helpers.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "A",
+   "B",
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m03",
+  "name": "The Stone That Kept Receipts",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 5,
+  "finals": 6
+ },
+ {
+  "id": "mbx_m04",
+  "name": "Where the Water Waits",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "E",
+   "X",
+   "K",
+   "Q"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m05",
+  "name": "The Measure of a Promise",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m06",
+  "name": "The Quiet Auditor",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 5,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m07",
+  "name": "Three Kinds of Work",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "mbx_m08",
+  "name": "Borrowed Authority",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m09",
+  "name": "A Public Accounting",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_main.ts"
+  ],
+  "tests": [
+   "tests/charter_finale.test.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 5,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m10",
+  "name": "The Rules We Can Keep",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_finale.ts"
+  ],
+  "tests": [
+   "tests/charter_bot.test.ts",
+   "tests/charter_finale.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 3,
+  "finals": 1
+ },
+ {
+  "id": "mbx_m11",
+  "name": "A System Learns to Stop",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_finale.ts"
+  ],
+  "tests": [
+   "tests/charter_finale.test.ts",
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_m12",
+  "name": "The Last Ordinary Morning",
+  "kind": "main",
+  "arc": "charter-main.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_finale.ts"
+  ],
+  "tests": [
+   "tests/charter_bot.test.ts",
+   "tests/charter_finale.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 2,
+  "finals": 0
+ },
+ {
+  "id": "mbx_t01",
+  "name": "The Correct Copy",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_quests.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts"
+  ],
+  "routes": [
+   "A",
+   "B"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_t02",
+  "name": "An Error in Someone's Favor",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_quests.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_helpers.ts",
+   "tests/charter_n04.test.ts"
+  ],
+  "routes": [
+   "A",
+   "B"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_t03",
+  "name": "A Signature Without a Hand",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_n04.ts"
+  ],
+  "tests": [
+   "tests/charter_n04.test.ts"
+  ],
+  "routes": [
+   "A",
+   "B"
+  ],
+  "stages": 5,
+  "finals": 2
+ },
+ {
+  "id": "mbx_t04",
+  "name": "What the Ledger Owes",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_n04.ts"
+  ],
+  "tests": [
+   "tests/charter_n04.test.ts"
+  ],
+  "routes": [
+   "A",
+   "B"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_l01",
+  "name": "Three Measures of a Field",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_lira.ts"
+  ],
+  "tests": [
+   "tests/charter_lira.test.ts"
+  ],
+  "routes": [
+   "L"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_l02",
+  "name": "The Patient Instrument",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_lira.ts"
+  ],
+  "tests": [
+   "tests/charter_lira.test.ts"
+  ],
+  "routes": [
+   "L"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_l03",
+  "name": "A Better Omission",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_lira.ts"
+  ],
+  "tests": [
+   "tests/charter_lira.test.ts"
+  ],
+  "routes": [
+   "L"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_l04",
+  "name": "The Map with Room to Change",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_lira.ts"
+  ],
+  "tests": [
+   "tests/charter_lira.test.ts"
+  ],
+  "routes": [
+   "L"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ma01",
+  "name": "The Quiet Room",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_care.ts"
+  ],
+  "tests": [
+   "tests/charter_care.test.ts"
+  ],
+  "routes": [
+   "M"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ma02",
+  "name": "The Bell and the Bed",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_care.ts"
+  ],
+  "tests": [
+   "tests/charter_care.test.ts"
+  ],
+  "routes": [
+   "M"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ma03",
+  "name": "A Gift with Conditions",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_care.ts"
+  ],
+  "tests": [
+   "tests/charter_care.test.ts"
+  ],
+  "routes": [
+   "M"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ma04",
+  "name": "The Door Left Open",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_care.ts"
+  ],
+  "tests": [
+   "tests/charter_care.test.ts"
+  ],
+  "routes": [
+   "M"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ya01",
+  "name": "A Remedy and a Rumor",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_yara.ts"
+  ],
+  "tests": [
+   "tests/charter_yara.test.ts"
+  ],
+  "routes": [
+   "Y"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ya02",
+  "name": "The Drying Rack",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_yara.ts"
+  ],
+  "tests": [
+   "tests/charter_yara.test.ts"
+  ],
+  "routes": [
+   "Y"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ya03",
+  "name": "The Name on the Label",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_yara.ts"
+  ],
+  "tests": [
+   "tests/charter_yara.test.ts"
+  ],
+  "routes": [
+   "Y"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_ya04",
+  "name": "What the Garden Cannot Give",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_yara.ts"
+  ],
+  "tests": [
+   "tests/charter_yara.test.ts"
+  ],
+  "routes": [
+   "Y"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_re01",
+  "name": "Names on the Roster",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_renn.ts"
+  ],
+  "tests": [
+   "tests/charter_renn.test.ts"
+  ],
+  "routes": [
+   "R"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_re02",
+  "name": "The Empty Watch",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_renn.ts"
+  ],
+  "tests": [
+   "tests/charter_renn.test.ts"
+  ],
+  "routes": [
+   "R"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_re03",
+  "name": "A Gate for Someone Else",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_renn.ts"
+  ],
+  "tests": [
+   "tests/charter_renn.test.ts"
+  ],
+  "routes": [
+   "R"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_re04",
+  "name": "The Order to Rest",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_renn.ts"
+  ],
+  "tests": [
+   "tests/charter_renn.test.ts"
+  ],
+  "routes": [
+   "R"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_fe01",
+  "name": "The Supper Nobody Counted",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_fenn.ts"
+  ],
+  "tests": [
+   "tests/charter_fenn.test.ts"
+  ],
+  "routes": [
+   "F"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_fe02",
+  "name": "Tracks Around the Trap",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_fenn.ts"
+  ],
+  "tests": [
+   "tests/charter_fenn.test.ts"
+  ],
+  "routes": [
+   "F"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_fe03",
+  "name": "A Favor with a Price",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_fenn.ts"
+  ],
+  "tests": [
+   "tests/charter_fenn.test.ts"
+  ],
+  "routes": [
+   "F"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_fe04",
+  "name": "The Hunt He Declined",
+  "kind": "side",
+  "arc": "charter-people.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_fenn.ts"
+  ],
+  "tests": [
+   "tests/charter_fenn.test.ts"
+  ],
+  "routes": [
+   "F"
+  ],
+  "stages": 3,
+  "finals": 3
+ },
+ {
+  "id": "mbx_s01",
+  "name": "The Six-Crown Loaf",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_quests.ts"
+  ],
+  "tests": [
+   "tests/charter.test.ts",
+   "tests/charter_bot.test.ts",
+   "tests/charter_helpers.ts"
+  ],
+  "routes": [
+   "A",
+   "B"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s02",
+  "name": "The Chair at Supper",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "V"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s03",
+  "name": "The Song with a Missing Verse",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "V"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s04",
+  "name": "A Window for the Rain",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "V"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s05",
+  "name": "The Parcel That Could Wait",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "V"
+  ],
+  "stages": 5,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s06",
+  "name": "The Well's Second Bucket",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "W"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s07",
+  "name": "The Coat on the Peg",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "W"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_s08",
+  "name": "A Place on the Noticeboard",
+  "kind": "side",
+  "arc": "charter-village.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_village.ts"
+  ],
+  "tests": [
+   "tests/charter_village.test.ts"
+  ],
+  "routes": [
+   "W"
+  ],
+  "stages": 3,
+  "finals": 6
+ },
+ {
+  "id": "mbx_e01",
+  "name": "The Upstream Mark",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_east.ts"
+  ],
+  "tests": [
+   "tests/charter_east.test.ts"
+  ],
+  "routes": [
+   "E"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_e02",
+  "name": "A Channel for Two",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_east.ts"
+  ],
+  "tests": [
+   "tests/charter_east.test.ts"
+  ],
+  "routes": [
+   "E"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_e03",
+  "name": "The Share Nobody Drank",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_east.ts"
+  ],
+  "tests": [
+   "tests/charter_east.test.ts",
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts"
+  ],
+  "routes": [
+   "E"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_e04",
+  "name": "When the Water Returns",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_east.ts"
+  ],
+  "tests": [
+   "tests/charter_east.test.ts",
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts"
+  ],
+  "routes": [
+   "E"
+  ],
+  "stages": 2,
+  "finals": 2
+ },
+ {
+  "id": "mbx_w01",
+  "name": "A Road Worn Crooked",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_west.ts"
+  ],
+  "tests": [
+   "tests/charter_west.test.ts"
+  ],
+  "routes": [
+   "X"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_w02",
+  "name": "The Cart Left Standing",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_west.ts"
+  ],
+  "tests": [
+   "tests/charter_west.test.ts"
+  ],
+  "routes": [
+   "X"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_w03",
+  "name": "What Holds the Bridge",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_west.ts"
+  ],
+  "tests": [
+   "tests/charter_west.test.ts"
+  ],
+  "routes": [
+   "X"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_w04",
+  "name": "The First Paid Crossing",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_west.ts"
+  ],
+  "tests": [
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts",
+   "tests/charter_west.test.ts"
+  ],
+  "routes": [
+   "X"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_co01",
+  "name": "A Warning on a Clear Day",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_coast.ts"
+  ],
+  "tests": [
+   "tests/charter_coast.test.ts",
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts"
+  ],
+  "routes": [
+   "K"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_co02",
+  "name": "The Keeper's Other Shift",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_coast.ts"
+  ],
+  "tests": [
+   "tests/charter_coast.test.ts",
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts"
+  ],
+  "routes": [
+   "K"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_co03",
+  "name": "The Light Facing Inland",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_coast.ts"
+  ],
+  "tests": [
+   "tests/charter_coast.test.ts",
+   "tests/charter_flow.ts",
+   "tests/charter_main.test.ts"
+  ],
+  "routes": [
+   "K"
+  ],
+  "stages": 4,
+  "finals": 2
+ },
+ {
+  "id": "mbx_co04",
+  "name": "When the Bell Is Answered",
+  "kind": "side",
+  "arc": "charter-regions.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_coast.ts"
+  ],
+  "tests": [
+   "tests/charter_coast.test.ts"
+  ],
+  "routes": [
+   "K"
+  ],
+  "stages": 3,
+  "finals": 2
+ },
+ {
+  "id": "mbx_k01",
+  "name": "A Work Order with a Witness",
+  "kind": "side",
+  "arc": "charter-work.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_work.ts"
+  ],
+  "tests": [
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 4
+ },
+ {
+  "id": "mbx_k02",
+  "name": "Carry What the Road Allows",
+  "kind": "side",
+  "arc": "charter-work.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_work.ts"
+  ],
+  "tests": [
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [],
+  "stages": 3,
+  "finals": 1
+ },
+ {
+  "id": "mbx_k03",
+  "name": "A Threat Worth Naming",
+  "kind": "side",
+  "arc": "charter-work.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_work.ts"
+  ],
+  "tests": [
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 5,
+  "finals": 1
+ },
+ {
+  "id": "mbx_k04",
+  "name": "The Next Inspection",
+  "kind": "side",
+  "arc": "charter-work.md",
+  "catalogue": true,
+  "source": [
+   "src/sim/charter_work.ts"
+  ],
+  "tests": [
+   "tests/charter_work.test.ts"
+  ],
+  "routes": [
+   "Q"
+  ],
+  "stages": 4,
+  "finals": 13
+ }
+]
