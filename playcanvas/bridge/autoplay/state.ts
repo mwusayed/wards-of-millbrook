@@ -18,6 +18,9 @@ export const bot = { on: false, bt: 0, task: null as Task | null, pending: null 
   driverOn: false, driven: null as Task | null, drivenDone: '',
   /** playtest pass: conversation keys pressed this session (a decision stage's other steps are pressed once each) */
   pressed: new Set<string>(),
+  /** playtest pass: optional route trace (__autoplay.trace): per task, the planned path, where the body actually went,
+   *  stuck events, path failures and how it ended. Off unless asked for; at most 60 entries. */
+  traceOn: false, traceLog: [] as any[], traceAt: 0,
   // modes (P04): the active mode plans; a requested mode waits for the current atomic action (switchWait says which)
   mode: 'story' as ModeId, requested: null as ModeId | null, requestedAt: 0, switchWait: '', switchAfter: '', switches: [] as { from: ModeId; to: ModeId; at: number; waited: number; after: string }[] };
 /** How a task ended: done (reached, or used and its menu followed), replaced (the plan moved on), preempted (safety

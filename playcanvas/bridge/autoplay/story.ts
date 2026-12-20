@@ -120,7 +120,12 @@ export function decisionWaiting(g: any, o: { id: string; stage: number }): { npc
  *  counts as a miss; after two misses the bot tries the other things within 8 m of it, nearest first; when those
  *  miss too it leaves the stage alone until something changes (the next game day, or the stage). */
 const useTrack: { key: string; id: string; sig: string; misses: number; tried: string[]; restUntil: number; at0: number } = { key: '', id: '', sig: '', misses: 0, tried: [], restUntil: 0, at0: 0 };
-const sigOf = (g: any) => { const s = g.s; return JSON.stringify([Object.entries(s.quests).map(([k, v]: any) => k + v.state + v.stage), Object.values(s.inventory).reduce((a: number, b: any) => a + b, 0), Object.keys(s.story.flags).length, Object.values(s.story.flags).reduce((a: number, b: any) => a + (+b || 0), 0), s.flags.notesRead.length, s.carryingCrate]); };   // a remembered value that changes counts (a third turn of the sluice)
+// Progress is what the story records: quest stages and states, story flags (a remembered value that changes counts, as
+// the sluice's third turn does), notes read, a crate carried. Not the pack: picking a herb on the way is not progress
+// (a stage that finishes on an item, as the ring does, shows up in its quest's own state).
+const sigOf = (g: any) => { const s = g.s; return JSON.stringify([Object.entries(s.quests).map(([k, v]: any) => k + v.state + v.stage), Object.keys(s.story.flags).length, Object.values(s.story.flags).reduce((a: number, b: any) => a + (+b || 0), 0), s.flags.notesRead.length, s.carryingCrate]); };
+/** Gatherables are never what a stage is pointing at (herbs, moonpetals, berries, shellfish, ore, notes, crates). */
+const PICKUP = /^(herb|moon|heather|shroom|mussel|bilberry|berry|samphire|ore|mine_ore|[a-z]+_note|[a-z]+_crate)_?\d+$/;
 export function productiveUse(g: any, key: string, id: string): string | null {
   const t = useTrack, now = g.s.minutes;
   if (t.key !== key) Object.assign(t, { key, id, sig: sigOf(g), misses: 0, tried: [id], restUntil: 0, at0: bot.lastUsedAt });
@@ -128,7 +133,7 @@ export function productiveUse(g: any, key: string, id: string): string | null {
   const sig = sigOf(g);
   if (bot.lastUsed === t.id && bot.lastUsedAt > t.at0) { if (sig === t.sig) t.misses++; else t.misses = 0; t.sig = sig; t.at0 = bot.lastUsedAt; }
   if (t.misses < 2) return t.id;
-  const it = g.world.interactables.find((i: any) => i.id === id), near = it ? g.world.interactables.filter((i: any) => !i.hidden && !t.tried.includes(i.id) && i.pos.distanceTo(it.pos) < 8).sort((a: any, b: any) => a.pos.distanceTo(it.pos) - b.pos.distanceTo(it.pos)) : [];
+  const it = g.world.interactables.find((i: any) => i.id === id), near = it ? g.world.interactables.filter((i: any) => !i.hidden && !PICKUP.test(i.id) && !t.tried.includes(i.id) && i.pos.distanceTo(it.pos) < 8).sort((a: any, b: any) => a.pos.distanceTo(it.pos) - b.pos.distanceTo(it.pos)) : [];
   if (near.length) { t.id = near[0].id; t.tried.push(t.id); t.misses = 0; say(`Using ${id} changed nothing twice: trying ${t.id} beside it`); return t.id; }
   t.restUntil = now + 1440; t.id = id; t.tried = [id]; t.misses = 0; learn(`"${key}": nothing here answers; leaving it for a day`); return null;
 }

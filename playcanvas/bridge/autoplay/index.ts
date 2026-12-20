@@ -115,7 +115,14 @@ function tick(dt: number) {
     if (!pth) { buildGrid(g, ga, false); pth = findPath(ga, P.pos.x, P.pos.z, lg.x, lg.z); }
     if (!pth) { bot.navFailures++; bot.lastNavFailure = { x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), tx: +lg.x.toFixed(1), tz: +lg.z.toFixed(1), area: ga.id, at: +bot.bt.toFixed(1) }; pth = [{ x: lg.x, z: lg.z }]; }
     bot.path = pth; bot.pathFor = want; bot.legVia = lg.via;
+    if (bot.traceOn) {                                                   // the route trace: a new plan for this task
+      let r = bot.traceLog[bot.traceLog.length - 1];
+      if (!r || r.task !== bot.task.label || r.outcome) { r = { task: bot.task.label, layer: bot.task.layer, to: [+bot.task.x.toFixed(1), +bot.task.z.toFixed(1)], plans: [], moved: [], stuck: [], navFail: [] }; bot.traceLog.push(r); if (bot.traceLog.length > 60) bot.traceLog.shift(); }
+      r.plans.push({ grid: ga.id, via: lg.via, points: pth.map(q => [+q.x.toFixed(1), +q.z.toFixed(1)]) });
+      if (bot.lastNavFailure && bot.lastNavFailure.at === +bot.bt.toFixed(1)) r.navFail.push({ ...bot.lastNavFailure });
+    }
   }
+  if (bot.traceOn && bot.bt - bot.traceAt > 0.5) { bot.traceAt = bot.bt; const r = bot.traceLog[bot.traceLog.length - 1]; if (r && !r.outcome && r.moved.length < 400) r.moved.push([+P.pos.x.toFixed(1), +P.pos.z.toFixed(1)]); }
   while (bot.path.length > 1 && Math.hypot(bot.path[0].x - P.pos.x, bot.path[0].z - P.pos.z) < 0.7) bot.path.shift();
   const wp = bot.path[0], off = face(g, wp.x, P.pos.y + 1.62, wp.z, dt, 4);
   P.pitch += (0 - P.pitch) * Math.min(1, dt * 3);
@@ -126,12 +133,12 @@ function tick(dt: number) {
     if (moved < 0.4 && held.has(bind(g, 'forward'))) {
       bot.stuck++; tap(bind(g, 'jump'));
       if (bot.stuck > 1) {
-        bot.stuckEvents++;
+        bot.stuckEvents++; if (bot.traceOn) bot.traceLog[bot.traceLog.length - 1]?.stuck.push([+P.pos.x.toFixed(1), +P.pos.z.toFixed(1)]);
         // something the map does not know about is in the way: block the cells just ahead (and remember them if it
         // keeps happening), step sideways, plan again
         const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
-        for (let d = 0.4; d <= 1.0; d += 0.25) for (let sd = -0.5; sd <= 0.5; sd += 0.25) { const [cx, cz] = cellOf(a, P.pos.x + fx * d - fz * sd, P.pos.z + fz * d + fx * sd); if (cx >= 0 && cz >= 0 && cx < a.GW && cz < a.GH) { a.temp.set(cz * a.GW + cx, bot.bt + 20); if (bot.stuck > 3 && a.id === 'vale') { (mem.stuck[a.id] ??= []).push(cz * a.GW + cx); if (mem.stuck[a.id].length > 400) mem.stuck[a.id].splice(0, 50); } } }
-        if (bot.stuck === 4 && a.id === 'vale' && ready('learnStuck')) bot.cooldown.learnStuck = bot.bt + 900, learn(`A spot near ${Math.round(P.pos.x)}, ${Math.round(P.pos.z)} is a trap: noting it (three times and it is avoided for good)`);
+        for (let d = 0.4; d <= 1.0; d += 0.25) for (let sd = -0.5; sd <= 0.5; sd += 0.25) { const [cx, cz] = cellOf(ga, P.pos.x + fx * d - fz * sd, P.pos.z + fz * d + fx * sd); if (cx >= 0 && cz >= 0 && cx < ga.GW && cz < ga.GH) { ga.temp.set(cz * ga.GW + cx, bot.bt + 20); if (bot.stuck > 3 && ga.id === 'vale') { (mem.stuck[ga.id] ??= []).push(cz * ga.GW + cx); if (mem.stuck[ga.id].length > 400) mem.stuck[ga.id].splice(0, 50); } } }
+        if (bot.stuck === 4 && ga.id === 'vale' && ready('learnStuck')) bot.cooldown.learnStuck = bot.bt + 900, learn(`A spot near ${Math.round(P.pos.x)}, ${Math.round(P.pos.z)} is a trap: noting it (three times and it is avoided for good)`);
         bot.escSide = bind(g, bot.stuck % 2 ? 'left' : 'right'); bot.escMid = bot.bt + 0.5; bot.escEnd = bot.bt + 1.0;      // back off, then sidestep
         bot.path = []; if (bot.stuck > 5) { say('Stuck: trying somewhere else'); bot.wanderTo = null; end(bot.task, 'failed', 'stuck'); bot.task = null; bot.nextThink = 0; bot.stuck = 0; }
       }
@@ -261,6 +268,9 @@ W.__autoplay = {
   driver: (on: boolean) => { bot.driverOn = on; bot.driven = null; bot.drivenDone = ''; if (!on) { end(bot.task, 'cancelled', 'driver off'); bot.task = null; bot.path = []; releaseAll(); } },
   drive: (t: any) => { bot.drivenDone = ''; bot.driven = { label: t.label ?? 'Driven', x: t.x, z: t.z, near: t.near ?? 1, use: !!t.use, faceX: t.faceX, faceZ: t.faceZ, cd: t.cd ?? 'drive', cdFor: 0 }; bot.task = null; bot.path = []; },
   get drivenDone() { return bot.drivenDone; }, get driving() { return !!bot.driven; },
+  /** Developer route trace: trace(true) records each task's planned path(s), actual movement every 0.5 s, stuck events,
+   *  path failures and outcome; traceDump() returns and clears it. */
+  trace: (on: boolean) => { bot.traceOn = on; if (on) bot.traceLog = []; }, traceDump: () => { const t = bot.traceLog; bot.traceLog = []; return t; },
   /** where the bot would stand to talk to a person (a free cell 1.3–2.1 m away that Use would not give to an object) */
   talkSpot: (id: string) => { const f = folkById(W.__game, id); return f ? talkSpot(W.__game, f) : null; },
   /** Testing: drive the bot on the simulation clock (with __game.step), not on display frames. */

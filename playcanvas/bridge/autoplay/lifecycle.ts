@@ -12,6 +12,7 @@ export function begin(t: Task, layer: string): Task {
 export function end(t: Task | null, outcome: Outcome, why = '') {
   if (!t || t.id === undefined) return;
   if (t === bot.driven) { bot.drivenDone = `${outcome}:${why}`; bot.driven = null; }
+  if (bot.traceOn) { const r = bot.traceLog[bot.traceLog.length - 1]; if (r && r.task === t.label && !r.outcome) { r.outcome = outcome; r.why = why; } }
   bot.history.push({ id: t.id, label: t.label, layer: t.layer ?? '', outcome, why, from: +(t.since ?? 0).toFixed(1), to: +bot.bt.toFixed(1) });
   if (bot.history.length > 80) bot.history.shift();
 }

@@ -32,7 +32,7 @@ t('an accepted policy entry would allow exactly the choice it names', () => {
 
 // ── playtest pass: decision stages and the wait ──
 const { bot } = await import('../playcanvas/bridge/autoplay/state');
-const { decisionWaiting } = await import('../playcanvas/bridge/autoplay/story');
+const { decisionWaiting, productiveUse } = await import('../playcanvas/bridge/autoplay/story');
 const C = await import('../src/sim/charter');
 const { freePlay, setHour } = await import('./charter_helpers');
 C.CHARTER.enabled = true;
@@ -56,6 +56,21 @@ t('decisionWaiting: M01\'s keep-or-custody choice is the player\'s, named with b
   assert.ok(h && h.at === 'mbx_m_home', JSON.stringify(h));
   s.quests.mbx_m02 = { stage: 0, state: 'active', startDay: 1, doneDay: 0 };
   assert.equal(decisionWaiting({ S, s }, { id: 'mbx_m02', stage: 0 }), null, 'an ordinary stage is not a wait');
+});
+
+t('bounded retries: two uses that change nothing at the Whisper Stones cairn move on to the offering stone, skipping the herb and moonpetal nearer to it; then a day\'s rest', () => {
+  const v = (x: number, z: number) => ({ x, z, distanceTo(o: any) { return Math.hypot(o.x - x, o.z - z); } });
+  // FIXTURE: the real positions (from the geometry dump) and a save in which the ring stage never moves
+  const s = freePlay(); s.quests.ring = { stage: 0, state: 'active', startDay: 1, doneDay: 0 };
+  const g = { s, world: { interactables: [{ id: 'cairn_whisper_stones', pos: v(5, 122.8) }, { id: 'herb_8', pos: v(7.5, 125.8) }, { id: 'moon_56', pos: v(9.4, 121.6) }, { id: 'offering', pos: v(7, 116.7) }] } };
+  const use = (id: string) => { bot.lastUsed = id; bot.lastUsedAt = s.minutes; s.minutes += 2; };
+  assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), 'cairn_whisper_stones');
+  use('cairn_whisper_stones'); assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), 'cairn_whisper_stones', 'one miss: try again');
+  s.inventory.herbs = (s.inventory.herbs ?? 0) + 1;                        // picking a herb on the way is not progress
+  use('cairn_whisper_stones'); assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), 'offering', 'two misses: the offering stone, not the herb or moonpetal');
+  use('offering'); use('offering'); productiveUse(g, 'ring:0', 'cairn_whisper_stones'); use('offering');
+  assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), null, 'nothing nearby answers: rest');
+  s.minutes += 1441; assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), 'cairn_whisper_stones', 'a day later it tries again');
 });
 
 console.log(`${passed} passed`);
