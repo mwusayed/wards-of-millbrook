@@ -1,0 +1,134 @@
+[
+ {
+  "door": "door:hh_bakery",
+  "floor": "town",
+  "reachableNear": 189,
+  "closedOffWhenLocked": 59
+ },
+ {
+  "door": "door:hh_cael",
+  "floor": "town",
+  "reachableNear": 206,
+  "closedOffWhenLocked": 84
+ },
+ {
+  "door": "door:hh_store",
+  "floor": "town",
+  "reachableNear": 192,
+  "closedOffWhenLocked": 65
+ },
+ {
+  "door": "door:hh_chapel_cell",
+  "floor": "town",
+  "reachableNear": 130,
+  "closedOffWhenLocked": 5
+ },
+ {
+  "door": "door:hh_smith_cottage",
+  "floor": "town",
+  "reachableNear": 155,
+  "closedOffWhenLocked": 32
+ },
+ {
+  "door": "door:hh_petch_cottage",
+  "floor": "town",
+  "reachableNear": 182,
+  "closedOffWhenLocked": 35
+ },
+ {
+  "door": "door:hh_fenn_cottage",
+  "floor": "town",
+  "reachableNear": 145,
+  "closedOffWhenLocked": 32
+ },
+ {
+  "door": "door:hh_herb_cottage",
+  "floor": "town",
+  "reachableNear": 139,
+  "closedOffWhenLocked": 35
+ },
+ {
+  "door": "door:hh_watch_barracks",
+  "floor": "town",
+  "reachableNear": 200,
+  "closedOffWhenLocked": 42
+ },
+ {
+  "door": "door:hh_varley",
+  "floor": "east-farm",
+  "reachableNear": 208,
+  "closedOffWhenLocked": 92
+ },
+ {
+  "door": "door:hh_woodcutters",
+  "floor": "east-thornwood",
+  "reachableNear": 190,
+  "closedOffWhenLocked": 49
+ },
+ {
+  "door": "door:hh_garrow",
+  "floor": "east-ashford",
+  "reachableNear": 220,
+  "closedOffWhenLocked": 110
+ },
+ {
+  "door": "door:hh_ilse",
+  "floor": "east-ashford",
+  "reachableNear": 217,
+  "closedOffWhenLocked": 107
+ },
+ {
+  "door": "door:hh_hale",
+  "floor": "east-ashford",
+  "reachableNear": 205,
+  "closedOffWhenLocked": 86
+ },
+ {
+  "door": "door:hh_brask",
+  "floor": "east-ashford",
+  "reachableNear": 206,
+  "closedOffWhenLocked": 81
+ },
+ {
+  "door": "door:hh_quill",
+  "floor": "west-fernhollow",
+  "reachableNear": 186,
+  "closedOffWhenLocked": 39
+ },
+ {
+  "door": "door:hh_crake",
+  "floor": "west-fernhollow",
+  "reachableNear": 197,
+  "closedOffWhenLocked": 49
+ },
+ {
+  "door": "door:hh_calloway",
+  "floor": "south-gullhaven",
+  "reachableNear": 187,
+  "closedOffWhenLocked": 39
+ },
+ {
+  "door": "door:hh_vosper",
+  "floor": "south-gullhaven",
+  "reachableNear": 197,
+  "closedOffWhenLocked": 49
+ },
+ {
+  "door": "door:hh_kitto",
+  "floor": "south-gullhaven",
+  "reachableNear": 194,
+  "closedOffWhenLocked": 49
+ },
+ {
+  "door": "door:hh_marrow",
+  "floor": "south-gullhaven",
+  "reachableNear": 187,
+  "closedOffWhenLocked": 39
+ },
+ {
+  "door": "door:hh_polgreen",
+  "floor": "south-gullhaven",
+  "reachableNear": 186,
+  "closedOffWhenLocked": 39
+ }
+]

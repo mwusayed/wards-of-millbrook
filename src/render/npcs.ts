@@ -110,6 +110,7 @@ export class Townsfolk {
    *  waypoints are taken closer (viaReach), a stuck walker never pushes through a wall (noGhost: the driver re-routes
    *  instead), and holdAt makes the walker step aside and wait (a doorway someone else is using). */
   viaReach = 0.7; noGhost = false; holdAt: [number, number] | null = null;
+  private legChecked = '';
   /** P12: waypoints for a source stop with no `via` of its own, asked once when the stop begins (null: walk straight, as
    *  the source walker always has). The game sets it to its navigation (sim/nav detourVia), so a walk whose straight
    *  line meets a wall goes round by the door instead of sliding along the wall. Never asked for Stage B life stops. */
@@ -168,6 +169,16 @@ export class Townsfolk {
       this.viaQ = s.via ? s.via.map(v => [v[0], v[1]] as [number, number]) : (!this.lifeStop && Townsfolk.router?.([this.pos.x, this.pos.z], [s.x, s.z])) || [];
     }
     while (this.viaQ.length && Math.hypot(this.viaQ[0][0] - this.pos.x, this.viaQ[0][1] - this.pos.z) < this.viaReach) this.viaQ.shift();
+    // Playtest pass: a source walker's own via leg is checked once, when it begins; if its straight line meets a wall the
+    // navigation's detour is walked first (on whichever floor holds both ends). A clear leg gets null and is walked
+    // exactly as the source walks it. Before this, a blocked via leg was walked straight through (F5) in plain sight.
+    if (!this.lifeStop && s.via && Townsfolk.router) {                 // each own via leg, and the last leg to the stop
+      const to: [number, number] = this.viaQ.length ? [this.viaQ[0][0], this.viaQ[0][1]] : [s.x, s.z], head = `${s.x},${s.z}>${to[0]},${to[1]}`;
+      if (head !== this.legChecked && Math.hypot(to[0] - this.pos.x, to[1] - this.pos.z) > this.viaReach) {
+        this.legChecked = head; const det = Townsfolk.router([this.pos.x, this.pos.z], to);
+        if (det?.length) { this.viaQ.unshift(...det.map(v => [v[0], v[1]] as [number, number])); this.legChecked = `${s.x},${s.z}>${this.viaQ[0][0]},${this.viaQ[0][1]}`; }
+      }
+    }
     const hold = this.holdAt;
     const target = hold ? new THREE.Vector3(hold[0], 0, hold[1]) : this.viaQ.length ? new THREE.Vector3(this.viaQ[0][0], 0, this.viaQ[0][1]) : new THREE.Vector3(s.x, 0, s.z);
     const dist = Math.hypot(target.x - this.pos.x, target.z - this.pos.z);

@@ -196,7 +196,11 @@ enemies.sounds = enemySounds; enemies.sense = { kinds: new Set(B.ENEMY_SENSE_KIN
 let stepSoundT = 0;
 /** P12: source-schedule townsfolk (no life driver) whose straight walk to a new stop meets a wall go round by the town
  *  navigation's route (sim/nav detourVia); a clear line is walked exactly as before. Off the town floor nothing changes. */
-Townsfolk.router = (a, b) => detourVia(nav, 'town', a, b);
+/** Playtest pass: the floor whose area holds both ends of a walk (Millbrook's or a region's), so source walkers in
+ *  Ashford, Fernhollow and Gullhaven get detours too (before this only the town floor was asked). */
+const floorFor = (a: [number, number], b: [number, number]) => Object.entries({ town: B.TOWN_AREA, ...REGION_FLOORS } as Record<string, { x0: number; x1: number; z0: number; z1: number }>)
+  .find(([, r]) => [a, b].every(p => p[0] >= r.x0 && p[0] < r.x1 && p[1] >= r.z0 && p[1] < r.z1))?.[0] ?? null;
+Townsfolk.router = (a, b) => { const f = floorFor(a, b); return f ? detourVia(nav, f, a, b) : null; };
 /** Stage B (P11): every resident's day plans from one town-level planner, so neighbours paired for a chat read the same
  *  pairing; chat places stand on open ground, outside every building. */
 const townPlanner = new TownPlanner(APPROVED.map(id => ROUTINES[id]));

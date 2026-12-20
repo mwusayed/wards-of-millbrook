@@ -29,7 +29,7 @@ export function talkTask(g: any, f: any, keys: string[], why: string): Task | nu
   return { label: why, x: spot.x, z: spot.z, near: 0.45, use: true, faceX: f.pos.x, faceZ: f.pos.z, cd: 'talk:' + f.def.id, cdFor: 25,
     menu: (m, step) => {
       if (step < 8) {
-        for (const k of keys) if (click(m, `[data-story="${k}"]`)) return true;
+        for (const k of keys) if (click(m, `[data-story="${k}"]`)) { bot.pressed.add(k); return true; }
         if (click(m, '[data-opt]') || click(m, '[data-next]') || click(m, '[data-ok]')) return true;
       }
       return 'done';

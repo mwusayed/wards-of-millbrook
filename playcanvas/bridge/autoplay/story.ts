@@ -63,9 +63,10 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   if (!anyTalk && charterMain) {
     const wait = decisionWaiting(g, o);
     if (wait) {
-      const f = folkById(g, wait.npc);
-      if (bot.waitWhy !== wait.label) { bot.waitWhy = wait.label; say(`Waiting for you: ${wait.label} (${f?.def?.name ?? wait.npc})`); learn(`Left a decision for the player: ${wait.label}`); }
-      if (f && f.present && areaAt(f.pos.x, f.pos.z)) return { label: `Waiting for your decision: ${wait.label}`, x: f.pos.x, z: f.pos.z, near: 3, hold: () => decisionWaiting(g, o)?.label === wait.label };
+      const f = wait.npc ? folkById(g, wait.npc) : null, spot = wait.at ? itPos(g, wait.at) : null;
+      if (bot.waitWhy !== wait.label) { bot.waitWhy = wait.label; say(`Waiting for you: ${wait.label} (${f?.def?.name ?? wait.at ?? wait.npc})`); learn(`Left a decision for the player: ${wait.label}`); }
+      const here = f && f.present && areaAt(f.pos.x, f.pos.z) ? { x: f.pos.x, z: f.pos.z } : spot;
+      if (here) return { label: `Waiting for your decision: ${wait.label}`, x: here.x, z: here.z, near: 3, hold: () => decisionWaiting(g, o)?.label === wait.label };
       return null;
     }
   }
@@ -97,12 +98,18 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
 
 /** Playtest pass: the one-way choice a Charter stage is waiting on, if that is all that is left of it: the person who
  *  offers it is on hand, and nothing else for this stage can be pressed. */
-export function decisionWaiting(g: any, o: { id: string; stage: number }): { npc: string; label: string } | null {
+export function decisionWaiting(g: any, o: { id: string; stage: number }): { npc: string; at?: string; label: string } | null {
   const q = g.S.quest(o.id), st = q?.stages?.[o.stage]; if (!st?.talks) return null;
   const open = st.talks.map((t: any, i: number) => ({ t, key: `stage:${o.id}:${o.stage}:${i}` })).filter(({ t }: any) => !t.cond || t.cond(g.s));
   const pressNow = open.filter(({ t, key }: any) => pressable(g, key, t.label));
   const commit = open.find(({ t }: any) => t.commit);
-  if (!commit || pressNow.some(({ t }: any) => !t.preview && !/another day|not today|later|withdraw/i.test(t.label))) return null;
+  if (!commit) {
+    // a decision made in a dialog of its own (M12's closing, at home): the stage is a decision stage whose place is a thing
+    const w = typeof st.where === 'function' ? st.where(g.s) : st.where;
+    if (st.decision && w && !w.startsWith('npc:') && !pressNow.length) return { npc: '', at: w, label: typeof st.text === 'function' ? st.text(g.s) : st.text };
+    return null;
+  }
+  if (pressNow.some(({ t }: any) => !t.preview && !/another day|not today|later|withdraw/i.test(t.label))) return null;
   const all = open.filter(({ t }: any) => t.commit && t.npc === commit.t.npc).map(({ t }: any) => t.label.replace(/ \(final\)$/, '').replace(/\.$/, ''));
   return { npc: commit.t.npc, label: all.join(' / ') };
 }
@@ -113,7 +120,7 @@ export function decisionWaiting(g: any, o: { id: string; stage: number }): { npc
  *  counts as a miss; after two misses the bot tries the other things within 8 m of it, nearest first; when those
  *  miss too it leaves the stage alone until something changes (the next game day, or the stage). */
 const useTrack: { key: string; id: string; sig: string; misses: number; tried: string[]; restUntil: number; at0: number } = { key: '', id: '', sig: '', misses: 0, tried: [], restUntil: 0, at0: 0 };
-const sigOf = (g: any) => { const s = g.s; return JSON.stringify([Object.entries(s.quests).map(([k, v]: any) => k + v.state + v.stage), Object.values(s.inventory).reduce((a: number, b: any) => a + b, 0), Object.keys(s.story.flags).length, s.flags.notesRead.length, s.carryingCrate]); };
+const sigOf = (g: any) => { const s = g.s; return JSON.stringify([Object.entries(s.quests).map(([k, v]: any) => k + v.state + v.stage), Object.values(s.inventory).reduce((a: number, b: any) => a + b, 0), Object.keys(s.story.flags).length, Object.values(s.story.flags).reduce((a: number, b: any) => a + (+b || 0), 0), s.flags.notesRead.length, s.carryingCrate]); };   // a remembered value that changes counts (a third turn of the sluice)
 export function productiveUse(g: any, key: string, id: string): string | null {
   const t = useTrack, now = g.s.minutes;
   if (t.key !== key) Object.assign(t, { key, id, sig: sigOf(g), misses: 0, tried: [id], restUntil: 0, at0: bot.lastUsedAt });

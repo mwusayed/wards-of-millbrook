@@ -43,4 +43,42 @@ async function run(p, seconds, slice = 1.5) {
 }
 /** A real key press (keydown, a few frames, keyup), as a player's keyboard would send it. */
 async function press(p, code) { await p.keyboard.down(code); await p.waitForTimeout(60); await p.keyboard.up(code); }
-module.exports = { launch, openPost, ev, snap, run, press, FIX, KEY };
+/** One run's own browser profile (a separate user-data directory): its storage keeps the game's saves between the
+ *  run's segments, the way a player's browser does. The first segment seeds the autosave with a copy of the post-ending
+ *  save and opens it with Continue; every later segment opens the run's own slot 1 through Load game on the title
+ *  screen (so each segment boundary is a save and a load through the game's UI). */
+async function openProfile(dir, seed, first) {
+  const pw = require(process.env.PLAYWRIGHT_PATH || 'playwright'), route = require('../serve-route.cjs');
+  const ctx = await pw.chromium.launchPersistentContext(dir, { viewport: { width: 960, height: 540 }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  await route.serve(ctx, route.envOverrides());
+  const p = ctx.pages()[0] ?? await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300)));
+  await p.addInitScript(([sd, save, key, first]) => {
+    let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { if (first && !localStorage.getItem('pt-seeded')) { localStorage.removeItem('wards-autoplay-memory'); localStorage.setItem(key, save); localStorage.setItem('pt-seeded', '1'); } } catch { }
+  }, [seed, JSON.stringify(FIX.free), KEY, !!first]);
+  await p.goto(URL); await p.waitForFunction(() => window.__game && window.__game.S && document.querySelector('#go'), null, { timeout: 120000 });
+  let how;
+  if (first) { how = 'Continue: ' + (await p.textContent('#go')).trim(); await p.click('#go'); }
+  else {
+    await p.click('#loadslot'); await p.waitForTimeout(400);
+    how = 'Load game, slot 1: ' + (await p.evaluate(() => [...document.querySelectorAll('.modal .row2')].find(r => r.textContent.includes('Slot 1'))?.textContent.trim()));
+    await p.click('.modal [data-slot="1"]');
+  }
+  await p.waitForTimeout(1500);
+  return { ctx, p, errs, how };
+}
+/** Save to slot 1 through the Esc menu (Save game, Save here / Overwrite twice). */
+async function saveSlot1(p) {
+  await p.evaluate(() => { const A = window.__autoplay; if (A?.on) { A.driver(false); A.stop(); } });   // the bot lets go first
+  for (let k = 0; k < 6 && await p.evaluate(() => window.__game.modalOpen()); k++) { await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+  await p.keyboard.press('Escape'); await p.waitForSelector('.modal [data-save]', { timeout: 5000 });
+  await p.click('.modal [data-save]'); await p.waitForTimeout(300);
+  const b = '.modal [data-slot="1"]'; await p.waitForSelector(b, { timeout: 5000 }); await p.click(b); await p.waitForTimeout(150);
+  if (await p.evaluate(sel => document.querySelector(sel)?.textContent.includes('again'), b)) await p.click(b);
+  await p.waitForTimeout(200);
+  const msg = await p.evaluate(() => document.querySelector('#slotmsg')?.textContent ?? '');
+  await p.evaluate(() => { const c = [...document.querySelectorAll('.modal [data-back],.modal [data-close]')].pop(); c?.click(); });
+  return msg;
+}
+module.exports = { launch, openPost, openProfile, saveSlot1, ev, snap, run, press, FIX, KEY };

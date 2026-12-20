@@ -13,7 +13,9 @@ export interface TalkOpt { npc: string; label: string; reply: string | ((s: Game
   preview?: true;
   /** N02: a one-way commitment. Bots never press it unless an accepted policy names it (see the autoplay guard). */
   commit?: true }
-export interface Stage { text: string | ((s: GameState) => string); done?: (s: GameState) => boolean; where?: string | ((s: GameState) => string); enter?: (s: GameState) => void; talks?: TalkOpt[] }
+export interface Stage { text: string | ((s: GameState) => string); done?: (s: GameState) => boolean; where?: string | ((s: GameState) => string); enter?: (s: GameState) => void; talks?: TalkOpt[];
+  /** Playtest pass: the stage ends only with a one-way commitment (charter_kit stage(..., true)); read by the bot, which leaves it to the player. */
+  decision?: true }
 export interface Quest {
   id: string; name: string; kind: 'main' | 'side'; blurb: string;
   available: (s: GameState) => boolean;

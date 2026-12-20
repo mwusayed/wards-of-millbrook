@@ -22,7 +22,7 @@ const allDone = (q: string, st: number) => (s: GameState) => OBJECTIVES.filter(o
 const decided = (q: string) => (s: GameState) => C.decision(s, q) > 0;
 /** A stage whose completion is its objective events (or, for a decision stage, its commitment). */
 export function stage(q: string, st: number, def: Omit<Stage, 'done' | 'enter'>, decision = false): Stage {
-  return { ...def, done: decision ? decided(q) : allDone(q, st), enter: settle };
+  return { ...def, done: decision ? decided(q) : allDone(q, st), enter: settle, ...(decision ? { decision: true as const } : {}) };
 }
 
 // ───────────── conversation helpers ─────────────

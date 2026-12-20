@@ -1,0 +1,404 @@
+{
+ "recast": "0.44.0",
+ "radius": 0.3,
+ "climb": 0.35,
+ "stairsInShippedGame": 0,
+ "stepColliders": 0,
+ "sites": [
+  {
+   "site": "junction: Ashford high street × hill road (east-ashford floor)",
+   "colliders": 193,
+   "gridCells": 141120,
+   "meshBuildMs": 515.1,
+   "meshTris": 1892,
+   "routes": [
+    {
+     "label": "high street west → hill road",
+     "from": [
+      228,
+      12.5
+     ],
+     "to": [
+      246.5,
+      -28
+     ],
+     "grid": {
+      "ok": true,
+      "length": 49.68,
+      "clearance": 0.549,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 1.253
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 49.07,
+      "clearance": 0.34,
+      "segmentsThroughColliders": 0,
+      "points": 5,
+      "ms": 0.018
+     }
+    },
+    {
+     "label": "high street east → hill road",
+     "from": [
+      300,
+      12.5
+     ],
+     "to": [
+      246.5,
+      -28
+     ],
+     "grid": {
+      "ok": true,
+      "length": 72.62,
+      "clearance": 0.506,
+      "segmentsThroughColliders": 0,
+      "points": 7,
+      "ms": 6.763
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 71.75,
+      "clearance": 0.34,
+      "segmentsThroughColliders": 0,
+      "points": 8,
+      "ms": 0.025
+     }
+    },
+    {
+     "label": "dace: work (281,26.5) → evening (243,25.5)",
+     "from": [
+      281,
+      26.5
+     ],
+     "to": [
+      243,
+      25.5
+     ],
+     "grid": {
+      "ok": true,
+      "length": 58.19,
+      "clearance": 0.475,
+      "segmentsThroughColliders": 0,
+      "points": 6,
+      "ms": 6.474
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 58.06,
+      "clearance": 0.347,
+      "segmentsThroughColliders": 0,
+      "points": 12,
+      "ms": 0.029
+     }
+    },
+    {
+     "label": "oskar: (224.2,28.5) → (243.5,26.5)",
+     "from": [
+      224.2,
+      28.5
+     ],
+     "to": [
+      243.5,
+      26.5
+     ],
+     "grid": {
+      "ok": true,
+      "length": 35.37,
+      "clearance": 0.475,
+      "segmentsThroughColliders": 0,
+      "points": 9,
+      "ms": 2.864
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 34.21,
+      "clearance": 0.318,
+      "segmentsThroughColliders": 0,
+      "points": 11,
+      "ms": 0.019
+     }
+    },
+    {
+     "label": "mags: (258,17) → (242,25.5)",
+     "from": [
+      258,
+      17
+     ],
+     "to": [
+      242,
+      25.5
+     ],
+     "grid": {
+      "ok": true,
+      "length": 27.87,
+      "clearance": 0.488,
+      "segmentsThroughColliders": 0,
+      "points": 6,
+      "ms": 1.821
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 27.1,
+      "clearance": 0.347,
+      "segmentsThroughColliders": 0,
+      "points": 6,
+      "ms": 0.015
+     }
+    },
+    {
+     "label": "tamsin: (253,2.1) → (270,16)",
+     "from": [
+      253,
+      2.1
+     ],
+     "to": [
+      270,
+      16
+     ],
+     "grid": {
+      "ok": true,
+      "length": 27.58,
+      "clearance": 0.45,
+      "segmentsThroughColliders": 0,
+      "points": 8,
+      "ms": 0.267
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 26.17,
+      "clearance": 0.337,
+      "segmentsThroughColliders": 0,
+      "points": 9,
+      "ms": 0.013
+     }
+    },
+    {
+     "label": "goal inside a wall (snap test)",
+     "from": [
+      250,
+      12.5
+     ],
+     "to": [
+      257,
+      19.5
+     ],
+     "grid": {
+      "ok": false,
+      "reason": "goal-blocked",
+      "ms": 0.005
+     },
+     "navmesh": {
+      "ok": false,
+      "reason": "findPath unsuccessful",
+      "snappedGoalBy": null,
+      "ms": 0.006
+     }
+    }
+   ]
+  },
+  {
+   "site": "entrance: the player's house, front step to the bed",
+   "colliders": 51,
+   "gridCells": 13824,
+   "meshBuildMs": 17.7,
+   "meshTris": 442,
+   "routes": [
+    {
+     "label": "home step → bed",
+     "from": [
+      -21,
+      -6.4
+     ],
+     "to": [
+      -32.2,
+      -11.2
+     ],
+     "grid": {
+      "ok": true,
+      "length": 12.31,
+      "clearance": 0.534,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 0.065
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 12.2,
+      "clearance": 0.414,
+      "segmentsThroughColliders": 0,
+      "points": 5,
+      "ms": 0.011
+     }
+    },
+    {
+     "label": "home step → cistern",
+     "from": [
+      -21,
+      -6.4
+     ],
+     "to": [
+      -28.5,
+      -12.2
+     ],
+     "grid": {
+      "ok": true,
+      "length": 9.92,
+      "clearance": 0.59,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 0.077
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 9.75,
+      "clearance": 0.344,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 0.009
+     }
+    }
+   ]
+  },
+  {
+   "site": "entrance: the Counting House, square to the ledger desk",
+   "colliders": 42,
+   "gridCells": 13440,
+   "meshBuildMs": 20.9,
+   "meshTris": 372,
+   "routes": [
+    {
+     "label": "square → ledger desk",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      11,
+      -8.4
+     ],
+     "grid": {
+      "ok": true,
+      "length": 19.32,
+      "clearance": 0.625,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 0.663
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 19.03,
+      "clearance": 0.4,
+      "segmentsThroughColliders": 0,
+      "points": 5,
+      "ms": 0.011
+     }
+    },
+    {
+     "label": "square → clerk counter",
+     "from": [
+      2,
+      6
+     ],
+     "to": [
+      16.3,
+      -9.2
+     ],
+     "grid": {
+      "ok": true,
+      "length": 21.03,
+      "clearance": 0.625,
+      "segmentsThroughColliders": 0,
+      "points": 4,
+      "ms": 0.12
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0,
+      "snappedGoalBy": 0,
+      "length": 20.97,
+      "clearance": 0.605,
+      "segmentsThroughColliders": 0,
+      "points": 3,
+      "ms": 0.009
+     }
+    }
+   ]
+  },
+  {
+   "site": "door permission: the bakery doorway open, then locked",
+   "colliders": 51,
+   "gridCells": 12544,
+   "meshBuildMs": 14.9,
+   "meshTris": 482,
+   "routes": [
+    {
+     "label": "square → bakery inside",
+     "from": [
+      4,
+      6
+     ],
+     "to": [
+      12,
+      12
+     ],
+     "grid": {
+      "ok": false,
+      "reason": "goal-blocked",
+      "ms": 0.002
+     },
+     "navmesh": {
+      "ok": true,
+      "partialEndsAt": null,
+      "endGap": 0.5,
+      "snappedGoalBy": 0.5,
+      "length": 9.38,
+      "clearance": 0.298,
+      "segmentsThroughColliders": 0,
+      "points": 2,
+      "ms": 0.009
+     }
+    }
+   ],
+   "open": {
+    "grid": "route",
+    "navmesh": "route"
+   },
+   "locked": {
+    "door": "door:hh_bakery",
+    "label": "outside (20.6, 9.6) → inside point (14.0, 9.5)",
+    "grid": "refused: no-route",
+    "navmesh": "partial: ends 2.7 m short, at (11.5, 10.5)"
+   }
+  }
+ ]
+}

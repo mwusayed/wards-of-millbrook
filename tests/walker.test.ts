@@ -89,6 +89,16 @@ t("F5: a walker on its source's own via leg into a wall never slides there for g
     assert.ok(Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `ended at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
   } finally { Townsfolk.colliders = []; }
 });
+t("playtest pass: a source walker's own via leg into a wall goes round by the door with a real router, and never walks through", () => {
+  const w = world(HOUSE); Townsfolk.colliders = HOUSE; Townsfolk.router = (a, b) => detourVia(w, 'town', a, b); Townsfolk.ghost = {};
+  try {
+    const stops: NpcDef['stops'] = [{ x: DESK[0], z: DESK[1], from: 8, to: 17, clip: 'write', via: [[3, -9]] }, { x: 3, z: -9, from: 17, to: 32, clip: 'idle' }];
+    const f = walker(stops, [3, -9]);
+    run(f, 8.5, 120, DESK);
+    assert.ok(Math.hypot(f.pos.x - DESK[0], f.pos.z - DESK[1]) < 0.5, `ended at ${f.pos.x.toFixed(2)}, ${f.pos.z.toFixed(2)}`);
+    assert.equal(Townsfolk.ghost[f.def.id]?.s ?? 0, 0, 'no second spent inside a wall');
+  } finally { Townsfolk.router = null; Townsfolk.colliders = []; Townsfolk.ghost = {}; }
+});
 t('a clear walk is the same tick for tick with or without the router', () => {
   const w = world(HOUSE), open: NpcDef['stops'] = [{ x: 0, z: 4, from: 8, to: 17, clip: 'idle' }, { x: -6, z: -8, from: 17, to: 32, clip: 'idle' }];
   const trace = () => { const f = walker(open, [-6, -8]), out: number[] = []; const eye = new THREE.Vector3(-6, 0, -8); for (let i = 0; i < 900; i++) { f.update(1 / 30, 9, eye); out.push(f.pos.x, f.pos.z); } return out; };
@@ -100,13 +110,15 @@ t('a clear walk is the same tick for tick with or without the router', () => {
   } finally { Townsfolk.router = null; Townsfolk.colliders = []; }
 });
 
-t('the source\'s own via waypoints and Stage B life stops never ask the router', () => {
+t('the source\'s own via legs ask the router once each as they begin (null keeps the source walk); Stage B life stops never ask', () => {
+  // Playtest pass: before, own via legs never asked (so a blocked leg was walked through the wall: npc-routes baseline)
   let calls = 0;
-  Townsfolk.colliders = HOUSE; Townsfolk.router = () => { calls++; return [[0, 0]]; };
+  Townsfolk.colliders = HOUSE; Townsfolk.router = () => { calls++; return null; };
   try {
     const own: NpcDef['stops'] = [{ x: DESK[0], z: DESK[1], from: 8, to: 17, clip: 'write', via: [[12.9, -4], [12.9, -6.5]] }, { x: HOME[0], z: HOME[1], from: 17, to: 32, clip: 'idle', via: [[12.9, -6.5], [12.9, -4]] }];
-    const a = walker(own, HOME); run(a, 8.5, 2, DESK); run(a, 18, 2, HOME);
-    assert.equal(calls, 0, 'own via');
+    const a = walker(own, HOME); run(a, 8.5, 6, DESK);
+    assert.equal(calls, 3, 'own via: once per leg (two via legs and the last leg to the stop), never per tick'); calls = 0;
+    Townsfolk.router = () => { calls++; return [[0, 0]]; };
     const b = walker(DAY, HOME); b.lifeStop = { x: DESK[0], z: DESK[1], from: 0, to: 32, clip: 'idle', via: [] }; run(b, 8.5, 2, DESK);
     assert.equal(calls, 0, 'life stop');
     const c = walker(DAY, HOME); run(c, 8.5, 1, DESK);

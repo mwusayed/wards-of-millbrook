@@ -12,6 +12,12 @@ export const bot = { on: false, bt: 0, task: null as Task | null, pending: null 
   /** playtest pass: the portal the current path walks to (a target in another region's grid), and the bot's own account
    *  of why it is idle or waiting (read by diag) */
   legVia: null as string | null, waitWhy: '', lastOutcome: '', lastUsed: '', lastUsedAt: -1,
+  /** TEST DRIVER (playtest harness only): with driverOn, the plan and safety are not consulted and menus are left to
+   *  the harness; `driven` is the one destination to walk to (and use, if `use`), through the same movement, facing,
+   *  input and combat code as the bot's own tasks; drivenDone says how it ended. */
+  driverOn: false, driven: null as Task | null, drivenDone: '',
+  /** playtest pass: conversation keys pressed this session (a decision stage's other steps are pressed once each) */
+  pressed: new Set<string>(),
   // modes (P04): the active mode plans; a requested mode waits for the current atomic action (switchWait says which)
   mode: 'story' as ModeId, requested: null as ModeId | null, requestedAt: 0, switchWait: '', switchAfter: '', switches: [] as { from: ModeId; to: ModeId; at: number; waited: number; after: string }[] };
 /** How a task ended: done (reached, or used and its menu followed), replaced (the plan moved on), preempted (safety

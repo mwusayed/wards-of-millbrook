@@ -15,8 +15,8 @@ import { mem, learn, saveMem, reloadMem, forget, lessonsFor } from './memory';
 import { areaAt, buildGrid, cellOf, findPath, leg } from './nav';
 import { bind, flushTaps, held, key, releaseAll, releaseInputs, tap, taps } from './input';
 import { lines, preview, say, stoppedNotice, toast, ui } from './overlay';
-import { canReload, click, enemiesNear } from './world';
-import { prepFor } from './actions';
+import { canReload, click, enemiesNear, folkById } from './world';
+import { prepFor, talkSpot } from './actions';
 import { decide, lastLayer } from './arbiter';
 import { begin, end } from './lifecycle';
 import { fight, face } from './combat';
@@ -61,7 +61,7 @@ function tick(dt: number) {
   if (!g.modalOpen()) bot.talkClicks = 0;
   // menus are answered every 0.45 s; a ledger shift that a mode switch is waiting on is worked faster, so the switch
   // lands within the 3 s target (D07) without walking out of the shift (which costs pay and attention)
-  if (g.modalOpen()) { releaseAll(); if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
+  if (g.modalOpen()) { releaseAll(); if (bot.driverOn) return; if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
   const a = areaAt(P.pos.x, P.pos.z); if (a) bot.lastArea = a.id;
   if (a?.id === 'vale') { bot.fellHere = false; bot.retreating = ''; }
   if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'mill' || a.id === 'chapel' ? 8000 : 30000))) buildGrid(g, a);
@@ -73,7 +73,10 @@ function tick(dt: number) {
   if (bot.backing) { key(bind(g, 'back'), false); bot.backing = false; }
   if (s.ammo.mag === 0 && canReload(s) && !g.holstered() && g.player.slot === 'carbine' && bot.bt > bot.reloadAt) { tap(bind(g, 'reload')); bot.reloadAt = bot.bt + 3; }
   if (!g.holstered() && !g.world.dungeon && P.pos.z < 32 && Math.abs(P.pos.x) < 42 && !enemiesNear(g, 30).length) g.toggleHolster();   // folk dislike a drawn gun
-  if (!bot.task || bot.bt > bot.nextThink) {
+  if (bot.driverOn) {                                                // TEST DRIVER: the harness says where to go
+    if (bot.driven && bot.task !== bot.driven) { end(bot.task, 'replaced', 'driver'); bot.task = begin(bot.driven, 'driver'); bot.path = []; }
+    if (!bot.driven) { if (bot.task) { end(bot.task, 'cancelled', 'driver'); bot.task = null; } releaseAll(); ui(true, 'Driven by the playtest harness'); return; }
+  } else if (!bot.task || bot.bt > bot.nextThink) {
     const nt = decide(g, planner()); bot.nextThink = bot.bt + 1.5;
     if (nt && (!bot.task || nt.label !== bot.task.label)) { end(bot.task, lastLayer === 'safety' && bot.task?.layer !== 'safety' ? 'preempted' : 'replaced', nt.label); bot.task = begin(nt, lastLayer); bot.path = []; if (!bot.pending) { bot.menuStep = 0; bot.menuSeen = false; } say(nt.label); }
     else if (nt && bot.task) { bot.task.x = nt.x; bot.task.z = nt.z; bot.task.faceX = nt.faceX; bot.task.faceZ = nt.faceZ; bot.task.hold = nt.hold; }
@@ -253,6 +256,13 @@ W.__autoplay = {
   lessons: (m?: string) => lessonsFor(isMode(m) ? m : bot.mode),
   /** forget() everything the bot learned; forget('shared') what all modes share; forget('<mode>') one mode's own */
   forget: (scope?: string) => { const ok = forget(scope); if (ok && scope === undefined) bot.mode = mem.mode; return ok; },
+  /** TEST DRIVER (playtest harness): walk to a point (and use what is there, facing faceX/faceZ) with the bot's own
+   *  movement and inputs; nothing else is planned while driverOn. Labelled in every run that uses it. */
+  driver: (on: boolean) => { bot.driverOn = on; bot.driven = null; bot.drivenDone = ''; if (!on) { end(bot.task, 'cancelled', 'driver off'); bot.task = null; bot.path = []; releaseAll(); } },
+  drive: (t: any) => { bot.drivenDone = ''; bot.driven = { label: t.label ?? 'Driven', x: t.x, z: t.z, near: t.near ?? 1, use: !!t.use, faceX: t.faceX, faceZ: t.faceZ, cd: t.cd ?? 'drive', cdFor: 0 }; bot.task = null; bot.path = []; },
+  get drivenDone() { return bot.drivenDone; }, get driving() { return !!bot.driven; },
+  /** where the bot would stand to talk to a person (a free cell 1.3–2.1 m away that Use would not give to an object) */
+  talkSpot: (id: string) => { const f = folkById(W.__game, id); return f ? talkSpot(W.__game, f) : null; },
   /** Testing: drive the bot on the simulation clock (with __game.step), not on display frames. */
   tick, set fast(v: boolean) { fast = v; },
   path: (x: number, z: number, tx: number, tz: number) => { const a = areaAt(x, z); if (!a) return null; buildGrid(W.__game, a); return findPath(a, x, z, tx, tz); },

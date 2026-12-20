@@ -38,6 +38,9 @@ export function pressable(g: any, key: string, label = ''): boolean {
   if (!t) return true;
   if (t.preview) return false;
   if (t.commit) return !!COMMIT_POLICY[id]?.test(label.replace(/^[^A-Za-z"']+/, ''));
+  // playtest pass: on a stage that only a commitment ends, every other step is pressed once (M10's "Change the draft"
+  // would otherwise be pressed round and round); what is left is the player's
+  if (g.S.quest(id)?.stages?.[Number(st)]?.decision && bot.pressed.has(key)) return false;
   return true;
 }
 export function objectives(g: any) {

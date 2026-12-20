@@ -17,7 +17,7 @@ export function handleMenu(g: any, planner: Planner) {
   }
   // a conversation with story in it, whoever it is with (Use can pick a passer-by): raise what the plan allows
   const story = planner.storyButtons(m);
-  if (story.length && bot.talkClicks < 6) { bot.talkClicks++; say(`${(m.querySelector('h2')?.textContent ?? '').split(',')[0]} → ${(story[0].textContent ?? '').replace('◆', '').trim().slice(0, 50)}`); story[0].click(); if (bot.pending) bot.pendingUntil = bot.bt + 4; return; }
+  if (story.length && bot.talkClicks < 6) { bot.talkClicks++; say(`${(m.querySelector('h2')?.textContent ?? '').split(',')[0]} → ${(story[0].textContent ?? '').replace('◆', '').trim().slice(0, 50)}`); bot.pressed.add(story[0].dataset.story ?? ''); story[0].click(); if (bot.pending) bot.pendingUntil = bot.bt + 4; return; }
   let r: boolean | 'done' = 'done';
   const owner = bot.pending ?? bot.task;
   if (owner?.menu && !bot.menuSeen) { r = owner.menu(m, bot.menuStep++); if (r === 'done') bot.menuSeen = true; else if (bot.pending) bot.pendingUntil = bot.bt + 4; }
