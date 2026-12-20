@@ -22,7 +22,7 @@ loads too (`playcanvas/tests/fixtures.cjs`).
 
 **Candidate 6 notes.** Asset 319178817's file was replaced in place with the 537,517 B bundle (served bytes checked against the
 hash, gzip magic present), with the loader unchanged since `a4fc6aa`. Checked locally before upload: it boots to the title and starts a
-new game with no page errors. Not yet checked on the published build URL (the browser disconnected right after it opened).
+new game with no page errors. Checked on the published build URL (https://playcanv.as/b/c4e4ec3c): it boots to the title, and the running game reports build `1da55cb849c4`, `dirty: false`.
 The playtest pass is unfinished, so don't make 804921 primary until it is done. **The Editor now holds the 0.9.10 bundle:** any new
 publish ships it. To put 0.9.9 back in the Editor, rebuild it from `a81465b` in a clean checkout (`node playcanvas/build.mjs`), check sha256 `3714c6b9…` and 431,566 B, then upload it the same way (the `evidence/rc5/` folder is not in the repo).
 
