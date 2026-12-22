@@ -458,19 +458,26 @@ const hits = new HitLedger();
 let busyCollapse = false;
 let runLatched = false, runWasDown = false;
 function onCollapse() {
+  G.consumeRespawn();   // this fade is the respawn: left pending, it ran a second time as soon as you woke
   busyCollapse = true; player.action = null; sfx.death();
   // P1: movement unlocks on the simulation clock; only the overlay is visual
   simFade('You collapse…', 1600, () => { respawnHome(); busyCollapse = false; save(); });
 }
+/** When you last woke at a dungeon waystone. Falling again within WAYSTONE_AGAIN_S means what killed you is still beside
+ *  it: you are carried home instead, or you would die there every few seconds, a day and a wound each time. */
+let waystoneWake = -Infinity; const WAYSTONE_AGAIN_S = 60;
 function respawnHome() {
+  const again = now - waystoneWake < WAYSTONE_AGAIN_S; if (!again) waystoneWake = now;
   boss.reset();
   wraith.reset();
   if (gate.active) { gate.active = false; enemies.clearTag('gate'); S.setFlag(s, 'gateStarted', 0); G.rep(s, 'town', -2, false); G.log(s, 'They carried you back through the gate. The Watch held it without you, barely. Renn wants you again tomorrow night.', 'warn'); }
-  if (world.inChapel && S.flag(s, 'chapelCheckpoint')) { player.pos.copy(world.chapel.checkpoint); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the crypt waystone, soaked and aching.', 'warn'); return; }
-  if (world.inMine && S.flag(s, 'mineCheckpoint')) { engine.reset(); player.pos.copy(world.mine.checkpoint).add(new THREE.Vector3(-1.2, 0, 0)); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the deep waystone, its copper light on your face.', 'warn'); return; }
+  if (!again && world.inChapel && S.flag(s, 'chapelCheckpoint')) { player.pos.copy(world.chapel.checkpoint); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the crypt waystone, soaked and aching.', 'warn'); return; }
+  if (!again && world.inMine && S.flag(s, 'mineCheckpoint')) { engine.reset(); player.pos.copy(world.mine.checkpoint).add(new THREE.Vector3(-1.2, 0, 0)); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the deep waystone, its copper light on your face.', 'warn'); return; }
   if (world.dungeon === 'barrow') { barrowKing.reset(); world.barrowDark = false; for (const e of [...enemies.list]) if (e.tag === 'barrow' || e.tag === 'orm_call') enemies.remove(e); if (S.flag(s, 'hallLit')) { player.pos.copy(world.barrow.checkpoint); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake on the cold floor of the Hall of Kings, by the burning braziers. Something carried you there, or let you crawl.', 'warn'); return; } world.setDungeon(null); }
   if (world.dungeon === 'seacave') { leaveSeaCave(); world.setDungeon(null); }
-  if (world.inMill && s.flags.millCheckpoint) { player.pos.copy(world.mill.checkpoint); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the mill waystone, aching.', 'warn'); return; }
+  if (!again && world.inMill && s.flags.millCheckpoint) { player.pos.copy(world.mill.checkpoint); player.vy = 0; player.yaw = 0; player.pitch = 0; player.shield = 0; G.log(s, 'You wake by the mill waystone, aching.', 'warn'); return; }
+  if (again && (world.inChapel || world.inMine || world.inMill)) G.log(s, 'This time they do not leave you by the waystone. You are carried home.', 'warn');
+  waystoneWake = -Infinity;
   world.setMillMode(false);
   engine.reset();
   for (const e of [...enemies.list]) if (e.tag === 'mill' || e.tag === 'patriarch_call' || e.tag === 'chapel' || e.tag === 'wraith_call' || e.tag === 'mine' || e.tag === 'engine_call') enemies.remove(e);
@@ -2172,7 +2179,7 @@ function applyClock(p1: { tick?: number; now?: number; rng?: number; text?: numb
   prevPos.copy(player.pos);
 }
 function resetWorldState() {
-  tq.clear(); busyCollapse = false; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
+  tq.clear(); busyCollapse = false; waystoneWake = -Infinity; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
   for (const e of [...enemies.list]) enemies.remove(e);
   ambientDay = -1; player.action = null; player.shield = 0; player.reloading = 0;
   boss.reset(); if (s.flags.millCleared) { boss.dead = true; }
