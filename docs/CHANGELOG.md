@@ -2,6 +2,8 @@
 
 ## Unreleased (development branch `playcanvas-port`)
 
+**0.9.12 (23 Dec 2026):** the clock card says "Debt cleared" once it is, instead of "60 more due".
+
 **0.9.11 candidate (22 Dec 2026).** Evidence: [test records](dev/TESTS.md#0911-candidate-22-december-2026), [requirement matrix](dev/REQUIREMENTS.md).
 - **Fixed a permanent softlock in the Charter's main story.** *The Unpaid Hour* (M02) and *A Remedy and a Rumor* both kept their
   evidence as `timeline`. Asking Maren first meant the shift could never be pinned up, and nothing after M02 could start; the

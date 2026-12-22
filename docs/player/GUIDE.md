@@ -44,8 +44,8 @@ The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); 
 
 ## The screen and the menus
 - **HUD:** health and wounds, stamina, mana, the eight needs, the clock and day, crowns and the debt line, the tracked
-  objective with its compass, and the log. *Known display issue:* after the debt is cleared the debt line still reads
-  "60 more due by end of day N"; the original game does the same and the wording is the owner's decision.
+  objective with its compass, and the log. Once you owe nothing it says
+  "Debt cleared".
 - **Journal (J):** active quests with the current objective, finished quests and their outcomes.
 - **Map (M):** where you are, the places you have reached, and **walk to a place you know** (time passes as if you walked).
 - **Pack (Tab):** items, weight, use and drop.
