@@ -1,0 +1,57 @@
+{
+ "harness": "bridge-perf.cjs",
+ "before": {
+  "calls": 1009,
+  "count": 795,
+  "frames": 60,
+  "writes": 37680,
+  "medianMs": 5.699999999953434,
+  "p95Ms": 30.4000000001397,
+  "errors": []
+ },
+ "afterCache": {
+  "calls": 1009,
+  "count": 795,
+  "frames": 60,
+  "writes": 0,
+  "medianMs": 4.100000000093132,
+  "p95Ms": 6.100000000093132,
+  "errors": []
+ },
+ "final": {
+  "calls": 1010,
+  "count": 795,
+  "frames": 60,
+  "writes": 0,
+  "medianMs": 16.5,
+  "p95Ms": 37.300000000046566,
+  "errors": []
+ },
+ "collisionRuns": [
+  {
+   "fullMs": 2690.6660289999995,
+   "indexedMs": 389.6066500000006,
+   "checksum": 2428.052547062074
+  },
+  {
+   "fullMs": 3231.4716550000003,
+   "indexedMs": 371.15097799999967,
+   "checksum": 2428.052547062074
+  },
+  {
+   "fullMs": 3256.4778940000015,
+   "indexedMs": 349.02799699999923,
+   "checksum": 2428.052547062074
+  },
+  {
+   "fullMs": 2280.433462000001,
+   "indexedMs": 228.8440380000011,
+   "checksum": 2428.052547062074
+  },
+  {
+   "fullMs": 1868.1557159999993,
+   "indexedMs": 191.5711510000001,
+   "checksum": 2428.052547062074
+  }
+ ]
+}

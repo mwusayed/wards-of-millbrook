@@ -1,0 +1,46 @@
+{
+ "millbrook": {
+  "observer": [
+   2,
+   6
+  ],
+  "hours": 24,
+  "walkersGhosting": 0,
+  "ghostSeconds": 0,
+  "ghosts": {},
+  "errors": []
+ },
+ "ashford": {
+  "observer": [
+   258,
+   10
+  ],
+  "hours": 24,
+  "walkersGhosting": 0,
+  "ghostSeconds": 0,
+  "ghosts": {},
+  "errors": []
+ },
+ "fernhollow": {
+  "observer": [
+   -262,
+   16
+  ],
+  "hours": 24,
+  "walkersGhosting": 0,
+  "ghostSeconds": 0,
+  "ghosts": {},
+  "errors": []
+ },
+ "gullhaven": {
+  "observer": [
+   80,
+   340
+  ],
+  "hours": 24,
+  "walkersGhosting": 0,
+  "ghostSeconds": 0,
+  "ghosts": {},
+  "errors": []
+ }
+}

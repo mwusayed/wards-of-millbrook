@@ -1,0 +1,8439 @@
+{
+ "revision": {
+  "commit": "1da55cb849c4",
+  "dirty": false,
+  "game": "0.9.4"
+ },
+ "A": [
+  {
+   "day": 49,
+   "clock": "13:48",
+   "x": 0.6,
+   "z": 65.4,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1733,
+    "hydration": 1857,
+    "bladder": 120,
+    "bowel": 76,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 59,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 11.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "13:59",
+   "x": 3.3,
+   "z": 95,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1696,
+    "hydration": 1820,
+    "bladder": 128,
+    "bowel": 81,
+    "hygiene": 55,
+    "comfort": 14,
+    "fatigue": 61,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 0.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:09",
+   "x": -1.2,
+   "z": 44,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1651,
+    "hydration": 1774,
+    "bladder": 137,
+    "bowel": 86,
+    "hygiene": 55,
+    "comfort": 13,
+    "fatigue": 64,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 11.15,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:19",
+   "x": -6,
+   "z": 3.7,
+   "hp": 100,
+   "crowns": 172,
+   "debt": 0,
+   "needs": {
+    "calories": 1622,
+    "hydration": 1744,
+    "bladder": 146,
+    "bowel": 91,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 66,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:29",
+   "x": 0.2,
+   "z": 49.7,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1585,
+    "hydration": 1706,
+    "bladder": 153,
+    "bowel": 96,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 68,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 9.32,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:39",
+   "x": 5.1,
+   "z": 98.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1549,
+    "hydration": 1669,
+    "bladder": 162,
+    "bowel": 101,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 70,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 19.55,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:49",
+   "x": 5.7,
+   "z": 119.6,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1526,
+    "hydration": 1645,
+    "bladder": 171,
+    "bowel": 106,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 71,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring (looking nearby)",
+    "age": 1.42,
+    "pending": "◇ Search the tallest of the Whisper Stones for a ring",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:57",
+   "x": 5.1,
+   "z": 88.4,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1496,
+    "hydration": 1614,
+    "bladder": 177,
+    "bowel": 110,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 73,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Bring the ring to Widow Cael",
+    "age": 6.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:07",
+   "x": 3.4,
+   "z": 52.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1464,
+    "hydration": 1581,
+    "bladder": 185,
+    "bowel": 115,
+    "hygiene": 51,
+    "comfort": 12,
+    "fatigue": 75,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Bring the ring to Widow Cael",
+    "age": 16.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:17",
+   "x": -7.4,
+   "z": 18.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1433,
+    "hydration": 1549,
+    "bladder": 194,
+    "bowel": 120,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 77,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:27",
+   "x": -24.8,
+   "z": -8,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1406,
+    "hydration": 1520,
+    "bladder": 202,
+    "bowel": 125,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 79,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 19.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:40",
+   "x": -5.5,
+   "z": -2,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1998,
+    "hydration": 1366,
+    "bladder": 249,
+    "bowel": 192,
+    "hygiene": 47,
+    "comfort": 11,
+    "fatigue": 58,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Bring the ring to Widow Cael",
+    "age": 5.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:50",
+   "x": 12.7,
+   "z": -0.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1976,
+    "hydration": 1293,
+    "bladder": 257,
+    "bowel": 197,
+    "hygiene": 47,
+    "comfort": 10,
+    "fatigue": 60,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 2.6,
+    "pending": "◇ Bring the ring to Widow Cael",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:00",
+   "x": -16.9,
+   "z": -4.8,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1952,
+    "hydration": 1967,
+    "bladder": 325,
+    "bowel": 242,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 62,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:13",
+   "x": -12.5,
+   "z": -3.1,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1920,
+    "hydration": 1935,
+    "bladder": 7,
+    "bowel": 4,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 64,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the board",
+    "age": 3.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:23",
+   "x": -12.9,
+   "z": -14.1,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1897,
+    "hydration": 1910,
+    "bladder": 16,
+    "bowel": 10,
+    "hygiene": 45,
+    "comfort": 9,
+    "fatigue": 65,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 0.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:34",
+   "x": 17.8,
+   "z": 15.1,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1865,
+    "hydration": 1877,
+    "bladder": 25,
+    "bowel": 15,
+    "hygiene": 45,
+    "comfort": 9,
+    "fatigue": 67,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 10.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:44",
+   "x": 6.6,
+   "z": 2.7,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1841,
+    "hydration": 1852,
+    "bladder": 33,
+    "bowel": 20,
+    "hygiene": 44,
+    "comfort": 9,
+    "fatigue": 69,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 1.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:54",
+   "x": 0.1,
+   "z": 6.4,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1807,
+    "hydration": 1817,
+    "bladder": 42,
+    "bowel": 25,
+    "hygiene": 43,
+    "comfort": 8,
+    "fatigue": 71,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 4.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:03",
+   "x": -18.1,
+   "z": -4.6,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1787,
+    "hydration": 1795,
+    "bladder": 50,
+    "bowel": 30,
+    "hygiene": 43,
+    "comfort": 8,
+    "fatigue": 72,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the home",
+    "age": 4.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:14",
+   "x": 0.6,
+   "z": -4.5,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1763,
+    "hydration": 1770,
+    "bladder": 58,
+    "bowel": 35,
+    "hygiene": 42,
+    "comfort": 8,
+    "fatigue": 74,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 1.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "19:24",
+   "x": -20.3,
+   "z": -7.6,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1740,
+    "hydration": 1745,
+    "bladder": 67,
+    "bowel": 40,
+    "hygiene": 42,
+    "comfort": 7,
+    "fatigue": 75,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 2.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:03",
+   "x": -24.7,
+   "z": -12.7,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1319,
+    "hydration": 1387,
+    "bladder": 281,
+    "bowel": 159,
+    "hygiene": 30,
+    "comfort": 7,
+    "fatigue": 1,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:21",
+   "x": -0.9,
+   "z": 1.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1975,
+    "hydration": 1246,
+    "bladder": 15,
+    "bowel": 49,
+    "hygiene": 29,
+    "comfort": 7,
+    "fatigue": 3,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Thirsty: drinking at the well",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "07:32",
+   "x": -13.4,
+   "z": -5.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1948,
+    "hydration": 1908,
+    "bladder": 84,
+    "bowel": 94,
+    "hygiene": 29,
+    "comfort": 6,
+    "fatigue": 5,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 5.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:00",
+   "x": -10.8,
+   "z": -6,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1890,
+    "hydration": 1849,
+    "bladder": 107,
+    "bowel": 108,
+    "hygiene": 83,
+    "comfort": 24,
+    "fatigue": 8,
+    "stress": 82
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 0
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◆ Read the receipt by the hearth at home",
+    "age": 3.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:09",
+   "x": 15,
+   "z": -6.2,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1866,
+    "hydration": 1824,
+    "bladder": 115,
+    "bowel": 113,
+    "hygiene": 82,
+    "comfort": 24,
+    "fatigue": 10,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 1
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◆ Compare the receipt's seal with the old maintenance notice under the contract board",
+    "age": 1.4,
+    "pending": "◆ Read the receipt by the hearth at home",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:17",
+   "x": -3.2,
+   "z": 27.7,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1834,
+    "hydration": 1792,
+    "bladder": 122,
+    "bowel": 117,
+    "hygiene": 81,
+    "comfort": 23,
+    "fatigue": 12,
+    "stress": 83
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 2
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+    "age": 5.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:27",
+   "x": -19.2,
+   "z": 53.3,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1797,
+    "hydration": 1754,
+    "bladder": 130,
+    "bowel": 122,
+    "hygiene": 81,
+    "comfort": 23,
+    "fatigue": 14,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 2
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+    "age": 15.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:38",
+   "x": 7.1,
+   "z": 24,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1750,
+    "hydration": 1707,
+    "bladder": 139,
+    "bowel": 127,
+    "hygiene": 80,
+    "comfort": 23,
+    "fatigue": 16,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 2
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◆ Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt",
+    "age": 6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:47",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1725,
+    "hydration": 1681,
+    "bladder": 147,
+    "bowel": 132,
+    "hygiene": 80,
+    "comfort": 22,
+    "fatigue": 18,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "◆ Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "08:57",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1709,
+    "hydration": 1664,
+    "bladder": 155,
+    "bowel": 137,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 19,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 9.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:07",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1692,
+    "hydration": 1647,
+    "bladder": 163,
+    "bowel": 142,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 20,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 20,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:17",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1675,
+    "hydration": 1631,
+    "bladder": 172,
+    "bowel": 147,
+    "hygiene": 79,
+    "comfort": 22,
+    "fatigue": 21,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 30.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:27",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1658,
+    "hydration": 1614,
+    "bladder": 180,
+    "bowel": 152,
+    "hygiene": 78,
+    "comfort": 22,
+    "fatigue": 22,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 40.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:38",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1641,
+    "hydration": 1597,
+    "bladder": 189,
+    "bowel": 157,
+    "hygiene": 78,
+    "comfort": 21,
+    "fatigue": 23,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 50.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:48",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1625,
+    "hydration": 1580,
+    "bladder": 197,
+    "bowel": 162,
+    "hygiene": 78,
+    "comfort": 21,
+    "fatigue": 24,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 60.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "09:58",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1608,
+    "hydration": 1563,
+    "bladder": 205,
+    "bowel": 167,
+    "hygiene": 77,
+    "comfort": 21,
+    "fatigue": 25,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 70.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:08",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1591,
+    "hydration": 1546,
+    "bladder": 214,
+    "bowel": 172,
+    "hygiene": 77,
+    "comfort": 21,
+    "fatigue": 26,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 80.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:18",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1574,
+    "hydration": 1529,
+    "bladder": 222,
+    "bowel": 177,
+    "hygiene": 76,
+    "comfort": 21,
+    "fatigue": 27,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 90.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:28",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1557,
+    "hydration": 1512,
+    "bladder": 231,
+    "bowel": 183,
+    "hygiene": 76,
+    "comfort": 21,
+    "fatigue": 28,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 101,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:38",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1540,
+    "hydration": 1496,
+    "bladder": 239,
+    "bowel": 188,
+    "hygiene": 76,
+    "comfort": 20,
+    "fatigue": 29,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 111.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:48",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1523,
+    "hydration": 1479,
+    "bladder": 248,
+    "bowel": 193,
+    "hygiene": 75,
+    "comfort": 20,
+    "fatigue": 30,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 121.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "10:59",
+   "x": 18.4,
+   "z": -7.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1507,
+    "hydration": 1462,
+    "bladder": 256,
+    "bowel": 198,
+    "hygiene": 75,
+    "comfort": 20,
+    "fatigue": 31,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 131.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:09",
+   "x": -5.2,
+   "z": -6.8,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1478,
+    "hydration": 1434,
+    "bladder": 264,
+    "bowel": 203,
+    "hygiene": 75,
+    "comfort": 20,
+    "fatigue": 33,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 4.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:21",
+   "x": -24.9,
+   "z": -8.9,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1450,
+    "hydration": 1404,
+    "bladder": 5,
+    "bowel": 3,
+    "hygiene": 74,
+    "comfort": 20,
+    "fatigue": 34,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 0.8,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:32",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1419,
+    "hydration": 1371,
+    "bladder": 13,
+    "bowel": 8,
+    "hygiene": 73,
+    "comfort": 19,
+    "fatigue": 36,
+    "stress": 93
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 10.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:42",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1402,
+    "hydration": 1355,
+    "bladder": 22,
+    "bowel": 13,
+    "hygiene": 73,
+    "comfort": 19,
+    "fatigue": 37,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 21,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "11:57",
+   "x": 6.8,
+   "z": -1.1,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2074,
+    "hydration": 1218,
+    "bladder": 34,
+    "bowel": 61,
+    "hygiene": 73,
+    "comfort": 19,
+    "fatigue": 39,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:07",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2052,
+    "hydration": 1895,
+    "bladder": 103,
+    "bowel": 106,
+    "hygiene": 72,
+    "comfort": 18,
+    "fatigue": 41,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 6.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:17",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2035,
+    "hydration": 1878,
+    "bladder": 111,
+    "bowel": 111,
+    "hygiene": 72,
+    "comfort": 18,
+    "fatigue": 42,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 16.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:27",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2019,
+    "hydration": 1861,
+    "bladder": 120,
+    "bowel": 116,
+    "hygiene": 71,
+    "comfort": 18,
+    "fatigue": 43,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 26.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:38",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 2002,
+    "hydration": 1845,
+    "bladder": 128,
+    "bowel": 121,
+    "hygiene": 71,
+    "comfort": 18,
+    "fatigue": 44,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 36.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "12:48",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1985,
+    "hydration": 1827,
+    "bladder": 137,
+    "bowel": 126,
+    "hygiene": 71,
+    "comfort": 18,
+    "fatigue": 45,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 47.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:04",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1958,
+    "hydration": 1800,
+    "bladder": 150,
+    "bowel": 134,
+    "hygiene": 70,
+    "comfort": 17,
+    "fatigue": 46,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 63.13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:14",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1940,
+    "hydration": 1783,
+    "bladder": 159,
+    "bowel": 139,
+    "hygiene": 70,
+    "comfort": 17,
+    "fatigue": 47,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 73.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:25",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1923,
+    "hydration": 1766,
+    "bladder": 168,
+    "bowel": 145,
+    "hygiene": 70,
+    "comfort": 17,
+    "fatigue": 48,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 83.92,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:35",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1906,
+    "hydration": 1748,
+    "bladder": 176,
+    "bowel": 150,
+    "hygiene": 69,
+    "comfort": 17,
+    "fatigue": 49,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 94.25,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:46",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1889,
+    "hydration": 1731,
+    "bladder": 185,
+    "bowel": 155,
+    "hygiene": 69,
+    "comfort": 17,
+    "fatigue": 50,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 104.45,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "13:56",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1871,
+    "hydration": 1714,
+    "bladder": 194,
+    "bowel": 160,
+    "hygiene": 68,
+    "comfort": 17,
+    "fatigue": 51,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 114.77,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:06",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1854,
+    "hydration": 1697,
+    "bladder": 202,
+    "bowel": 165,
+    "hygiene": 68,
+    "comfort": 16,
+    "fatigue": 52,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 124.87,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:16",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1837,
+    "hydration": 1680,
+    "bladder": 210,
+    "bowel": 170,
+    "hygiene": 68,
+    "comfort": 16,
+    "fatigue": 53,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 135.07,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:27",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1820,
+    "hydration": 1663,
+    "bladder": 219,
+    "bowel": 175,
+    "hygiene": 67,
+    "comfort": 16,
+    "fatigue": 54,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 145.37,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:37",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 162,
+   "debt": 0,
+   "needs": {
+    "calories": 1802,
+    "hydration": 1645,
+    "bladder": 228,
+    "bowel": 181,
+    "hygiene": 67,
+    "comfort": 16,
+    "fatigue": 56,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 155.95,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:47",
+   "x": -5.9,
+   "z": 3.3,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1781,
+    "hydration": 1623,
+    "bladder": 236,
+    "bowel": 186,
+    "hygiene": 67,
+    "comfort": 16,
+    "fatigue": 57,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": null,
+    "age": null,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "14:57",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1758,
+    "hydration": 1599,
+    "bladder": 244,
+    "bowel": 191,
+    "hygiene": 66,
+    "comfort": 15,
+    "fatigue": 59,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 9.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:07",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1742,
+    "hydration": 1582,
+    "bladder": 253,
+    "bowel": 196,
+    "hygiene": 66,
+    "comfort": 15,
+    "fatigue": 60,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 19.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:17",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1725,
+    "hydration": 1565,
+    "bladder": 261,
+    "bowel": 201,
+    "hygiene": 66,
+    "comfort": 15,
+    "fatigue": 61,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:27",
+   "x": -23.2,
+   "z": -7.6,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1694,
+    "hydration": 1533,
+    "bladder": 269,
+    "bowel": 206,
+    "hygiene": 65,
+    "comfort": 15,
+    "fatigue": 62,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 10.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:40",
+   "x": -1.2,
+   "z": -5.2,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1657,
+    "hydration": 1496,
+    "bladder": 9,
+    "bowel": 5,
+    "hygiene": 64,
+    "comfort": 14,
+    "fatigue": 65,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 5.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "15:50",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1637,
+    "hydration": 1474,
+    "bladder": 17,
+    "bowel": 10,
+    "hygiene": 64,
+    "comfort": 14,
+    "fatigue": 66,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 15.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:00",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1620,
+    "hydration": 1458,
+    "bladder": 25,
+    "bowel": 15,
+    "hygiene": 63,
+    "comfort": 14,
+    "fatigue": 67,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 25.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:10",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1603,
+    "hydration": 1441,
+    "bladder": 34,
+    "bowel": 20,
+    "hygiene": 63,
+    "comfort": 14,
+    "fatigue": 68,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 35.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:21",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1586,
+    "hydration": 1424,
+    "bladder": 43,
+    "bowel": 26,
+    "hygiene": 63,
+    "comfort": 14,
+    "fatigue": 69,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 45.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:31",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1569,
+    "hydration": 1407,
+    "bladder": 51,
+    "bowel": 31,
+    "hygiene": 62,
+    "comfort": 13,
+    "fatigue": 70,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 56,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:41",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1552,
+    "hydration": 1390,
+    "bladder": 59,
+    "bowel": 36,
+    "hygiene": 62,
+    "comfort": 13,
+    "fatigue": 71,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 66.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "16:51",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1535,
+    "hydration": 1373,
+    "bladder": 68,
+    "bowel": 41,
+    "hygiene": 62,
+    "comfort": 13,
+    "fatigue": 72,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 76.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:01",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1518,
+    "hydration": 1356,
+    "bladder": 76,
+    "bowel": 46,
+    "hygiene": 61,
+    "comfort": 13,
+    "fatigue": 73,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 86.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:11",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1501,
+    "hydration": 1339,
+    "bladder": 85,
+    "bowel": 51,
+    "hygiene": 61,
+    "comfort": 13,
+    "fatigue": 74,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 96.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:21",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1484,
+    "hydration": 1322,
+    "bladder": 93,
+    "bowel": 56,
+    "hygiene": 61,
+    "comfort": 13,
+    "fatigue": 75,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 0.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:31",
+   "x": -1,
+   "z": 1.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1450,
+    "hydration": 1287,
+    "bladder": 101,
+    "bowel": 61,
+    "hygiene": 60,
+    "comfort": 12,
+    "fatigue": 77,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Thirsty: drinking at the well",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "17:42",
+   "x": -27,
+   "z": -9.4,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 1422,
+    "hydration": 1958,
+    "bladder": 170,
+    "bowel": 106,
+    "hygiene": 60,
+    "comfort": 12,
+    "fatigue": 79,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 8.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "19:55",
+   "x": -6.9,
+   "z": -3,
+   "hp": 100,
+   "crowns": 156,
+   "debt": 0,
+   "needs": {
+    "calories": 2019,
+    "hydration": 1785,
+    "bladder": 217,
+    "bowel": 173,
+    "hygiene": 57,
+    "comfort": 12,
+    "fatigue": 58,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Notice done: collecting 86 crowns",
+    "age": 6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:05",
+   "x": -13.6,
+   "z": 7.4,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1996,
+    "hydration": 1733,
+    "bladder": 226,
+    "bowel": 178,
+    "hygiene": 56,
+    "comfort": 11,
+    "fatigue": 60,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the gate",
+    "age": 0.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:15",
+   "x": -8.8,
+   "z": 0.2,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1972,
+    "hydration": 1708,
+    "bladder": 234,
+    "bowel": 183,
+    "hygiene": 56,
+    "comfort": 11,
+    "fatigue": 61,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 3.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:26",
+   "x": -9.1,
+   "z": -1.7,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1947,
+    "hydration": 1681,
+    "bladder": 243,
+    "bowel": 188,
+    "hygiene": 55,
+    "comfort": 11,
+    "fatigue": 63,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 3.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:36",
+   "x": -8.9,
+   "z": -6.7,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1922,
+    "hydration": 1655,
+    "bladder": 252,
+    "bowel": 193,
+    "hygiene": 55,
+    "comfort": 10,
+    "fatigue": 65,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the well",
+    "age": 0.82,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:46",
+   "x": 19,
+   "z": 16,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1898,
+    "hydration": 1629,
+    "bladder": 260,
+    "bowel": 198,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 67,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 7.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "20:57",
+   "x": -19.9,
+   "z": -6,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1862,
+    "hydration": 1593,
+    "bladder": 269,
+    "bowel": 204,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 69,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "21:10",
+   "x": -16.8,
+   "z": -12.6,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1836,
+    "hydration": 1565,
+    "bladder": 8,
+    "bowel": 5,
+    "hygiene": 53,
+    "comfort": 9,
+    "fatigue": 70,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "21:20",
+   "x": -16,
+   "z": 1,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1813,
+    "hydration": 1540,
+    "bladder": 17,
+    "bowel": 10,
+    "hygiene": 53,
+    "comfort": 9,
+    "fatigue": 72,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the chapel",
+    "age": 2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "21:30",
+   "x": 4.1,
+   "z": 1.4,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1777,
+    "hydration": 1504,
+    "bladder": 26,
+    "bowel": 15,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 74,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 5.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "21:41",
+   "x": 3,
+   "z": 8.3,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1746,
+    "hydration": 1471,
+    "bladder": 34,
+    "bowel": 21,
+    "hygiene": 51,
+    "comfort": 8,
+    "fatigue": 76,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 3.72,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 50,
+   "clock": "21:51",
+   "x": -26,
+   "z": -8.7,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1717,
+    "hydration": 1441,
+    "bladder": 43,
+    "bowel": 26,
+    "hygiene": 51,
+    "comfort": 8,
+    "fatigue": 78,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 14.02,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:06",
+   "x": -24.7,
+   "z": -12.8,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1380,
+    "hydration": 1854,
+    "bladder": 274,
+    "bowel": 121,
+    "hygiene": 41,
+    "comfort": 8,
+    "fatigue": 1,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:25",
+   "x": 10.9,
+   "z": -4.4,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 2033,
+    "hydration": 1699,
+    "bladder": 16,
+    "bowel": 49,
+    "hygiene": 40,
+    "comfort": 7,
+    "fatigue": 4,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 8.52,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:35",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 2015,
+    "hydration": 1681,
+    "bladder": 24,
+    "bowel": 54,
+    "hygiene": 40,
+    "comfort": 7,
+    "fatigue": 5,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 18.75,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:46",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1998,
+    "hydration": 1663,
+    "bladder": 33,
+    "bowel": 60,
+    "hygiene": 40,
+    "comfort": 7,
+    "fatigue": 6,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 29.05,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "07:56",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1980,
+    "hydration": 1646,
+    "bladder": 42,
+    "bowel": 65,
+    "hygiene": 39,
+    "comfort": 7,
+    "fatigue": 7,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 39.65,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:07",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1962,
+    "hydration": 1628,
+    "bladder": 50,
+    "bowel": 70,
+    "hygiene": 39,
+    "comfort": 7,
+    "fatigue": 8,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 50.25,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:17",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1945,
+    "hydration": 1611,
+    "bladder": 59,
+    "bowel": 75,
+    "hygiene": 39,
+    "comfort": 6,
+    "fatigue": 9,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 60.45,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:27",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1928,
+    "hydration": 1594,
+    "bladder": 68,
+    "bowel": 81,
+    "hygiene": 38,
+    "comfort": 6,
+    "fatigue": 10,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 70.78,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:38",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1911,
+    "hydration": 1576,
+    "bladder": 76,
+    "bowel": 86,
+    "hygiene": 38,
+    "comfort": 6,
+    "fatigue": 11,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 81.15,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:48",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1893,
+    "hydration": 1559,
+    "bladder": 85,
+    "bowel": 91,
+    "hygiene": 38,
+    "comfort": 6,
+    "fatigue": 12,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 91.55,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "08:59",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1876,
+    "hydration": 1542,
+    "bladder": 94,
+    "bowel": 96,
+    "hygiene": 37,
+    "comfort": 6,
+    "fatigue": 13,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 101.92,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:09",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1858,
+    "hydration": 1524,
+    "bladder": 102,
+    "bowel": 101,
+    "hygiene": 37,
+    "comfort": 5,
+    "fatigue": 14,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 112.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:19",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1841,
+    "hydration": 1507,
+    "bladder": 111,
+    "bowel": 107,
+    "hygiene": 37,
+    "comfort": 5,
+    "fatigue": 15,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 122.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:32",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1821,
+    "hydration": 1487,
+    "bladder": 121,
+    "bowel": 113,
+    "hygiene": 36,
+    "comfort": 5,
+    "fatigue": 16,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 134.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:42",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1804,
+    "hydration": 1470,
+    "bladder": 129,
+    "bowel": 118,
+    "hygiene": 36,
+    "comfort": 5,
+    "fatigue": 17,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 144.73,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "09:52",
+   "x": -1.2,
+   "z": 3.2,
+   "hp": 100,
+   "crowns": 242,
+   "debt": 0,
+   "needs": {
+    "calories": 1783,
+    "hydration": 1447,
+    "bladder": 138,
+    "bowel": 123,
+    "hygiene": 35,
+    "comfort": 5,
+    "fatigue": 19,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 6.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:01",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1760,
+    "hydration": 1424,
+    "bladder": 146,
+    "bowel": 127,
+    "hygiene": 35,
+    "comfort": 4,
+    "fatigue": 20,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 7.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:12",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1742,
+    "hydration": 1406,
+    "bladder": 155,
+    "bowel": 133,
+    "hygiene": 35,
+    "comfort": 4,
+    "fatigue": 21,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 18.33,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:22",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1725,
+    "hydration": 1389,
+    "bladder": 163,
+    "bowel": 138,
+    "hygiene": 34,
+    "comfort": 4,
+    "fatigue": 23,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 28.63,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:32",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1708,
+    "hydration": 1371,
+    "bladder": 172,
+    "bowel": 143,
+    "hygiene": 34,
+    "comfort": 4,
+    "fatigue": 24,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 38.93,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:43",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1691,
+    "hydration": 1354,
+    "bladder": 180,
+    "bowel": 148,
+    "hygiene": 34,
+    "comfort": 4,
+    "fatigue": 25,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 49.13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "10:53",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1674,
+    "hydration": 1337,
+    "bladder": 189,
+    "bowel": 153,
+    "hygiene": 33,
+    "comfort": 4,
+    "fatigue": 26,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 59.43,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:03",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1657,
+    "hydration": 1320,
+    "bladder": 197,
+    "bowel": 159,
+    "hygiene": 33,
+    "comfort": 3,
+    "fatigue": 27,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 69.72,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:14",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1639,
+    "hydration": 1303,
+    "bladder": 206,
+    "bowel": 164,
+    "hygiene": 33,
+    "comfort": 3,
+    "fatigue": 28,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 80.02,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:24",
+   "x": 0.8,
+   "z": 1.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1618,
+    "hydration": 1981,
+    "bladder": 275,
+    "bowel": 209,
+    "hygiene": 32,
+    "comfort": 3,
+    "fatigue": 29,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0,
+    "pending": "Thirsty: drinking at the well",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:34",
+   "x": -24.6,
+   "z": -12.7,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1594,
+    "hydration": 1955,
+    "bladder": 283,
+    "bowel": 214,
+    "hygiene": 32,
+    "comfort": 3,
+    "fatigue": 31,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:48",
+   "x": 10.9,
+   "z": -4.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1555,
+    "hydration": 1916,
+    "bladder": 11,
+    "bowel": 7,
+    "hygiene": 31,
+    "comfort": 2,
+    "fatigue": 33,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 8.62,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "11:58",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1537,
+    "hydration": 1897,
+    "bladder": 20,
+    "bowel": 12,
+    "hygiene": 31,
+    "comfort": 2,
+    "fatigue": 34,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 18.93,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:08",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1520,
+    "hydration": 1880,
+    "bladder": 29,
+    "bowel": 17,
+    "hygiene": 30,
+    "comfort": 2,
+    "fatigue": 35,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 29.15,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:19",
+   "x": -2.4,
+   "z": -6.3,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1493,
+    "hydration": 1853,
+    "bladder": 37,
+    "bowel": 22,
+    "hygiene": 30,
+    "comfort": 2,
+    "fatigue": 37,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Grubby: taking a shower",
+    "age": 4.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:47",
+   "x": -24.1,
+   "z": -10.7,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1441,
+    "hydration": 1799,
+    "bladder": 61,
+    "bowel": 36,
+    "hygiene": 84,
+    "comfort": 19,
+    "fatigue": 40,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 0.6,
+    "pending": "Grubby: taking a shower",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "12:57",
+   "x": 17.1,
+   "z": -7.3,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1408,
+    "hydration": 1765,
+    "bladder": 69,
+    "bowel": 41,
+    "hygiene": 83,
+    "comfort": 19,
+    "fatigue": 42,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 10.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:12",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 2082,
+    "hydration": 1681,
+    "bladder": 82,
+    "bowel": 89,
+    "hygiene": 82,
+    "comfort": 18,
+    "fatigue": 44,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 4.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:22",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 2065,
+    "hydration": 1614,
+    "bladder": 90,
+    "bowel": 94,
+    "hygiene": 82,
+    "comfort": 18,
+    "fatigue": 45,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 15.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:33",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 2048,
+    "hydration": 1597,
+    "bladder": 99,
+    "bowel": 99,
+    "hygiene": 82,
+    "comfort": 18,
+    "fatigue": 46,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 25.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:43",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 2031,
+    "hydration": 1580,
+    "bladder": 107,
+    "bowel": 104,
+    "hygiene": 81,
+    "comfort": 18,
+    "fatigue": 47,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 35.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "13:53",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 2015,
+    "hydration": 1563,
+    "bladder": 116,
+    "bowel": 109,
+    "hygiene": 81,
+    "comfort": 18,
+    "fatigue": 48,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 45.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:03",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1998,
+    "hydration": 1546,
+    "bladder": 124,
+    "bowel": 114,
+    "hygiene": 81,
+    "comfort": 18,
+    "fatigue": 49,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 55.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:13",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1981,
+    "hydration": 1529,
+    "bladder": 132,
+    "bowel": 119,
+    "hygiene": 80,
+    "comfort": 17,
+    "fatigue": 50,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 65.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:23",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1964,
+    "hydration": 1513,
+    "bladder": 141,
+    "bowel": 125,
+    "hygiene": 80,
+    "comfort": 17,
+    "fatigue": 51,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 75.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:33",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1947,
+    "hydration": 1496,
+    "bladder": 149,
+    "bowel": 130,
+    "hygiene": 80,
+    "comfort": 17,
+    "fatigue": 52,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 85.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:43",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1930,
+    "hydration": 1479,
+    "bladder": 158,
+    "bowel": 135,
+    "hygiene": 79,
+    "comfort": 17,
+    "fatigue": 53,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 96,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "14:53",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1914,
+    "hydration": 1462,
+    "bladder": 166,
+    "bowel": 140,
+    "hygiene": 79,
+    "comfort": 17,
+    "fatigue": 54,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 106.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:03",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1897,
+    "hydration": 1445,
+    "bladder": 175,
+    "bowel": 145,
+    "hygiene": 79,
+    "comfort": 17,
+    "fatigue": 55,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 116.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:14",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1880,
+    "hydration": 1428,
+    "bladder": 183,
+    "bowel": 150,
+    "hygiene": 78,
+    "comfort": 16,
+    "fatigue": 56,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 126.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:24",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1863,
+    "hydration": 1412,
+    "bladder": 191,
+    "bowel": 155,
+    "hygiene": 78,
+    "comfort": 16,
+    "fatigue": 57,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 136.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:34",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1846,
+    "hydration": 1395,
+    "bladder": 200,
+    "bowel": 160,
+    "hygiene": 78,
+    "comfort": 16,
+    "fatigue": 58,
+    "stress": 90
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 146.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:48",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1822,
+    "hydration": 1371,
+    "bladder": 212,
+    "bowel": 167,
+    "hygiene": 77,
+    "comfort": 16,
+    "fatigue": 59,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 160.65,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "15:59",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1805,
+    "hydration": 1353,
+    "bladder": 220,
+    "bowel": 172,
+    "hygiene": 77,
+    "comfort": 16,
+    "fatigue": 60,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 171.13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "16:09",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1788,
+    "hydration": 1336,
+    "bladder": 229,
+    "bowel": 177,
+    "hygiene": 77,
+    "comfort": 15,
+    "fatigue": 61,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 181.47,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "16:19",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1771,
+    "hydration": 1319,
+    "bladder": 238,
+    "bowel": 183,
+    "hygiene": 76,
+    "comfort": 15,
+    "fatigue": 62,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 191.67,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "16:30",
+   "x": 17.5,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1753,
+    "hydration": 1302,
+    "bladder": 246,
+    "bowel": 188,
+    "hygiene": 76,
+    "comfort": 15,
+    "fatigue": 63,
+    "stress": 91
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 202.07,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "16:40",
+   "x": -0.6,
+   "z": 1.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1731,
+    "hydration": 1979,
+    "bladder": 315,
+    "bowel": 233,
+    "hygiene": 75,
+    "comfort": 15,
+    "fatigue": 65,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 0.52,
+    "pending": "Thirsty: drinking at the well",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "16:49",
+   "x": -24.6,
+   "z": -12.8,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1709,
+    "hydration": 1955,
+    "bladder": 323,
+    "bowel": 238,
+    "hygiene": 75,
+    "comfort": 15,
+    "fatigue": 66,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": null,
+    "age": null,
+    "pending": "Needs the privy",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:04",
+   "x": 14.6,
+   "z": -6,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1668,
+    "hydration": 1913,
+    "bladder": 12,
+    "bowel": 7,
+    "hygiene": 74,
+    "comfort": 14,
+    "fatigue": 69,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 9.72,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:14",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1650,
+    "hydration": 1895,
+    "bladder": 21,
+    "bowel": 13,
+    "hygiene": 74,
+    "comfort": 14,
+    "fatigue": 70,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 20.07,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:25",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1632,
+    "hydration": 1878,
+    "bladder": 30,
+    "bowel": 18,
+    "hygiene": 74,
+    "comfort": 14,
+    "fatigue": 71,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 30.65,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:35",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1615,
+    "hydration": 1860,
+    "bladder": 38,
+    "bowel": 23,
+    "hygiene": 73,
+    "comfort": 14,
+    "fatigue": 72,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 40.97,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:46",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1598,
+    "hydration": 1843,
+    "bladder": 47,
+    "bowel": 28,
+    "hygiene": 73,
+    "comfort": 13,
+    "fatigue": 73,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 51.27,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "17:56",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1581,
+    "hydration": 1826,
+    "bladder": 56,
+    "bowel": 33,
+    "hygiene": 72,
+    "comfort": 13,
+    "fatigue": 74,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 61.62,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:07",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1563,
+    "hydration": 1808,
+    "bladder": 64,
+    "bowel": 39,
+    "hygiene": 72,
+    "comfort": 13,
+    "fatigue": 75,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 72.08,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 51,
+   "clock": "18:17",
+   "x": -16,
+   "z": -7.3,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1528,
+    "hydration": 1772,
+    "bladder": 73,
+    "bowel": 44,
+    "hygiene": 71,
+    "comfort": 13,
+    "fatigue": 77,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 9.22,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:02",
+   "x": -25.4,
+   "z": -8.6,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1068,
+    "hydration": 1382,
+    "bladder": 307,
+    "bowel": 174,
+    "hygiene": 58,
+    "comfort": 13,
+    "fatigue": 0,
+    "stress": 82
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 2.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:19",
+   "x": -9.5,
+   "z": 0.3,
+   "hp": 100,
+   "crowns": 236,
+   "debt": 0,
+   "needs": {
+    "calories": 1731,
+    "hydration": 1283,
+    "bladder": 13,
+    "bowel": 48,
+    "hygiene": 58,
+    "comfort": 12,
+    "fatigue": 3,
+    "stress": 79
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 0.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:29",
+   "x": 1.7,
+   "z": -3.9,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1710,
+    "hydration": 1914,
+    "bladder": 81,
+    "bowel": 93,
+    "hygiene": 57,
+    "comfort": 12,
+    "fatigue": 4,
+    "stress": 85
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 3.1,
+    "pending": "Restocking at the market",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:38",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1691,
+    "hydration": 1894,
+    "bladder": 89,
+    "bowel": 97,
+    "hygiene": 57,
+    "comfort": 12,
+    "fatigue": 5,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 13.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:48",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1674,
+    "hydration": 1877,
+    "bladder": 97,
+    "bowel": 102,
+    "hygiene": 57,
+    "comfort": 11,
+    "fatigue": 6,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 23.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "07:58",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1657,
+    "hydration": 1860,
+    "bladder": 106,
+    "bowel": 107,
+    "hygiene": 56,
+    "comfort": 11,
+    "fatigue": 7,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 33.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:09",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1640,
+    "hydration": 1843,
+    "bladder": 114,
+    "bowel": 113,
+    "hygiene": 56,
+    "comfort": 11,
+    "fatigue": 8,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 43.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:21",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1619,
+    "hydration": 1823,
+    "bladder": 124,
+    "bowel": 119,
+    "hygiene": 55,
+    "comfort": 11,
+    "fatigue": 10,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 55.82,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:31",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1603,
+    "hydration": 1806,
+    "bladder": 133,
+    "bowel": 124,
+    "hygiene": 55,
+    "comfort": 11,
+    "fatigue": 11,
+    "stress": 86
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 65.95,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:41",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1585,
+    "hydration": 1789,
+    "bladder": 141,
+    "bowel": 129,
+    "hygiene": 55,
+    "comfort": 11,
+    "fatigue": 12,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 76.23,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "08:52",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1568,
+    "hydration": 1772,
+    "bladder": 150,
+    "bowel": 134,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 13,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 86.57,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:02",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1551,
+    "hydration": 1754,
+    "bladder": 159,
+    "bowel": 139,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 14,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 97.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:12",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1534,
+    "hydration": 1737,
+    "bladder": 167,
+    "bowel": 144,
+    "hygiene": 54,
+    "comfort": 10,
+    "fatigue": 15,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 107.22,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:23",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1516,
+    "hydration": 1720,
+    "bladder": 176,
+    "bowel": 150,
+    "hygiene": 53,
+    "comfort": 10,
+    "fatigue": 16,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 117.68,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:33",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1499,
+    "hydration": 1703,
+    "bladder": 185,
+    "bowel": 155,
+    "hygiene": 53,
+    "comfort": 10,
+    "fatigue": 17,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 127.95,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:43",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1482,
+    "hydration": 1685,
+    "bladder": 193,
+    "bowel": 160,
+    "hygiene": 53,
+    "comfort": 10,
+    "fatigue": 18,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 138.25,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "09:54",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1465,
+    "hydration": 1668,
+    "bladder": 202,
+    "bowel": 165,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 19,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 148.55,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:04",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1447,
+    "hydration": 1651,
+    "bladder": 210,
+    "bowel": 170,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 20,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 158.85,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:14",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1430,
+    "hydration": 1634,
+    "bladder": 219,
+    "bowel": 175,
+    "hygiene": 52,
+    "comfort": 9,
+    "fatigue": 21,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 169.13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:25",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1413,
+    "hydration": 1617,
+    "bladder": 228,
+    "bowel": 181,
+    "hygiene": 51,
+    "comfort": 9,
+    "fatigue": 22,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 179.33,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:35",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1396,
+    "hydration": 1600,
+    "bladder": 236,
+    "bowel": 186,
+    "hygiene": 51,
+    "comfort": 9,
+    "fatigue": 23,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "10:50",
+   "x": -21.4,
+   "z": -6.9,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2057,
+    "hydration": 1452,
+    "bladder": 249,
+    "bowel": 233,
+    "hygiene": 50,
+    "comfort": 8,
+    "fatigue": 25,
+    "stress": 89
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 9.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:03",
+   "x": -0.5,
+   "z": -5.2,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2020,
+    "hydration": 1415,
+    "bladder": 9,
+    "bowel": 5,
+    "hygiene": 50,
+    "comfort": 8,
+    "fatigue": 28,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 5.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:14",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1999,
+    "hydration": 1393,
+    "bladder": 18,
+    "bowel": 11,
+    "hygiene": 49,
+    "comfort": 8,
+    "fatigue": 29,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 15.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:24",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1981,
+    "hydration": 1375,
+    "bladder": 26,
+    "bowel": 16,
+    "hygiene": 49,
+    "comfort": 8,
+    "fatigue": 30,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 26.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:34",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1964,
+    "hydration": 1358,
+    "bladder": 35,
+    "bowel": 21,
+    "hygiene": 48,
+    "comfort": 7,
+    "fatigue": 31,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 36.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:45",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1947,
+    "hydration": 1341,
+    "bladder": 44,
+    "bowel": 26,
+    "hygiene": 48,
+    "comfort": 7,
+    "fatigue": 32,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 46.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "11:55",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1930,
+    "hydration": 1324,
+    "bladder": 52,
+    "bowel": 31,
+    "hygiene": 48,
+    "comfort": 7,
+    "fatigue": 33,
+    "stress": 87
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 57.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:06",
+   "x": 17.3,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1912,
+    "hydration": 1306,
+    "bladder": 61,
+    "bowel": 36,
+    "hygiene": 47,
+    "comfort": 7,
+    "fatigue": 34,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 67.48,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:16",
+   "x": 1.2,
+   "z": 1.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1892,
+    "hydration": 1285,
+    "bladder": 69,
+    "bowel": 42,
+    "hygiene": 47,
+    "comfort": 7,
+    "fatigue": 35,
+    "stress": 88
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Thirsty: drinking at the well",
+    "age": 5.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:27",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1870,
+    "hydration": 1963,
+    "bladder": 138,
+    "bowel": 87,
+    "hygiene": 47,
+    "comfort": 6,
+    "fatigue": 37,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 8.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:37",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1853,
+    "hydration": 1945,
+    "bladder": 147,
+    "bowel": 92,
+    "hygiene": 46,
+    "comfort": 6,
+    "fatigue": 38,
+    "stress": 94
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 18.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:47",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1836,
+    "hydration": 1928,
+    "bladder": 156,
+    "bowel": 97,
+    "hygiene": 46,
+    "comfort": 6,
+    "fatigue": 39,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 29.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "12:58",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1819,
+    "hydration": 1911,
+    "bladder": 164,
+    "bowel": 102,
+    "hygiene": 45,
+    "comfort": 6,
+    "fatigue": 40,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 39.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:08",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1801,
+    "hydration": 1894,
+    "bladder": 173,
+    "bowel": 108,
+    "hygiene": 45,
+    "comfort": 6,
+    "fatigue": 41,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 49.7,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:19",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1783,
+    "hydration": 1876,
+    "bladder": 182,
+    "bowel": 113,
+    "hygiene": 45,
+    "comfort": 5,
+    "fatigue": 42,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 60.27,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:29",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1767,
+    "hydration": 1859,
+    "bladder": 190,
+    "bowel": 118,
+    "hygiene": 44,
+    "comfort": 5,
+    "fatigue": 43,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 70.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:39",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1749,
+    "hydration": 1841,
+    "bladder": 199,
+    "bowel": 123,
+    "hygiene": 44,
+    "comfort": 5,
+    "fatigue": 44,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 80.8,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "13:49",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1732,
+    "hydration": 1824,
+    "bladder": 207,
+    "bowel": 128,
+    "hygiene": 44,
+    "comfort": 5,
+    "fatigue": 45,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 91,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:00",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1715,
+    "hydration": 1807,
+    "bladder": 216,
+    "bowel": 134,
+    "hygiene": 43,
+    "comfort": 5,
+    "fatigue": 46,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 101.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:10",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1698,
+    "hydration": 1790,
+    "bladder": 225,
+    "bowel": 139,
+    "hygiene": 43,
+    "comfort": 5,
+    "fatigue": 47,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 111.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:21",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1680,
+    "hydration": 1772,
+    "bladder": 234,
+    "bowel": 144,
+    "hygiene": 43,
+    "comfort": 4,
+    "fatigue": 48,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 122.15,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:31",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1663,
+    "hydration": 1755,
+    "bladder": 242,
+    "bowel": 149,
+    "hygiene": 42,
+    "comfort": 4,
+    "fatigue": 49,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 132.45,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:42",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1645,
+    "hydration": 1738,
+    "bladder": 251,
+    "bowel": 154,
+    "hygiene": 42,
+    "comfort": 4,
+    "fatigue": 50,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 142.78,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "14:52",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1628,
+    "hydration": 1720,
+    "bladder": 259,
+    "bowel": 160,
+    "hygiene": 42,
+    "comfort": 4,
+    "fatigue": 51,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 153.13,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:02",
+   "x": 17.2,
+   "z": -7.4,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1611,
+    "hydration": 1704,
+    "bladder": 268,
+    "bowel": 165,
+    "hygiene": 41,
+    "comfort": 4,
+    "fatigue": 52,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 163.23,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:12",
+   "x": -14.2,
+   "z": -7.6,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1582,
+    "hydration": 1673,
+    "bladder": 276,
+    "bowel": 170,
+    "hygiene": 41,
+    "comfort": 3,
+    "fatigue": 54,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 7.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:25",
+   "x": -8.3,
+   "z": -5.8,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1545,
+    "hydration": 1636,
+    "bladder": 7,
+    "bowel": 4,
+    "hygiene": 40,
+    "comfort": 3,
+    "fatigue": 56,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 3.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:36",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1522,
+    "hydration": 1612,
+    "bladder": 16,
+    "bowel": 10,
+    "hygiene": 40,
+    "comfort": 3,
+    "fatigue": 58,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 13.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:46",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1505,
+    "hydration": 1594,
+    "bladder": 25,
+    "bowel": 15,
+    "hygiene": 39,
+    "comfort": 3,
+    "fatigue": 59,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 24.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "15:57",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1487,
+    "hydration": 1577,
+    "bladder": 33,
+    "bowel": 20,
+    "hygiene": 39,
+    "comfort": 2,
+    "fatigue": 60,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 34.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:07",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1470,
+    "hydration": 1560,
+    "bladder": 42,
+    "bowel": 25,
+    "hygiene": 39,
+    "comfort": 2,
+    "fatigue": 61,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 44.92,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:17",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1453,
+    "hydration": 1543,
+    "bladder": 50,
+    "bowel": 30,
+    "hygiene": 38,
+    "comfort": 2,
+    "fatigue": 62,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 55.22,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:28",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1436,
+    "hydration": 1526,
+    "bladder": 59,
+    "bowel": 35,
+    "hygiene": 38,
+    "comfort": 2,
+    "fatigue": 63,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 65.53,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:38",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1419,
+    "hydration": 1508,
+    "bladder": 68,
+    "bowel": 41,
+    "hygiene": 38,
+    "comfort": 2,
+    "fatigue": 64,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 75.83,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "16:48",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 1401,
+    "hydration": 1491,
+    "bladder": 76,
+    "bowel": 46,
+    "hygiene": 37,
+    "comfort": 2,
+    "fatigue": 65,
+    "stress": 96
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 86.15,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "17:04",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2076,
+    "hydration": 1357,
+    "bladder": 89,
+    "bowel": 93,
+    "hygiene": 37,
+    "comfort": 1,
+    "fatigue": 67,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 8.92,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "17:14",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2059,
+    "hydration": 1339,
+    "bladder": 98,
+    "bowel": 99,
+    "hygiene": 36,
+    "comfort": 1,
+    "fatigue": 68,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 19.28,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "17:24",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2041,
+    "hydration": 1322,
+    "bladder": 106,
+    "bowel": 104,
+    "hygiene": 36,
+    "comfort": 1,
+    "fatigue": 69,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 29.63,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 52,
+   "clock": "17:35",
+   "x": 17.4,
+   "z": -7.5,
+   "hp": 100,
+   "crowns": 230,
+   "debt": 0,
+   "needs": {
+    "calories": 2024,
+    "hydration": 1305,
+    "bladder": 115,
+    "bowel": 109,
+    "hygiene": 36,
+    "comfort": 1,
+    "fatigue": 70,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {
+    "mbx_m01": 3
+   },
+   "done": 0,
+   "discovered": [],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+    "age": 40.08,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  }
+ ],
+ "B": [
+  {
+   "day": 49,
+   "clock": "13:48",
+   "x": 203.1,
+   "z": 9.5,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1735,
+    "hydration": 1860,
+    "bladder": 119,
+    "bowel": 76,
+    "hygiene": 56,
+    "comfort": 14,
+    "fatigue": 59,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 11.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "13:58",
+   "x": 157.3,
+   "z": 5,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1693,
+    "hydration": 1817,
+    "bladder": 128,
+    "bowel": 81,
+    "hygiene": 55,
+    "comfort": 14,
+    "fatigue": 62,
+    "stress": 97
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 4.1,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:08",
+   "x": 107.2,
+   "z": 5.1,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1657,
+    "hydration": 1779,
+    "bladder": 136,
+    "bowel": 86,
+    "hygiene": 55,
+    "comfort": 13,
+    "fatigue": 64,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 14.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:18",
+   "x": 57.8,
+   "z": 4.4,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1621,
+    "hydration": 1743,
+    "bladder": 145,
+    "bowel": 91,
+    "hygiene": 54,
+    "comfort": 13,
+    "fatigue": 66,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 24.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:28",
+   "x": 10.9,
+   "z": 3.7,
+   "hp": 100,
+   "crowns": 176,
+   "debt": 0,
+   "needs": {
+    "calories": 1588,
+    "hydration": 1708,
+    "bladder": 153,
+    "bowel": 96,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 68,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Restocking at the market",
+    "age": 34.5,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:37",
+   "x": -2.6,
+   "z": 25.2,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1558,
+    "hydration": 1678,
+    "bladder": 161,
+    "bowel": 100,
+    "hygiene": 53,
+    "comfort": 13,
+    "fatigue": 70,
+    "stress": 99
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 4.3,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:47",
+   "x": 1.3,
+   "z": 63.5,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1524,
+    "hydration": 1643,
+    "bladder": 169,
+    "bowel": 105,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 71,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 14.4,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "14:58",
+   "x": 4.3,
+   "z": 96.1,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1492,
+    "hydration": 1610,
+    "bladder": 177,
+    "bowel": 110,
+    "hygiene": 52,
+    "comfort": 12,
+    "fatigue": 73,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "◇ Search the tallest of the Whisper Stones for a ring",
+    "age": 24.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:09",
+   "x": 3.4,
+   "z": 93.3,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1435,
+    "hydration": 1553,
+    "bladder": 187,
+    "bowel": 116,
+    "hygiene": 51,
+    "comfort": 11,
+    "fatigue": 76,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 4.6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:19",
+   "x": 0,
+   "z": 56.9,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1399,
+    "hydration": 1516,
+    "bladder": 196,
+    "bowel": 121,
+    "hygiene": 50,
+    "comfort": 11,
+    "fatigue": 78,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 15.03,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:35",
+   "x": -6.3,
+   "z": 21.4,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 2059,
+    "hydration": 1367,
+    "bladder": 208,
+    "bowel": 169,
+    "hygiene": 49,
+    "comfort": 11,
+    "fatigue": 81,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 9.9,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "15:45",
+   "x": -23.4,
+   "z": -7.2,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 2031,
+    "hydration": 1338,
+    "bladder": 217,
+    "bowel": 174,
+    "hygiene": 49,
+    "comfort": 10,
+    "fatigue": 83,
+    "stress": 100
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Exhausted: going to bed",
+    "age": 20.2,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "17:53",
+   "x": -25.5,
+   "z": -8.6,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1943,
+    "hydration": 1960,
+    "bladder": 320,
+    "bowel": 198,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 61,
+    "stress": 98
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "safety",
+    "task": "Needs the privy",
+    "age": 2,
+    "pending": "Thirsty: drinking from the cistern",
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  },
+  {
+   "day": 49,
+   "clock": "18:06",
+   "x": -2.5,
+   "z": 12,
+   "hp": 100,
+   "crowns": 168,
+   "debt": 0,
+   "needs": {
+    "calories": 1904,
+    "hydration": 1920,
+    "bladder": 9,
+    "bowel": 6,
+    "hygiene": 46,
+    "comfort": 10,
+    "fatigue": 64,
+    "stress": 95
+   },
+   "collapses": 13,
+   "active": {},
+   "done": 0,
+   "discovered": [
+    "place:ashford",
+    "place:bridge",
+    "place:brookfield",
+    "place:east_gate"
+   ],
+   "bot": {
+    "on": true,
+    "mode": "story",
+    "layer": "story",
+    "task": "Strolling to the smithy",
+    "age": 6,
+    "pending": null,
+    "navFail": 0,
+    "lastNavFail": null,
+    "stuck": 0
+   }
+  }
+ ],
+ "continue": "ContinueDay 49, 13:36",
+ "modeAtStart": "story",
+ "A_history": [
+  {
+   "id": 86,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "replaced",
+   "why": "Restocking at the market",
+   "from": 1624.1,
+   "to": 1625.7
+  },
+  {
+   "id": 87,
+   "label": "Restocking at the market",
+   "layer": "story",
+   "outcome": "preempted",
+   "why": "Thirsty: drinking at the well",
+   "from": 1625.7,
+   "to": 1628.9
+  },
+  {
+   "id": 88,
+   "label": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "outcome": "done",
+   "why": "used",
+   "from": 1628.9,
+   "to": 1631.9
+  },
+  {
+   "id": 89,
+   "label": "Restocking at the market",
+   "layer": "story",
+   "outcome": "done",
+   "why": "used",
+   "from": 1633.6,
+   "to": 1635.4
+  },
+  {
+   "id": 90,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "dropped",
+   "why": "safety",
+   "from": 1636.6,
+   "to": 1825.1
+  },
+  {
+   "id": 91,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "preempted",
+   "why": "Needs the privy",
+   "from": 1825.2,
+   "to": 1826.8
+  },
+  {
+   "id": 92,
+   "label": "Needs the privy",
+   "layer": "safety",
+   "outcome": "done",
+   "why": "used",
+   "from": 1826.8,
+   "to": 1838.8
+  },
+  {
+   "id": 93,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "preempted",
+   "why": "Thirsty: drinking at the well",
+   "from": 1841.1,
+   "to": 1913
+  },
+  {
+   "id": 94,
+   "label": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "outcome": "done",
+   "why": "used",
+   "from": 1913,
+   "to": 1918.9
+  },
+  {
+   "id": 95,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "preempted",
+   "why": "Needs the privy",
+   "from": 1920.6,
+   "to": 2086.5
+  },
+  {
+   "id": 96,
+   "label": "Needs the privy",
+   "layer": "safety",
+   "outcome": "done",
+   "why": "used",
+   "from": 2086.5,
+   "to": 2098.5
+  },
+  {
+   "id": 97,
+   "label": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "outcome": "dropped",
+   "why": "safety",
+   "from": 2100.8,
+   "to": 2188.3
+  }
+ ],
+ "A_log": [
+  "Market stall → Buy · 3",
+  "Market stall → Done",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Thirsty: drinking at the well",
+  "Needs the privy",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Grubby: taking a shower",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Ate a loaf from the pack",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Learned: \"Follow the East Road out of the East Gate, over the River We\" stalled: trying something different",
+  "Learned: \"Unbar the West Gate, in the west wall of Millbrook, past you\" stalled: trying something different",
+  "Learned: \"Set the charge at the rockfall in the Salt Gap, south of the\" stalled: trying something different",
+  "Thirsty: drinking at the well",
+  "Needs the privy",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Exhausted: going to bed",
+  "Needs the privy",
+  "A basket on the step → Take it in",
+  "A basket on the step → Go on with the day",
+  "Ate a loaf from the pack",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Restocking at the market",
+  "Thirsty: drinking at the well",
+  "Restocking at the market",
+  "Market stall → Buy · 3",
+  "Market stall → Done",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Paused → Resume",
+  "Learned: \"Decide where the receipt is kept\" stalled: trying something different",
+  "Ate a loaf from the pack",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Needs the privy",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Thirsty: drinking at the well",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Needs the privy",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+  "Ate a loaf from the pack",
+  "Waiting for your decision: Keep it at home. File a copy / Place it in public custody"
+ ],
+ "A_errors": []
+}

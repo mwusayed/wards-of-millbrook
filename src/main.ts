@@ -9,7 +9,7 @@ import { SITES, ENEMY_NAMES, FACTIONS, issuerFaction, type SiteId, type EnemyKin
 import { ACCOUNTS, ACCOUNT_ORDER, type Account } from './sim/ledger';
 import { HitLedger, hitBearing } from './sim/recap';
 import { World, collide, rayBoxes, nightAmount, inReach, type Interactable, type InteractId } from './render/world';
-import { Humanoid, clip, layered, makeRevolver, makeStaff, makeCarbine, makeTool, pistolPose, riflePose, gaitPose, airPose, type ClipName } from './render/rig';
+import { Humanoid, clip, layered, makeRevolver, makeStaff, makeCarbine, makeTool, pistolPose, riflePose, gaitPose, stationaryPose, airPose, type ClipName } from './render/rig';
 import { EnemyManager, type Enemy } from './render/enemies';
 import { NPCS, Townsfolk, alignStops } from './render/npcs';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -2643,13 +2643,14 @@ function updatePlayerVisual(dt: number) {
   if (player.moving && player.onGround) m.stride(dt, player.speed, player.sprinting);
   else if (turning) m.phase += dt * Math.min(9, Math.abs(yr) * 2.2);
   player.airT = player.onGround ? 0 : player.airT + dt;
+  const carrying = s.carryingCrate || coast.carryingBell(s);
   const gaitKey = !player.onGround ? 'air' : player.dodgeT > 0 ? 'dodge' : player.sprinting ? 'run' : player.moving ? 'walk' : turning ? 'turn' : 'idle';
   let pose, key: string;
   if (act && !act.upper) { pose = clip(act.clip, act.t); key = 'a:' + act.clip; }
   else {
     const tired = s.needs.fatigue > B.T.exhausted ? 1 : s.needs.fatigue > 60 ? 0.5 : 0;
     const legs = player.dodgeT > 0 ? clip('dodge', 0.32 - player.dodgeT) : !player.onGround ? airPose(player.vy, player.airT)
-      : player.moving ? gaitPose(m.phase, player.speed, player.sprinting, { dir: localDir, tired, carry: s.carryingCrate || coast.carryingBell(s) }) : turning ? gaitPose(m.phase, 1.0, false, { dir: yr > 0 ? Math.PI / 2 : -Math.PI / 2 }) : clip('idle', now);
+      : player.moving ? gaitPose(m.phase, player.speed, player.sprinting, { dir: localDir, tired, carry: carrying }) : stationaryPose(now, m.phase, turning ? Math.sign(yr) : 0, carrying);
     const holdClip: ClipName = player.dodgeT > 0 ? 'dodge' : player.hitT > 0 ? 'hit' : act?.upper ? act.clip : tpOverlay ? tpOverlay.clip : holstered ? 'idle' : player.slot === 'carbine' ? 'aim' : 'staffIdle';
     const t = act?.upper ? act.t : tpOverlay ? tpOverlay.t : now;
     const gunUp = player.slot === 'carbine' && !holstered && (holdClip === 'aim' || holdClip === 'shoot' || holdClip === 'reload');
@@ -2657,12 +2658,12 @@ function updatePlayerVisual(dt: number) {
     // firearm: a grip that follows where you look; lowered while sprinting
     const gk = holdClip === 'shoot' ? 'shoot' : holdClip === 'reload' ? 'reload' : player.sprinting ? 'low' : 'aim';
     const upper = gunUp ? (rifle ? riflePose(gk, t, player.pitch) : pistolPose(gk, t, player.pitch)) : holstered && player.moving ? legs : clip(holdClip, t);
-    pose = s.carryingCrate || coast.carryingBell(s) ? legs : layered(legs, upper);
+    pose = carrying ? legs : layered(legs, upper);
     pose.r.head = [(pose.r.head?.[0] ?? 0) + player.pitch * 0.5, pose.r.head?.[1] ?? 0, pose.r.head?.[2] ?? 0];
-    key = gaitKey + '|' + (gunUp ? (rifle ? 'r:' : 'p:') + gk : holdClip);
+    key = gaitKey + '|' + (carrying ? 'carry' : gunUp ? (rifle ? 'r:' : 'p:') + gk : holdClip);
   }
   m.apply(pose, dt, tpOverlay?.clip === 'melee' ? 30 : 16, key);
-  const holding = !act || act.upper;
+  const holding = !carrying && (!act || act.upper);
   const rifleOut = G.firearm(s) !== 'revolver';
   if (rifleOut && longTP.userData.k !== G.firearm(s)) { longTP.userData.k = G.firearm(s); showLong(longTP, G.firearm(s)); }
   { const slung = G.ownedGuns(s).filter(g => g !== 'revolver' && g !== G.firearm(s))[0]; if (backLong.userData.k !== slung) { backLong.userData.k = slung; if (slung) showLong(backLong, slung); } }

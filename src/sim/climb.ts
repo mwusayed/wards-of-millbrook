@@ -6,10 +6,12 @@ export const WALK_TOP_MAX = 1.2;
 
 export interface Footprint { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
 
+type Terrain = readonly Footprint[] & { nearbyFootprints?(x: number, z: number): readonly Footprint[] };
+
 /** Highest walkable top under (x, z) that is no higher than `limit`. Ground is 0. */
-export function walkTop(boxes: readonly Footprint[], x: number, z: number, limit: number): number {
+export function walkTop(boxes: Terrain, x: number, z: number, limit: number): number {
   let top = 0;
-  for (const b of boxes) {
+  for (const b of boxes.nearbyFootprints?.(x, z) ?? boxes) {
     if (b.h > WALK_TOP_MAX || b.h > limit) continue;
     if (x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ && b.h > top) top = b.h;
   }
@@ -23,7 +25,7 @@ export function climbable(b: Footprint, y: number, stepUp = STEP_UP): boolean {
 
 /** v0.9.4 mantle: the highest walkable top within reach of (x, z) that is at least 0.3 m above y, or 0.
  *  A jump pressed here is given enough speed to land on it (see main.ts). */
-export function mantleTop(boxes: readonly Footprint[], x: number, z: number, y: number, reach = 0.8): number {
+export function mantleTop(boxes: Terrain, x: number, z: number, y: number, reach = 0.8): number {
   let best = 0;
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2;

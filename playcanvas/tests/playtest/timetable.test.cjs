@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const { visitDay } = require('./timetable.cjs');
+const late = {'mbx:dd:mbx_e02':60, 'mbx:d:mbx_e02':2, 'mbx:v:e03trial':65, 'mbx:dd:mbx_w04':80};
+assert.equal(visitDay('E',3,56,late),62);
+assert.equal(visitDay('E',4,56,late),65);
+assert.equal(visitDay('W',4,73,late),81);
+assert.equal(visitDay('M08',2,100,{}),102);
+assert.equal(visitDay('E',1,56,late),57);
+console.log('5 timetable checks passed');
+const { untilDusk } = require('./timetable.cjs');
+assert.equal(untilDusk(94*1440+6*60),840);
+assert.equal(untilDusk(94*1440+19*60+59.5),1);
+assert.equal(untilDusk(94*1440+20*60),0);
+assert.equal(untilDusk(95*1440+5*60),0);
+console.log('4 dusk checks passed');

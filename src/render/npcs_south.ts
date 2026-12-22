@@ -65,7 +65,7 @@ export const SOUTH_NPCS: NpcDef[] = [
     lines: ['"Mussels don\'t pick themselves. I\'ve asked."', '"The far beds by the wreck are the fat ones. I don\'t go near the wreck. Nobody does."'],
     about: { vale: '"The flats are good at low water and death at high. Learn the difference or don\'t come out."', tip: '"Samphire grows at the edge where the sand turns to mud. Pick the tops, leave the roots."' } },
   { id: 'treloar', name: 'Old Treloar, salt carter', faction: 'town', region: 'coast', speed: 0.85, look: { skin: 0xc8946a, shirt: 0x6a5a4a, pants: 0x3a3226, coat: 0x5a4a3a, boots: 0x2a2018, hair: 0xd8d8d0, beard: 0xd8d8d0, hat: 'wide', scale: 0.96 },
-    stops: [{ x: 19.4, z: 203.4, from: 7, to: 19, clip: 'sitGround', face: PI * 0.75 }, { x: 77.8, z: 346.6, from: 19, to: 31, clip: 'drinkMug', face: -PI / 2, via: [[34, 218], [56, 256], [68, 298], [76, 330], [74, 356], [74, 352]] }],
+    stops: [{ x: 19.4, z: 203.4, from: 7, to: 19, clip: 'sitGround', face: PI * 0.75, via: [[74, 352], [74, 356], [76, 330], [68, 298], [56, 256], [34, 218]] }, { x: 77.8, z: 346.6, from: 19, to: 31, clip: 'drinkMug', face: -PI / 2, via: [[34, 218], [56, 256], [68, 298], [76, 330], [74, 356], [74, 352]] }],
     fidgets: ['lookAround', 'scratch'],
     lines: ['"Forty years I took salt up through that gap. Salt for the Vale, salt for your Millbrook, salt for every pig that ever got cured north of here."', '"The saint in the shrine? Saint Gerens of the Carts. Never heard of him? Neither has anyone else. He keeps the wheels on."'],
     about: { vale: '"The Saltway runs from the gap to the sea, two hours by cart. Past the Gull Tower, mind. Don\'t stop at the Gull Tower."', tip: '"If you\'re going into the cove, go by day, go armed, and go home again quick."' } },

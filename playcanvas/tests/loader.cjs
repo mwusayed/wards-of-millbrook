@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const zlib = require('node:zlib');
 
 const file = path.join(__dirname, '..', 'wardsgame.js');
-const ctx = { pc: { createScript: () => function () {} }, console, document: undefined, Response, Blob, DecompressionStream, setTimeout };
+const ctx = { pc: { createScript: () => function () {} }, console, document: undefined, Response, Blob, DecompressionStream, setTimeout, clearTimeout, AbortController };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(file, 'utf8'), ctx);
 const load = ctx.wardsFetchSource;
@@ -15,6 +15,26 @@ const deps = (fetch, extra = {}) => ({ fetch, Response, Blob, DecompressionStrea
 const resp = (body, init = {}) => new Response(body, { status: 200, ...init });
 let passed = 0; const cases = [];
 const t = (name, fn) => cases.push([name, fn]);
+for (const body of [' ', '<html>unavailable']) {
+  t('reject invalid decoded response: '+JSON.stringify(body), async () => {
+    await assert.rejects(ctx.wardsLoad('u', deps(async () => resp(body, {headers:{'content-encoding':'gzip'}})), 500), /Invalid game download/);
+  });
+}
+t('abort stalled body', async () => {
+  let signal;
+  const stalled = async (_, opts) => {
+    signal = opts.signal;
+    return {ok:true, headers:new Headers(), arrayBuffer:()=>new Promise(()=>{})};
+  };
+  await assert.rejects(ctx.wardsLoad('u', deps(stalled), 15), /timed out/);
+  assert.equal(signal.aborted, true);
+});
+t('missing gzip decoder', async () => {
+  await assert.rejects(ctx.wardsLoad('u', deps(async()=>resp(zlib.gzipSync('start()')), {DecompressionStream:null}),500), /cannot unpack/);
+});
+t('valid download clears deadline', async () => {
+  assert.equal(await ctx.wardsLoad('u', deps(async()=>resp(zlib.gzipSync('start()'))),500), 'start()');
+});
 
 t('a raw gzip body is checked, decompressed and returned as the game source', async () => {
   const src = 'globalThis.__ran = 1;';

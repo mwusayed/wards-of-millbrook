@@ -4,6 +4,7 @@
 from is named so it can be re-checked.*
 
 ## What the game is
+
 You are a hedge-mage and sell-sword living alone in a small stone house at the edge of **Millbrook**. You owe
 **Aldric Voss**, the Tower's master, 300 crowns. The game is about keeping your body going while you earn: honest
 ledger shifts at the Counting House, or contracts in the **Whispering Vale** and the regions beyond it. Underneath runs a
@@ -14,6 +15,7 @@ story about the town's wards, two ward-stones (the **Ember** and the **Censer**)
   weakens you; magic costs calories and its regeneration drinks water.
 - **Everything is a place.** You eat at a table, wash at the basin, sleep in the bed, use the privy; nothing happens from
   a menu except the pack.
+- **Carrying a load.** In the local build, switch to third person while holding the strongbox or bell. Stop or turn in place. Both arms stay raised and your feet follow the turn.
 - **A week has an instalment.** 60 crowns are due every 7 days (`INSTALMENT`); a missed one adds 15 (`MISSED_INSTALMENT_PENALTY`); two missed and the debt is called and the game ends (`MISSES_TO_GAMEOVER`).
 - **One game minute passes per real second** (`src/sim/state.ts` `tick`).
 
@@ -54,7 +56,8 @@ The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); 
 Millbrook sits in the Whispering Vale. Roads lead out through gates: east to **Brookfield** and **Ashford**, west to
 **Fernhollow**, and south down the **Saltway** to **Gullhaven** once the rockfall in the **Salt Gap** has been blasted
 open (Dorran sells the charge). Places count as known once you have walked there. Two dungeons lie under the Old Mill
-and the Sunken Chapel. The [world guide](../reference/WORLD.md) has the full map.
+and the Sunken Chapel. At a shared home, a resident may wait beside the doorway for someone to pass.
+The [world guide](../reference/WORLD.md) has the full map.
 
 ## Keeping alive
 Eat, drink, wash, rest and use the privy at their stations; the HUD warns when a need is strained or critical. A

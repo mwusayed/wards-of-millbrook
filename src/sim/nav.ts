@@ -233,7 +233,10 @@ export function findPath(g: NavGrid, from: [number, number], to: [number, number
   if (found === 'cap') return { ok: false, reason: 'search-cap' };
   if (!found) return { ok: false, reason: 'no-route' };
   const raw: [number, number][] = found.cells.map(k => centre(g, k % g.w, Math.floor(k / g.w)));
-  raw[0] = sEnd; raw[raw.length - 1] = gEnd;
+  raw[0] = sEnd;
+  // A one-cell search still has two exact endpoints.
+  if (raw.length === 1) raw.push(gEnd);
+  else raw[raw.length - 1] = gEnd;
   if (!startIn) raw.unshift(from);
   if (!goalIn) raw.push(to);
   // String-pull: keep a point only where the line from the last kept point to the next one is not clear.

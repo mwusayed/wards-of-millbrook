@@ -1,9 +1,18 @@
 # Changelog
 
 ## Unreleased (development branch `playcanvas-port`)
+- Clear movement usually skips the full collision scan. Contacts still use the original collision order.
+- Third-person carriers now keep both arms braced while standing or turning. Held weapons are put away during the carry pose.
+- The PlayCanvas bridge compares transforms at source precision so stationary meshes avoid redundant updates.
 **Playtest, navigation and documentation pass (Dec 2026).** Records: [test records](dev/TESTS.md#playtest-pass-december-2026).
 - **Townsfolk:** walkers on source schedules now go round walls on their own via legs in Ashford, Fernhollow and
   Gullhaven, instead of walking through them in view (detours used to be asked of the Millbrook floor only).
+- Mags and Treloar follow their return roads. Fernhollow now covers Osric’s fishing spot and Cadoc’s road approach.
+- Residents waiting outside a shared home reserve separate places within the walk grid. When the planner refuses a
+  walk, the resident retries after three seconds. A locked entrance stays locked.
+- Short routes within one grid cell retain their actual length. Auto Play keeps a waypoint for a short walk and
+  respects blocked corners when it shortens longer paths.
+- The browser test driver now waits for Self-care to finish a menu and can resume a paused walk.
 - **Auto Play:**
   - Story mode follows the Charter's main line after the ending.
   - It walks to the person (or the place) at a one-way choice, says "Waiting for you", and never presses it.

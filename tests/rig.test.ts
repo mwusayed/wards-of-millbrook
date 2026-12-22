@@ -3,7 +3,7 @@
 // Run: npm run test:routine
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { clip, blendPose, layerSeated, Humanoid, type ClipName, type Pose, type Joint } from '../src/render/rig';
+import { stationaryPose, gaitPose, clip, blendPose, layerSeated, Humanoid, type ClipName, type Pose, type Joint } from '../src/render/rig';
 import { loopPose } from '../src/render/acts';
 import { HOMES } from '../src/render/town-homes';
 import { ROUTINES, APPROVED } from '../src/sim/residents';
@@ -106,6 +106,18 @@ t("every resident sleeps inside their own bed: head on the pillow end the cover 
     }
   }
   assert.deepEqual(bad.slice(0, 4), []);
+});
+
+t('standing and turning carriers keep both arms braced without walking in place', () => {
+  const walk = gaitPose(0, 1.6, false, { carry: true });
+  for (const turn of [-1, 0, 1]) {
+    const bare = stationaryPose(1.2, 0.8, turn, false);
+    const held = stationaryPose(1.2, 0.8, turn, true);
+    assert.deepEqual(bare, turn ? gaitPose(0.8, 1, false, { dir: turn * Math.PI / 2 }) : clip('idle', 1.2));
+    for (const j of ['shoulderR','shoulderL','elbowL','elbowR'] as Joint[]) assert.deepEqual(held.r[j], walk.r[j]);
+    for (const j of ['thighL','thighR','footR','footL'] as Joint[]) assert.deepEqual(held.r[j], bare.r[j]);
+    assert.equal(held.hy, bare.hy);
+  }
 });
 
 console.log(`${passed} rig tests passed`);

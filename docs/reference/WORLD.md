@@ -15,6 +15,16 @@
 - **The Salt Gap** is a rockfall. Dorran sells a blasting charge (25 crowns); you set it with E and walk at least 12 m clear before the 8 s fuse burns down (`BLAST` in `src/sim/balance.ts`).
 - **Home doors** are open in the shipped game. A locked door's box seals that home: all 22 were checked by `tests/navmesh-pilot/doors.ts`.
 
+**Shared home entrances.** In `src/render/life.ts`, `LifeDriver.doorway` lets one resident through at a time.
+The outside waiter keeps a claim on the authored waiting place until the door is available. Additional waiters in a
+stress test use distinct places on the same side, up to `LIFE_QUEUE_PLACES`. The floor grid limits placement and
+the claims expire without being written to a save. In `tests/doorway.test.ts`, Renn and Vole walk into the Watch
+barracks in sequence. Separate tests simulate a blocked entrance and check all seven shared-home layouts.
+
+**Refused routes.** A walker waits in place after a refusal. The driver checks progress against the intended
+destination or its approach, retries once at three seconds, and reports a stall at ten seconds if still stuck.
+A route within one cell retains both endpoints for distance calculations.
+
 **No upper floors.** Every collider stands on the ground: `world.colliders` are boxes with a height and no base
 height. The navigation service supports stair links between floors, but the shipped game declares none (`src/main.ts`
 builds `NavWorld` with an empty stair list).
@@ -59,7 +69,21 @@ So in the regions, every via leg that crossed a wall was walked through.
   `null` and is walked exactly as the source walks it.
 - `tests/walker.test.ts` proves a via leg into a wall goes round by the door with no second spent in a wall.
 
-**After:** measured by the same harness on the corrected build (see [test records](../dev/TESTS.md#playtest-pass-december-2026)).
+**After the local changes.** I replayed the nine source-schedule walkers flagged in the original trace for 24 hours
+at 30 ticks per second. The [candidate 6 geometry and routes](../../playcanvas/audit/playtest/local-dec20/regional-before.json)
+and [local routes](../../playcanvas/audit/playtest/local-dec20/regional-after.json) used the same starting time and
+fixed observer positions. The metric counts seconds in the walker's fallback mode, which allows it to cross obstacles.
+
+| Sample | Walkers | Seconds before | Seconds after | Stops reached after |
+|---|---:|---:|---:|---:|
+| Ashford | 4 | 1.07 | 0 | 14 of 14 |
+| Fernhollow | 4 | 6.87 | 0 | 11 of 11 |
+| Gullhaven | 1 | 0.70 | 0 | 2 of 2 |
+
+Mags now exits Ashford by the road and Treloar retraces his way out of the inn. The Fernhollow grid runs from
+x = −311 to x < −234 so it includes Osric's jetty and both approaches to Cadoc's waypoint. Stops and hours stay
+the same. This is an isolated comparison using the local walker with captured and edited routes. The full browser
+measurement above uses a different population. See [test records](../dev/TESTS.md#results).
 
 ## Navmesh pilot
 *Bounded pilot; not in the browser build.* Code: `tests/navmesh-pilot/pilot.ts` and `doors.ts`. Evidence:
@@ -93,3 +117,24 @@ So in the regions, every via leg that crossed a wall was walked through.
 **Conclusion.** On this geometry the grid produced no wrong route; the problems found came from coverage (above). The
 mesh is much faster per query and slightly shorter, but hugs walls closer. It would pay off for long regional queries
 if CPU time becomes a budget problem. Until then the grid stays, and the pilot is kept to re-run on new geometry.
+
+## Movement costs in the local build
+
+F06 uses a conservative spatial index in `src/render/world.ts`. All actual contacts still use the existing
+box solver. The comparison in `tests/world_collision.test.ts` checks gates, doors, steps, replacement of a
+box at the same list length and 5,000 paired moves. Pass the captured geometry as its first file argument
+to repeat the full-world comparison. See ADR-024.
+
+## Four-town browser rerun, 21 December
+
+The [browser observations](../../playcanvas/audit/playtest/local-dec21/npc.json) covered 24 simulated hours per
+town. Each observation started from a separate disposable copy, with the observer placed in town and health
+and needs maintained. The browser timed out opening the third town. The remaining two ran on fresh pages.
+The counter tracks time in a mode that allows walking through obstacles. It cannot rule out every visual overlap.
+
+| Town | Earlier seconds | Rerun seconds | Walkers in fallback on rerun |
+|---|---:|---:|---:|
+| Millbrook | 0 | 0 | 0 |
+| Ashford | 7.2 | 0 | 0 |
+| Fernhollow | 7.5 | 0 | 0 |
+| Gullhaven | 1.5 | 0 | 0 |

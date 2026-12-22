@@ -9,7 +9,7 @@ declare const pc: any;
 const tmpP = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), tmpC = new THREE.Color();
 const srgb = (c: THREE.Color, k = 1) => { c.getRGB(tmpC as any, THREE.SRGBColorSpace as any); return new pc.Color(tmpC.r * k, tmpC.g * k, tmpC.b * k); };
 
-interface Entry { g?: THREE.BufferGeometry; gv?: number; gf?: boolean; ge?: GeoEntry; obj: THREE.Object3D; ent: any; mi: any; geoKey: string; matUuid: string; seen: number; enabled: boolean; m: Float32Array; kind: string; instVer?: number; instCount?: number; instVb?: any }
+interface Entry { g?: THREE.BufferGeometry; gv?: number; gf?: boolean; ge?: GeoEntry; obj: THREE.Object3D; ent: any; mi: any; geoKey: string; matUuid: string; seen: number; enabled: boolean; m: Float64Array; kind: string; instVer?: number; instCount?: number; instVb?: any }
 interface GeoEntry { mesh: any; ver: number; count: number; alive?: boolean }
 interface MatEntry { pm: any; sig: string; seen: number; v?: Float64Array }
 
@@ -191,7 +191,7 @@ export class PCRenderer {
       ent.addComponent('render', { meshInstances: [mi] });
       ent.render.castShadows = !!o.castShadow; ent.render.receiveShadows = !!o.receiveShadow;
       this.root.addChild(ent);
-      e = { obj: o, ent, mi, geoKey: '', matUuid: tmat.uuid, seen: 0, enabled: true, m: new Float32Array(16).fill(NaN), kind };
+      e = { obj: o, ent, mi, geoKey: '', matUuid: tmat.uuid, seen: 0, enabled: true, m: new Float64Array(16).fill(NaN), kind };
       this.entries.set(o, e);
     } else {
       if (e.mi.mesh !== ge.mesh) e.mi.mesh = ge.mesh;
@@ -205,6 +205,7 @@ export class PCRenderer {
     return e;
   }
   private spriteGeo(): THREE.BufferGeometry { if (!this.quad) { this.quad = new THREE.PlaneGeometry(1, 1); } return this.quad; }
+  // Compare at Three.js source precision. Rounding cached transforms to float32 defeats reuse.
   private place(e: Entry, mw: THREE.Matrix4, camera: THREE.Camera) {
     const a = mw.elements; let same = true;
     for (let i = 0; i < 16; i++) if (e.m[i] !== a[i]) { same = false; break; }

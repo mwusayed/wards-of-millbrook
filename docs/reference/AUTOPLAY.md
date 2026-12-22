@@ -20,6 +20,11 @@ audits that it calls no game rule directly. **]** switches it on and off; **[** 
    jumping low edges. A task that makes no progress counts a stuck event, marks the cell as blocked for a while and
    replans. Arriving: hold, press E facing the target, or open a conversation.
 
+**Route checks.** When both points share a free cell, the bot walks to the exact target. If a blocked destination
+snaps back to the start cell, the planner reports failure to the existing retry logic. Smoothing checks every crossed
+cell and both sides of diagonal corners. `tests/bot_nav.test.ts` also checks the captured West Road with its gate
+collider present and removed.
+
 ## Modes
 | Mode | Goal | Planner |
 |---|---|---|
@@ -44,10 +49,15 @@ evidence `playcanvas/audit/playtest/bot-baseline-819f80a.json`):
 
 | # | Observed (before) | Diagnosis | Change | After |
 |---|---|---|---|---|
-| 1 | Story mode for 36 game hours: never advanced the Charter (only one receipt picked up in passing) | **Unsuitable goal:** `questTask` returned nothing for any main quest that is not `mq*` | In free play the Charter's main line is the Story goal (ranked after `mq*`); its regional targets are allowed; night and health limits suited to day hours | Reads the receipt, compares the notice, asks Tolan, then **waits at M01's choice** ("Keep it at home… / Place it in public custody") (`bot-after-step2a.json`) |
-| 2 | Used the Whisper Stones' cairn every 1.2 s for four game days (*Widow Cael's Ring*) | **Interaction prevents completion:** the stage's compass points at the cairn; the ring is under the offering stone beside it. The bot retried a use that changed nothing | `story.ts#productiveUse`: a use that leaves quests, pack and story flags unchanged is a miss; after two misses it tries the other things within 8 m, nearest first; then it rests the stage for a game day | The quest data is unchanged (faithful port). The browser check of the recovery is recorded in [test records](../dev/TESTS.md#playtest-pass-december-2026) |
-| 3 | Placed on Ashford's high street: stood still for five game hours with "Needs the privy" | **No route:** outside its three grids the bot released every key and returned | `nav.ts`: `east`, `west` and `south` grids, overlapping the Vale's on their roads; `leg()` walks to the portal between grids; the Salt Gap rockfall stays a wall until blasted | Walks home along the East Road |
+| 1 | Story mode for 36 game hours: never advanced the Charter (only one receipt picked up in passing) | **Unsuitable goal:** `questTask` returned nothing for any main quest that is not `mq*` | In free play the Charter's main line is the Story goal (ranked after `mq*`); its regional targets are allowed; night and health limits suited to day hours | Candidate 6 reached M01 stage 3 and waited at the choice in 152 of 216 samples. The last sample still had both options open. |
+| 2 | Used the Whisper Stones' cairn every 1.2 s for four game days (*Widow Cael's Ring*) | **Interaction prevents completion:** the stage's compass points at the cairn; the ring is under the offering stone beside it. The bot retried a use that changed nothing | `story.ts#productiveUse`: a use that leaves quests, pack and story flags unchanged is a miss; after two misses it tries the other things within 8 m, nearest first; then it rests the stage for a game day | The [Story run](../../playcanvas/audit/playtest/local-dec20/bot-rc6.json) changed from searching at 14:37 to bringing the ring to Cael at 15:05. |
+| 3 | Placed on Ashford's high street: stood still for five game hours with "Needs the privy" | **No route:** outside its three grids the bot released every key and returned | `nav.ts`: `east`, `west` and `south` grids, overlapping the Vale's on their roads; `leg()` walks to the portal between grids; the Salt Gap rockfall stays a wall until blasted | From x = 262, the bot crossed x = 107 at 14:08 and reached the market area at x = 10.9 at 14:28. The run captured 14 of 30 samples. |
 | 4 | (found while reading M10) the reversible "Change the draft" options would be pressed round and round | **Bouncing between tasks** | decision-stage rule above | `tests/charter_bot.test.ts` |
+
+[Candidate 6 measurement](../../playcanvas/audit/playtest/local-dec20/baseline-rc6.json) used normal play in A
+and a teleport to Ashford in B. A finished with zero recorded navigation failures, stuck events or page errors.
+The browser time limit cut B short. The game clock includes in-game sleep and actions, so the 36 scheduled hours
+of simulation cover more elapsed time on the calendar.
 
 **Diagnostics added:** `diag.waiting` (the decision it is leaving), `diag.lastOutcome` (the last task's end and why),
 `diag.nav.via` (the portal it is walking to).
@@ -88,3 +98,23 @@ window), live (the bot's Self-care mode for waiting and upkeep).
 - **Region to region:** goes by the Vale.
 - **The Salt Gap:** a target past it, before it is opened, ends in a nav failure at the rockfall (recorded in
   `diag.nav.last`).
+
+## 21 December follow-up
+
+The [local baseline](../../playcanvas/audit/playtest/local-dec21/baseline.json) completed both runs.
+A reached M01 stage 3 and displayed the decision prompt in 149 of 216 samples. Both choices remained available
+at the end. B started with a test teleport to (262, 8) in Ashford and finished at (3.1, 49.5) after all 30
+samples, searching for the ring. Neither trace recorded a page error, navigation failure or stuck event.
+These tests cover the first decision and regional movement. The separate guided route used scripted inputs.
+
+In the [separate Story run](../../playcanvas/audit/playtest/local-dec21/bot.json) the script took over for
+M01 at 08:54 on day 50, selected the home copy and handed control back. Auto Play recorded no held keys
+during takeover. It reached M02 stage 2 at 12:21 on day 51. It searched near the notice, took other jobs
+and went three game days without advancing the main quest. The run stopped on day 54. There were no recorded
+navigation failures or page errors. The guided route completed this step by walking to the post's east side.
+
+The bundled version approaches the old notice from the east as in the guided run and faces the post before
+using it. The assisted test in `playcanvas/tests/playtest/notice.cjs` puts a prepared save back at M02
+stage 2 and places the character near the well. Both versions posted the notice and stopped for a decision.
+The earlier version stopped at (7.2, −3.6), the adjusted one at (7.9, −3.9). The fixture did not reproduce
+the full-run stall, so its cause and whether the change resolves it in a long run remain open.

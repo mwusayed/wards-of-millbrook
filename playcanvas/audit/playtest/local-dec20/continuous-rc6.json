@@ -1,0 +1,519 @@
+{
+ "i": 12,
+ "segments": [
+  {
+   "n": 1,
+   "opened": "Continue: ContinueDay 49, 13:36",
+   "startStep": 0,
+   "start": {
+    "day": 49,
+    "clock": "13:36",
+    "x": -29.4,
+    "z": 23.6,
+    "hp": 100,
+    "crowns": 176,
+    "debt": 0,
+    "needs": {
+     "calories": 1781,
+     "hydration": 1906,
+     "bladder": 110,
+     "bowel": 70,
+     "hygiene": 57,
+     "comfort": 15,
+     "fatigue": 57,
+     "stress": 96
+    },
+    "collapses": 13,
+    "active": {},
+    "done": 0,
+    "discovered": [],
+    "bot": {
+     "on": false,
+     "mode": "story",
+     "layer": "",
+     "task": null,
+     "age": null,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "wall0": 1797767682597,
+   "end": {
+    "day": 51,
+    "clock": "09:14",
+    "x": -23,
+    "z": -7.4,
+    "hp": 100,
+    "crowns": 158,
+    "debt": 0,
+    "needs": {
+     "calories": 1628,
+     "hydration": 2126,
+     "bladder": 69,
+     "bowel": 41,
+     "hygiene": 82,
+     "comfort": 95,
+     "fatigue": 15,
+     "stress": 1
+    },
+    "collapses": 13,
+    "active": {
+     "mbx_m02": 0
+    },
+    "done": 1,
+    "discovered": [],
+    "bot": {
+     "on": true,
+     "mode": "selfcare",
+     "layer": "selfcare",
+     "task": "All is well: resting at home",
+     "age": 77.1,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "saved": "Saved to slot 1.",
+   "errors": [],
+   "wallMin": 4.2,
+   "driver": {
+    "segments": [
+     {
+      "kind": "selfcare",
+      "why": "M01: waiting for day 0 7:00",
+      "fromMin": 71376.73333335671,
+      "toMin": 72449.96666667175
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72449.96666667175,
+      "toMin": 72539.06666668277
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72573.23333335029,
+      "toMin": 72666.50000003453
+     },
+     {
+      "kind": "selfcare",
+      "why": "M02: waiting for day 0 9:00",
+      "fromMin": 72683.56666670468,
+      "toMin": 73994.83333335978
+     }
+    ],
+    "stuck": [],
+    "combatSec": 0
+   }
+  },
+  {
+   "n": 2,
+   "opened": "Load game, slot 1: Slot 1Day 51, 09:14 · 158 crowns · debt 0 · Your houseSaved 12/20/2026, 11:58:54 AMLoad",
+   "startStep": 9,
+   "start": {
+    "day": 51,
+    "clock": "09:14",
+    "x": -23,
+    "z": -7.4,
+    "hp": 100,
+    "crowns": 158,
+    "debt": 0,
+    "needs": {
+     "calories": 1628,
+     "hydration": 2126,
+     "bladder": 69,
+     "bowel": 41,
+     "hygiene": 82,
+     "comfort": 95,
+     "fatigue": 15,
+     "stress": 1
+    },
+    "collapses": 13,
+    "active": {
+     "mbx_m02": 0
+    },
+    "done": 1,
+    "discovered": [],
+    "bot": {
+     "on": false,
+     "mode": "selfcare",
+     "layer": "",
+     "task": null,
+     "age": null,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "wall0": 1797769535825,
+   "end": {
+    "day": 51,
+    "clock": "13:15",
+    "x": -23,
+    "z": -7.4,
+    "hp": 100,
+    "crowns": 155,
+    "debt": 0,
+    "needs": {
+     "calories": 1864,
+     "hydration": 2247,
+     "bladder": 87,
+     "bowel": 52,
+     "hygiene": 73,
+     "comfort": 91,
+     "fatigue": 43,
+     "stress": 4
+    },
+    "collapses": 13,
+    "active": {
+     "mbx_m02": 1
+    },
+    "done": 1,
+    "discovered": [],
+    "bot": {
+     "on": true,
+     "mode": "selfcare",
+     "layer": "selfcare",
+     "task": null,
+     "age": null,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "saved": "Saved to slot 1.",
+   "errors": [],
+   "wallMin": 0.6,
+   "driver": {
+    "segments": [
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 74003.76666669494,
+      "toMin": 74098.93333337997
+     },
+     {
+      "kind": "selfcare",
+      "why": "M02: waiting for day 0 13:00",
+      "fromMin": 74111.53333338254,
+      "toMin": 74235.90000007312
+     }
+    ],
+    "stuck": [],
+    "combatSec": 0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "step": [
+    "chain",
+    "M01"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 49 13:36",
+   "pos": [
+    -29.4,
+    23.6
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 1,
+   "step": [
+    "at",
+    0,
+    7
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     50,
+     7
+    ]
+   },
+   "at": "day 50 07:29",
+   "pos": [
+    -19.1,
+    -5.1
+   ],
+   "active": {
+    "mbx_m01": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 2,
+   "step": [
+    "use",
+    "mbx_receipt"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 4,
+    "logged": [
+     "You sit and listen to the town through the walls. It helps.",
+     "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+     "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+    ]
+   },
+   "at": "day 50 09:33",
+   "pos": [
+    -32.6,
+    -7.4
+   ],
+   "active": {
+    "mbx_m01": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 3,
+   "step": [
+    "use",
+    "mbx_notice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 10,
+    "logged": [
+     "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+     "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+     "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+    ]
+   },
+   "at": "day 50 11:18",
+   "pos": [
+    7.9,
+    -3.9
+   ],
+   "active": {
+    "mbx_m01": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 4,
+   "step": [
+    "at",
+    0,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     50,
+     9
+    ]
+   },
+   "at": "day 50 11:18",
+   "pos": [
+    7.9,
+    -3.9
+   ],
+   "active": {
+    "mbx_m01": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 5,
+   "step": [
+    "talk",
+    "tolan",
+    "Will you register it"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"That form was withdrawn before I was born.\" Tolan holds it to the window. \"It is not asking you for money. The ward protocol behind it was never told the job was finished, so it keeps reading the order back. It wants to know who did the work.\" He writes it in the anomalies book.",
+    "offered": [
+     "◆ This receipt came with no worker's name. Will you register it?",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 50 11:22",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {
+    "mbx_m01": 3
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 6,
+   "step": [
+    "talk",
+    "tolan",
+    "Keep it at home. File",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+    "offered": [
+     "? What happens if I keep it at home and file a copy?",
+     "? What happens if it goes into public custody?",
+     "⚑ Keep it at home. File a copy. (final)",
+     "⚑ Place it in public custody. (final)",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 50 11:23",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 7,
+   "step": [
+    "chain",
+    "M02"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 50 11:23",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 8,
+   "step": [
+    "at",
+    0,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     51,
+     9
+    ]
+   },
+   "at": "day 51 09:14",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_m02": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 9,
+   "step": [
+    "talk",
+    "brannic",
+    "wage entry"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Two hours, signed, paid.\" Brannic turns the book so you can copy the line. \"The protocol wants a third. Somebody always wants a third.\"",
+    "offered": [
+     "◆ Can I see the wage entry for that repair shift?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 51 09:23",
+   "pos": [
+    7.1,
+    -10.8
+   ],
+   "active": {
+    "mbx_m02": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 10,
+   "step": [
+    "talk",
+    "dorran",
+    "tool checkout"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Dorran Kade: \"Three hours on the chit. Tools out at noon, back at three.\" Dorran wipes his hands. \"The book says two. One of them is wrong, and it isn't my chit.\"",
+    "offered": [
+     "◆ What does your tool checkout say for that shift?",
+     "◆ That new well bucket of yours. How heavy is it full?",
+     "Gear and repairs"
+    ],
+    "who": "Dorran Kade, blacksmith"
+   },
+   "at": "day 51 11:11",
+   "pos": [
+    24.1,
+    18.4
+   ],
+   "active": {
+    "mbx_m02": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 11,
+   "step": [
+    "at",
+    0,
+    13
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     51,
+     13
+    ]
+   },
+   "at": "day 51 13:15",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_m02": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  }
+ ],
+ "chainBase": {
+  "M01": 50,
+  "M02": 51
+ },
+ "status": "running",
+ "chain": "M02"
+}

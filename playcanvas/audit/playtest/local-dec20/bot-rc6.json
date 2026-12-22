@@ -1,0 +1,154 @@
+{
+ "interventions": [],
+ "trace": [
+  {
+   "at": "day 49 14:08",
+   "pos": [
+    -0.9,
+    47.4
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 14:37",
+   "pos": [
+    4.3,
+    83.1
+   ],
+   "hp": 100,
+   "task": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:05",
+   "pos": [
+    4.3,
+    71.5
+   ],
+   "hp": 100,
+   "task": "◇ Bring the ring to Widow Cael",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:38",
+   "pos": [
+    -31.3,
+    -11.9
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:11",
+   "pos": [
+    13.3,
+    -1.9
+   ],
+   "hp": 100,
+   "task": "Widow Cael has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:41",
+   "pos": [
+    -18,
+    -8.7
+   ],
+   "hp": 100,
+   "task": "Strolling to the chapel",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 19:10",
+   "pos": [
+    -13.3,
+    -2.4
+   ],
+   "hp": 100,
+   "task": "Strolling to the tavern",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  }
+ ],
+ "stalls": [],
+ "result": "wall-clock cap reached",
+ "opened": "ContinueDay 49, 13:36",
+ "build": {
+  "commit": "1da55cb849c4",
+  "dirty": false,
+  "game": "0.9.4"
+ },
+ "started": {
+  "on": true,
+  "mode": "story"
+ },
+ "end": {
+  "day": 49,
+  "clock": "19:10",
+  "x": -13.3,
+  "z": -2.4,
+  "hp": 100,
+  "crowns": 162,
+  "debt": 0,
+  "needs": {
+   "calories": 1767,
+   "hydration": 1773,
+   "bladder": 61,
+   "bowel": 36,
+   "hygiene": 43,
+   "comfort": 8,
+   "fatigue": 73,
+   "stress": 100
+  },
+  "collapses": 13,
+  "active": {},
+  "done": 0,
+  "discovered": [],
+  "bot": {
+   "on": true,
+   "mode": "story",
+   "layer": "story",
+   "task": "Strolling to the tavern",
+   "age": 2.8,
+   "pending": null,
+   "navFail": 0,
+   "lastNavFail": null,
+   "stuck": 0
+  }
+ },
+ "endMain": "",
+ "errors": [],
+ "lessons": [],
+ "saved": "save failed: Error: keyboard.press: Target page, context or browser has been closed",
+ "wallMin": 7.5
+}

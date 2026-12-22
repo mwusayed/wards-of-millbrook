@@ -46,7 +46,7 @@
 - **Commits** end with:
   - `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
   - `Claude-Session: https://claude.ai/code/session_012786kpwSVidsBXQ9FyQrmQ`
-- **Never commit** `node_modules/.package-lock.json` or `playcanvas/audit/p08/grids.json`.
+- **Never commit** `node_modules/.package-lock.json` or the temporary P08 dump (playcanvas/audit/p08/grids.json).
 - **Push:** `git -c push.negotiate=true push origin playcanvas-port`. `main` is not touched.
 
 ## Review Focus

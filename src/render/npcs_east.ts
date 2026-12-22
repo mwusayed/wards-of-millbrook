@@ -94,7 +94,7 @@ export const EAST_NPCS: NpcDef[] = [
     about: { vale: '"Wolves den north of the clearing, toward the hills. Boars root along the hill road to the Hollow."', tip: '"Wolves circle before they bite. Watch the one you can\'t see."' } },
   // ---------------- the road ----------------
   { id: 'mags', name: 'Mags the pedlar', faction: 'ashRoad', region: 'east', speed: 1.9, look: { skin: 0xc8946a, shirt: 0x6a5a3a, pants: 0x4a3a2a, coat: 0x7a5a3a, boots: 0x2a2018, hair: 0x9a9a9a, hat: 'kerchief', bulk: 1.15 },
-    stops: [{ x: 48, z: 3.2, from: 7, to: 10, clip: 'idle', face: PI / 2 }, { x: 103, z: 8.2, from: 10, to: 13, clip: 'idle' }, { x: 258, z: 17, from: 13, to: 18, clip: 'idle' }, { x: 242, z: 25.5, from: 18, to: 31, clip: 'idle', via: [[239, 16.4]] }], fidgets: ['lookAround', 'stretch'],
+    stops: [{ x: 48, z: 3.2, from: 7, to: 10, clip: 'idle', face: PI / 2, via: [[239, 16.4], [210, 12.5]] }, { x: 103, z: 8.2, from: 10, to: 13, clip: 'idle' }, { x: 258, z: 17, from: 13, to: 18, clip: 'idle' }, { x: 242, z: 25.5, from: 18, to: 31, clip: 'idle', via: [[239, 16.4]] }], fidgets: ['lookAround', 'stretch'],
     lines: ['"Bread, bandages, rounds and rumours. The first three cost money."', '"I walk this road every day and the toll gang\'s never touched me. Make of that what you like."', '"Picks! Every miner in Ashford wants to sell me theirs. I\'ll sell you one."'],
     about: { vale: '"The Ash Road runs further than you think. All the way to the coast, if you know which barges to wave at."', tip: '"Sell your pelts on the road and save yourself the walk. I pay quick, not fair."' } },
 ];

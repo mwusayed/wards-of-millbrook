@@ -11,6 +11,7 @@
 const fs = require('fs'), path = require('path');
 const { openProfile, saveSlot1, ev, snap, run } = require('./session.cjs');
 const D = require('./drive.cjs');
+const { visitDay, needChargeFunds, untilDusk } = require('./timetable.cjs');
 const DIR = process.argv[2] || '/tmp/pt-cont'; fs.mkdirSync(DIR, { recursive: true });
 const PROG = path.join(DIR, 'progress.json'), SEG_MIN = Number(process.env.SEG_MIN || 45);
 const prog = fs.existsSync(PROG) ? JSON.parse(fs.readFileSync(PROG, 'utf8')) : { i: 0, segments: [], steps: [], chainBase: {}, status: 'running' };
@@ -59,6 +60,12 @@ const HOURS = { tolan: [7, 19], lira: [7, 20], brannic: [8, 17] };
 async function main() {
   // A fresh run starts from the seeded save. RESUME_CONTINUE=1 resumes from the game's autosave (Continue),
   // used once when a previous segment's manual slot save failed and slot 1 is empty.
+  if (prog.status === 'blocked') {
+    if (!prog.segments.at(-1)?.saved?.includes('Saved to slot 1')) throw Error('Check the last save before resuming');
+    (prog.previousBlocks ??= []).push(prog.blockedAt);
+    delete prog.blockedAt;
+    prog.status = 'running';
+  }
   const first = (prog.i === 0 && !prog.segments.length) || process.env.RESUME_CONTINUE === '1';
   const { ctx, p, errs, how } = await openProfile(path.join(DIR, 'profile'), 401, first);
   const seg = { n: prog.segments.length + 1, opened: how, startStep: prog.i, start: await snap(p), wall0: Date.now() };
@@ -75,21 +82,87 @@ async function main() {
       else if (k === 'at') {
         const c = prog.chain, now = await ev(p, () => ({ d: window.__game.GS.day(window.__game.s), h: window.__game.GS.hour(window.__game.s) }));
         if (prog.chainBase[c] === null || prog.chainBase[c] === undefined) prog.chainBase[c] = now.h < a[1] ? now.d : now.d + 1;
-        const d = prog.chainBase[c] + a[0]; await D.live(p, d, a[1], `${c}: waiting for day ${a[0]} ${a[1]}:00`); res = { at: [d, a[1]] };
+        const d = visitDay(c, a[0], prog.chainBase[c], await ev(p, () => window.__game.s.story.flags)); await D.live(p, d, a[1], `${c}: waiting for day ${a[0]} ${a[1]}:00`); res = { at: [d, a[1]] };
       } else if (k === 'go') { await D.upkeep(p); res = await D.goTo(p, a[0], a[1], 3, a[2]); }
-      else if (k === 'talk' || k === 'use') {
-        for (; tries < 14; tries++) {
-          await D.upkeep(p);
+      else if (k === 'talk' && a[1] === 'roles and budget' &&
+          await ev(p, () => window.__game.s.quests.mbx_m09?.stage === 4)) {
+        res = { optional: true, reason: 'The evidence board already advanced the hearing to the disclosure decision.' };
+      } else if (k === 'talk' || k === 'use') {
+        // A previous segment may have checked the lane before the crew finished.
+        if (k === 'talk' && a[1] === 'still lists the ore-wash' &&
+            await ev(p, () => window.__game.s.quests.mbx_e02?.state === 'active')) {
+          const due = visitDay('E', 3, prog.chainBase.E, await ev(p, () => window.__game.s.story.flags));
+          await D.live(p, due, 10, 'Return after the leat crew finishes');
+          const lane = await D.useAt(p, 'mbx_eg_lane');
+          (prog.revisits ??= []).push({ i: prog.i, lane, time: await D.gameMin(p) });
+          if (!await ev(p, () => window.__game.s.quests.mbx_e02?.state === 'done')) throw Error('Lane check still pending');
+        }
+        for (; tries < 8; tries++) {
+          const nightView = k === 'use' && (a[0] === 'mbx_co_sea' || a[0] === 'mbx_co_inland') &&
+            await ev(p, () => window.__game.s.quests.mbx_co03?.state === 'active');
+          if (!nightView) await D.upkeep(p);
+          else {
+            const now = await D.gameMin(p);
+            // Self-care goes to bed before dark. Let it finish daytime needs, then walk
+            // to the marker and wait there without handing the evening back to it.
+            if (untilDusk(now) > 240) await D.live(p, Math.floor(now / 1440), 16, 'Before the night walk');
+            const remaining = untilDusk(await D.gameMin(p));
+            if (remaining > 0 && remaining <= 240) {
+              await D.useAt(p, a[0]);
+              for (let i = 0; i < 9; i++) {
+                const left = untilDusk(await D.gameMin(p));
+                if (!left || left > 240) break;
+                await run(p, Math.min(left, 30));
+              }
+            }
+          }
           res = k === 'talk' ? await D.talk(p, a[0], a[1], !!a[2]) : await D.useAt(p, a[0]);
           if (k === 'use' && res.done === 'cap') res.err = 'could not reach ' + a[0];
+          if (nightView && await ev(p, () => { const g = window.__game, h = g.GS.hour(g.s); return h >= 6 && h < 20; }))
+            res.err = 'Arrived after dawn';
+          if (k === 'use' && a[0] === 'mbx_co_locker' && await ev(p, () => window.__game.s.quests.mbx_co02?.stage === 2 && window.__game.s.quests.mbx_co02.state === 'active')) {
+            // If a crossing took too long the locker offers another appointment. Wait here in normal ticks.
+            const due = await ev(p, () => window.__game.s.story.flags['mbx:v:handoverDay'] - 1);
+            const minutes = due * 1440 + 17 * 60 - await D.gameMin(p);
+            if (minutes > 0 && minutes < 240) {
+              await run(p, Math.ceil(minutes));
+              res = { ...await D.useAt(p, a[0]), waitedAtLocker: minutes };
+            }
+            if (await ev(p, () => window.__game.s.quests.mbx_co02.state !== 'done')) res.err = 'Handover pending';
+          }
           if (!res.err) break;
           const m = await D.gameMin(p); await D.live(p, Math.floor((m + 30) / 1440), ((m + 30) % 1440) / 60, `retry: ${res.err}`);
         }
       } else if (k === 'blast') {
-        res = { buy: await D.talk(p, 'dorran', 'blasting charge') };
-        res.set = await D.useAt(p, 'rockfall', 0.5);
-        res.walkAway = await D.goTo(p, 3, 118, 2, 'Walking away from the fuse');
-        await run(p, 25); res.open = await ev(p, () => window.__game.S.flag(window.__game.s, 'saltGapOpen') > 0);
+        const purse = () => ev(p, () => {
+          const g = window.__game;
+          return [g.s.crowns, g.s.inventory.blastcharge, g.S.flag(g.s, 'saltGapOpen') > 0];
+        });
+        res = { before: await purse(), attempts: [] };
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const wallet = await purse();
+          if (wallet[1] || wallet[2]) break;
+          if (needChargeFunds(...wallet)) {
+            // Fortune performs real paid work. Never credit the wallet from the harness.
+            await ev(p, () => { const A = window.__autoplay; A.driver(false); if (!A.on) A.start(); A.mode = 'fortune'; });
+            for (let i = 0; i < 96; i++) {
+              await run(p, 30);
+              if (await ev(p, () => { const g = window.__game; return g.s.crowns >= 40 && !g.s.shift && !g.modalOpen(); })) break;
+            }
+            if (await ev(p, () => window.__game.modalOpen())) throw Error('Fortune still has an open menu');
+            await ev(p, () => window.__autoplay.driver(true));
+            res.attempts.push({ earning: [wallet, await purse()], until: await D.gameMin(p) });
+          }
+          const m = await D.gameMin(p), h = m % 1440 / 60;
+          if (h < 7 || h >= 17) await D.live(p, Math.floor(m / 1440) + Number(h >= 17), 9, 'Smithy hours');
+          res.attempts.push(await D.talk(p, 'dorran', 'blasting charge'));
+        }
+        if ((await purse())[1]) {
+          res.set = await D.useAt(p, 'rockfall', 0.5);
+          res.walkAway = await D.goTo(p, 3, 118, 2, 'Walking away from the fuse');
+          await run(p, 25);
+        }
+        res.open = (await purse())[2];
         if (!res.open) res.err = 'the gap did not open';
       } else if (k === 'expect') { const q = await ev(p, id => window.__game.s.quests[id]?.state ?? 'none', a[1]); res = { quest: a[1], state: q }; if (q !== 'done') res.err = `${a[0]}: ${a[1]} is ${q}`; }
       else if (k === 'journal') {
@@ -97,7 +170,9 @@ async function main() {
         const txt = await ev(p, () => [...document.querySelectorAll('.modal')].pop()?.textContent ?? '');
         const names = ['When the Water Returns', 'The First Paid Crossing', 'When the Bell Is Answered'];
         res = { finishedCounts: Object.fromEntries(names.map(n => [n, txt.split(n).length - 1])), dossiers: await ev(p, () => ['eastDossier', 'westDossier', 'coastDossier'].map(k => window.__game.S.flag(window.__game.s, 'mbx:k:' + k) > 0)) };
-        await p.screenshot({ path: path.join(DIR, `journal-${prog.i}.png`) });
+        if (Object.values(res.finishedCounts).some(n => n !== 1) || !res.dossiers.every(Boolean))
+          res.err = 'Journal is missing a dossier or lists a regional completion more than once';
+        if (process.env.PT_NO_SHOTS !== '1') await p.screenshot({ path: path.join(DIR, `journal-${prog.i}.png`), timeout: 90000 });
         await p.keyboard.press('Escape'); await p.waitForTimeout(200);
       } else if (k === 'shot') { await p.screenshot({ path: path.join(DIR, a[0] + '.png') }); res = { shot: a[0] + '.png' }; }
       const after = await snap(p);
@@ -114,7 +189,7 @@ async function main() {
     seg.end = await snap(p).catch(() => null); seg.saved = await saveSlot1(p).catch(e => 'save failed: ' + e); seg.errors = errs; seg.wallMin = +((Date.now() - seg.wall0) / 60000).toFixed(1);
     seg.driver = { segments: D.T.segments, stuck: D.T.stuck, combatSec: D.T.combat };
     prog.segments.push(seg); fs.writeFileSync(PROG, JSON.stringify(prog, null, 1));
-    await p.screenshot({ path: path.join(DIR, `segment-${seg.n}-end.png`) }).catch(() => { });
+    if (process.env.PT_NO_SHOTS !== '1') await p.screenshot({ path: path.join(DIR, `segment-${seg.n}-end.png`) }).catch(() => { });
     await ctx.close();
     console.log(prog.status === 'done' ? 'DONE' : prog.status === 'blocked' ? 'BLOCKED ' + JSON.stringify(prog.blockedAt).slice(0, 400) : 'SEGMENT END at step ' + prog.i, seg.saved);
   }

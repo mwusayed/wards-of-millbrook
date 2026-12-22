@@ -48,9 +48,36 @@ Fixed today (this commit):
 
 Continuous run status: **not complete.** Attempt 1 reached step 47 (Ashford, day 57) with no working slot save (`playcanvas/audit/playtest/continuous-attempt1.json`). Attempt 2 restarted from the seeded save and reached step 28 (M04, day 53, all ok) before the session stopped background processes (`continuous-attempt2.json`). Neither counts as a full playthrough.
 
-How to resume (Thursday):
-1. Fresh run dir. Run in the **foreground**, one segment per call, so nothing is killed when a reply ends:
-   `SEG_MIN=8 timeout 590 node playcanvas/tests/playtest/continuous.cjs /tmp/pt-run3` and repeat. Each segment saves slot 1, and the next one loads it.
-2. One browser at a time (8 GB box; two browsers get OOM-killed). Never `node -e` a harness file (it runs `main()`).
-3. Then `bot-run.cjs`, `gaps.cjs` (A delivery and double claim, B witness fallback, C finale), then `baseline.cjs` and `npc-routes.cjs` for the after numbers. Fill in the results section of `docs/dev/TESTS.md` and the After columns in `WORLD.md` and `AUTOPLAY.md`.
-4. Still to add: regression checks for the door, locked gate, crowded entrance, unreachable target and stairs cases.
+## Local continuation on 20 December
+
+Use `playcanvas-port` at `456bf2f`. The game code is still candidate 6, `1da55cb`. Apply the cumulative
+patch once against that branch. It includes the earlier doorway work and supersedes the first patch.
+Leave the primary build at 0.9.9 and keep every project and save.
+
+- F43 and F44 cover shared entrances, refused routes and exact endpoints. Only two people live in each of the
+  seven shared homes. The extra queue places cover simultaneous claims in stress tests.
+- F60 now checks blocked corners while smoothing a path and avoids empty routes when the start and destination
+  share a grid cell. No decision policy, story text, save format, debt rule or ending changed.
+- See [test records](docs/dev/TESTS.md#results) and `playcanvas/audit/playtest/local-dec20/` for results.
+  All 39 headless test files passed on Node 22.23.5. The standard tsx CLI could not bind its local socket here.
+  Use `node --import tsx` with each test file if necessary.
+- The saved browser profile is disposable and excluded from the handoff. A trace alone cannot restore slot 1.
+  For an independent continuous run start with a fresh directory and repeat
+  `SEG_MIN=8 timeout 590 node playcanvas/tests/playtest/continuous.cjs /tmp/millbrook-run` with that directory.
+  Check the slot save after each segment. Load that slot on the next run. Use one browser at a time.
+
+### Latest local verification, 20 December 2026
+
+The second candidate 6 segment saved at step 12, day 51 at 13:15 with M02 active. Repeat the uninterrupted
+route through M09 before sign-off. The first three prepared-save tests hit a pause-menu driver issue.
+With the driver corrected, the local build passed K02 payment persistence, M03 via the clerk and M11 containment.
+The nine-walker sample reached all 27 stops with no collision fallback. A full browser pass across the four
+towns and an uninterrupted Story run are still outstanding. See [test notes](docs/dev/TESTS.md).
+
+### 21 December 2026 follow-up
+
+The one-save route through M09 completed 188 steps across 14 saved segments on four local builds. The four
+24-hour town observations and both baseline runs finished. Full Story Auto Play stalled on M02 stage 2.
+The delivered version approaches the notice from the east. A prepared test reached the decision before and
+after the adjustment. Repeat the long Story test to investigate the stall. Check real hardware performance
+and the high collapse count during automated travel. Lira's absence is still untested. See docs/dev/TESTS.md.

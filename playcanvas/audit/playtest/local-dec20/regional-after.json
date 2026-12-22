@@ -1,0 +1,57 @@
+{
+ "local": true,
+ "fixture": "Isolated source schedules, 24 hours at 30 Hz, fixed observer and geometry",
+ "measured": {
+  "ashford": {
+   "observer": [
+    258,
+    10
+   ],
+   "ids": [
+    "mags",
+    "dace",
+    "oskar",
+    "tamsin"
+   ],
+   "regional": {
+    "stopsReached": 14,
+    "missed": [],
+    "seconds": 0,
+    "ghosts": {}
+   }
+  },
+  "fernhollow": {
+   "observer": [
+    -262,
+    16
+   ],
+   "ids": [
+    "cadoc",
+    "hesk",
+    "osric",
+    "liss"
+   ],
+   "regional": {
+    "stopsReached": 11,
+    "missed": [],
+    "seconds": 0,
+    "ghosts": {}
+   }
+  },
+  "gullhaven": {
+   "observer": [
+    80,
+    340
+   ],
+   "ids": [
+    "treloar"
+   ],
+   "regional": {
+    "stopsReached": 2,
+    "missed": [],
+    "seconds": 0,
+    "ghosts": {}
+   }
+  }
+ }
+}

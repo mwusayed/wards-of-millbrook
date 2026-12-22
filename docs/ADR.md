@@ -161,3 +161,21 @@ marked *Superseded by ADR-n*, not deleted.
   catalogue, the source and the tests. `scripts/docs/check.ts` fails on a missing or stale record, a broken link or
   path, a missing symbol, an unknown npm script, a control binding the guide does not show, or a feature without
   verification. How each arc was made is written by hand in `docs/reference/STORIES.md`. (Dec 2026)
+
+### ADR-023 — Waiting outside a shared home
+- Each of the seven shared homes currently has two residents. One can pass while the other waits at the authored
+  place. More than one outside waiter is a stress case tested with extra claims.
+- Keep one claim per crossing and one per occupied waiting place. Use the authored place first. Extra places must be
+  at least one walker diameter apart and have a clear straight path from the first. If there is no room, wait in place.
+- The reservations expire and stay out of saves. They control access to the doorway. They do not simulate body
+  collisions or guarantee arrival order. See `src/sim/reserve.ts`, `src/render/life.ts` and `tests/doorway.test.ts`.
+
+### ADR-024 — Skipping clear collision checks
+- A CPU profile of travel on the eastern road showed the two-pass box solver was the largest named cost.
+- The world indexes fixed footprints in four-metre cells with a one-metre margin. The fast path accepts a clear
+  move only for a radius up to one metre. A possible contact still uses both ordered passes over the original
+  list, since being pushed out of a box may put the walker inside a second box.
+- Changing a door's height works through its existing reference. Replace footprints with splice and add them
+  with push. Both invalidate the index. Never edit horizontal bounds in place. No index is saved.
+- The bridge now compares its last transform at the precision of the source matrix. The 16-value CPU copy
+  costs an extra 64 bytes per entry. GPU data remains unchanged. Sprites still face the camera every frame.

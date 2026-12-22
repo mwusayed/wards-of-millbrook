@@ -17,10 +17,26 @@ const gameMin = p => ev(p, () => window.__game.s.minutes);
 /** Walk (and optionally use) until the driver reports how it ended; game seconds capped. */
 async function drive(p, t, capSec = 1800) {
   await ev(p, t => { const A = window.__autoplay; if (!A.on) A.start(); A.driver(true); A.drive(t); }, t);
+  const initial = await ev(p, () => window.__game.s.stats?.collapses);
   let waited = 0;
   while (waited < capSec) {
     await run(p, 2); waited += 2;
-    const st = await ev(p, () => ({ d: window.__autoplay.driving, done: window.__autoplay.drivenDone, fight: /Fighting/.test(window.__autoplay.diag.task?.label ?? '') }));
+    const st = await ev(p, () => {
+      const A = window.__autoplay;
+      // A delayed pointer-lock change can open Pause after Self-care has handed back.
+      // Resume only that menu. Leave conversations and all story choices to the caller.
+      const m = [...document.querySelectorAll('.modal')].pop();
+      const resume = A.driving && m?.querySelector('h2')?.textContent.trim() === 'Paused'
+        && m.querySelector('[data-save]') && m.querySelector('[data-close]');
+      if (resume) resume.click();
+      return { collapses: window.__game.s.stats?.collapses, d: A.driving, done: A.drivenDone, fight: /Fighting/.test(A.diag.task?.label ?? ''), resumed: !!resume };
+    });
+    if (st.resumed) { T.segments.push({ kind: 'resume', task: t.label, at: await gameMin(p) }); console.log('Resumed pause menu during', t.label); }
+    if (require('./timetable.cjs').interrupted(initial, st.collapses)) {
+      await ev(p, () => window.__autoplay.driver(true));
+      T.segments.push({ kind: 'collapse', task: t.label, at: await gameMin(p) });
+      return { done: 'collapse', sec: waited, err: 'Recover before travelling again' };
+    }
     if (st.fight) T.combat += 2;
     if (!st.d) return { done: st.done, sec: waited };
   }
@@ -51,8 +67,9 @@ async function talk(p, npc, part, final = false) {
     const f = await ev(p, npc => { const g = window.__game, f = g.folk.find(f => f.def.id === npc); if (!f || !f.present || f.hidden) return null; const spot = window.__autoplay.talkSpot(npc); return { x: f.pos.x, z: f.pos.z, spot }; }, npc);
     if (!f) return { err: npc + ' is not here' };
     const spot = f.spot ?? { x: f.x + 1.4, z: f.z };
-    await drive(p, { x: spot.x, z: spot.z, near: 0.5, use: true, faceX: f.x, faceZ: f.z, label: 'Talk to ' + npc, cd: 'drive:talk' });
+    const walk = await drive(p, { x: spot.x, z: spot.z, near: 0.5, use: true, faceX: f.x, faceZ: f.z, label: 'Talk to ' + npc, cd: 'drive:talk' });
     await run(p, 0.5);
+    if (walk.err) return walk;
     const open = await ev(p, npc => { const h = document.querySelector('.modal h2')?.textContent ?? ''; return { open: window.__game.modalOpen(), h }; }, npc);
     if (!open.open) continue;
     const res = await ev(p, ([part, final]) => {
@@ -77,11 +94,70 @@ async function live(p, d, h, why = 'waiting') {
   if (m0 >= target) return;
   await ev(p, () => { const A = window.__autoplay; A.driver(false); if (!A.on) A.start(); A.mode = 'selfcare'; });
   while ((await gameMin(p)) < target) await run(p, 30);
+  // A slice may end while Self-care is using the pack or answering a menu. The driver
+  // leaves menus alone, so handing over now would strand the next walk in a paused game.
+  for (let i = 0; await ev(p, () => window.__game.modalOpen()); i++) {
+    if (i >= 20) throw new Error('Self-care menu still open after 10 seconds of bot ticks');
+    await run(p, 0.5);
+  }
   await ev(p, () => window.__autoplay.driver(true));
   T.segments.push({ kind: 'selfcare', why, fromMin: m0, toMin: await gameMin(p) });
 }
 /** When the body needs looking after (or it is night), hand it to Self-care until it is fine. */
 async function upkeep(p, why = 'upkeep') {
+  // A long trip on an empty stomach can lead to repeated wake-ups at home.
+  // Use the actual ledger desk and market before trying the road again.
+  if (process.env.PT_WORK === '1' && await ev(p, () => {
+    const s = window.__game.s;
+    return s.crowns < 6 && !s.inventory.bread && s.needs.calories < 1100;
+  })) {
+    const m = await gameMin(p), h = m % 1440 / 60;
+    if (h < 8 || h > 14) await live(p, Math.floor(m / 1440) + Number(h > 14), 8.1, 'Wait for the Counting House');
+    if (await ev(p, () => { const g = window.__game; return g.s.crowns < 6 && g.GS.canStartShift(g.s).ok; })) {
+      const walked = await useAt(p, 'ledger_desk');
+      const shift = await ev(p, () => {
+        const g = window.__game, button = sel => document.querySelector('.modal ' + sel);
+        if (!button('[data-shift]')) return false;
+        button('[data-shift]').click();
+        for (let i = 0; i < 30 && button('[data-post]'); i++) {
+          const sh = g.s.shift, e = sh.entries[sh.index];
+          button('#dr').value = e.debit; button('#cr').value = e.credit; button('[data-post]').click();
+        }
+        const done = button('[data-done]'); if (done) done.click();
+        return !!done;
+      });
+      await run(p, 4);
+      T.segments.push({ kind: 'paid shift', walked, shift, at: await gameMin(p), crowns: await ev(p, () => window.__game.s.crowns) });
+      console.log('ledger recovery', shift, await ev(p, () => window.__game.s.crowns));
+      const from = await gameMin(p) + 45;
+      await live(p, Math.floor(from / 1440), from % 1440 / 60, 'Shop and eat after work');
+    }
+  }
+  if (process.env.PT_WORK === '1') {
+    const hungry = () => ev(p, () => {
+      const g = window.__game, s = g.s;
+      return { low: s.needs.calories < 900, bread: s.inventory.bread, affordable: s.crowns >= g.GS.priceOf(s,'bread') };
+    });
+    let supply = await hungry();
+    if (supply.low && !supply.bread && supply.affordable) {
+      await useAt(p, 'market');
+      const bought = await ev(p, () => {
+        const first = window.__game.s.inventory.bread;
+        if (!document.querySelector('.modal [data-buy="bread"]')) return 0;
+        for (let i = 0; i < 4; i++) document.querySelector('.modal [data-buy="bread"]:not(:disabled)')?.click();
+        document.querySelector('.modal [data-close]')?.click();
+        return window.__game.s.inventory.bread - first;
+      });
+      T.segments.push({ kind: 'bread purchase', bought, at: await gameMin(p) });
+      supply = await hungry();
+    }
+    for (let i = 0; i < 3 && supply.low && supply.bread; i++) {
+      await p.keyboard.press('KeyQ'); await run(p, 2);
+      const after = await hungry();
+      T.segments.push({ kind: 'quick eat', eaten: supply.bread - after.bread, at: await gameMin(p) });
+      supply = after;
+    }
+  }
   const n = await ev(p, () => { const g = window.__game, s = g.s, h = g.GS.hour(s); return { urgent: s.needs.hydration < 900 || s.needs.calories < 700 || s.needs.bladder > 70 || s.needs.bowel > 75 || s.needs.fatigue > 75 || s.hp < 45, night: h >= 21 || h < 6, day: g.GS.day(s), h }; });
   if (n.night) return live(p, n.h >= 21 ? n.day + 1 : n.day, 7, 'night');
   if (n.urgent) { const m = await gameMin(p); return live(p, Math.floor((m + 75) / 1440), ((m + 75) % 1440) / 60, why); }

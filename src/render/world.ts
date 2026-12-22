@@ -17,6 +17,40 @@ import { buildSeaCave, type SeaCaveRefs } from './seacave';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export interface Box { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
+/** World footprints are fixed. Gates enter/leave via push and splice; doors change height
+ * in place. Keep live references, never bake height. Only reject definitely empty moves.
+ * On a possible contact run the original ordered solver, including any chained pushes. */
+export class WorldColliders extends Array<Box> {
+  static get [Symbol.species]() { return Array; }
+  private cells?: Map<number, Box[]>;
+  push(...items: Box[]) { this.cells = undefined; return super.push(...items); }
+  splice(start: number, count?: number, ...items: Box[]) {
+    this.cells = undefined;
+    return super.splice(start, arguments.length === 1 ? this.length : count ?? 0, ...items);
+  }
+  nearbyFootprints(x: number, z: number): readonly Box[] {
+    // A one-metre margin includes every footprint reachable from the cell.
+    if (!this.cells) {
+      const cells = this.cells = new Map<number, Box[]>();
+      for (const b of this) {
+        for (let i = Math.floor((b.minX - 1) / 4); i <= Math.floor((b.maxX + 1) / 4); i++)
+          for (let j = Math.floor((b.minZ - 1) / 4); j <= Math.floor((b.maxZ + 1) / 4); j++) {
+            const k = i * 65536 + j, list = cells.get(k);
+            if (list) list.push(b); else cells.set(k, [b]);
+          }
+      }
+    }
+    return this.cells.get(Math.floor(x / 4) * 65536 + Math.floor(z / 4)) ?? [];
+  }
+  clearAt(x: number, z: number, r: number, y: number): boolean {
+    if (!(r >= 0 && r <= 1)) return false;
+    for (const b of this.nearbyFootprints(x, z)) {
+      if (y < b.h - 0.05 && x >= b.minX - r && x <= b.maxX + r && z >= b.minZ - r && z <= b.maxZ + r) return false;
+    }
+    return true;
+  }
+}
+
 export type InteractId = string;
 export interface Interactable { id: InteractId; pos: THREE.Vector3; radius: number; label: string; anim: string; facing?: number; seat?: THREE.Vector3; hidden?: boolean }
 export interface WorldNode { id: string; kind: 'herb' | 'moon' | 'shroom' | 'berry' | 'heather' | 'bilberry' | 'mussel' | 'samphire'; mesh: THREE.Object3D; it: Interactable }
@@ -34,7 +68,7 @@ export const MAT = {
 
 export class World {
   scene = new THREE.Scene();
-  colliders: Box[] = [];
+  colliders: Box[] = new WorldColliders();
   /** Extra boxes only the third-person camera avoids (tree canopies). */
   cameraBlockers: Box[] = [];
   interactables: Interactable[] = [];
@@ -780,6 +814,7 @@ function segHitsBox(x0: number, z0: number, x1: number, z1: number, b: Box): boo
   return true;
 }
 export function collide(colliders: Box[], x: number, z: number, r: number, y = 0, stepUp = 0): [number, number] {
+  if (colliders instanceof WorldColliders && colliders.clearAt(x, z, r, y)) return [x, z];
   for (let iter = 0; iter < 2; iter++) {
     for (const b of colliders) {
       if (y >= b.h - 0.05) continue;

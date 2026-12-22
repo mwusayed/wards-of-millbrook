@@ -1,0 +1,195 @@
+{
+  "branch": "playcanvas-port",
+  "baseline": "456bf2f746e701de529d37e7160f493fe33ad075",
+  "localSource": "unpublished changes on a local archive snapshot",
+  "node": "22.23.5",
+  "testRunner": "node --import tsx <path>",
+  "tests": {
+    "tests/acts.test.ts": {
+      "summary": "8 activity sequence tests passed",
+      "passed": 8
+    },
+    "tests/bot_nav.test.ts": {
+      "summary": "bot navigation: 5 passed",
+      "passed": 5
+    },
+    "tests/calls.test.ts": {
+      "summary": "11 passed",
+      "passed": 11
+    },
+    "tests/charter.test.ts": {
+      "summary": "24 passed",
+      "passed": 24
+    },
+    "tests/charter_bot.test.ts": {
+      "summary": "7 passed",
+      "passed": 7
+    },
+    "tests/charter_care.test.ts": {
+      "summary": "9 passed",
+      "passed": 9
+    },
+    "tests/charter_coast.test.ts": {
+      "summary": "5 passed",
+      "passed": 5
+    },
+    "tests/charter_east.test.ts": {
+      "summary": "5 passed",
+      "passed": 5
+    },
+    "tests/charter_fenn.test.ts": {
+      "summary": "8 passed",
+      "passed": 8
+    },
+    "tests/charter_finale.test.ts": {
+      "summary": "5 passed",
+      "passed": 5
+    },
+    "tests/charter_lira.test.ts": {
+      "summary": "12 passed",
+      "passed": 12
+    },
+    "tests/charter_main.test.ts": {
+      "summary": "12 passed",
+      "passed": 12
+    },
+    "tests/charter_n04.test.ts": {
+      "summary": "11 passed",
+      "passed": 11
+    },
+    "tests/charter_renn.test.ts": {
+      "summary": "10 passed",
+      "passed": 10
+    },
+    "tests/charter_village.test.ts": {
+      "summary": "9 passed",
+      "passed": 9
+    },
+    "tests/charter_west.test.ts": {
+      "summary": "5 passed",
+      "passed": 5
+    },
+    "tests/charter_work.test.ts": {
+      "summary": "6 passed",
+      "passed": 6
+    },
+    "tests/charter_yara.test.ts": {
+      "summary": "8 passed",
+      "passed": 8
+    },
+    "tests/cover.test.ts": {
+      "summary": "7 passed",
+      "passed": 7
+    },
+    "tests/cues.test.ts": {
+      "summary": "6 cue tests passed",
+      "passed": 6
+    },
+    "tests/doorway.test.ts": {
+      "summary": "doorway: 8 passed",
+      "passed": 8
+    },
+    "tests/enemies.test.ts": {
+      "summary": "22 passed",
+      "passed": 22
+    },
+    "tests/enemynav.test.ts": {
+      "summary": "23 passed",
+      "passed": 23
+    },
+    "tests/envlife.test.ts": {
+      "summary": "4 passed",
+      "passed": 4
+    },
+    "tests/habits.test.ts": {
+      "summary": "5 passed",
+      "passed": 5
+    },
+    "tests/homes.test.ts": {
+      "summary": "23 home layout tests passed",
+      "passed": 23
+    },
+    "tests/nav.test.ts": {
+      "summary": "24 passed",
+      "passed": 24
+    },
+    "tests/qol.test.ts": {
+      "summary": "14 passed",
+      "passed": 14
+    },
+    "tests/region-homes.test.ts": {
+      "summary": "15 passed",
+      "passed": 15
+    },
+    "tests/reserve.test.ts": {
+      "summary": "8 reservation tests passed",
+      "passed": 8
+    },
+    "tests/rig.test.ts": {
+      "summary": "8 rig tests passed",
+      "passed": 8
+    },
+    "tests/routine.test.ts": {
+      "summary": "42 routine tests passed",
+      "passed": 42
+    },
+    "tests/saves.test.ts": {
+      "summary": "4 passed",
+      "passed": 4
+    },
+    "tests/senses.test.ts": {
+      "summary": "11 passed",
+      "passed": 11
+    },
+    "tests/sim.test.ts": {
+      "summary": "111 passed",
+      "passed": 111
+    },
+    "tests/urgency.test.ts": {
+      "summary": "4 passed",
+      "passed": 4
+    },
+    "tests/walker.test.ts": {
+      "summary": "walker: 15 passed",
+      "passed": 15
+    },
+    "tests/week.test.ts": {
+      "summary": "27 coverage tests passed",
+      "passed": 27
+    },
+    "tests/wiring.test.ts": {
+      "summary": "19 passed",
+      "passed": 19
+    }
+  },
+  "totalPassed": 560,
+  "buildChecks": [
+    "npx tsc --noEmit",
+    "0",
+    "npx tsc -p playcanvas/tsconfig.check.json --noEmit",
+    "0",
+    "node playcanvas/build.mjs",
+    "0"
+  ],
+  "buildOutput": "built game.js 1657579 B sha256 b01f78b7b9802d95; game.js.gz 538045 B sha256 4a4883058622949d",
+  "manifest": {
+    "built": "2026-12-20T12:22:00.357Z",
+    "commit": "4dcd42106a973eddd6b145fba5d5cbe352c74fd0",
+    "dirty": true,
+    "versions": {
+      "game": "0.9.4",
+      "three": "0.170.0",
+      "playcanvas": "2.24.3",
+      "esbuild": "0.23.1",
+      "node": "v22.23.5"
+    },
+    "game.js": {
+      "bytes": 1657579,
+      "sha256": "b01f78b7b9802d95594efdacb67bd72504f9ac8e3308ee181cc20cd2c2bfb120"
+    },
+    "game.js.gz": {
+      "bytes": 538045,
+      "sha256": "4a4883058622949df5d555724c39a919a2b5a4e2c9aa1d760c7701ccb81170a7"
+    }
+  }
+}

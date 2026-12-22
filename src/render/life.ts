@@ -18,8 +18,8 @@ import type { PrivyDoor } from './homes';
 import type { ResidentRoutine } from '../sim/residents';
 import { planDay, wakeAt, type LifeBlock, type LifeCond, type TownPlanner } from '../sim/routine';
 import * as B from '../sim/balance';
-import { queueStand, type Reservations } from '../sim/reserve';
-import { nearestFit, fits, type NavWorld } from '../sim/nav';
+import { claimDoorWait, doorPassed, doorQueueStands, queueStand, type Reservations } from '../sim/reserve';
+import { nearestFit, fits, type NavGrid, type NavWorld } from '../sim/nav';
 import { PUBLIC_SPOTS, chatPlaces, type StandPlace } from './town-homes';
 import { snorePeriod } from './cues';
 
@@ -95,7 +95,7 @@ export class LifeDriver {
   /** Asleep in bed (for the sleepy-trade policy): lying down or getting into bed, not already sitting up to talk. */
   get asleep() { return this.act === 'bed' && (this.phase === 'loop' || this.phase === 'enter') && !this.talking; }
   // doorway and progress bookkeeping for the current walk
-  private crossesDoor = false; private nearDoor = false; private holdingDoor = false;
+  private crossesDoor = false; private nearDoor = false; private holdingDoor = false; private doorWaiting = false; private doorQueueKey: string | null = null;
   /** P12: the queue place held while waiting for a held spot (`queue:<spot>:<k>`), if any; transient, never saved. */
   private queueKey: string | null = null;
   private mark: Pt = [0, 0]; private still = 0; private rerouted = false; private stuckLogged = false;
@@ -204,7 +204,7 @@ export class LifeDriver {
   private go(s: Spot, x: number, z: number) {
     const via = this.route(x, z, s);
     if (via) this.standAt(s, via, [x, z]);
-    else { this.t.lifeStop = { x, z, from: 0, to: 32, clip: 'idle', via: [] }; this.crossesDoor = false; this.releaseDoor(); this.mark = [x, z]; this.still = 0; }
+    else { this.t.lifeStop = { x, z, from: 0, to: 32, clip: 'idle', via: [] }; this.crossesDoor = false; this.releaseDoor(); this.mark = [x, z]; this.still = 0; this.rerouted = this.stuckLogged = false; }
   }
   // ------------------------------------------------------------------ neighbour chats (P11)
   private static chatGeom = new Map<string, [StandPlace, StandPlace] | null>();
@@ -421,7 +421,20 @@ export class LifeDriver {
     if (this.events.length > KEEP_EVENTS) this.events.shift();
   }
   private get doorKey() { return `door:${this.home.id}`; }
-  private releaseDoor() { if (this.holdingDoor) this.reserve.release(this.doorKey, this.r.id); this.holdingDoor = false; this.t.holdAt = null; }
+  private releaseDoorQueue() { if (this.doorQueueKey) this.reserve.release(this.doorQueueKey, this.r.id); this.doorQueueKey = null; this.doorWaiting = false; }
+  private releaseDoor() {
+    if (this.holdingDoor) this.reserve.release(this.doorKey, this.r.id);
+    this.holdingDoor = false; this.releaseDoorQueue(); this.t.holdAt = null;
+  }
+  // A replacement grid can have the same version in a different world.
+  private doorWaits?: { grid: NavGrid; places: Pt[] };
+  private doorWaitPlaces(): Pt[] {
+    const grid = this.env.nav.grid(this.floor);
+    if (this.doorWaits?.grid !== grid) {
+      this.doorWaits = { grid, places: doorQueueStands(grid, this.home.door.threshold, this.home.door.wait) };
+    }
+    return this.doorWaits.places;
+  }
   /** P12: queue places per spot (sim/reserve queueStand), worked out once: the walk grid does not change while waiting. */
   private static queueStands = new Map<string, ({ at: Pt; via: Pt[] } | null)[]>();
   /** P12: someone else holds the spot: walk to the first free queue place (LIFE_QUEUE_STEP × (k + 1) back from the
@@ -524,26 +537,38 @@ export class LifeDriver {
     const c = this.cubicle, p = this.env.player(); if (!c) return false;
     return p.x > c.minX - 0.1 && p.x < c.maxX + 0.1 && p.z > c.minZ - 0.1 && p.z < c.maxZ + 0.1;
   }
-  /** The home's doorway is one at a time: claim it (briefly, renewed while passing) when close; if someone else is in it,
-   *  step aside to the waiting spot (outside) or stand still (inside) until it is free. */
+  /** The home's doorway is one at a time: claim it (renewed while passing); if occupied, reserve a distinct outside
+   *  queue place or stand still inside. A queued resident keeps that place until the door is free. */
   private doorway(m: number) {
     if (!this.crossesDoor) return;
     const t = this.t, d = this.home.door, th = d.threshold, dd = Math.hypot(t.pos.x - th[0], t.pos.z - th[1]);
-    if (dd < DOOR_NEAR) this.nearDoor = true;
-    if (this.nearDoor && dd > DOOR_ZONE) { this.releaseDoor(); this.crossesDoor = false; return; }   // through: let the next one go
-    if (dd > DOOR_ZONE) return;
-    if (this.reserve.claim(this.doorKey, this.r.id, m, m + 2)) { this.holdingDoor = true; t.holdAt = null; return; }
-    if (!t.holdAt) {
-      const outside = Math.hypot(t.pos.x - d.approach[0], t.pos.z - d.approach[1]) < Math.hypot(t.pos.x - d.exit[0], t.pos.z - d.exit[1]);
-      t.holdAt = outside ? [d.wait[0], d.wait[1]] : [t.pos.x, t.pos.z];
+    if (doorPassed(this.holdingDoor, this.nearDoor, dd, DOOR_ZONE)) {
+      this.releaseDoor(); this.crossesDoor = false; return;
     }
+    // A queue place can lie beyond the zone. Keep renewing both while waiting and on the way back.
+    if (dd > DOOR_ZONE && !this.doorWaiting && !this.holdingDoor) return;
+    if (this.reserve.claim(this.doorKey, this.r.id, m, m + 2)) {
+      this.holdingDoor = true;
+      if (dd < DOOR_NEAR) this.nearDoor = true;
+      this.releaseDoorQueue(); t.holdAt = null; return;
+    }
+    this.holdingDoor = this.nearDoor = false;
+    const outside = Math.hypot(t.pos.x - d.approach[0], t.pos.z - d.approach[1]) < Math.hypot(t.pos.x - d.exit[0], t.pos.z - d.exit[1]);
+    if (!outside && !this.doorWaiting) { t.holdAt = [t.pos.x, t.pos.z]; return; }
+    this.doorWaiting = true;
+    const q = claimDoorWait(this.reserve, this.home.id, this.r.id, m, m + 2, this.doorWaitPlaces(), this.doorQueueKey);
+    if (this.doorQueueKey && this.doorQueueKey !== q?.key) this.reserve.release(this.doorQueueKey, this.r.id);
+    this.doorQueueKey = q?.key ?? null;
+    t.holdAt = q?.at ?? [t.pos.x, t.pos.z];
   }
   /** Guide section 7 recovery: no progress for REROUTE_S → release the doorway and route again from here; still none at
    *  STUCK_S → record it and stand (the next block routes afresh). Waiting for a doorway or at the destination is not
    *  a stall. Seconds are game-time seconds of walking (real seconds at normal speed). */
   private progress(m: number, dt: number) {
-    const t = this.t, st = t.lifeStop;
-    const arrived = !!st && Math.hypot(t.pos.x - st.x, t.pos.z - st.z) < 0.5;
+    // A refused route leaves an idle stop at our feet. Only the intended destination counts.
+    const t = this.t, goal = this.spot!;
+    const [x, z] = goal.posed ? goal.approach! : [goal.x, goal.z];
+    const arrived = Math.hypot(t.pos.x - x, t.pos.z - z) < 0.35;
     if (t.holdAt || arrived || Math.hypot(t.pos.x - this.mark[0], t.pos.z - this.mark[1]) > PROGRESS_M) { this.mark = [t.pos.x, t.pos.z]; this.still = 0; this.stuckFor = 0; return; }
     this.still += dt; this.stuckFor = this.still; this.stuckMax = Math.max(this.stuckMax, this.still);
     if (this.still >= REROUTE_S && !this.rerouted) { this.rerouted = true; this.releaseDoor(); const s = this.spot!, still = this.still; this.go(s, t.pos.x, t.pos.z); this.still = still; this.rerouted = true; }

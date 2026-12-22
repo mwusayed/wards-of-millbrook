@@ -140,6 +140,13 @@ t('closed openable door is passable, locked door is not', () => {
   nw.setDoor('d', 'open'); assert.ok(go().ok, 'unlocked again');
 });
 
+t('different endpoints in the same cell preserve the start and the distance', () => {
+  const g = buildGrid([], AREA), r = findPath(g, [1.01, 1.01], [1.11, 1.11]);
+  assert.ok(r.ok);
+  assert.deepEqual(r.points, [[1.01, 1.01], [1.11, 1.11]]);
+  assert.ok(Math.abs(r.length - Math.hypot(0.1, 0.1)) < 1e-9);
+});
+
 t('changed topology: locking rebuilds once; opening and closing never rebuild', () => {
   const nw = new NavWorld([{ id: 'g', area: AREA, boxes: room() }], [], [roomDoor('closed')]);
   const go = () => nw.route({ floor: 'g', x: 1, z: 1 }, { floor: 'g', x: 6, z: 6 });

@@ -30,6 +30,7 @@ const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correct
       const sn = await snap(p), st = await mainStage(), now = await D.gameMin(p);
       const w = await ev(p, () => window.__autoplay.diag.waiting);
       out.trace.push({ at: `day ${sn.day} ${sn.clock}`, pos: [sn.x, sn.z], hp: sn.hp, task: sn.bot?.task, layer: sn.bot?.layer, waiting: w, main: st, navFail: sn.bot?.navFail, stuck: sn.bot?.stuck });
+      fs.writeFileSync(path.join(OUT, 'bot-partial.json'), JSON.stringify(out,null,1));
       if (st !== lastStage) { lastStage = st; lastMove = now; console.log(`day ${sn.day} ${sn.clock}`, st); }
       if (/mbx_m11:D/.test(st)) { out.result = 'finale reached: M11 done'; break; }
       if (w) {
@@ -52,13 +53,13 @@ const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correct
         rec.resumed = await ev(p, () => ({ on: window.__autoplay.on, mode: window.__autoplay.mode }));
         rec.after = await mainStage();
         out.interventions.push(rec); console.log('INTERVENTION', JSON.stringify(rec).slice(0, 300));
-        lastMove = await D.gameMin(p);
+        if (rec.after !== st) lastMove = await D.gameMin(p);
       }
       if (now - lastMove > 3 * 1440) { out.stalls.push({ at: `day ${sn.day} ${sn.clock}`, main: st, task: sn.bot?.task, history: await ev(p, () => window.__autoplay.diag.history.slice(-12)), log: (await ev(p, () => window.__autoplay.log)).slice(-15) }); out.result = 'stalled: no main-line stage moved for three game days'; break; }
     }
     out.result ??= 'wall-clock cap reached';
     out.end = await snap(p); out.endMain = await mainStage(); out.errors = errs; out.lessons = await ev(p, () => window.__autoplay.memory.lessons?.slice?.(-20));
-    await p.screenshot({ path: path.join(OUT, 'bot-end.png') });
+    await p.screenshot({ path: path.join(OUT, 'bot-end.png'), timeout: 5000 }).catch(e => { out.captureError = e.message; });
     out.saved = await saveSlot1(p).catch(e => 'save failed: ' + e);
   } finally { out.wallMin = +((Date.now() - t0) / 60000).toFixed(1); fs.writeFileSync(path.join(OUT, 'bot-run.json'), JSON.stringify(out, null, 1)); await b.close(); console.log('RESULT', out.result); }
 })();

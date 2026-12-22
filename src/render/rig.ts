@@ -290,7 +290,7 @@ export function gaitPose(phase: number, speed: number, run: boolean, o: GaitOpts
     head: [-lean * 0.6 + (run ? 0.1 : 0) - tired * 0.25, -(hipsY + spineY + chestY) * 0.85, -(hipsZ + spineZ) * 0.7],
   };
   if (o.carry) {
-    r.shoulderL = [0.95, 0, -0.25]; r.shoulderR = [0.95, 0, 0.25]; r.elbowL = [1.0, 0, 0]; r.elbowR = [1.0, 0, 0];
+    braceLoad(r);
     r.spine = [0.06, spineY * 0.4, spineZ]; r.chest = [0, chestY * 0.3, 0];
   } else {
     r.shoulderL = [-Aa * S(ph) + (run ? 0.15 : 0.02), 0, -(0.07 + (run ? 0.1 : 0))];
@@ -904,4 +904,15 @@ export function riflePose(kind: 'aim' | 'shoot' | 'reload' | 'low', t: number, p
     shoulderL: [1.45 + pitch * 0.8 - low * 0.6 - rl * 0.5, 0, -0.5 + rl * 0.25], elbowL: [0.4 + rl * 0.9, 0, 0],
     spine: [-0.05 - kick * 0.15 + low * 0.05, -0.18, 0], chest: [0, -0.12, 0], head: [0.05 + pitch * 0.35 - rl * 0.3, 0.15, 0],
   } };
+}
+
+function braceLoad(r: Pose['r']) {
+  r.shoulderL = [0.95, 0, -0.25]; r.shoulderR = [0.95, 0, 0.25]; r.elbowL = [1.0, 0, 0]; r.elbowR = [1.0, 0, 0];
+}
+
+/** Keep the existing footwork and breathing when stopping or turning under a load. */
+export function stationaryPose(now: number, phase: number, turn: number, carrying: boolean): Pose {
+  const pose = turn ? gaitPose(phase, 1, false, { dir: Math.sign(turn) * Math.PI / 2 }) : clip('idle', now);
+  if (carrying) braceLoad(pose.r);
+  return pose;
 }

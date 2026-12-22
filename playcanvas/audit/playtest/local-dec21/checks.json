@@ -1,0 +1,69 @@
+{
+ "build": {
+  "built": "2026-12-21T05:48:51.591Z",
+  "commit": "4dcd42106a973eddd6b145fba5d5cbe352c74fd0",
+  "dirty": true,
+  "versions": {
+   "game": "0.9.4",
+   "three": "0.170.0",
+   "playcanvas": "2.24.3",
+   "esbuild": "0.23.1",
+   "node": "v22.23.5"
+  },
+  "game.js": {
+   "bytes": 1658703,
+   "sha256": "d08ee5fdcf134d00ebc2c62b4b9a43d4e4ff2d53202a9630b88726731a597250"
+  },
+  "game.js.gz": {
+   "bytes": 538480,
+   "sha256": "fd80a232db0b0862e6874ef2c54081a6810c39bfe6d6324c93bae72d405ac9a0"
+  }
+ },
+ "tests": {
+  "acts.test.ts": 8,
+  "charter_west.test.ts": 5,
+  "charter_finale.test.ts": 5,
+  "charter_fenn.test.ts": 8,
+  "routine.test.ts": 42,
+  "region-homes.test.ts": 15,
+  "saves.test.ts": 4,
+  "reserve.test.ts": 8,
+  "charter_main.test.ts": 12,
+  "charter_bot.test.ts": 7,
+  "qol.test.ts": 14,
+  "bot_nav.test.ts": 5,
+  "charter_village.test.ts": 9,
+  "charter_yara.test.ts": 8,
+  "walker.test.ts": 15,
+  "habits.test.ts": 5,
+  "urgency.test.ts": 4,
+  "doorway.test.ts": 8,
+  "homes.test.ts": 23,
+  "charter_n04.test.ts": 11,
+  "wiring.test.ts": 19,
+  "senses.test.ts": 11,
+  "charter_east.test.ts": 5,
+  "sim.test.ts": 111,
+  "cover.test.ts": 7,
+  "envlife.test.ts": 4,
+  "calls.test.ts": 11,
+  "charter_coast.test.ts": 5,
+  "enemynav.test.ts": 23,
+  "charter_care.test.ts": 9,
+  "enemies.test.ts": 22,
+  "week.test.ts": 27,
+  "charter_lira.test.ts": 12,
+  "charter.test.ts": 24,
+  "charter_work.test.ts": 6,
+  "nav.test.ts": 24,
+  "charter_renn.test.ts": 10,
+  "cues.test.ts": 6,
+  "rig.test.ts": 9
+ },
+ "passed": 561,
+ "typeChecks": [
+  "tsc --noEmit",
+  "tsc -p playcanvas/tsconfig.check.json --noEmit"
+ ],
+ "node": "22.23.5"
+}

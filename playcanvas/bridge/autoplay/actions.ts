@@ -9,6 +9,11 @@ import { say } from './overlay';
 import { click, folkById, itPos, rounds } from './world';
 export function useTask(g: any, label: string, id: string, menu?: Task['menu'], after?: () => void, cd = id, cdFor = 12): Task | null {
   const p = itPos(g, id); if (!p) return null;
+  // The notice shares its board with other actions. Approach the post as in the guided route.
+  if (id === 'mbx_notice' && p.facing != null) {
+    return { label, x: p.x + 0.3 * Math.sin(p.facing), z: p.z + 0.3 * Math.cos(p.facing),
+      near: 0.35, faceX: p.x, faceZ: p.z, use: true, menu, after, cd, cdFor };
+  }
   return { label, x: p.x, z: p.z, near: Math.max(0.5, p.r * 0.7), use: true, menu, after, cd, cdFor };
 }
 export function talkSpot(g: any, f: any): { x: number; z: number } | null {

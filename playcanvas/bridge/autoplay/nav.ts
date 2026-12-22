@@ -58,6 +58,12 @@ export function findPath(a: Area, sx: number, sz: number, tx: number, tz: number
   const s0 = nearestFree(a, ...cellOf(a, sx, sz)), t0 = nearestFree(a, ...cellOf(a, tx, tz)); if (!s0 || !t0) return null;
   const st = ++a.stamp, G = a.g!, ST = a.st!, SH = a.shut!, FR = a.from!, GW = a.GW;
   const S = s0[1] * GW + s0[0], T = t0[1] * GW + t0[0];
+  // A target inside a wall can snap back to our own cell. Report the failed approach so the
+  // caller can retry. A real short walk still needs a waypoint for the movement loop.
+  if (S === T) {
+    const [x, z] = cellOf(a, tx, tz);
+    return x === t0[0] && z === t0[1] ? [{ x: tx, z: tz }] : null;
+  }
   const heap: number[] = [], hf: number[] = [];
   const push = (n: number, f: number) => { heap.push(n); hf.push(f); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (hf[p] <= hf[i]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; [hf[p], hf[i]] = [hf[i], hf[p]]; i = p; } };
   const pop = () => { const n = heap[0], ln = heap.pop()!, lf = hf.pop()!; if (heap.length) { heap[0] = ln; hf[0] = lf; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && hf[l] < hf[m]) m = l; if (r < heap.length && hf[r] < hf[m]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; [hf[m], hf[i]] = [hf[i], hf[m]]; i = m; } } return n; };
@@ -79,7 +85,21 @@ export function findPath(a: Area, sx: number, sz: number, tx: number, tz: number
   }
   if (!found) return null;
   const cells: number[] = []; for (let n = T; n !== -1; n = FR[n]) cells.push(n); cells.reverse();
-  const sight = (p: number, q: number) => { let x0 = p % GW, z0 = (p / GW) | 0; const x1 = q % GW, z1 = (q / GW) | 0, dx = Math.abs(x1 - x0), dz = Math.abs(z1 - z0), sx = x0 < x1 ? 1 : -1, sz = z0 < z1 ? 1 : -1; let err = dx - dz; for (;;) { if (!free(a, x0, z0)) return false; if (x0 === x1 && z0 === z1) return true; const e2 = 2 * err; if (e2 > -dz) { err -= dz; x0 += sx; } if (e2 < dx) { err += dx; z0 += sz; } } };
+  // Traverse every cell touched by the line between centres. At a corner both side
+  // cells must be clear, just as they must be for a diagonal step during search.
+  const sight = (p: number, q: number) => {
+    let x = p % GW, z = Math.floor(p / GW);
+    const dx = q % GW - x, dz = Math.floor(q / GW) - z;
+    const ax = Math.abs(dx), az = Math.abs(dz), stepX = Math.sign(dx), stepZ = Math.sign(dz);
+    for (let i = 0, j = 0; i < ax || j < az;) {
+      const cross = (2 * i + 1) * az - (2 * j + 1) * ax;
+      if (cross === 0 && (!free(a, x + stepX, z) || !free(a, x, z + stepZ))) return false;
+      if (cross <= 0) { x += stepX; i++; }
+      if (cross >= 0) { z += stepZ; j++; }
+      if (!free(a, x, z)) return false;
+    }
+    return true;
+  };
   const out = [cells[0]]; let i = 0;
   while (i < cells.length - 1) { let j = cells.length - 1; while (j > i + 1 && !sight(cells[i], cells[j])) j--; out.push(cells[j]); i = j; }
   return out.slice(1).map(n => ({ x: a.X0 + ((n % GW) + 0.5) * CS, z: a.Z0 + (((n / GW) | 0) + 0.5) * CS }));

@@ -24,12 +24,12 @@ TypeScript, no DOM), tested headlessly.
 | F03 | The body: eight needs | shipped | Needs fall and rise; penalties when strained | `src/sim/balance.ts` (`START_NEEDS`, `NEED_MODIFIERS`), applied in `tick`; HUD bars | `needs` | `tests/sim.test.ts` | `docs/gdd/body-needs.md` |
 | F04 | Health, wounds, collapse | shipped | Wounds cap health; a collapse wakes you at home next morning for a fee | `src/sim/state.ts#collapse` | `hp`, `wounds`, `stats.collapses` | `tests/sim.test.ts` | `docs/gdd/body-needs.md` |
 | F05 | Stations and use | shipped | E at a bed, basin, privy, table, cistern, desk… | `src/render/world.ts` builds `interactables`; `src/main.ts` interact → station action | per station | `playcanvas/tests/legal-audit.cjs` | `docs/DESIGN.md` §2 |
-| F06 | World, collision and climbing | shipped | Walls, furniture, mantling low edges | colliders `src/render/world.ts`; `src/sim/climb.ts#mantleTop` | — | `tests/sim.test.ts` (climb cases) | `docs/TDD.md` |
+| F06 | World, collision and climbing | shipped | Local spatial index (ADR-024). Walls, furniture, mantling low edges | colliders `src/render/world.ts`; `src/sim/climb.ts#mantleTop` | — | `tests/sim.test.ts` (climb cases) | `docs/TDD.md` |
 | F07 | Saves | shipped | Autosave (Continue) and three slots | `src/sim/state.ts#serialize` / `#deserialize`, key `wards-of-millbrook-save-v1`; slots in `src/main.ts` | everything | `tests/sim.test.ts`, playtest UI save/load | `docs/gdd/saves-settings.md` |
 | F08 | Settings and rebinding | shipped | Graphics, audio, controls, accessibility (camera motion, run toggle) | `src/render/settings.ts` (`ACTIONS`, `DEFAULT_BINDINGS`), stored under `wards-of-millbrook-settings` | settings only | `playcanvas/tests/qol.cjs` | `docs/UX_ACCESSIBILITY.md` |
 | F09 | Difficulty | shipped | Chosen at New game; changes fees and pressure | `src/sim/balance.ts` `DIFFICULTY` | `difficulty` | `tests/sim.test.ts` | `docs/gdd/core-loop.md` |
 | F10 | Audio, music, cues | shipped | Footsteps, weapons, mood music, readable cues | `src/render/audio.ts`, `music.ts`, `cues.ts` | — | `tests/cues.test.ts` (in test:routine) | `docs/ART_BIBLE.md` |
-| F11 | Animation and rig | shipped | Procedural rigged people and beasts; first and third person | `src/render/rig.ts`, `acts.ts`, `viewmodel.ts` | — | `tests/rig.test.ts`, `tests/acts.test.ts` | `docs/gdd/animation.md` |
+| F11 | Animation and rig | shipped | Local change to the standing and turning carry pose (`stationaryPose`, tested by `tests/rig.test.ts`). Procedural rigged people and beasts; first and third person | `src/render/rig.ts`, `acts.ts`, `viewmodel.ts` | — | `tests/rig.test.ts`, `tests/acts.test.ts` | `docs/gdd/animation.md` |
 | F12 | Performance overlay | shipped | Settings → show performance | `src/render/perf.ts` | — | `playcanvas/tests/region-perf.cjs` | `docs/TDD.md` §9 |
 
 ## Living and working
@@ -64,8 +64,8 @@ TypeScript, no DOM), tested headlessly.
 | F40 | Regions, roads and gates | shipped | Millbrook and the Vale; the East Road to Ashford; the West Road to Fernhollow; the Saltway to Gullhaven through the Salt Gap | `src/render/world.ts`, `east.ts`, `west.ts`, `south.ts`; `src/sim/south.ts` (the gap); see [WORLD.md](WORLD.md) | `discovered`, gap flags | `npm run test:regions` | `docs/gdd/world-travel.md`, `westmarch.md`, `saltway.md` |
 | F41 | Map and travel | shipped | Map (M); walk to a place you know | `src/ui/map.ts#openMap` | `discovered` | `playcanvas/tests/qol.cjs` | `docs/gdd/world-travel.md` |
 | F42 | Townsfolk schedules (source walkers) | shipped | People keep their hours and walk their routes | `src/render/npcs.ts` (`Townsfolk`), `npcs_east.ts`, `npcs_west.ts`, `npcs_south.ts`; detours `Townsfolk.router` | — | `tests/walker.test.ts`; `playcanvas/tests/week.cjs` | P08, P12; [WORLD.md](WORLD.md) |
-| F43 | Homes and daily life | shipped | Residents sleep, nap, eat, wash and chat at real furniture; interrupted routines resume | `src/sim/routine.ts#planDay`, `residents.ts`, `reserve.ts`; `src/render/life.ts`, `homes.ts`, `town-homes.ts`, `region-homes.ts` | — | `npm run test:routine`, `test:regions`; `playcanvas/tests/life.cjs`, `town-week.cjs` | P09–P11, P20–P23 |
-| F44 | Navigation service | shipped | (behind F42/F43) walk grids per floor with doors | `src/sim/nav.ts` (`NavWorld`, `findPath`, `detourVia`) | — | `tests/nav.test.ts` | P10; [WORLD.md](WORLD.md) |
+| F43 | Homes and daily life | shipped (doorway changes local) | Residents sleep, eat, wash and chat at real furniture. They take turns at entrances and retry a refused walk once. | `src/sim/routine.ts#planDay`, `residents.ts`, `reserve.ts#doorQueueStands`, `#claimDoorWait`; `src/render/life.ts#doorway`, `homes.ts`, `town-homes.ts`, `region-homes.ts` | — | `npm run test:routine`, `test:regions`; `tests/doorway.test.ts`; `playcanvas/tests/life.cjs`, `town-week.cjs` | P09–P11, P20–P23; doorway queue fix (Dec 2026) |
+| F44 | Navigation service | shipped (short route fix local) | (behind F42/F43) walk grids per floor with doors | `src/sim/nav.ts` (`NavWorld`, `findPath`, `detourVia`) | — | `tests/nav.test.ts` | P10; [WORLD.md](WORLD.md) |
 | F45 | Window lights | shipped | A home's windows glow while someone inside is awake | `src/render/lights.ts`; `src/sim/envlife.ts#awakeHomes` | — | `playcanvas/tests/lights.cjs` | P18 |
 
 ## Story
@@ -83,15 +83,15 @@ TypeScript, no DOM), tested headlessly.
 
 | Id | Feature | Status | Player-facing behaviour | Implementation | Save | Verification | Design / history |
 |---|---|---|---|---|---|---|---|
-| F60 | Auto Play | shipped (Charter awareness: branch) | ] on/off, [ mode; five modes; waits at final choices | `playcanvas/bridge/autoplay/index.ts` (loop), `arbiter.ts`, `planner.ts`, `story.ts`, `sidestories.ts`, `fortune.ts`, `selfcare.ts`, `explore.ts`, `safety.ts`, `combat.ts`, `nav.ts`, `menus.ts` | `wards-autoplay-memory` (separate key) | `playcanvas/tests/control.cjs`, `modes.cjs`, `planners.cjs`, `legal-audit.cjs`; `tests/charter_bot.test.ts` | [AUTOPLAY.md](AUTOPLAY.md) |
+| F60 | Auto Play | shipped (Charter awareness on branch, route fixes local) | ] on/off, [ mode; five modes; waits at final choices | `playcanvas/bridge/autoplay/index.ts` (loop), `arbiter.ts`, `planner.ts`, `story.ts`, `sidestories.ts`, `fortune.ts`, `selfcare.ts`, `explore.ts`, `safety.ts`, `combat.ts`, `nav.ts`, `menus.ts` | `wards-autoplay-memory` (separate key) | `playcanvas/tests/control.cjs`, `modes.cjs`, `planners.cjs`, `legal-audit.cjs`; `tests/charter_bot.test.ts`, `tests/bot_nav.test.ts` | [AUTOPLAY.md](AUTOPLAY.md) |
 | F61 | Debug hooks | dev | `window.__game`, `__autoplay`, `__ch` | `src/main.ts` (`__game`), `playcanvas/bridge/autoplay/index.ts` (`__autoplay`) | — | used by every harness | [TESTS.md](../dev/TESTS.md) |
-| F62 | Browser test harness | dev | — | `playcanvas/tests/*.cjs` (Playwright, the bundle served by `serve-route.cjs`); playtest runs in `playcanvas/tests/playtest/` | — | [TESTS.md](../dev/TESTS.md) | [TESTS.md](../dev/TESTS.md) |
+| F62 | Browser test harness | dev | — | `playcanvas/tests/*.cjs` (Playwright, the bundle served by `serve-route.cjs`); playtest runs in `playcanvas/tests/playtest/`, including the pause and menu checks in `playcanvas/tests/playtest/handoff.test.cjs` | — | [TESTS.md](../dev/TESTS.md) | [TESTS.md](../dev/TESTS.md) |
 | F63 | Build and release | dev | — | `playcanvas/build.mjs` (esbuild → `playcanvas/dist/` (game.js and game.js.gz)); PlayCanvas Editor upload; see [BUILD.md](../dev/BUILD.md) | — | `playcanvas/tests/loader.cjs` | `playcanvas/audit/P24_RELEASE.md` |
 | F64 | Navmesh pilot | dev | — | `tests/navmesh-pilot/pilot.ts`, `doors.ts` (Recast 0.44.0, dev dependency only) | — | `playcanvas/audit/playtest/navmesh-pilot.json` | [WORLD.md](WORLD.md#navmesh-pilot) |
 | F65 | Docs generation and coverage | dev | — | `scripts/docs/gen-stories.ts`, `scripts/docs/check.ts` | — | the check itself | this page |
 
 ## Changed in this pass (playtest and navigation, Dec 2026)
-- **F42:** source walkers now detour blocked via legs on every floor (before: town floor only, and never on via legs).
+- **F42** now includes return waypoints for Mags and Treloar and extends the Fernhollow grid to the jetty and east exit. See the [regional sample](../../playcanvas/audit/playtest/local-dec20/regional-after.json).
   The npc-routes baseline had 16.2 s/day of visible wall-walking across three regions. Tests: `tests/walker.test.ts`.
 - **F60:** regional walk grids (east, west, south) and portals; the Charter's main line in Story mode after the ending;
   decision stages left to the player ("Waiting for you"); bounded retries for uses that change nothing; a labelled test

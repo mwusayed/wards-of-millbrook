@@ -4,7 +4,7 @@ import { Area, areaAt, CS } from './nav';
 import { say } from './overlay';
 export const rounds = (s: any) => s.ammo.mag + s.ammo.reserve + 6 * ((s.inventory.ammo ?? 0) + (s.inventory.silverammo ?? 0));
 export const canReload = (s: any) => s.ammo.reserve > 0 || (s.inventory.ammo ?? 0) > 0 || (s.inventory.silverammo ?? 0) > 0;
-export const itPos = (g: any, id: string) => { const it = g.world.interactables.find((i: any) => i.id === id && !i.hidden); return it ? { x: it.pos.x, z: it.pos.z, r: it.radius } : null; };
+export const itPos = (g: any, id: string) => { const it = g.world.interactables.find((i: any) => i.id === id && !i.hidden); return it ? { x: it.pos.x, z: it.pos.z, r: it.radius, facing: it.facing } : null; };
 export const folkById = (g: any, id: string) => g.folk.find((f: any) => f.def.id === id);
 export const night = (h: number) => h >= 20 || h < 4;
 /** Can a shot get from the player to there? Sampled against the tall colliders (walls, pillars, not crates). */

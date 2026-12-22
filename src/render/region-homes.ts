@@ -4,7 +4,8 @@
 // P23_SOUTH.md). Pure: no three.js.
 import { cottage, type HomeLayout } from './homekit';
 
-export const WEST_FLOORS = { 'west-fernhollow': { x0: -305, x1: -236, z0: -30, z1: 60 } } as const;
+// Include Osric's jetty (-309) and a walker's approach on both sides of Cadoc's road waypoint (-236).
+export const WEST_FLOORS = { 'west-fernhollow': { x0: -311, x1: -234, z0: -30, z1: 60 } } as const;
 export const SOUTH_FLOORS = { 'south-gullhaven': { x0: -24, x1: 156, z0: 300, z1: 392 } } as const;
 
 const kept = (id: string, name: string, floor: string, shell: { minX: number; maxX: number; minZ: number; maxZ: number; h: number },

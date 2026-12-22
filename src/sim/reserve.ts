@@ -1,8 +1,8 @@
-// Stage B: furniture reservations (pure TS). One holder per spot; every claim carries an end time (the activity's
-// planned end), so a holder that is stuck or interrupted can never keep a spot past its slot. Transient: nothing here
-// is saved; after a load each resident claims its current spot again (guide D12).
+// Stage B: transient furniture and doorway reservations (pure TS). One holder per key; every claim carries an end time,
+// so a stuck or interrupted resident cannot hold a spot or entrance forever. Nothing here is saved; residents reclaim
+// their current place after a load (guide D12).
 import * as B from './balance';
-import { findPath, nearestFit, segmentClear, type NavGrid } from './nav';
+import { clearLine, findPath, fits, nearestFit, segmentClear, type NavGrid } from './nav';
 export class Reservations {
   private held = new Map<string, { who: string; until: number }>();
 
@@ -52,4 +52,41 @@ export function queueStand(g: NavGrid, spot: [number, number], approach: [number
   const r = findPath(g, approach, at);
   if (!r.ok || r.length > Math.hypot(at[0] - approach[0], at[1] - approach[1]) + B.LIFE_QUEUE_DETOUR) return null;
   return { at, via: r.points.slice(1, -1) };
+}
+
+/** Outside waiting places for a shared home doorway. The authored `wait` point stays first; additional places extend
+ *  along the same clear side of the entrance. A place that needs a detour is not used because a doorway wait is a
+ *  stationary hold, not a routed activity. */
+export function doorQueueStands(g: NavGrid, threshold: [number, number], wait: [number, number], count = B.LIFE_QUEUE_PLACES): [number, number][] {
+  if (count <= 0 || !fits(g, wait[0], wait[1]) || !findPath(g, threshold, wait).ok) return [];
+  const out: [number, number][] = [[wait[0], wait[1]]];
+  for (let k = 0; out.length < count && k < count - 1; k++) {
+    const q = queueStand(g, threshold, wait, k);
+    if (!q || q.via.length || !clearLine(g, wait, q.at)) continue;
+    if (out.every(p => Math.hypot(p[0] - q.at[0], p[1] - q.at[1]) >= 2 * g.radius)) out.push(q.at);
+  }
+  return out;
+}
+
+/** A resident has passed the doorway only after holding its claim, coming within the near radius, then leaving the zone. */
+export function doorPassed(holdingDoor: boolean, nearDoor: boolean, distance: number, zone: number): boolean {
+  return holdingDoor && nearDoor && distance > zone;
+}
+
+export interface DoorWaitClaim { key: string; at: [number, number] }
+/** Claim one distinct outside waiting place. `currentKey` renews a resident's existing place before trying another. */
+export function claimDoorWait(reserve: Reservations, doorId: string, who: string, now: number, until: number,
+  stands: [number, number][], currentKey: string | null = null): DoorWaitClaim | null {
+  const prefix = `door-wait:${doorId}:`;
+  if (currentKey?.startsWith(prefix)) {
+    const i = Number(currentKey.slice(prefix.length));
+    if (Number.isInteger(i) && i >= 0 && i < stands.length && reserve.claim(currentKey, who, now, until)) {
+      return { key: currentKey, at: [stands[i][0], stands[i][1]] };
+    }
+  }
+  for (let i = 0; i < stands.length; i++) {
+    const key = `${prefix}${i}`;
+    if (key !== currentKey && reserve.claim(key, who, now, until)) return { key, at: [stands[i][0], stands[i][1]] };
+  }
+  return null;
 }

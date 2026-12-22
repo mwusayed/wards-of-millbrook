@@ -49,7 +49,7 @@ async function press(p, code) { await p.keyboard.down(code); await p.waitForTime
  *  screen (so each segment boundary is a save and a load through the game's UI). */
 async function openProfile(dir, seed, first) {
   const pw = require(process.env.PLAYWRIGHT_PATH || 'playwright'), route = require('../serve-route.cjs');
-  const ctx = await pw.chromium.launchPersistentContext(dir, { viewport: { width: 960, height: 540 }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const ctx = await pw.chromium.launchPersistentContext(dir, { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), viewport: { width: 960, height: 540 }, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await route.serve(ctx, route.envOverrides());
   const p = ctx.pages()[0] ?? await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300)));
