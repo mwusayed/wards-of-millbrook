@@ -692,8 +692,9 @@ function nearestInteractable(): Interactable | null {
 /** Stage B (P11): whether a resident asleep in bed can be woken to talk and trade (D17 default: yes; owner to confirm). */
 const lifePolicy = { sleepyTrade: B.LIFE_SLEEPY_TRADE };
 function nearestFolk(): Townsfolk | null {
-  let best: Townsfolk | null = null, bd = 2.6;
-  for (const t of folk) { if (!t.present || t.hidden) continue; if (!lifePolicy.sleepyTrade && lifeOf.get(t)?.asleep) continue; const d = t.pos.distanceTo(player.pos); if (d < bd) { bd = d; best = t; } }
+  // within 2.6 m, the one you are facing wins (as for objects): two people side by side can both be spoken to
+  let best: Townsfolk | null = null, bs = Infinity; const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+  for (const t of folk) { if (!t.present || t.hidden) continue; if (!lifePolicy.sleepyTrade && lifeOf.get(t)?.asleep) continue; const d = t.pos.distanceTo(player.pos); if (d >= 2.6) continue; const score = d - (d > 0.1 ? ((t.pos.x - player.pos.x) * fx + (t.pos.z - player.pos.z) * fz) / d : 0); if (score < bs) { bs = score; best = t; } }
   return best;
 }
 function promptText(): string | null {
