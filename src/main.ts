@@ -56,6 +56,9 @@ import * as CQ from './sim/charter_quests';
 import * as CC from './sim/charter';
 import { WreckMother } from './render/seacave';
 import { BarrowKing } from './render/barrow';
+/** The build's own number (package.json, stamped by playcanvas/build.mjs), so the title screen can never go stale. */
+declare const __WARDS_BUILD__: { commit: string | null; dirty: boolean; game: string } | undefined;
+const VERSION = typeof __WARDS_BUILD__ !== 'undefined' ? __WARDS_BUILD__.game : 'dev';
 
 // ---------------- setup ----------------
 const canvas = document.createElement('canvas'); canvas.id = 'game'; document.body.appendChild(canvas);
@@ -2205,7 +2208,7 @@ function intro() {
         <button class="tbtn" id="thow">How to play</button>
         <button class="tbtn" id="tcred">Credits</button>
       </nav>
-      <p class="tver">v0.9.3 · The Saltway Coast · saves stay in this browser</p>
+      <p class="tver">v${VERSION} · The Saltway Coast · saves stay in this browser</p>
     </div>
     <div class="tnews"><h3>New: the Saltway Coast</h3><p>Blast the Salt Gap south of the Whisper Stones and walk the Saltway down to Gullhaven. Wade the tidal flats at low water, find out who showed the false light that wrecked the Merry Wren, and go under the cliffs to the Wreck-Mother. Five quests, twelve people, crabs, smugglers and the tide.</p></div>`;
   document.body.appendChild(d); document.body.classList.add('titling');

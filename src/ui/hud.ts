@@ -129,6 +129,9 @@ body.titling .hud,body.titling #feed{display:none!important}
 #intro .tnews{position:absolute;right:4vw;bottom:5vh;width:min(320px,80vw);background:rgba(14,11,8,.78);border:1px solid #4a3e2c;border-radius:8px;padding:12px 16px;color:#d8ccb0;font-size:13.5px;backdrop-filter:blur(3px)}
 #intro .tnews h3{margin:0 0 6px;color:var(--accent);font:700 14px Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:700px){#intro h1{font-size:44px}#intro .tnews{display:none}#intro{background:rgba(8,6,4,.82)}}
+/* a short window (a laptop browser with its bars): the whole menu fits; anything shorter still scrolls */
+#intro .tside{box-sizing:border-box;max-height:100vh;overflow-y:auto}
+@media (max-height:700px){#intro .tside{padding-top:3vh;padding-bottom:2vh}#intro .crest{display:none}#intro .kicker{margin-bottom:6px}#intro h1{font-size:46px;margin-bottom:14px}#intro h1 small{font-size:18px;margin-top:0}#intro .tmenu{gap:2px}#intro .tbtn{padding:7px 14px}}
 @media (max-width:900px){#log{display:none}#needs{width:190px}#contract{display:none}}
 `;
 

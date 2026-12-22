@@ -9,7 +9,7 @@
 //   C  The finale's encounter (M11, contain) with the body exactly as the rules left it: health, supplies and needs
 //      untouched. The fighting is the bot's combat layer, which answers attacks while the driver walks or waits.
 const fs = require('fs'), path = require('path');
-const { launch, openPost, ev, snap, run, saveSlot1 } = require('./session.cjs');
+const { launch, openPost, ev, snap, run, reloadSlot1 } = require('./session.cjs');
 const D = require('./drive.cjs');
 const OUT = process.argv[2] || '/tmp/pt-gaps'; fs.mkdirSync(OUT, { recursive: true });
 const PARTS = (process.argv[3] || 'A,B,C').split(',');
@@ -34,13 +34,11 @@ const crowns = p => ev(p, () => window.__game.s.crowns);
       await step('hand in the signed slip', await D.talk(p, 'brannic', 'signed slip'));
       const c1 = await crowns(p); A.paid = c1 - c0;
       A.second = await D.talk(p, 'brannic', 'signed slip'); A.afterSecond = (await crowns(p)) - c1;
-      A.saved = await saveSlot1(p);
-      await p.reload(); await p.waitForFunction(() => window.__game && document.querySelector('#loadslot'), null, { timeout: 120000 });
-      await p.click('#loadslot'); await p.waitForTimeout(400); await p.click('.modal [data-slot="1"]'); await p.waitForTimeout(1500);
+      A.reload = await reloadSlot1(p);
       await ev(p, () => { window.__autoplay.start(); window.__autoplay.driver(true); });
       A.afterReload = { crowns: await crowns(p), state: await st(p, 'mbx_k02'), third: await D.talk(p, 'brannic', 'signed slip') };
       A.receipts = await ev(p, id => window.__game.s.log.filter(l => l.text.includes('Receipt ' + id)).length, A.instance);
-      A.pass = A.paid === 12 && !!A.second.err && A.afterSecond === 0 && A.afterReload.crowns === c1 && !!A.afterReload.third.err && A.receipts <= 1;
+      A.pass = A.paid === 12 && !!A.second.err && A.afterSecond === 0 && A.afterReload.crowns === c1 && !!A.afterReload.third.err && A.receipts <= 1 && A.reload.same;
       A.errors = errs; console.log('A', JSON.stringify(A).slice(0, 600)); await p.close();
     }
     if (PARTS.includes('B')) {
@@ -64,6 +62,9 @@ const crowns = p => ev(p, () => window.__game.s.crowns);
       for (const f of ['mbx_m_sluice', 'mbx_m_stone', 'mbx_m_protocol']) C.steps.push([f, (await D.useAt(p, f)).logged?.slice(-1)]);
       C.steps.push(['contain (final)', await D.talk(p, 'renn', 'Contain the projection', true)]);
       C.stageAtFight = await st(p, 'mbx_m11');
+      // read-only sampler on every simulation step: the fight can be over before the walk to the junction ends
+      await ev(p, () => { const g = window.__game, step = g.step, F = window.__F = { seen: 0, first: null, last: null, minHp: g.s.hp, hits: 0, hp: g.s.hp, t: 0 };
+        g.step = d => { step(d); F.t += d; const n = g.enemies.list.filter(e => e.tag === 'mbx_projection' && e.alive).length; if (n) { F.first ??= +F.t.toFixed(1); F.last = +F.t.toFixed(1); F.seen = Math.max(F.seen, n); } if (g.s.hp < F.hp - 0.5) F.hits++; F.hp = g.s.hp; F.minHp = Math.min(F.minHp, g.s.hp); }; });
       const kills0 = await ev(p, () => window.__game.s.stats.kills);
       await D.goTo(p, -38.2, 57, 3, 'To the service junction');
       let minHp = 100, sec = 0;
@@ -73,13 +74,14 @@ const crowns = p => ev(p, () => window.__game.s.crowns);
         minHp = Math.min(minHp, x.hp); C.last = x;
         if (x.iso) break;
       }
+      C.sampled = await ev(p, () => ({ ...window.__F, hp: Math.round(window.__F.hp), minHp: Math.round(window.__F.minHp), t: Math.round(window.__F.t) }));
       C.fight = { seconds: sec, minHp: Math.round(minHp), kills: (await ev(p, () => window.__game.s.stats.kills)) - kills0, ...C.last };
       C.steps.push(['verify essential service', (await D.useAt(p, 'mbx_f_junction')).logged?.slice(-2)]);
       C.stage = await st(p, 'mbx_m11');
       C.bodyAfter = await ev(p, () => { const s = window.__game.s; return { hp: Math.round(s.hp), needs: Object.fromEntries(Object.entries(s.needs).map(([k, v]) => [k, Math.round(v)])), inv: { ...s.inventory } }; });
       C.used = Object.fromEntries(Object.keys(C.bodyBefore.inv).filter(k => C.bodyBefore.inv[k] !== C.bodyAfter.inv[k]).map(k => [k, C.bodyAfter.inv[k] - C.bodyBefore.inv[k]]));
       C.trace = await ev(p, () => window.__autoplay.traceDump().slice(-6));
-      await p.screenshot({ path: path.join(OUT, 'C-finale.png') });
+      await p.screenshot({ path: path.join(OUT, 'C-finale.png'), timeout: 5000 }).catch(() => { });
       C.pass = C.stage === 'done:4';
       C.errors = errs; console.log('C', JSON.stringify({ ...C, trace: undefined }).slice(0, 900)); await p.close();
     }
