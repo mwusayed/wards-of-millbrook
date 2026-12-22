@@ -1,5 +1,6 @@
 // Two interface checks from the 22 Dec 2026 pass.   Run: node playcanvas/tests/ui.cjs      (BUNDLE=… for another build)
 //   title  every title-screen button is on screen in short windows (or can be scrolled to), and the version is the build's
+//   debt   once the debt is paid the clock card says so, and asks for nothing more
 //   face   two people side by side: E speaks to the one being faced, not merely the nearest (FIXTURE: placed by hand)
 const { launch, newPage, URL } = require('./browser.cjs'), { openPost, ev, FIX, KEY } = require('./playtest/session.cjs');
 let bad = 0; const ok = (name, pass, info) => { console.log(pass ? 'ok  ' : 'FAIL', name, info ?? ''); if (!pass) bad++; };
@@ -16,6 +17,9 @@ let bad = 0; const ok = (name, pass, info) => { console.log(pass ? 'ok  ' : 'FAI
     ok(`title ${width}x${height}: shows the build's version`, r.ver.startsWith(`v${r.build} `), r.ver); await p.close();
   }
   const { p, errs } = await openPost(b, 900);
+  const card = () => ev(p, () => { window.__game.step(0.2); return [...document.querySelectorAll('div')].filter(x => !x.children.length && /Debt|more due|Paid up|missed/.test(x.textContent) && x.offsetParent).map(x => x.textContent); });
+  await p.waitForTimeout(400); const paid = await card(); await ev(p, () => { window.__game.s.debt = 120; }); await p.waitForTimeout(400); const owing = await card(); await ev(p, () => { window.__game.s.debt = 0; });
+  ok('debt: cleared', paid.join('|') === 'Debt cleared', paid.join('|')); ok('debt: still owing (FIXTURE), as before', owing.some(x => x === 'Debt to Aldric Voss: 120') && owing.some(x => /due by end of day|Paid up until/.test(x)), owing.join('|'));
   const f = await ev(p, () => { const g = window.__game; g.teleport(0, 14, 0); const [a, c] = g.folk.filter(x => x.present), P = g.player.pos;
     g.folk.forEach(x => { if (x !== a && x !== c && x.pos.distanceTo(P) < 4) x.pos.x += 60; });
     a.pos.set(P.x, 0, P.z - 1.9); c.pos.set(P.x + 0.9, 0, P.z + 0.9); const id = x => 'folk:' + x.def.id;

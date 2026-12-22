@@ -225,8 +225,9 @@ export class Hud {
     const left = Math.max(0, B.INSTALMENT - s.paidThisCycle);
     this.text(this.clockEls.big, `Day ${G.day(s)} · ${G.clock(s)}`);
     this.text(this.clockEls.purse, `${s.crowns} crowns in your purse${s.savings ? ` · ${s.savings} saved` : ''}`);
-    this.text(this.clockEls.debt, `Debt to Aldric Voss: ${s.debt}`);
-    this.text(this.clockEls.due, `${left > 0 ? `${left} more due by end of day ${s.nextDueDay}` : `Paid up until day ${s.nextDueDay}`}${s.missed ? ` · ${s.missed} missed` : ''}`);
+    const owes = s.debt > 0;
+    this.text(this.clockEls.debt, owes ? `Debt to Aldric Voss: ${s.debt}` : 'Debt cleared');
+    this.text(this.clockEls.due, !owes ? '' : `${left > 0 ? `${left} more due by end of day ${s.nextDueDay}` : `Paid up until day ${s.nextDueDay}`}${s.missed ? ` · ${s.missed} missed` : ''}`);
     const c = s.active; this.show(this.el.contract, !!c);
     if (c) {
       const done = c.progress >= c.count;
