@@ -537,6 +537,8 @@ export function buy(s: GameState, id: ItemId): boolean {
   log(s, `${line('buy')} ${B.ITEMS[id].name} (-${entry.price}).`, 'info');
   return true;
 }
+/** What is still asked for this week: never more than the debt itself, and nothing once it is cleared. */
+export const instalmentLeft = (s: GameState) => Math.max(0, Math.min(s.debt, B.INSTALMENT - s.paidThisCycle));
 export function payDebt(s: GameState, amount: number): boolean {
   amount = Math.min(amount, s.crowns, s.debt);
   if (amount <= 0) { log(s, line('noCoin'), 'warn'); return false; }

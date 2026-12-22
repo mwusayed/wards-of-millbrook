@@ -3,6 +3,7 @@
 // Ashford (a walled river-market town with docks) and the hill road to the Copper Hollow mine.
 // Built with the same helpers as the rest of the world; shared meshes are instanced under "E" keys so
 // they cull as one region.
+import type { ChimneyKind } from '../sim/envlife';
 import * as THREE from 'three';
 import { bakeSkinned } from './bake';
 import { World, MAT, M } from './world';
@@ -114,7 +115,7 @@ export function buildEast(w: World): EastRefs {
     if (collide) w.colliders.push({ minX: Math.min(x1, x2) - 0.15, maxX: Math.max(x1, x2) + 0.15, minZ: Math.min(z1, z2) - 0.15, maxZ: Math.max(z1, z2) + 0.15, h: 1.1 });
   };
   /** A whole building: walls with doors, a roof that hides when you walk in, windows that glow at night. */
-  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean }) => {
+  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean; smoke?: [ChimneyKind, string?] }) => {
     const h = o.h ?? 3.6;
     w.shell(minX, maxX, minZ, maxZ, h, o.doors, o.wall ?? mats.wall);
     w.roof(minX, maxX, minZ, maxZ, h, o.roof ?? MAT.roof, name);
@@ -128,7 +129,7 @@ export function buildEast(w: World): EastRefs {
         }
       }
     }
-    if (o.chimney) w.block(maxX - 1.2, minZ + 1.2, 0.8, 0.8, h + 2.4, MAT.stoneDark, 0, false);
+    if (o.chimney) { const top = h + w.stackTop({ minX, maxX, minZ, maxZ }); w.block(maxX - 1.2, minZ + 1.2, 0.8, 0.8, top, MAT.stoneDark, 0, false); w.chimneys.push({ x: maxX - 1.2, y: top, z: minZ + 1.2, kind: o.smoke?.[0] ?? 'inn', home: o.smoke?.[1] }); }
   };
   const lamp = (x: number, z: number) => w.lantern(x, z, 2.7, true);
   const crate = (x: number, z: number, s = 0.8) => w.block(x, z, s, s, s, MAT.woodLight);
@@ -193,7 +194,7 @@ export function buildEast(w: World): EastRefs {
   // roadside trees
   for (let i = 0; i < 46; i++) { const x = 66 + rnd() * 130, side = rnd() < 0.5 ? -1 : 1, z = 5 + side * (7 + rnd() * 14); if (x > 84 && x < 146 && z > -26 && z < 44) continue; if (x > 134 && z < -12) continue; tree(x, z, 0.8 + rnd() * 0.6, rnd() < 0.3 ? 'birch' : 'oak'); }
   // ---------------- Brookfield farm ----------------
-  house('Varley farmhouse', 92, 101, -20, -11, { doors: [['s', 96.5, 1.6]], chimney: true, roof: MAT.thatch }); w.homes.hh_varley = buildHome(w, EAST_HOMES.hh_varley, MAT.thatch);   // P21: furnished
+  house('Varley farmhouse', 92, 101, -20, -11, { doors: [['s', 96.5, 1.6]], chimney: true, smoke: ['home', 'hh_varley'], roof: MAT.thatch }); w.homes.hh_varley = buildHome(w, EAST_HOMES.hh_varley, MAT.thatch);   // P21: furnished
   w.block(96.5, -18.6, 2.4, 0.7, 0.9, MAT.stone); // hearth
   w.interact('farm_hearth', 96.5, -17.2, 'Warm yourself at the Varley hearth', 'interact', 1.4);
   house('Varley barn', 106, 118, -22, -12, { h: 4.6, doors: [['s', 112, 3.6]], roof: mats.redRoof, windows: false, floor: MAT.straw });
@@ -292,7 +293,7 @@ export function buildEast(w: World): EastRefs {
     w.interact('fountain', 266, 15.3, 'Drink from the fountain', 'drink', 1.4);
     stall(257, 5.5, 0, MAT.cloth); stall(275, 5.5, 0, MAT.clothBlue); stall(257, 19.5, Math.PI, MAT.clothBlue); stall(275, 19.8, Math.PI, mats.bannerRed);
     // north of the main street
-    house('Mother Ilse\'s apothecary', 230, 238, -1, 8, { doors: [['s', 234, 1.6]], roof: MAT.roofSlate, chimney: true });
+    house('Mother Ilse\'s apothecary', 230, 238, -1, 8, { doors: [['s', 234, 1.6]], roof: MAT.roofSlate, chimney: true, smoke: ['shop'] });
     for (let i = 0; i < 3; i++) w.block(231, 1 + i * 2, 0.5, 1.6, 2.2, MAT.wood, 0, true);
     w.block(234, 3.5, 2.4, 0.7, 1.0, MAT.wood);
     house('Tamsin Reed\'s curios', 250, 256, 0, 8, { doors: [['s', 253, 1.5]], roof: mats.redRoof });
@@ -301,7 +302,7 @@ export function buildEast(w: World): EastRefs {
     w.block(266, -12.5, 3.4, 1.0, 1.0, MAT.wood); for (const x of [261, 271]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.4), mats.banner); b.position.set(x, 3.2, -15.8); w.scene.add(b); }
     for (let i = 0; i < 3; i++) w.block(263 + i * 3, -7, 2.2, 0.5, 0.5, MAT.wood, 0, false);
     w.lights.add(266, 3.6, -9, 0xffc080, 6, 12, 1.5, { when: 'always', flicker: 0.05 });
-    house('Hale & Daughter, gunsmiths', 278, 286, -1, 8, { doors: [['s', 282, 1.6]], roof: MAT.roofSlate, chimney: true });
+    house('Hale & Daughter, gunsmiths', 278, 286, -1, 8, { doors: [['s', 282, 1.6]], roof: MAT.roofSlate, chimney: true, smoke: ['smithy'] });
     w.block(282, 3.6, 2.6, 0.8, 1.0, MAT.wood); w.block(285, 0.4, 1.4, 0.5, 2.2, MAT.wood);
     w.interact('gun_bench', 279.6, 2.6, 'Work bench: clean your gun', 'interact', 1.3);
     house('Ashford house', 288, 296, -2, 7, { doors: [['s', 292, 1.4]] }); w.homes.hh_hale = buildHome(w, EAST_HOMES.hh_hale, MAT.thatch);   // P21: furnished

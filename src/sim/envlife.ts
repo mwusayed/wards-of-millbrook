@@ -34,3 +34,15 @@ export function awakeHomes(occ: { home: string; anchor: string | null; asleep: b
   for (const o of occ) if (!o.asleep && o.anchor && o.anchor.startsWith(`${o.home}.`)) lit.add(o.home);
   return lit;
 }
+
+export type ChimneyKind = 'home' | 'inn' | 'bakery' | 'smithy' | 'shop';
+/** Is there a fire under this chimney? A home's burns while someone is at home and awake (as its windows glow). */
+export function chimneyLit(kind: ChimneyKind, hour: number, awake: boolean): boolean {
+  switch (kind) {
+    case 'home': return awake;
+    case 'inn': return hour >= 7 && hour < 24;
+    case 'bakery': return hour >= 4 && hour < 14;
+    case 'smithy': return hour >= 8 && hour < 19;
+    case 'shop': return hour >= 8 && hour < 19;
+  }
+}

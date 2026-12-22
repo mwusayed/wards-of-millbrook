@@ -1,4 +1,4 @@
-import { awakeHomes } from './sim/envlife';
+import { awakeHomes, chimneyLit } from './sim/envlife';
 import { TICK_S, MAX_CATCHUP_TICKS, ticksFor, TickQueue, type SavedQueue } from './sim/clock';
 import { gameplayRng, textRng, gameplaySeed, hashString } from './sim/rng';
 import { walkTop, mantleTop, STEP_UP } from './sim/climb';
@@ -45,6 +45,8 @@ import { TownPlanner, type LifeCond } from './sim/routine';
 import { Reservations } from './sim/reserve';
 import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
 import { openMap as showMap, type MapMark } from './ui/map';
+import { sheetFor } from './ui/layout';
+import { ChimneySmoke } from './render/smoke';
 import * as R from './sim/reach';
 import * as RU from './ui/reach_ui';
 import { WardenEngine } from './render/mine';
@@ -422,7 +424,7 @@ document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
   if (started && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen) openMenu();
 });
-addEventListener('resize', resize);
+addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 resize();
 
@@ -884,7 +886,7 @@ function openMap() {
   for (const p of EAST_PLACES) { if (p.id === 'east_gate') continue; const at = world.places[p.id], k = s.discovered.includes('place:' + p.id); if (at && (k || p.id === 'ashford')) marks.push({ x: at.x, z: at.z, label: k ? p.name.replace(/^the /, '') : '?', color: k ? '#cfc8b0' : '#77705e', shape: p.id === 'ashford' || p.id === 'copper_hollow' ? 'square' : 'tri' }); }
   for (const site of ['thornwood', 'toll_tower', 'brookfield', 'hollow_road'] as SiteId[]) { const p = world.places['cairn_' + site]; if (s.discovered.includes('cairn_' + site)) marks.push({ x: p.x, z: p.z, label: '', color: '#cfc8b0', shape: 'tri' }); }
   for (const t of folk) if (t.present && !t.hidden && t.mark.visible) marks.push({ x: t.pos.x, z: t.pos.z, label: '', color: '#ffd24a', shape: 'dot' });
-  const c = s.active; if (c) { const done = c.progress >= c.count, cp = done ? boardPlace(c) : c.kind !== 'sweep' ? world.places['cairn_' + c.site] : world.sites[c.site]; marks.push({ x: cp.x + 2, z: cp.z + 2, label: done ? 'Collect pay' : 'Notice', color: '#9fd0ff', shape: 'diamond' }); }
+  const c = s.active; if (c) { const done = c.progress >= c.count, cp = done ? boardPlace(c) : c.kind !== 'sweep' ? world.places['cairn_' + c.site] : world.sites[c.site]; marks.push({ x: cp.x + 2, z: cp.z + 2, label: done ? 'Collect pay' : 'Notice', color: '#9fd0ff', shape: 'diamond', goal: true }); }
   const coastKnown = S.flag(s, 'saltGapOpen') > 0 || player.pos.z > 136;
   if (coastKnown) {
     for (const p of COAST_PLACES) { if (p.id === 'wreck') continue; const at = world.places[p.id], k = s.discovered.includes('place:' + p.id); if (at && (k || p.id === 'gullhaven')) marks.push({ x: at.x, z: at.z, label: k ? p.name.replace(/^the /, '') : '?', color: k ? '#cfc8b0' : '#77705e', shape: p.id === 'gullhaven' || p.id === 'lighthouse' ? 'square' : 'tri' }); }
@@ -892,7 +894,7 @@ function openMap() {
     if (s.discovered.includes('place:wreck') || s.discovered.includes('place:flats')) marks.push({ x: world.south.wreck.x, z: world.south.wreck.z, label: 'Merry Wren', color: coast.flatsExposed(s) ? '#e8d8a8' : '#6a8aa8', shape: 'dot' });
   }
   marks.push({ x: world.places.salt_gap.x, z: world.places.salt_gap.z, label: S.flag(s, 'saltGapOpen') ? 'Salt Gap' : 'Salt Gap (blocked)', color: '#cfc8b0', shape: 'dot' });
-  const tr = S.tracked(s), qp = resolveWhere(tr?.where ?? null); if (qp && !world.inMillArea(qp) && !world.inChapelArea(qp) && !world.inMineArea(qp) && !world.inBarrowArea(qp) && !world.inSeaCaveArea(qp)) marks.push({ x: qp.x, z: qp.z, label: tr!.title, color: '#ffd24a', shape: 'diamond' });
+  const tr = S.tracked(s), qp = resolveWhere(tr?.where ?? null); if (qp && !world.inMillArea(qp) && !world.inChapelArea(qp) && !world.inMineArea(qp) && !world.inBarrowArea(qp) && !world.inSeaCaveArea(qp)) marks.push({ x: qp.x, z: qp.z, label: tr!.title, color: '#ffd24a', shape: 'diamond', goal: true });
   const block = travelBlock();
   const travel = block ? [] : TRAVEL.filter(t => t.known() && t.pos().distanceTo(player.pos) > 25).map(t => ({ id: t.id, label: t.label, minutes: Math.max(2, Math.round(t.pos().distanceTo(player.pos) / 4.2)) }));
   const d = G.today(s);
@@ -900,7 +902,7 @@ function openMap() {
   const westKnown = S.flag(s, 'westGateOpen') > 0;
   for (const p of WEST_PLACES) { const at = world.places[p.id], k = s.discovered.includes('place:' + p.id); if (at && (k || p.id === 'fernhollow') && westKnown) marks.push({ x: at.x, z: at.z, label: k ? p.name.replace(/^the /, '') : '?', color: k ? '#cfc8b0' : '#77705e', shape: p.id === 'fernhollow' || p.id === 'orm_mound' ? 'square' : 'tri' }); }
   for (const site of ['heath_road', 'barrow_downs', 'reed_marsh'] as SiteId[]) { const p = world.places['cairn_' + site]; if (s.discovered.includes('cairn_' + site)) marks.push({ x: p.x, z: p.z, label: '', color: '#cfc8b0', shape: 'tri' }); }
-  showMap(openModal, { buildings: world.buildings, marks, player: { x: player.pos.x, z: player.pos.z, yaw: player.yaw }, travel, travelNote: block || 'Walking takes the same time it would on foot, and you get as hungry and thirsty as if you had walked. The coach between Millbrook\'s East Gate and Ashford is quicker.', header: `Day ${G.day(s)}, ${G.clock(s)} · ${WEATHER_TEXT[d.weather]} · ${world.regionAt(player.pos).name}`, features: world.east.map, view: player.pos.z > 136 ? 'coast' : player.pos.x > 64 ? 'reach' : player.pos.x < -64 ? 'west' : 'local', reachKnown, west: world.west.map, westKnown, westGateOpen: westKnown, coast: world.south.map, coastKnown, gapOpen: S.flag(s, 'saltGapOpen') > 0, lowTideIn: s.gear.spyglass || S.flag(s, 'tideRead') ? coast.minutesToLowWater(s) : undefined }, id => {
+  showMap(openModal, { buildings: world.buildings, marks, player: { x: player.pos.x, z: player.pos.z, yaw: player.yaw }, travel, travelNote: block || 'Walking takes the same time it would on foot, and you get as hungry and thirsty as if you had walked. The coach between Millbrook\'s East Gate and Ashford is quicker.', header: `Day ${G.day(s)}, ${G.clock(s)} · ${WEATHER_TEXT[d.weather]} · ${world.regionAt(player.pos).name}`, features: world.east.map, view: sheetFor(player.pos.x, player.pos.z), reachKnown, west: world.west.map, westKnown, westGateOpen: westKnown, coast: world.south.map, coastKnown, gapOpen: S.flag(s, 'saltGapOpen') > 0, lowTideIn: s.gear.spyglass || S.flag(s, 'tideRead') ? coast.minutesToLowWater(s) : undefined }, id => {
     const t = TRAVEL.find(x => x.id === id)!; const mins = Math.max(2, Math.round(t.pos().distanceTo(player.pos) / 4.2));
     simFade(`You walk to ${t.label.toLowerCase().replace('cairn: ', 'the cairn at ')}… (${mins} min)`, 900, () => { G.advanceMinutes(s, mins, 'active'); player.pos.copy(t.pos()); player.vy = 0; G.count(s, 'walks'); save(); relock(); });
   }, relock);
@@ -1623,7 +1625,8 @@ function discoverEast() {
     if (player.pos.distanceTo(world.places[id]) < 14) { s.discovered.push(id); feed.push(s, 'found' + id, `Found: the cairn at ${SITES[site].name}.`, 'explore', 2, 0); }
   }
   const r = world.regionAt(player.pos);
-  if (r.id !== lastRegion) { if (lastRegion && r.id !== 'reach' && r.id !== 'millbrook') feed.push(s, 'region' + r.id, `— ${r.name[0].toUpperCase() + r.name.slice(1)} —`, 'explore', 1, 30); lastRegion = r.id; }
+  // the region's name, unless a place in it was described a moment ago
+  if (r.id !== lastRegion) { if (lastRegion && r.id !== 'reach' && r.id !== 'millbrook' && !feed.lines.some(l => l.kind === 'explore' && l.prio > 1 && s.minutes - l.at < 3)) feed.push(s, 'region' + r.id, `— ${r.name[0].toUpperCase() + r.name.slice(1)} —`, 'explore', 1, 30); lastRegion = r.id; }
 }
 
 function lootCrate(id: string) {
@@ -1833,15 +1836,15 @@ function openBoard(which: boolean | 'west' | 'coast' = false) {
 }
 function openClerk() {
   const render = (root: HTMLElement, close: () => void) => {
-    const left = Math.max(0, B.INSTALMENT - s.paidThisCycle);
+    const left = G.instalmentLeft(s);
     root.innerHTML = `<h2>The Counting House counter</h2><p class="sub">${S.tolanGone(s) ? (S.flag(s, 'audit') === 3 ? 'Lira Voss keeps the Tower\'s debt book now, beside the Millbrook Trust\'s savings ledger.' : 'A Watch clerk minds the Tower\'s debt book while Tolan answers questions.') : 'Tolan keeps Aldric\'s debt book and the Millbrook Trust\'s savings ledger side by side.'}</p>
       <div class="card"><h3>Aldric Voss's debt book</h3>
-      <div class="row2"><span>Owed to the Tower</span><b>${s.debt} crowns</b></div>
+${s.debt > 0 ? `      <div class="row2"><span>Owed to the Tower</span><b>${s.debt} crowns</b></div>
       <div class="row2"><span>This week's instalment (due end of day ${s.nextDueDay})</span><b>${left > 0 ? `${left} still to pay` : 'paid'}</b></div>
       <div class="row2"><span>Missed instalments</span><b>${s.missed} of ${B.MISSES_TO_GAMEOVER} allowed</b></div>
       <p><button class="btn primary" data-pay="${Math.min(left || 10, s.crowns)}" ${s.crowns <= 0 ? 'disabled' : ''}>Pay ${Math.min(left || 10, s.crowns)}</button>
       <button class="btn" data-pay="10" ${s.crowns < 10 ? 'disabled' : ''}>Pay 10</button>
-      <button class="btn" data-pay="${s.crowns}" ${s.crowns <= 0 ? 'disabled' : ''}>Pay everything (${s.crowns})</button></p></div>
+      <button class="btn" data-pay="${s.crowns}" ${s.crowns <= 0 ? 'disabled' : ''}>Pay everything (${Math.min(s.debt, s.crowns)})</button></p>` : '<p>Debt cleared. The last line on your page is crossed out, and nobody has turned to it since.</p>'}</div>
       <div class="card"><h3>Millbrook Trust savings</h3><p style="color:var(--muted)">Saved coin earns ${Math.round(B.SAVINGS_INTEREST * 100)}% a week and is safe if you collapse in the Vale. Purse: ${s.crowns} · savings: ${s.savings}</p>
       <p><button class="btn" data-dep="10" ${s.crowns < 10 ? 'disabled' : ''}>Deposit 10</button><button class="btn" data-dep="${s.crowns}" ${s.crowns <= 0 ? 'disabled' : ''}>Deposit all</button><button class="btn" data-wd="10" ${s.savings < 10 ? 'disabled' : ''}>Withdraw 10</button><button class="btn" data-wd="${s.savings}" ${s.savings <= 0 ? 'disabled' : ''}>Withdraw all</button></p></div>
       <div class="card"><h3>Home improvements</h3>${(Object.keys(B.HOME_UP) as B.HomeUpId[]).map(u => `<div class="row2"><div><b>${B.HOME_UP[u].name}</b> · ${B.HOME_UP[u].cost} crowns<br><small style="color:var(--muted)">${B.HOME_UP[u].desc}</small></div><button class="btn" data-up="${u}" ${s.upgrades[u] || s.crowns < B.HOME_UP[u].cost ? 'disabled' : ''}>${s.upgrades[u] ? 'Owned' : 'Order'}</button></div>`).join('')}</div>
@@ -2082,7 +2085,7 @@ const K = (a: Action) => keyName(cfg.bindings[a]);
 const controlsHtml = () => `<div class="controls"><b>Mouse</b><span>Look (click the game to capture the mouse)</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
 function openMenu() {
   if (hud.modalOpen || !started) return;
-  openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · debt ${s.debt}</p>
+  openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
     <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button></p>
     <div class="card"><h3>Controls</h3>${controlsHtml()}</div>`, (root, close) => {
     root.querySelector('[data-save]')!.addEventListener('click', () => { close(); openSlots('save'); });
@@ -2098,7 +2101,7 @@ function openSlots(mode: 'save' | 'load', onDone?: (loaded: boolean) => void) {
     const rows = (mode === 'load' ? (['auto', '1', '2', '3'] as SlotId[]) : (['1', '2', '3'] as SlotId[])).map(id => {
       const m = slotMeta(id);
       const label = id === 'auto' ? 'Autosave' : `Slot ${id}`;
-      const desc = m ? `Day ${m.day}, ${m.time} · ${m.crowns} crowns · debt ${m.debt} · ${m.where}<br><small style="color:var(--muted)">Saved ${m.saved}</small>` : '<span style="color:var(--muted)">Empty</span>';
+      const desc = m ? `Day ${m.day}, ${m.time} · ${m.crowns} crowns · ${m.debt > 0 ? 'debt ' + m.debt : 'debt cleared'} · ${m.where}<br><small style="color:var(--muted)">Saved ${m.saved}</small>` : '<span style="color:var(--muted)">Empty</span>';
       const btn = mode === 'save' ? `<button class="btn ${m ? '' : 'primary'}" data-slot="${id}">${m ? 'Overwrite' : 'Save here'}</button>` : `<button class="btn primary" data-slot="${id}" ${m ? '' : 'disabled'}>Load</button>`;
       return `<div class="row2"><div><b>${label}</b><br>${desc}</div>${btn}${mode === 'save' && m ? '' : ''}</div>`;
     }).join('');
@@ -2216,9 +2219,9 @@ function intro() {
         <button class="tbtn" id="thow">How to play</button>
         <button class="tbtn" id="tcred">Credits</button>
       </nav>
-      <p class="tver">v${VERSION} · The Saltway Coast · saves stay in this browser</p>
+      <p class="tver">v${VERSION} · The Charter of the Living · saves stay in this browser</p>
     </div>
-    <div class="tnews"><h3>New: the Saltway Coast</h3><p>Blast the Salt Gap south of the Whisper Stones and walk the Saltway down to Gullhaven. Wade the tidal flats at low water, find out who showed the false light that wrecked the Merry Wren, and go under the cliffs to the Wreck-Mother. Five quests, twelve people, crabs, smugglers and the tide.</p></div>`;
+    <div class="tnews"><h3>New: the Charter of the Living</h3><p>The story goes on after the ending. Every village in the valley needs the wards kept, and nobody has agreed who keeps them. Hear the people who disagree, settle what you can, and put it in writing with them. Twelve chapters, the lives of the people you already know, and public work for anyone willing. Finish the main story and carry on from the same save.</p></div>`;
   document.body.appendChild(d); document.body.classList.add('titling');
   const enter = () => { d.remove(); document.body.classList.remove('titling'); introOpen = false; started = true; paused = false; vm.root.visible = true; lockPointer(); };
   const begin = (fresh: boolean) => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); if (!fresh && auto && load()) { enter(); return; } chooseDifficulty(dd => { newGame(dd); enter(); }); };
@@ -2293,7 +2296,7 @@ function stepSim(inp: InputFrame): boolean {
   if (!hud.modalOpen && !s.gameover && !busyCollapse) update(TICK_S);
   for (const l of life) l.update(s.minutes, s.seed, lifeCond, TICK_S);
   // P18: a home's windows glow while someone is at home and awake (envlife.awakeHomes); shared lit/dark materials
-  const glow = awakeHomes(life.map(l => ({ home: l.home.id, anchor: l.block?.anchor ?? null, asleep: l.asleep })));
+  const glow = awakeNow = awakeHomes(life.map(l => ({ home: l.home.id, anchor: l.block?.anchor ?? null, asleep: l.asleep })));
   for (const [id, panes] of world.homeWindows) { const m = glow.has(id) ? world.winLit : world.winDark; for (const p of panes) if (p.material !== m) p.material = m; }
   syncFolk(); const hh = (s.minutes % 1440) / 60; for (const f of folk) f.update(TICK_S, hh, folkEye ?? player.pos);
   updateEwe(TICK_S);
@@ -2407,6 +2410,7 @@ function drawFrame(dt: number, render: boolean) {
   // weather, lantern, compass
   const outdoors = !world.dungeon && !player.indoors;
   weatherFx.update(dt, camera.position, world.weather, outdoors);
+  smoke.update(dt, camera.position, h, world.weather, !world.dungeon, cfg.effects === 'low', c => chimneyLit(c.kind, h % 24, !!c.home && awakeNow.has(c.home)), camera.getWorldQuaternion(smokeQ));
   lanternAnchor.on = player.lantern && s.gear.lantern; lanternAnchor.zone = world.dungeon ?? 'out';
   if (lanternAnchor.on) lanternAnchor.pos.set(player.pos.x - Math.sin(player.yaw) * 0.5, player.pos.y + 1.5, player.pos.z - Math.cos(player.yaw) * 0.5);
   lanternMesh.visible = lanternAnchor.on; bellCarry.visible = coast.carryingBell(s);
@@ -2426,6 +2430,7 @@ function drawFrame(dt: number, render: boolean) {
 }
 // ---------------- story, markers, weather (pass 4) ----------------
 const weatherFx = new WeatherFx(world.scene);
+const smoke = new ChimneySmoke(world.scene, world.chimneys); const smokeQ = new THREE.Quaternion(); let awakeNow = new Set<string>();
 player.model.j.hips.add(lanternMesh);
 // v0.9.3: the Merry Wren's bell, held against the chest while you carry it (sq4)
 const bellCarry = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, 0.26, 8, 1, true), new THREE.MeshStandardMaterial({ color: 0x6a8a6a, metalness: 0.6, roughness: 0.5, flatShading: true, side: THREE.DoubleSide }));
@@ -2731,7 +2736,7 @@ function updatePlayerVisual(dt: number) {
   }
   if (player.trauma > 0.01 && cfg.camMotion > 0) { const tr = player.trauma * player.trauma * cfg.camMotion; camera.rotateX(Math.sin(now * 37) * 0.025 * tr); camera.rotateY(Math.sin(now * 29 + 1.3) * 0.025 * tr); camera.rotateZ(Math.sin(now * 23 + 2.1) * 0.03 * tr); }
   m.root.visible = vb > 0.35;
-  vm.root.visible = vb < 0.5 && !(act && !act.upper && (act.clip === 'sleep' || act.clip === 'sit'));
+  vm.root.visible = !introOpen && vb < 0.5 && !(act && !act.upper && (act.clip === 'sleep' || act.clip === 'sit'));
 }
 const camLook = new THREE.Euler(), camEye = new THREE.Vector3(), camHead = new THREE.Vector3(), camRight = new THREE.Vector3(), camWant = new THREE.Vector3(), camDir = new THREE.Vector3(), SLEEP_EYE = new THREE.Vector3(0, 0.75, -0.9);
 const compass = (dx: number, dz: number) => { const a = (Math.atan2(dx, -dz) * 180) / Math.PI; const dirs = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west']; return dirs[Math.round(((a + 360) % 360) / 45) % 8]; };
@@ -2758,7 +2763,7 @@ function bossBar(): { name: string; hp: number; stagger?: number; note?: string 
 if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
 
 // ---------------- test hooks (used by scripts/playtest) ----------------
-(window as any).__game = {
+(window as any).__game = { smoke, viewModel: vm.root,
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },

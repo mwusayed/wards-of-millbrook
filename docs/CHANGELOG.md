@@ -2,6 +2,19 @@
 
 ## Unreleased (development branch `playcanvas-port`)
 
+**0.9.13 (23 Dec 2026), polish.**
+- **Nothing in the HUD covers anything else,** at any window size or HUD-size setting. The log used to hide the last spell slot in a
+  laptop window, and the vitals ran under the hotbar in a small one. News, log, compass and bars are readable against a bright sky.
+- **The map is readable.** *Millbrook* has its own close-up with every building named; *The Vale* is the country south of it. Sheets
+  open on where you stand, use the whole window, and are drawn at the screen's own sharpness. A quest beyond the sheet is held at its edge.
+- **Chimneys smoke** when a fire is lit: homes while someone is up, the bakery from four, smithies and inns in their hours. Millbrook has
+  chimneys now, and those in the regions stand clear of the roof ridge.
+- **A cleared debt stays cleared.** Nobody mentions it any more, the menu, save list and Counting House say so, and the last week never
+  asks for more than is owed.
+- **Work orders have readable numbers** (W-1, C-1, H-1, I-1) in place of internal codes.
+- The title shows the town without the player's arm and gun floating in front of it, and announces the Charter of the Living.
+- Arriving somewhere new shows one message, not two.
+
 **0.9.12 (23 Dec 2026):** the clock card says "Debt cleared" once it is, instead of "60 more due".
 
 **0.9.11 candidate (22 Dec 2026).** Evidence: [test records](dev/TESTS.md#0911-candidate-22-december-2026), [requirement matrix](dev/REQUIREMENTS.md).

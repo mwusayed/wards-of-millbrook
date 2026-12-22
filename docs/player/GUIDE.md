@@ -47,7 +47,7 @@ The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); 
   objective with its compass, and the log. Once you owe nothing it says
   "Debt cleared".
 - **Journal (J):** active quests with the current objective, finished quests and their outcomes.
-- **Map (M):** where you are, the places you have reached, and **walk to a place you know** (time passes as if you walked).
+- **Map (M):** a close-up of Millbrook, the Vale, and a sheet for each region you have reached; where you are, the places you have reached, and **walk to a place you know** (time passes as if you walked).
 - **Pack (Tab):** items, weight, use and drop.
 - **Talk window:** opened with E facing a person. Story choices, services (shops, the smith, the debt clerk) and small
   talk. A choice marked **(final)** asks a second time before it counts; nothing final is ever pressed for you.

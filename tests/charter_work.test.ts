@@ -35,7 +35,7 @@ t('K01: offered priced and disclosed; accepting names a stable instance; a free 
   assert.equal(s.crowns - before, r.fee); assert.equal(st(s, 'mbx_k01'), 'done:4'); assert.ok(W.paid(s, 'mbx_k01-1'));
   S.chooseTalk(s, k); use(s, 'mbx_m_hearing'); S.updateQuests(s); assert.equal(s.crowns - before, r.fee, 'repeating the completion pays nothing');
   const again = reload(s); S.updateQuests(again); assert.equal(again.crowns - before, r.fee, 'a reload pays nothing');
-  assert.equal(s.log.filter(l => /Receipt mbx_k01-1/.test(l.text)).length, 1, 'one receipt');
+  assert.equal(s.log.filter(l => /Receipt W-1:/.test(l.text)).length, 1, 'one receipt');
   void saved;
 });
 

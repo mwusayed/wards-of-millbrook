@@ -66,7 +66,7 @@ TypeScript, no DOM), tested headlessly.
 | F42 | Townsfolk schedules (source walkers) | shipped | People keep their hours and walk their routes | `src/render/npcs.ts` (`Townsfolk`), `npcs_east.ts`, `npcs_west.ts`, `npcs_south.ts`; detours `Townsfolk.router` | — | `tests/walker.test.ts`; `playcanvas/tests/week.cjs` | P08, P12; [WORLD.md](WORLD.md) |
 | F43 | Homes and daily life | shipped (doorway changes local) | Residents sleep, eat, wash and chat at real furniture. They take turns at entrances and retry a refused walk once. | `src/sim/routine.ts#planDay`, `residents.ts`, `reserve.ts#doorQueueStands`, `#claimDoorWait`; `src/render/life.ts#doorway`, `homes.ts`, `town-homes.ts`, `region-homes.ts` | — | `npm run test:routine`, `test:regions`; `tests/doorway.test.ts`; `playcanvas/tests/life.cjs`, `town-week.cjs` | P09–P11, P20–P23; doorway queue fix (Dec 2026) |
 | F44 | Navigation service | shipped (short route fix local) | (behind F42/F43) walk grids per floor with doors | `src/sim/nav.ts` (`NavWorld`, `findPath`, `detourVia`) | — | `tests/nav.test.ts` | P10; [WORLD.md](WORLD.md) |
-| F45 | Window lights | shipped | A home's windows glow while someone inside is awake | `src/render/lights.ts`; `src/sim/envlife.ts#awakeHomes` | — | `playcanvas/tests/lights.cjs` | P18 |
+| F45 | Window lights and chimney smoke | shipped | A home's windows glow and its chimney smokes while someone inside is awake; trades and inns smoke in their hours | `src/render/lights.ts`; `src/render/smoke.ts`; `src/sim/envlife.ts#awakeHomes`, `#chimneyLit` | — | `playcanvas/tests/lights.cjs`, `playcanvas/tests/polish.cjs` | P18 |
 
 ## Story
 

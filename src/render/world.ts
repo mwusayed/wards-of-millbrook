@@ -1,6 +1,7 @@
 // The map: your house, Millbrook square, the Counting House, the south gate and the Whispering Vale.
 // Everything is built from code. Colliders are axis-aligned boxes on the ground plane.
 import * as THREE from 'three';
+import type { Chimney } from './smoke';
 import type { SiteId } from '../sim/contracts';
 import { climbable } from '../sim/climb';
 import { LightPool, type LightZone } from './lights';
@@ -112,6 +113,8 @@ export class World {
   lanternMeshes: THREE.Mesh[] = [];
   /** P18: each home's window panes (homes.ts), lit while someone is awake at home (main.ts), never merged. */
   homeWindows = new Map<string, THREE.Mesh[]>();
+  /** Chimneys that can smoke (render/smoke.ts). */
+  chimneys: Chimney[] = [];
   /** v0.8: one shared material for every lamp's glass and one for every lit window, so they batch with the static
    *  scenery; their glow is set once a frame on the material (see setTime). */
   lampGlass = new THREE.MeshBasicMaterial({ color: 0xffd27a }); winLit = new THREE.MeshStandardMaterial({ color: 0x2d3a44, emissive: 0xffa040, emissiveIntensity: 0, flatShading: true }); winDark = new THREE.MeshStandardMaterial({ color: 0x2d3a44, flatShading: true });
@@ -130,7 +133,7 @@ export class World {
     const sc = this.sun.shadow.camera; sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 1; sc.far = 160;
     this.sun.shadow.bias = -0.0008; s.add(this.sun); s.add(this.sun.target);
     this.lights = new LightPool(s, 6);
-    this.ground(); this.home(); this.town(); this.countingHouse(); this.decorBuildings(); this.townInteriors(); this.townHomes(); this.walls(); this.vale(); this.valeProps(); this.oldMill(); this.chapel = buildChapel(this); this.east = buildEast(this); this.mine = buildMine(this); this.west = buildWest(this); this.barrow = buildBarrow(this); this.south = buildSouth(this); this.seacave = buildSeaCave(this); this.flushInstances(); this.groupRegions(); this.mergeStatic();
+    this.ground(); this.home(); this.town(); this.countingHouse(); this.decorBuildings(); this.townInteriors(); this.stack('The Gilded Tankard', 'inn'); this.stack("Dorran's smithy", 'smithy'); this.townHomes(); this.walls(); this.vale(); this.valeProps(); this.oldMill(); this.chapel = buildChapel(this); this.east = buildEast(this); this.mine = buildMine(this); this.west = buildWest(this); this.barrow = buildBarrow(this); this.south = buildSouth(this); this.seacave = buildSeaCave(this); this.flushInstances(); this.groupRegions(); this.mergeStatic();
   }
 
   // ---------------- helpers ----------------
@@ -208,6 +211,14 @@ export class World {
     const ceil = new THREE.Mesh(new THREE.BoxGeometry(w - 0.8, 0.08, d - 0.8), MAT.timber); ceil.position.y = -0.04; ceil.receiveShadow = true; g.add(ceil);
     g.position.set(cx, h, cz); this.scene.add(g);
     this.buildings.push({ name, minX, maxX, minZ, maxZ, roof: g });
+  }
+  /** How far a chimney must rise above the walls to stand clear of the ridge (the roof's own slope, see roof()). */
+  stackTop(b: { minX: number; maxX: number; minZ: number; maxZ: number }) { return Math.min(b.maxX - b.minX + 0.8, b.maxZ - b.minZ + 0.8) * 0.38 + 0.7; }
+  /** A chimney on a town roof. It belongs to the roof, so it hides with it, and stands above the ceiling only. */
+  private stack(name: string, kind: Chimney['kind'], home?: string) {
+    const b = this.buildings.find(v => v.name === name)!, x = b.maxX - 1.1, z = b.minZ + 1.1, H = this.stackTop(b);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, H, 0.8), MAT.stoneDark); m.position.set(x - b.roof.position.x, H / 2, z - b.roof.position.z); m.castShadow = true; b.roof.add(m);
+    this.chimneys.push({ x, y: b.roof.position.y + H, z, kind, home });
   }
   window(x: number, z: number, y: number, rotY: number, lit = false) {
     // frame and pane go straight into the scene (no group) so the static batcher can merge them per region cell
@@ -379,9 +390,9 @@ export class World {
   }
 
   private decorBuildings() {
-    this.bakery = buildBakery(this);   // Stage B pilot (P09): was a closed shell with a painted door
+    this.bakery = buildBakery(this); this.stack("Bram's bakery", 'bakery');   // Stage B pilot (P09): was a closed shell with a painted door
     // Stage B (P10): Widow Cael's house and Sera's store were closed shells with painted doors; now opened and furnished
-    this.homes.hh_cael = buildHome(this, HOMES.hh_cael, MAT.thatch);
+    this.homes.hh_cael = buildHome(this, HOMES.hh_cael, MAT.thatch); this.stack("Widow Cael's house", 'home', 'hh_cael');
     this.homes.hh_store = buildHome(this, HOMES.hh_store, MAT.roof);
     // chapel spire
     const sp = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4, 4), MAT.roofSlate); sp.position.set(-14.5, 6.6, -19); sp.rotation.y = Math.PI / 4; this.add(sp);

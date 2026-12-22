@@ -4,6 +4,7 @@ import * as B from '../sim/balance';
 import * as G from '../sim/state';
 import type { GameState } from '../sim/state';
 import { feedVisible, FEED_SHOW } from '../sim/feed';
+import { hudLayout } from './layout';
 
 const CSS = `
 :root{--ink:#efe6d2;--muted:#b9ad94;--panel:rgba(20,17,13,.72);--line:rgba(239,230,210,.18);--good:#8fc46a;--warn:#e0b14a;--bad:#e0644a;--mana:#5fa8ff;--stam:#d8c06a;--hp:#d0503c;--load:#9a8a6a;--accent:#e9b65c}
@@ -20,10 +21,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 .need .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
 .optimal i{background:var(--good)}.strained i{background:var(--warn)}.critical i{background:var(--bad)}
 .critical .lab{color:var(--bad)}
-#vitals{left:12px;bottom:12px;width:310px;contain:layout paint}
+#vitals{left:12px;bottom:calc(12px + var(--vlift,0px));width:310px;contain:layout paint}
 .vbar{position:relative;height:14px;background:rgba(255,255,255,.08);border-radius:3px;margin:4px 0;overflow:hidden}
 .vbar i{position:absolute;inset:0 auto 0 0;border-radius:3px}
-.vbar span{position:absolute;inset:0;font-size:11px;line-height:14px;padding-left:6px;text-shadow:0 1px 1px #000;font-variant-numeric:tabular-nums}
+.vbar span{position:absolute;inset:0;font-size:11px;line-height:14px;padding-left:6px;text-shadow:0 1px 1px #000,0 0 3px #000,0 0 3px #000;font-variant-numeric:tabular-nums}
 .vbar .cap{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,rgba(208,80,60,.45) 0 4px,rgba(0,0,0,.3) 4px 8px)}
 #rightcol{top:12px;right:12px;width:250px;display:flex;flex-direction:column;gap:8px;transform-origin:top right;transform:scale(var(--hud,1))}
 #clock{text-align:right}
@@ -31,13 +32,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #clock .row{color:var(--muted);font-size:12.5px}
 #quest .qline{font-size:12.5px;color:var(--muted);margin-top:2px}#quest .qline:before{content:"› ";color:var(--accent)}
 #needs{transform-origin:top left;transform:scale(var(--hud,1))}#vitals{transform-origin:bottom left;transform:scale(var(--hud,1))}
-#compass{top:28px;left:50%;margin-left:-210px;width:420px;height:54px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+#compass{background:linear-gradient(rgba(12,10,7,.34),rgba(12,10,7,.2) 60%,transparent);top:28px;left:50%;margin-left:-210px;width:420px;height:54px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 #compass .strip{position:absolute;top:0;left:0;height:18px;will-change:transform}
 #compass .strip span{position:absolute;top:0;width:30px;margin-left:-15px;text-align:center;font:600 12px "Cinzel",Georgia,serif;color:var(--ink);text-shadow:0 1px 2px #000}
-#compass .strip .min{color:rgba(239,230,210,.35)}
+#compass .strip .min{color:rgba(239,230,210,.6)}
 #compass .needle{position:absolute;left:50%;top:15px;width:2px;height:5px;margin-left:-1px;background:var(--accent)}
 #compass .mark{position:absolute;top:13px;left:0;width:60px;margin-left:-30px;text-align:center;will-change:transform;line-height:1}
-#compass .mark b{display:block;font-size:11px;color:var(--accent)}#compass .mark small{font-size:10px;color:var(--muted);text-shadow:0 1px 2px #000}
+#compass .mark b{display:block;font-size:11px;color:var(--accent)}#compass .mark small{white-space:nowrap;font-size:10.5px;color:var(--ink);text-shadow:0 1px 2px #000,0 0 5px #000}
 #compass .mark.alt small{display:block;margin-top:10px}#compass .mark.quest b{color:#ffd76a}#compass .mark.job b{color:#9fd0ff}#compass .mark.home b{color:#bfe39e}#compass .mark.danger b{color:#ff8a6a}#compass .mark.edge{opacity:.55}
 #boss{top:112px;left:50%;transform:translateX(-50%);width:min(520px,70vw);text-align:center}
 #boss .bname{font:700 16px "Cinzel",Georgia,serif;color:#f1d9a8;text-shadow:0 1px 3px #000;margin-bottom:3px}
@@ -46,22 +47,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #boss .bnote{font-size:12px;color:#ffd9a0;text-shadow:0 1px 2px #000;margin-top:2px;min-height:15px}
 #target{top:70px;left:50%;transform:translateX(-50%);width:200px;text-align:center;font-size:12px;text-shadow:0 1px 2px #000}
 .tbar{height:5px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden;margin-top:2px}.tbar i{display:block;height:100%;background:#c8452f}
-#weapons{bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;contain:layout paint}
+#weapons{bottom:12px;left:0;width:max-content;transform:translateX(var(--barx,0px));display:flex;gap:6px;contain:layout paint}
 .slot{position:relative;overflow:hidden}.slot .cd{position:absolute;left:0;bottom:0;height:3px;background:var(--mana);width:0}
 .vbar .mark{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.5)}
 .need .bar i,.vbar i{will-change:width}
 .tip{font-size:11px;color:var(--muted);margin-top:5px;border-top:1px solid var(--line);padding-top:4px}.tip b{color:var(--ink)}
 .dim{color:var(--muted);font-size:12.5px}.small{font-size:12px}
-#feed{left:50%;top:168px;transform:translateX(-50%);width:min(560px,80vw);text-align:center;contain:layout paint}
-#feed p{margin:3px 0;font-size:14px;text-shadow:0 1px 3px #000,0 0 8px #000;transition:opacity .6s}
-#buffs{left:12px;bottom:118px;font-size:12px;color:#bfe39e;text-shadow:0 1px 2px #000}
-#perf{left:50%;bottom:70px;transform:translateX(-50%);font:12px/1.35 ui-monospace,monospace;white-space:pre;color:#cfe}
+#feed{left:50%;top:168px;transform:translateX(-50%);width:clamp(280px,calc(100vw - 548px*var(--hud,1)),560px);text-align:center;contain:layout paint}
+#feed p{width:fit-content;max-width:100%;margin:3px auto;padding:2px 12px;border-radius:5px;background:rgba(14,11,8,.55);font-size:14px;text-shadow:0 1px 2px #000;transition:opacity .6s}
+#feed p:empty{display:none}
+#buffs{left:12px;bottom:calc(var(--vtop,106px) + 12px);font-size:12px;color:#bfe39e;text-shadow:0 1px 2px #000}
+#perf{left:50%;bottom:84px;transform:translateX(-50%);font:12px/1.35 ui-monospace,monospace;white-space:pre;color:#cfe}
 .slot{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:84px;text-align:center;font-size:12px}
-.slot b{display:block;font-size:10px;color:var(--muted)}
+.slot b{display:block;font-size:10.5px;line-height:1.25;color:var(--muted);white-space:pre-line}
 .slot.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .slot.off{opacity:.45}
-#log{right:12px;bottom:12px;width:360px;contain:layout paint;font-size:12.5px;max-height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-#log p{margin:2px 0;text-shadow:0 1px 2px #000}
+#log{padding:4px 8px 4px 26px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(12,10,7,.45) 22%);right:12px;bottom:calc(12px + var(--llift,0px));width:360px;contain:layout paint;font-size:12.5px;max-height:190px;-webkit-mask-image:linear-gradient(to top,#000 150px,transparent 190px);mask-image:linear-gradient(to top,#000 150px,transparent 190px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#log p{margin:2px 0;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.75)}
 #log .good{color:#bfe39e}#log .warn{color:#f0cf7a}#log .bad{color:#f39a84}#log .t{color:var(--muted);font-size:11px;margin-right:4px}
 #cross{left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
 #cross:before,#cross:after{content:"";position:absolute;background:rgba(255,255,255,.85);box-shadow:0 0 2px #000}
@@ -73,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #hitarc{left:50%;top:50%;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .45s}
 #hitarc::before{content:'';position:absolute;left:-17vh;top:-43vh;width:34vh;height:8vh;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:7px solid rgba(225,45,25,.95);filter:drop-shadow(0 0 10px rgba(225,35,15,.9))}
 #fade{inset:0;background:#000;opacity:0;transition:opacity .4s;display:flex;align-items:center;justify-content:center;font:600 20px "Cinzel",Georgia,serif;color:var(--ink)}
-#mode{top:8px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--muted)}
+#mode{top:8px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--ink);text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}
 #warn{top:92px;left:50%;transform:translateX(-50%);font-size:13px;color:#f3c46a;text-shadow:0 1px 2px #000;text-align:center}
 .modal-wrap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .modal{width:min(640px,94vw);max-height:86vh;overflow:auto;background:#1b1712;border:1px solid #5a4a32;border-radius:8px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -98,6 +100,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 .stat{display:grid;grid-template-columns:64px 1fr;gap:6px;align-items:center;font-size:12px;margin:2px 0}.stat i{height:7px;background:#2b2418;border-radius:4px;overflow:hidden}.stat b{display:block;height:100%;background:var(--accent)}
 .modal:has(.invwrap),.modal:has(.armoury){width:min(1120px,96vw)}
 body.titling .hud,body.titling #feed{display:none!important}
+.modal:has(.mapwrap){width:min(1240px,96vw);max-height:94vh;padding:14px 18px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.maphead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 6px}.maphead .sub{margin:0}.maphead .tabs{margin:0 0 0 auto}.maphead .tabs .btn{padding:6px 11px;font-size:13px;margin:0}
+.mapwrap canvas{display:block;margin:0 auto;border-radius:6px;background:#2b2a1f}
+.mapside{display:flex;flex-direction:column;gap:8px;min-height:0}.mapside > .btn{margin:0}.mapwrap .card{margin:0;overflow:auto;flex:1 1 auto;min-height:0}.mapwrap .card .btn{display:block;width:100%;text-align:left;margin:0 0 5px}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr}.mapside{height:auto!important}}
 .invwrap{display:grid;grid-template-columns:240px minmax(380px,1fr) 220px;gap:14px;align-items:start}
 @media (max-width:900px){.invwrap{grid-template-columns:1fr}}
 .invcol h3{margin:4px 0 8px}.invcol .gun{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:7px;border:1px solid #4a3e2c;border-radius:6px;margin-bottom:6px;background:#1b1610}
@@ -207,6 +215,7 @@ export class Hud {
   private cls(e: HTMLElement, v: string) { this.put(e, 'c', v, x => (e.className = x)); }
   private show(e: HTMLElement, on: boolean) { this.put(e, 'd', on ? '' : 'none', x => (e.style.display = x)); }
   update(s: GameState, slot: Slot, view: 'first' | 'third', prompt: string | null, extra: { site?: string; siteDist?: number; siteDir?: string; shield: number; holstered?: boolean }) {
+    if ((this.laidTick = (this.laidTick + 1) % 10) === 0) this.layout();   // about once a second: the gun's name and fonts change the bar's width
     for (const k of B.NEED_KEYS) {
       const info = B.NEED_INFO[k], v = s.needs[k], n = this.need[k];
       this.cls(n.row, 'need ' + B.needBand(k, v)); this.width(n.bar, (v / info.max) * 100);
@@ -222,7 +231,7 @@ export class Hud {
     this.text(this.vb.stam.text, `Stamina ${Math.round(s.stamina)}${s.staminaLocked ? ' · winded' : ''}`);
     this.width(this.vb.load.fill, Math.min(100, ld.frac / B.LOAD_CRUSHING * 100)); this.put(this.vb.load.fill, 'bg', ld.band, x => (this.vb.load.fill.style.background = x === 'light' ? 'var(--load)' : x === 'heavy' ? 'var(--warn)' : 'var(--bad)'));
     this.text(this.vb.load.text, `Pack ${ld.kg.toFixed(1)} / ${ld.cap} kg${ld.band === 'heavy' ? ' · heavy: slower stamina' : ld.band === 'over' ? ' · overloaded: no sprint' : ld.band === 'crushing' ? ' · crushing load' : ''}`);
-    const left = Math.max(0, B.INSTALMENT - s.paidThisCycle);
+    const left = G.instalmentLeft(s);
     this.text(this.clockEls.big, `Day ${G.day(s)} · ${G.clock(s)}`);
     this.text(this.clockEls.purse, `${s.crowns} crowns in your purse${s.savings ? ` · ${s.savings} saved` : ''}`);
     const owes = s.debt > 0;
@@ -241,7 +250,7 @@ export class Hud {
       if (id === 'carbine') { const r = G.gunRounds(s); this.text(e.sub, `${r.mag}/${r.spare}`); const nm = this.slotNames[0], cur = nm.textContent ?? '', want = cur.replace(/ · .*$/, ' · ' + B.GUNS[s.firearm ?? 'revolver'].short + (s.firearm === 'revolver' && s.silverIn > 0 ? ' (silver)' : '')); if (cur !== want) nm.textContent = want; this.cls(e.root, `slot ${slot === id ? 'sel' : ''} ${extra.holstered ? 'off' : ''}`); continue; }
       const sp = B.SPELLS[id as B.SpellId], cd = G.spellReadyIn(s, id as B.SpellId), cost = G.manaCost(s, id as B.SpellId);
       if (id === 'spark') this.show(e.root, s.story.sparkLearned);
-      this.text(e.sub, `${cost} mana · ${sp.kcal} kcal`);
+      this.text(e.sub, `${Math.ceil(cost)} mana\n${sp.kcal} kcal`);
       this.cls(e.root, `slot ${slot === id ? 'sel' : ''} ${s.mana < cost || s.needs.calories <= 0 ? 'off' : ''}`);
       this.width(e.cd, sp.cooldown > 1.5 ? (cd / sp.cooldown) * 100 : 0);
     }
@@ -303,7 +312,15 @@ export class Hud {
     this.show(this.el.target, !!t); if (!t) return;
     this.text(this.targetEls.name, t.name); this.width(this.targetEls.hp, Math.max(0, t.hp) * 100);
   }
-  setScale(k: number) { document.documentElement.style.setProperty('--hud', String(k)); }
+  setScale(k: number) { document.documentElement.style.setProperty('--hud', String(k)); this.scale = k; this.layout(); }
+  private scale = 1; private laid = ''; private laidTick = 9;
+  /** Place the hotbar, vitals and log so none covers another (layout.ts). Cheap: it writes only when something changed. */
+  layout() {
+    const bar = this.el.weapons; if (!bar?.offsetWidth) return;
+    const L = hudLayout(innerWidth, this.scale, bar.offsetWidth, bar.offsetHeight), vtop = Math.round(12 + L.vitalsLift + this.el.vitals.offsetHeight * this.scale), key = `${L.barLeft}|${L.vitalsLift}|${L.logLift}|${vtop}`;
+    if (key === this.laid) return; this.laid = key;
+    const st = document.documentElement.style; st.setProperty('--barx', L.barLeft + 'px'); st.setProperty('--vlift', L.vitalsLift + 'px'); st.setProperty('--llift', L.logLift + 'px'); st.setProperty('--vtop', vtop + 'px');
+  }
   perf(txt: string | null) { this.show(this.el.perf, !!txt); if (txt) this.text(this.el.perf, txt); }
   private hitT: ReturnType<typeof setTimeout> | undefined;
   heal(amount: number) { this.el.vignette.style.boxShadow = `inset 0 0 220px rgba(80,220,110,${Math.min(0.6, 0.2 + amount / 50)})`; setTimeout(() => (this.el.vignette.style.boxShadow = 'inset 0 0 180px rgba(160,20,10,0)'), 450); }

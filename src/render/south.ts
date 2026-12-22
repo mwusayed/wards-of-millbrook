@@ -3,6 +3,7 @@
 // inn, customs house, chandlery, auction, net lofts, sea chapel, slipway), the lighthouse on the headland, the
 // tidal flats with the wreck of the Merry Wren, and Wreckers' Cove with the sea-cave mouth. The sea rises and
 // falls with the tide (sim/south.ts); the flats are covered at high water.
+import type { ChimneyKind } from '../sim/envlife';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { bakeSkinned } from './bake';
@@ -140,7 +141,7 @@ export function buildSouth(w: World): SouthRefs {
     w.cameraBlockers.push({ minX: x - 1 * s, maxX: x + 1 * s, minZ: z - 1 * s, maxZ: z + 1 * s, h: 5 * s });
   };
   /** A whole building: walls with doors, a roof that hides when you walk in, windows that glow at night. */
-  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean }) => {
+  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean; smoke?: [ChimneyKind, string?] }) => {
     const h = o.h ?? 3.4;
     w.shell(minX, maxX, minZ, maxZ, h, o.doors, o.wall ?? mats.wallWhite);
     w.roof(minX, maxX, minZ, maxZ, h, o.roof ?? mats.slate, name);
@@ -154,7 +155,7 @@ export function buildSouth(w: World): SouthRefs {
         }
       }
     }
-    if (o.chimney) w.block(maxX - 1.1, minZ + 1.1, 0.8, 0.8, h + 2.2, MAT.stoneDark, 0, false);
+    if (o.chimney) { const top = h + w.stackTop({ minX, maxX, minZ, maxZ }); w.block(maxX - 1.1, minZ + 1.1, 0.8, 0.8, top, MAT.stoneDark, 0, false); w.chimneys.push({ x: maxX - 1.1, y: top, z: minZ + 1.1, kind: o.smoke?.[0] ?? 'inn', home: o.smoke?.[1] }); }
   };
   const lamp = (x: number, z: number) => w.lantern(x, z, 2.6, true);
   const crate = (x: number, z: number, s = 0.8) => w.block(x, z, s, s, s, MAT.woodLight);

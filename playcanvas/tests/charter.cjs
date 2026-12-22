@@ -1164,7 +1164,7 @@ async function routeQ(b) {
   let c0 = await ev(p, () => window.__game.s.crowns);
   u = must(await use(p, 'mbx_m_hearing'), R, 'a public completion record'); await ev(p, () => window.__ch.steps(30));
   await use(p, 'mbx_m_hearing'); await ev(p, () => window.__ch.steps(30));
-  let paidK = await ev(p, () => ({ c: window.__game.s.crowns, st: window.__ch.state('mbx_k01'), r: window.__game.s.log.filter(l => /Receipt mbx_k01-1/.test(l.text)).length }));
+  let paidK = await ev(p, () => ({ c: window.__game.s.crowns, st: window.__ch.state('mbx_k01'), r: window.__game.s.log.filter(l => /Receipt W-1:/.test(l.text)).length }));
   check(R, 'K01: one receipt and one fee, though the board was used twice', paidK.st.startsWith('done') && paidK.r === 1 && paidK.c - c0 >= 16 && paidK.c - c0 <= 20, paidK);
   await until(p, d0 + 16, 10);
   must(await talk(p, 'fenn', 'reporting trouble'), R, 'K03 offered by Fenn');

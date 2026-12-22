@@ -2,6 +2,7 @@
 // Smeaths' charcoal camp, the Barrow Downs with the Ring of Nine, Vane's dig and King Orm's mound, Fernhollow
 // on the shore of Lake Hallow, and the reed marsh to the south. Built with the same helpers as the Reach;
 // shared props are instanced under "w" keys.
+import type { ChimneyKind } from '../sim/envlife';
 import * as THREE from 'three';
 import { bakeSkinned } from './bake';
 import { World, MAT, M } from './world';
@@ -154,7 +155,7 @@ export function buildWest(w: World): WestRefs {
     w.colliders.push({ minX: Math.min(x1, x2) - 0.35, maxX: Math.max(x1, x2) + 0.35, minZ: Math.min(z1, z2) - 0.35, maxZ: Math.max(z1, z2) + 0.35, h: 0.75 });
   };
   /** A whole building: walls with doors, a roof that hides when you walk in, windows that glow at night. */
-  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean }) => {
+  const house = (name: string, minX: number, maxX: number, minZ: number, maxZ: number, o: { h?: number; wall?: THREE.Material; roof?: THREE.Material; doors: ['n' | 's' | 'e' | 'w', number, number][]; windows?: boolean; floor?: THREE.Material; chimney?: boolean; smoke?: [ChimneyKind, string?] }) => {
     const h = o.h ?? 3.4;
     w.shell(minX, maxX, minZ, maxZ, h, o.doors, o.wall ?? mats.wallWhite);
     w.roof(minX, maxX, minZ, maxZ, h, o.roof ?? MAT.thatch, name);
@@ -168,7 +169,7 @@ export function buildWest(w: World): WestRefs {
         }
       }
     }
-    if (o.chimney) w.block(maxX - 1.1, minZ + 1.1, 0.8, 0.8, h + 2.2, MAT.stoneDark, 0, false);
+    if (o.chimney) { const top = h + w.stackTop({ minX, maxX, minZ, maxZ }); w.block(maxX - 1.1, minZ + 1.1, 0.8, 0.8, top, MAT.stoneDark, 0, false); w.chimneys.push({ x: maxX - 1.1, y: top, z: minZ + 1.1, kind: o.smoke?.[0] ?? 'inn', home: o.smoke?.[1] }); }
   };
   const lamp = (x: number, z: number) => w.lantern(x, z, 2.6, true);
   const crate = (x: number, z: number, s = 0.8) => w.block(x, z, s, s, s, MAT.woodLight);
@@ -382,7 +383,7 @@ export function buildWest(w: World): WestRefs {
     { w.block(-278.5, -12.4, 5, 1.2, 0.8, MAT.woodLight); hearth(-273, -9); for (let i = 0; i < 3; i++) w.block(-284 + i * 1.6, -11.8, 0.5, 0.5, 0.45, MAT.wood); w.interact('hesk_table', -278.5, -11, 'Orla Hesk\'s table', 'interact', 1.3, 0);
       const loom = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.8, 0.2), MAT.wood); loom.position.set(-285.6, 0.9, -6); loom.rotation.y = Math.PI / 2; w.add(loom); w.colliders.push({ minX: -286.4, maxX: -284.9, minZ: -6.9, maxZ: -5.1, h: 1.8 }); }
     // Tobin Crake's smithy (open front to the green)
-    house('Crake\'s smithy', -270, -262, 24, 32, { doors: [['n', -266, 2.4]], chimney: true, h: 3.4, roof: MAT.roofSlate, floor: mats.soot, windows: false });
+    house('Crake\'s smithy', -270, -262, 24, 32, { doors: [['n', -266, 2.4]], chimney: true, smoke: ['smithy'], h: 3.4, roof: MAT.roofSlate, floor: mats.soot, windows: false });
     { const forge = w.block(-268.6, 30.4, 1.6, 1.2, 0.9, MAT.stoneDark); void forge; const coal = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.8), MAT.fire.clone()); coal.position.set(-268.6, 0.95, 30.4); w.scene.add(coal); w.fires.push(coal); w.lights.add(-268.6, 1.6, 30.4, 0xff7a30, 12, 10, 1.4, { flicker: 0.15 });
       const anvil = w.block(-265.4, 28.6, 0.8, 0.4, 0.8, MAT.iron); void anvil; w.interact('smithy_west', -265.4, 27.2, 'Tobin Crake\'s smithy', 'interact', 1.4, Math.PI);
       w.interact('smithy_bench', -263.2, 30.4, 'Tobin\'s bench: clean your gun', 'interact', 1.3, -Math.PI / 2); w.block(-262.9, 30.4, 0.6, 1.6, 0.9, MAT.woodLight); }
@@ -422,9 +423,9 @@ export function buildWest(w: World): WestRefs {
       hearth(-259.6, 49.6); w.interact('thrush', -262, 49.8, 'Gammer Thrush\'s shelves', 'interact', 1.4, Math.PI);
       for (let i = 0; i < 3; i++) tree(-268 - i * 2.2, 44 + i * 1.8, 0.8, 'rowan'); }
     // cottages
-    house('A cottage', -252, -246, 22, 28, { doors: [['w', 25, 1.3]], h: 3.0, chimney: true }); w.homes.hh_crake = buildHome(w, WEST_HOMES.hh_crake, MAT.thatch);   // P22/P23: furnished
+    house('A cottage', -252, -246, 22, 28, { doors: [['w', 25, 1.3]], h: 3.0, chimney: true, smoke: ['home', 'hh_crake'] }); w.homes.hh_crake = buildHome(w, WEST_HOMES.hh_crake, MAT.thatch);   // P22/P23: furnished
     house('A cottage', -258, -252, 34, 40, { doors: [['n', -255, 1.3]], h: 3.0 });
-    house('A cottage', -296, -290, 26, 32, { doors: [['e', 29, 1.3]], h: 3.0, chimney: true }); w.homes.hh_quill = buildHome(w, WEST_HOMES.hh_quill, MAT.thatch);   // P22/P23: furnished
+    house('A cottage', -296, -290, 26, 32, { doors: [['e', 29, 1.3]], h: 3.0, chimney: true, smoke: ['home', 'hh_quill'] }); w.homes.hh_quill = buildHome(w, WEST_HOMES.hh_quill, MAT.thatch);   // P22/P23: furnished
     house('A cottage', -250, -244, 0, 6, { doors: [['w', 3, 1.3]], h: 3.0 });
     // well, notice post, lamps, a drystone wall round the village
     { w.cyl(-279, 17, 0.9, 0.8, MAT.stone); w.interact('well_west', -279, 18.3, 'Drink from the village well', 'drink', 1.4, 0);

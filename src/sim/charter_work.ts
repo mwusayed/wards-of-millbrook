@@ -22,6 +22,8 @@ const v = (s: GameState, n: N, k: string) => C.recall(s, `k${n}:${k}`);
 const setv = (s: GameState, n: N, k: string, x: number) => C.remember(s, `k${n}:${k}`, x);
 /** Accepted instances so far; the current instance's id is mbx_k0N-<seq>. */
 export const seq = (s: GameState, n: N) => v(s, n, 'seq');
+/** The number people write and say (W workshop, C carriage, H hazard, I inspection); instanceId stays the stored key. */
+export const orderNo = (s: GameState, n: N) => `${{ 1: 'W', 2: 'C', 3: 'H', 4: 'I' }[n]}-${seq(s, n)}`;
 export const instanceId = (s: GameState, n: N) => `${QID(n)}-${seq(s, n)}`;
 export const accepted = (s: GameState, n: N) => v(s, n, 'acc') > 0;
 export const paid = (s: GameState, id: string) => C.noted(s, 'paid:' + id) > 0;
@@ -43,7 +45,7 @@ function payOnce(s: GameState, n: N, fee: number, what: string): string | null {
   const id = instanceId(s, n);
   if (!C.note(s, 'paid:' + id)) return null;
   s.crowns += fee; G.count(s, 'crownsEarned', fee); setv(s, n, 'done', 1);
-  G.log(s, `Receipt ${id}: ${fee} crowns for ${what}.`, 'good');
+  G.log(s, `Receipt ${orderNo(s, n)}: ${fee} crowns for ${what}.`, 'good');
   return id;
 }
 /** Back to "nothing on offer": the instance number stays used; everything else about it is cleared. */
@@ -74,7 +76,7 @@ const K01: Quest = {
   stages: [
     { text: s => `Review the work order with Brannic: ${repairText(repair(s)!)}`, where: 'npc:brannic', done: s => accepted(s, 1), talks: [
       { npc: 'brannic', label: 'Read me the order again.', preview: true, cond: duty('brannic'), reply: s => `"${repairText(repair(s)!)}. Cancel before the materials are used and it costs you nothing."` },
-      { npc: 'brannic', label: final('Accept this work order'), commit: true, cond: duty('brannic'), reply: s => `"Order ${QID(1)}-${seq(s, 1)}." He writes the number on the docket. "Materials are at the store with that number on them."`, then: s => accept(s, 1) },
+      { npc: 'brannic', label: final('Accept this work order'), commit: true, cond: duty('brannic'), reply: s => `"Order ${orderNo(s, 1)}." He writes the number on the docket. "Materials are at the store with that number on them."`, then: s => accept(s, 1) },
       withdraw(1, 'brannic', duty('brannic'), '"Struck off. No charge."'),
     ] },
     { text: s => `Inspect ${repair(s)!.what} and draw the stated materials (${repair(s)!.mats})`, where: s => repair(s)!.target, done: s => v(s, 1, 'mat') > 0,
@@ -87,7 +89,7 @@ const K01: Quest = {
         then: (s: GameState) => { setv(s, 1, 'ack', 1); finishRepair(s, r); } })) },
   ],
 };
-function payLine(s: GameState, n: N, fee: number, what: string, how: string) { void what; return paid(s, instanceId(s, n)) ? `Receipt ${instanceId(s, n)}: ${fee} crowns, by ${how}.` : ''; }
+function payLine(s: GameState, n: N, fee: number, what: string, how: string) { void what; return paid(s, instanceId(s, n)) ? `Receipt ${orderNo(s, n)}: ${fee} crowns, by ${how}.` : ''; }
 function finishRepair(s: GameState, r: Repair) { if (payOnce(s, 1, r.fee, r.what)) C.remember(s, 'cool:' + r.target, day(s)); }
 
 // ───────────── K02: Carry What the Road Allows ─────────────
@@ -113,7 +115,7 @@ const K02: Quest = {
   stages: [
     { text: s => `Review the manifest with Brannic: ${manifest(s)}`, where: 'npc:brannic', done: s => accepted(s, 2), talks: [
       { npc: 'brannic', label: 'Read me the manifest again.', preview: true, cond: duty('brannic'), reply: s => `"${manifest(s)}."` },
-      { npc: 'brannic', label: final('Accept this manifest'), commit: true, cond: duty('brannic'), reply: s => `"Manifest ${QID(2)}-${seq(s, 2)}." He hands it over, sealed.`,
+      { npc: 'brannic', label: final('Accept this manifest'), commit: true, cond: duty('brannic'), reply: s => `"Manifest ${orderNo(s, 2)}." He hands it over, sealed.`,
         then: s => { accept(s, 2); setv(s, 2, 'win', day(s) + delivery(s)!.days); } },
       withdraw(2, 'brannic', duty('brannic'), '"Torn up. No charge."'),
     ] },
@@ -157,7 +159,7 @@ const K03: Quest = {
   stages: [
     { text: s => `Take the report from Fenn: "${hazard(s)!.claim}" Fee ${k03Fee} crowns for resolving what is actually there, paid once; anything you fight drops what it always drops`, where: 'npc:fenn', done: s => accepted(s, 3), talks: [
       { npc: 'fenn', label: 'Tell me the report again.', preview: true, cond: duty('fenn'), reply: s => `"Word for word: '${hazard(s)!.claim}' Could be true. Look first. ${k03Fee} crowns when the yard is usable again."` },
-      { npc: 'fenn', label: final('Take the job'), commit: true, cond: duty('fenn'), reply: s => `"Job ${QID(3)}-${seq(s, 3)}. Go and look." He chalks it on his slate.`, then: s => accept(s, 3) },
+      { npc: 'fenn', label: final('Take the job'), commit: true, cond: duty('fenn'), reply: s => `"Job ${orderNo(s, 3)}. Go and look." He chalks it on his slate.`, then: s => accept(s, 3) },
       withdraw(3, 'fenn', duty('fenn'), '"Fair. I\'ll find someone else. No harm."'),
     ] },
     { text: 'Inspect two clues at the north work yard', where: 'mbx_k_clue1', done: s => v(s, 3, 'clues') >= 3,
@@ -215,7 +217,7 @@ const K04: Quest = {
   stages: [
     { text: s => `Review the inspection: ${inspection(s)!.what}, ${inspection(s)!.checks.length} checks, fee ${k04Fee} crowns, approved by ${approver(s).name(s)}`, where: 'npc:brannic', done: s => accepted(s, 4), talks: [
       { npc: 'brannic', label: 'Read me the inspection sheet again.', preview: true, cond: duty('brannic'), reply: s => `"${inspection(s)!.what}: ${inspection(s)!.checks.join('; ')}. ${k04Fee} crowns, once. It is ${approver(s).sign}."` },
-      { npc: 'brannic', label: final('Take the inspection'), commit: true, cond: duty('brannic'), reply: s => `"Inspection ${QID(4)}-${seq(s, 4)}."`, then: s => accept(s, 4) },
+      { npc: 'brannic', label: final('Take the inspection'), commit: true, cond: duty('brannic'), reply: s => `"Inspection ${orderNo(s, 4)}."`, then: s => accept(s, 4) },
       withdraw(4, 'brannic', duty('brannic'), '"Someone else will take it. No charge."'),
     ] },
     { text: s => `Make the ${inspection(s)!.checks.length} checks on ${inspection(s)!.what} (${v(s, 4, 'checks')} done)`, where: s => inspection(s)!.target, done: s => v(s, 4, 'checks') >= inspection(s)!.checks.length },
@@ -248,7 +250,7 @@ export function useWorkProp(s: GameState, id: string): string | null {
   if (!C.open(s)) return null;
   const r = repair(s);
   if (r && r.target === id && accepted(s, 1)) {
-    if (at(s, 1, 1)) { setv(s, 1, 'mat', 1); return `You look ${r.what} over and draw the materials marked ${instanceId(s, 1)}: ${r.mats.split(' (')[0]}. From now on, a cancellation keeps your progress for later.`; }
+    if (at(s, 1, 1)) { setv(s, 1, 'mat', 1); return `You look ${r.what} over and draw the materials marked ${orderNo(s, 1)}: ${r.mats.split(' (')[0]}. From now on, a cancellation keeps your progress for later.`; }
     if (at(s, 1, 2)) { setv(s, 1, 'step', 1); return `You fix ${r.what}. Solid. Now it needs ${r.clientName.split(',')[0]}'s signature, or a public completion record.`; }
   }
   const c = inspection(s);
