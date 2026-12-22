@@ -1,0 +1,37 @@
+{
+ "commit": "85230c5",
+ "date": "22 December 2026",
+ "sha": "ce18d2cb",
+ "routes": {
+  "Q": "128/128",
+  "A": "66/66",
+  "B": "47/47",
+  "C": "7/7",
+  "L": "34/34",
+  "M": "40/40",
+  "Y": "35/35",
+  "R": "36/36",
+  "F": "44/44",
+  "V": "40/40",
+  "W": "29/29",
+  "E": "37/37",
+  "X": "34/34",
+  "K": "44/44"
+ },
+ "p": {
+  "control": "11/11",
+  "modes": "7/7",
+  "planners": "9/9",
+  "life": "11/11",
+  "fixtures": "5/5",
+  "qol": "5/5",
+  "enemy-nav": "passed",
+  "enemy-ai": "6/6",
+  "enemy-sense": "8/8",
+  "habits": "passed",
+  "lights": "passed",
+  "loader": "11/11",
+  "ui": "passed",
+  "headless": "headless suites passed"
+ }
+}

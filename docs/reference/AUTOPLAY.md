@@ -53,6 +53,10 @@ evidence `playcanvas/audit/playtest/bot-baseline-819f80a.json`):
 | 2 | Used the Whisper Stones' cairn every 1.2 s for four game days (*Widow Cael's Ring*) | **Interaction prevents completion:** the stage's compass points at the cairn; the ring is under the offering stone beside it. The bot retried a use that changed nothing | `story.ts#productiveUse`: a use that leaves quests, pack and story flags unchanged is a miss; after two misses it tries the other things within 8 m, nearest first; then it rests the stage for a game day | The [Story run](../../playcanvas/audit/playtest/local-dec20/bot-rc6.json) changed from searching at 14:37 to bringing the ring to Cael at 15:05. |
 | 3 | Placed on Ashford's high street: stood still for five game hours with "Needs the privy" | **No route:** outside its three grids the bot released every key and returned | `nav.ts`: `east`, `west` and `south` grids, overlapping the Vale's on their roads; `leg()` walks to the portal between grids; the Salt Gap rockfall stays a wall until blasted | From x = 262, the bot crossed x = 107 at 14:08 and reached the market area at x = 10.9 at 14:28. The run captured 14 of 30 samples. |
 | 4 | (found while reading M10) the reversible "Change the draft" options would be pressed round and round | **Bouncing between tasks** | decision-stage rule above | `tests/charter_bot.test.ts` |
+| 5 | Stopped at M02 for good after *A Remedy and a Rumor* | **The game, not the bot:** two quests shared an evidence id | separate ids | `tests/charter_order.test.ts` |
+| 6 | After M02 took notice after notice from the board and never asked for M03 | **Missing step:** a main quest that is *offered* was behind all paid work | `story.ts#charterOffer` | `tests/charter_bot.test.ts` |
+| 7 | Went to M08's trial every evening at 17:30, after it closed | **Phase lock:** a failed step rested exactly a day | main steps rest five hours | `tests/charter_bot.test.ts` |
+| 8 | Reported "waiting" long after the choice was made | **Stale status** | `story.ts#clearSettledWait` | `tests/charter_bot.test.ts` |
 
 [Candidate 6 measurement](../../playcanvas/audit/playtest/local-dec20/baseline-rc6.json) used normal play in A
 and a teleport to Ashford in B. A finished with zero recorded navigation failures, stuck events or page errors.
@@ -117,4 +121,7 @@ The bundled version approaches the old notice from the east as in the guided run
 using it. The assisted test in `playcanvas/tests/playtest/notice.cjs` puts a prepared save back at M02
 stage 2 and places the character near the well. Both versions posted the notice and stopped for a decision.
 The earlier version stopped at (7.2, −3.6), the adjusted one at (7.9, −3.9). The fixture did not reproduce
-the full-run stall, so its cause and whether the change resolves it in a long run remain open.
+the full-run stall, so its cause was left open that day.
+
+**Resolved 22 December.** The approach was never the problem: from eight starting points, with and without the change, the press
+lands on the notice. The full run had begun *A Remedy and a Rumor* first, and the two quests shared an evidence id (row 5 above).

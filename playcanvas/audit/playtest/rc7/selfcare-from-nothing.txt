@@ -1,0 +1,1 @@
+BROKE {"from":[49,0,13],"to":[59,76,13],"needs":{"calories":2331,"hydration":2481,"bladder":7,"bowel":4,"hygiene":73,"comfort":90,"fatigue":6,"stress":0},"errs":[]}

@@ -1,0 +1,6277 @@
+{
+ "i": 188,
+ "segments": [
+  {
+   "n": 1,
+   "opened": "Continue: ContinueDay 49, 13:36",
+   "startStep": 0,
+   "start": {
+    "day": 49,
+    "clock": "13:37",
+    "x": -29.4,
+    "z": 23.6,
+    "hp": 100,
+    "crowns": 176,
+    "debt": 0,
+    "needs": {
+     "calories": 1779,
+     "hydration": 1904,
+     "bladder": 111,
+     "bowel": 70,
+     "hygiene": 57,
+     "comfort": 15,
+     "fatigue": 57,
+     "stress": 96
+    },
+    "collapses": 13,
+    "active": {},
+    "done": 0,
+    "discovered": [],
+    "bot": {
+     "on": false,
+     "mode": "story",
+     "layer": "",
+     "task": null,
+     "age": null,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "wall0": 1797954834246,
+   "end": {
+    "day": 88,
+    "clock": "16:55",
+    "x": 65.1,
+    "z": 363.3,
+    "hp": 95,
+    "crowns": 69,
+    "debt": 0,
+    "needs": {
+     "calories": 827,
+     "hydration": 1397,
+     "bladder": 83,
+     "bowel": 90,
+     "hygiene": 38,
+     "comfort": 7,
+     "fatigue": 46,
+     "stress": 88
+    },
+    "collapses": 30,
+    "active": {
+     "mbx_co04": 2
+    },
+    "done": 16,
+    "discovered": [
+     "place:east_gate",
+     "place:brookfield",
+     "place:bridge",
+     "place:ashford",
+     "place:docks",
+     "place:heath",
+     "place:fernhollow",
+     "place:smeath",
+     "place:vane_dig",
+     "place:saltway",
+     "place:gulltower",
+     "place:gullhaven",
+     "place:lighthouse"
+    ],
+    "bot": {
+     "on": true,
+     "mode": "selfcare",
+     "layer": "selfcare",
+     "task": null,
+     "age": null,
+     "pending": "Talk to lowdy",
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 7
+    }
+   },
+   "saved": "Saved to slot 1.",
+   "errors": [],
+   "wallMin": 8.1,
+   "driver": {
+    "segments": [
+     {
+      "kind": "selfcare",
+      "why": "M01: waiting for day 0 7:00",
+      "fromMin": 71378.73333335712,
+      "toMin": 72448.56666667147
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72448.56666667147,
+      "toMin": 72538.53333334933
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72544.30000001717,
+      "toMin": 72631.86666669516
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72643.63333336423,
+      "toMin": 72736.40000004877
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 72747.20000005097,
+      "toMin": 72841.50000006917
+     },
+     {
+      "kind": "selfcare",
+      "why": "M02: waiting for day 0 9:00",
+      "fromMin": 72852.10000007132,
+      "toMin": 73997.03333336023
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 74005.733333362,
+      "toMin": 74100.40000004653
+     },
+     {
+      "kind": "selfcare",
+      "why": "M02: waiting for day 0 13:00",
+      "fromMin": 74113.40000004918,
+      "toMin": 74236.16666673984
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 74236.16666673984,
+      "toMin": 74326.16666675817
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 74330.86666675913,
+      "toMin": 74546.76666677622
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 74554.53333344447,
+      "toMin": 74643.83333346267
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Publish the correction\"",
+      "fromMin": 74652.73333346448,
+      "toMin": 74685.5000001368
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Publish the correction\"",
+      "fromMin": 74694.60000013866,
+      "toMin": 75332.30000000149
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Publish the correction\"",
+      "fromMin": 75340.30000000312,
+      "toMin": 75400.00000001528
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 75400.00000001528,
+      "toMin": 75490.00000003361
+     },
+     {
+      "kind": "selfcare",
+      "why": "M03: waiting for day 0 10:00",
+      "fromMin": 75498.3000000353,
+      "toMin": 76933.13333337166
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 76933.13333337166,
+      "toMin": 77015.20000004995
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 77023.90000005173,
+      "toMin": 77117.0333334026
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 77148.80000007575,
+      "toMin": 77241.56666676029
+     },
+     {
+      "kind": "selfcare",
+      "why": "M04: waiting for day 0 10:00",
+      "fromMin": 77292.3333334373,
+      "toMin": 78365.53333337011
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 78365.53333337011,
+      "toMin": 78455.53333338845
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 78463.53333339008,
+      "toMin": 78549.23333340102
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 78565.0000000709,
+      "toMin": 78655.00000008923
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 78674.76666675993,
+      "toMin": 78825.30000009846
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Brookfield need\"",
+      "fromMin": 78856.50000010482,
+      "toMin": 78891.50000011093
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 78891.50000011093,
+      "toMin": 78983.93333346167
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Brookfield need\"",
+      "fromMin": 79012.73333346753,
+      "toMin": 79042.73333347365
+     },
+     {
+      "kind": "selfcare",
+      "why": "night",
+      "fromMin": 79042.73333347365,
+      "toMin": 79645.90000000283
+     },
+     {
+      "kind": "selfcare",
+      "why": "M05: waiting for day 0 10:00",
+      "fromMin": 79694.00000001263,
+      "toMin": 79814.00000003708
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 79814.00000003708,
+      "toMin": 79907.13333338796
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 79954.30000006424,
+      "toMin": 80036.36666674253
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 80054.13333341281,
+      "toMin": 80203.56666675113
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 80226.80000008878,
+      "toMin": 80321.80000010712
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 80337.566666777,
+      "toMin": 81063.86666666745
+     },
+     {
+      "kind": "selfcare",
+      "why": "E: waiting for day 0 10:00",
+      "fromMin": 81132.73333334713,
+      "toMin": 81254.10000003099
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 81254.10000003099,
+      "toMin": 81346.86666671553
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 81418.46666673012,
+      "toMin": 81534.36666674721
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 81614.13333343013,
+      "toMin": 82650.50000000336
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 82704.26666668098,
+      "toMin": 82828.50000003107
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 82890.0000000436,
+      "toMin": 83118.6666667269
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 83186.56666674073,
+      "toMin": 83289.66666675787
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 83950.76666666886,
+      "toMin": 84042.33333335316
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 84118.1333333686,
+      "toMin": 84215.66666671936
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 84296.83333340257,
+      "toMin": 84509.96666675345
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 84580.76666676787,
+      "toMin": 84670.7666667862
+     },
+     {
+      "kind": "collapse",
+      "task": "Use mbx_eg_sluice",
+      "at": 85380
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 85381.90000000039,
+      "toMin": 85578.50000000397
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 85578.50000000397,
+      "toMin": 85664.80000000933
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 85724.56666668817,
+      "toMin": 85880.76666670492
+     },
+     {
+      "kind": "selfcare",
+      "why": "E: waiting for day 3 10:00",
+      "fromMin": 85939.96666671698,
+      "toMin": 88441.73333336934
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 88441.73333336934,
+      "toMin": 88539.2666667201
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 88613.03333340179,
+      "toMin": 88846.7000000851
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"still lists the ore-wash\"",
+      "fromMin": 88926.90000010144,
+      "toMin": 88956.90000010755
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 88956.90000010755,
+      "toMin": 89703.36666666735
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 89805.9333333539,
+      "toMin": 89930.16666670398
+     },
+     {
+      "kind": "selfcare",
+      "why": "E: waiting for day 4 10:00",
+      "fromMin": 90001.70000005189,
+      "toMin": 91340.23333337209
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 91340.23333337209,
+      "toMin": 91430.23333339042
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 91500.0000000713,
+      "toMin": 91715.9000000884
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Every present household\"",
+      "fromMin": 91792.10000010392,
+      "toMin": 91822.10000011003
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 91822.10000011003,
+      "toMin": 92617.60000000155
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 92688.60000001601,
+      "toMin": 92777.36666670036
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 92790.96666670211,
+      "toMin": 92883.50000005287
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 92951.26666673334,
+      "toMin": 93167.16666675043
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 93230.16666676327,
+      "toMin": 94030.53333333446
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 94108.53333334933,
+      "toMin": 94205.8333333663
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 94292.56666671323,
+      "toMin": 94534.93333339586
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 94546.30000006485,
+      "toMin": 94693.46666673705
+     },
+     {
+      "kind": "selfcare",
+      "why": "W: waiting for day 0 10:00",
+      "fromMin": 94761.4666667509,
+      "toMin": 95654.80000003357
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 95654.80000003357,
+      "toMin": 95747.56666671812
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 95821.13333339978,
+      "toMin": 96036.93333341685
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 96102.70000009691,
+      "toMin": 96906.26666666794
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 97029.23333335864,
+      "toMin": 97120.0333333696
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 97193.43333338456,
+      "toMin": 97286.06666673534
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 97446.13333341017,
+      "toMin": 97541.56666675438
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 97641.33333344138,
+      "toMin": 98361.6333333353
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 98497.20000000513,
+      "toMin": 98577.63333334324
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 98636.8333333553,
+      "toMin": 98965.70000003905
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"marsh boardwalk safe\"",
+      "fromMin": 99053.20000005688,
+      "toMin": 99083.20000006299
+     },
+     {
+      "kind": "collapse",
+      "task": "Use market",
+      "at": 99780.1666666667
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 0,
+      "at": 99783.16666666731
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 99783.16666666731,
+      "toMin": 100048.66666667638
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 100107.36666668834,
+      "toMin": 100231.60000003842
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 100291.36666671727,
+      "toMin": 100552.13333339998
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 100611.90000007882,
+      "toMin": 101238.06666666933
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"safely take\"",
+      "fromMin": 101296.06666668114,
+      "toMin": 101355.46666669325
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 101355.46666669325,
+      "toMin": 101453.000000044
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 101540.70000006187,
+      "toMin": 101630.7000000802
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: could not open a conversation with renn",
+      "fromMin": 101648.20000008377,
+      "toMin": 101799.10000008864
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 101799.10000008864,
+      "toMin": 101908.5666667664
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 101923.36666676942,
+      "toMin": 102662.56666666719
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 102750.9666666852,
+      "toMin": 102840.96666670353
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 102934.06666672148
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 102934.06666672148,
+      "toMin": 103166.20000007073
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 103267.26666675697,
+      "toMin": 103361.60000010097
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"A capped levy\"",
+      "fromMin": 103435.50000011602,
+      "toMin": 103465.50000012213
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 103465.50000012213,
+      "toMin": 104100.36666666674
+     },
+     {
+      "kind": "selfcare",
+      "why": "W: waiting for day 4 9:00",
+      "fromMin": 104166.96666667929,
+      "toMin": 105867.23333334907
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 105867.23333334907,
+      "toMin": 106040.90000002015
+     },
+     {
+      "kind": "selfcare",
+      "why": "GAP: waiting for day 0 9:00",
+      "fromMin": 106096.66666669818,
+      "toMin": 107121.43333336113
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 107211.3000000461,
+      "toMin": 107426.96666672941
+     },
+     {
+      "kind": "selfcare",
+      "why": "CO: waiting for day 0 10:00",
+      "fromMin": 107504.9666667453,
+      "toMin": 108607.53333336746
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 108607.53333336746,
+      "toMin": 108700.30000005201
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 108794.5000000712,
+      "toMin": 108878.4000000832
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 108959.1666667653
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 108959.1666667653,
+      "toMin": 109049.16666678364
+     },
+     {
+      "kind": "collapse",
+      "task": "Use mbx_co_board",
+      "at": 109860
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 109862.30000000047,
+      "toMin": 110059.1000000041
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 110059.1000000041,
+      "toMin": 110147.33333334787
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 110241.10000003364,
+      "toMin": 110335.4666667181
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 110429.53333340291,
+      "toMin": 110519.53333342125
+     },
+     {
+      "kind": "collapse",
+      "task": "Talk to trewin",
+      "at": 111300
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 111300,
+      "toMin": 111458.53333333731
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 111458.53333333731,
+      "toMin": 111568.0333333419
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 111671.83333336304,
+      "toMin": 111756.23333337514
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 111812.63333338562
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 111812.63333338562,
+      "toMin": 111902.63333340395
+     },
+     {
+      "kind": "collapse",
+      "task": "Use mbx_co_bell",
+      "at": 112740.06666666668
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 112743.06666666729,
+      "toMin": 112821.2666666708
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 112821.2666666708,
+      "toMin": 113267.16666667465
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 113348.93333335797,
+      "toMin": 113438.9333333763
+     },
+     {
+      "kind": "collapse",
+      "task": "Talk to trewin",
+      "at": 114180
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 114180.10000000002,
+      "toMin": 114231.36666667122
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 4,
+      "at": 114238.16666667261
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 114245.16666667302
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 114350.26666669341
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 114350.26666669341,
+      "toMin": 114440.26666671174
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 114530.16666672904
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 114530.16666672904,
+      "toMin": 114620.16666674738
+     },
+     {
+      "kind": "collapse",
+      "task": "Use mbx_co_locker",
+      "at": 115620
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 115623.00000000061,
+      "toMin": 115679.26666667181
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 4,
+      "at": 115865.83333337649
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 115872.8333333769
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 115872.8333333769,
+      "toMin": 116137.00000005236
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 116220.60000006939,
+      "toMin": 116315.60000008772
+     },
+     {
+      "kind": "collapse",
+      "task": "Talk to trewin",
+      "at": 117060
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Recover before travelling again",
+      "fromMin": 117060.5000000001,
+      "toMin": 117297.60000000338
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 117297.60000000338,
+      "toMin": 117564.86666667458
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 117669.36666669587,
+      "toMin": 117759.36666671421
+     },
+     {
+      "kind": "collapse",
+      "task": "Use mbx_co_locker",
+      "at": 118500
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: Handover pending",
+      "fromMin": 118502.93333333393,
+      "toMin": 118581.33333333748
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 118581.33333333748,
+      "toMin": 118790.23333334194
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 119110.76666673955
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 119110.76666673955,
+      "toMin": 119200.76666675789
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: could not open a conversation with treloar",
+      "fromMin": 119288.26666677571,
+      "toMin": 119318.26666678183
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 119325.26666678223
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 119325.26666678223,
+      "toMin": 119945.43333333403
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: could not open a conversation with treloar",
+      "fromMin": 120043.93333335308,
+      "toMin": 120073.9333333592
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 120073.9333333592,
+      "toMin": 120155.56666670284
+     },
+     {
+      "kind": "selfcare",
+      "why": "Before the night walk",
+      "fromMin": 120203.16666671254,
+      "toMin": 120498.33333339513
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 120745.63333344551,
+      "toMin": 121423.46666667002
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 4,
+      "at": 121610.26666670808
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 121617.26666670848
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 121617.26666670848,
+      "toMin": 121790.03333337938
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 121879.2000000638,
+      "toMin": 121971.96666674835
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"work an hour\"",
+      "fromMin": 122075.66666676948,
+      "toMin": 122105.66666677559
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 122112.666666776
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 122112.666666776,
+      "toMin": 122845.9666666691
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 123113.13333335353,
+      "toMin": 123206.26666670441
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 3,
+      "at": 123366.23333340367
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 123373.23333340407
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 123380.23333340448
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 123380.23333340448,
+      "toMin": 123645.10000008009
+     },
+     {
+      "kind": "selfcare",
+      "why": "night",
+      "fromMin": 123750.8666667683,
+      "toMin": 124272.26666666917
+     },
+     {
+      "kind": "paid shift",
+      "walked": {
+       "done": "done:used",
+       "sec": 96,
+       "logged": [
+        "You holster your weapons. Townsfolk relax a little."
+       ]
+      },
+      "shift": true,
+      "at": 124453.5666667061,
+      "crowns": 0
+     },
+     {
+      "kind": "selfcare",
+      "why": "Shop and eat after work",
+      "fromMin": 124453.5666667061,
+      "toMin": 124844.10000004423
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 0,
+      "at": 124846.56666671099
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 124853.5666667114
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 124853.5666667114,
+      "toMin": 125026.23333338228
+     },
+     {
+      "kind": "selfcare",
+      "why": "retry: no \"Call the drill\"",
+      "fromMin": 125126.2000000689,
+      "toMin": 125156.20000007501
+     },
+     {
+      "kind": "selfcare",
+      "why": "night",
+      "fromMin": 125156.20000007501,
+      "toMin": 125729.76666666825
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 3,
+      "at": 125913.66666670571
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 125920.66666670612
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 125927.66666670653
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 125927.66666670653,
+      "toMin": 126101.70000004394
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 126185.46666672768,
+      "toMin": 126278.20000007848
+     },
+     {
+      "kind": "selfcare",
+      "why": "Wait for the Counting House",
+      "fromMin": 126474.13333342728,
+      "toMin": 127236.933333338
+     },
+     {
+      "kind": "paid shift",
+      "walked": {
+       "done": "done:used",
+       "sec": 12,
+       "logged": []
+      },
+      "shift": true,
+      "at": 127248.43333334035,
+      "crowns": 0
+     },
+     {
+      "kind": "selfcare",
+      "why": "Shop and eat after work",
+      "fromMin": 127248.43333334035,
+      "toMin": 127641.46666667837
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 127648.46666667878
+     }
+    ],
+    "stuck": [
+     {
+      "to": {
+       "x": 250,
+       "z": 12.5,
+       "near": 3,
+       "label": "Ashford high street"
+      },
+      "diag": {
+       "task": {
+        "id": 204,
+        "label": "Ashford high street",
+        "layer": "driver",
+        "age": 1799.9,
+        "deadline": null,
+        "use": false,
+        "hold": false
+       },
+       "nav": {
+        "failures": 0,
+        "last": null,
+        "stuckEvents": 0,
+        "via": null
+       }
+      }
+     },
+     {
+      "to": {
+       "x": -289.7,
+       "z": 10.8,
+       "near": 0.5,
+       "use": true,
+       "faceX": -291.8,
+       "faceZ": 10.8,
+       "label": "Talk to marra",
+       "cd": "drive:talk"
+      },
+      "diag": {
+       "task": {
+        "id": 549,
+        "label": "Talk to marra",
+        "layer": "driver",
+        "age": 1799.9,
+        "deadline": null,
+        "use": true,
+        "hold": false
+       },
+       "nav": {
+        "failures": 0,
+        "last": null,
+        "stuckEvents": 6,
+        "via": null
+       }
+      }
+     }
+    ],
+    "combatSec": 0
+   }
+  },
+  {
+   "n": 2,
+   "opened": "Load game, slot 1: Slot 1Day 88, 16:55 · 69 crowns · debt 0 · GullhavenSaved 12/22/2026, 10:01:57 PMLoad",
+   "startStep": 143,
+   "start": {
+    "day": 88,
+    "clock": "16:56",
+    "x": 65.1,
+    "z": 363.3,
+    "hp": 95,
+    "crowns": 69,
+    "debt": 0,
+    "needs": {
+     "calories": 824,
+     "hydration": 1395,
+     "bladder": 85,
+     "bowel": 91,
+     "hygiene": 38,
+     "comfort": 7,
+     "fatigue": 46,
+     "stress": 88
+    },
+    "collapses": 30,
+    "active": {
+     "mbx_co04": 2
+    },
+    "done": 16,
+    "discovered": [
+     "place:east_gate",
+     "place:brookfield",
+     "place:bridge",
+     "place:ashford",
+     "place:docks",
+     "place:heath",
+     "place:fernhollow",
+     "place:smeath",
+     "place:vane_dig",
+     "place:saltway",
+     "place:gulltower",
+     "place:gullhaven",
+     "place:lighthouse"
+    ],
+    "bot": {
+     "on": false,
+     "mode": "selfcare",
+     "layer": "",
+     "task": null,
+     "age": null,
+     "pending": null,
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "wall0": 1797955334266,
+   "end": {
+    "day": 96,
+    "clock": "10:54",
+    "x": 8.9,
+    "z": -9.3,
+    "hp": 100,
+    "crowns": 51,
+    "debt": 0,
+    "needs": {
+     "calories": 2039,
+     "hydration": 2366,
+     "bladder": 47,
+     "bowel": 28,
+     "hygiene": 59,
+     "comfort": 84,
+     "fatigue": 29,
+     "stress": 2
+    },
+    "collapses": 31,
+    "active": {},
+    "done": 21,
+    "discovered": [
+     "place:east_gate",
+     "place:brookfield",
+     "place:bridge",
+     "place:ashford",
+     "place:docks",
+     "place:heath",
+     "place:fernhollow",
+     "place:smeath",
+     "place:vane_dig",
+     "place:saltway",
+     "place:gulltower",
+     "place:gullhaven",
+     "place:lighthouse"
+    ],
+    "bot": {
+     "on": true,
+     "mode": "selfcare",
+     "layer": "selfcare",
+     "task": null,
+     "age": null,
+     "pending": "Talk to brannic",
+     "navFail": 0,
+     "lastNavFail": null,
+     "stuck": 0
+    }
+   },
+   "saved": "Saved to slot 1.",
+   "errors": [],
+   "wallMin": 2.3,
+   "driver": {
+    "segments": [
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 127744.63333336402
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 127744.63333336402,
+      "toMin": 127828.433333376
+     },
+     {
+      "kind": "bread purchase",
+      "bought": 4,
+      "at": 128008.63333341271
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 128015.63333341312
+     },
+     {
+      "kind": "selfcare",
+      "why": "night",
+      "fromMin": 128015.63333341312,
+      "toMin": 128631.5333333369
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 128717.30000002104,
+      "toMin": 128810.43333337193
+     },
+     {
+      "kind": "quick eat",
+      "eaten": 1,
+      "at": 128895.20000005484
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 128895.20000005484,
+      "toMin": 128985.56666673951
+     },
+     {
+      "kind": "selfcare",
+      "why": "M06: waiting for day 0 10:00",
+      "fromMin": 128997.56666674196,
+      "toMin": 130254.3666666865
+     },
+     {
+      "kind": "selfcare",
+      "why": "M07: waiting for day 0 10:00",
+      "fromMin": 130305.80000003031,
+      "toMin": 131642.1999999592
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 131642.1999999592,
+      "toMin": 131734.96666660544
+     },
+     {
+      "kind": "selfcare",
+      "why": "M08: waiting for day 0 10:00",
+      "fromMin": 131749.26666660327,
+      "toMin": 133366.23333331256
+     },
+     {
+      "kind": "selfcare",
+      "why": "M08: waiting for day 1 18:00",
+      "fromMin": 133375.43333331042,
+      "toMin": 135016.83333321044
+     },
+     {
+      "kind": "selfcare",
+      "why": "M08: waiting for day 2 10:00",
+      "fromMin": 135032.59999987343,
+      "toMin": 135982.76666664088
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 135982.76666664088,
+      "toMin": 136193.2999999543
+     },
+     {
+      "kind": "selfcare",
+      "why": "M08: waiting for day 2 17:00",
+      "fromMin": 136209.0666666173,
+      "toMin": 136396.59999990975
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 136396.59999990975,
+      "toMin": 136489.366666556
+     },
+     {
+      "kind": "selfcare",
+      "why": "M08: waiting for day 3 10:00",
+      "fromMin": 136503.13333321945,
+      "toMin": 137433.999999956
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 137433.999999956,
+      "toMin": 137527.13333326927
+     },
+     {
+      "kind": "selfcare",
+      "why": "upkeep",
+      "fromMin": 137535.43333326734,
+      "toMin": 137720.36666658788
+     },
+     {
+      "kind": "selfcare",
+      "why": "M09: waiting for day 0 10:00",
+      "fromMin": 137729.86666658567,
+      "toMin": 138851.46666662605
+     }
+    ],
+    "stuck": [],
+    "combatSec": 0
+   }
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "step": [
+    "chain",
+    "M01"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 49 13:38",
+   "pos": [
+    -29.4,
+    23.6
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 1,
+   "step": [
+    "at",
+    0,
+    7
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     50,
+     7
+    ]
+   },
+   "at": "day 50 07:28",
+   "pos": [
+    -19.1,
+    -5.1
+   ],
+   "active": {
+    "mbx_m01": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 2,
+   "step": [
+    "use",
+    "mbx_receipt"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 4,
+    "logged": [
+     "A municipal repair receipt: hearth flue relined at Ysolde Hale's stone house, twenty-two years ago. The worker's line is blank. In the margin, in your aunt's small hand: \"done properly. Ask who.\"",
+     "A Receipt for Warmth: Compare the receipt's seal with the old maintenance notice under the contract board."
+    ]
+   },
+   "at": "day 50 09:04",
+   "pos": [
+    -32.7,
+    -7.4
+   ],
+   "active": {
+    "mbx_m01": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 3,
+   "step": [
+    "use",
+    "mbx_notice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 10,
+    "logged": [
+     "An old maintenance notice, pinned to the post of the contract board: a ward-ring seal with a ledger line through it, and a list of repairs nobody signed for. Tucked beneath it, a claim in the Watch's hand: \"Lamp oil for the South Gate, delivered, not paid.\"",
+     "The seal on the receipt matches the old maintenance notice under the contract board: a ward-ring with a ledger line through it.",
+     "A Receipt for Warmth: Ask Tolan (Counting House counter, 07:00–19:00) to register the receipt."
+    ]
+   },
+   "at": "day 50 10:43",
+   "pos": [
+    7.7,
+    -3.8
+   ],
+   "active": {
+    "mbx_m01": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 4,
+   "step": [
+    "at",
+    0,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     50,
+     9
+    ]
+   },
+   "at": "day 50 10:43",
+   "pos": [
+    7.7,
+    -3.8
+   ],
+   "active": {
+    "mbx_m01": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 5,
+   "step": [
+    "talk",
+    "tolan",
+    "Will you register it"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"That form was withdrawn before I was born.\" Tolan holds it to the window. \"It is not asking you for money. The ward protocol behind it was never told the job was finished, so it keeps reading the order back. It wants to know who did the work.\" He writes it in the anomalies book.",
+    "offered": [
+     "◆ This receipt came with no worker's name. Will you register it?",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 50 12:27",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {
+    "mbx_m01": 3
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 6,
+   "step": [
+    "talk",
+    "tolan",
+    "Keep it at home. File",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+    "offered": [
+     "? What happens if I keep it at home and file a copy?",
+     "? What happens if it goes into public custody?",
+     "⚑ Keep it at home. File a copy. (final)",
+     "⚑ Place it in public custody. (final)",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 50 14:12",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 7,
+   "step": [
+    "chain",
+    "M02"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 50 14:12",
+   "pos": [
+    18.4,
+    -7.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 8,
+   "step": [
+    "at",
+    0,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     51,
+     9
+    ]
+   },
+   "at": "day 51 09:17",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_m02": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 9,
+   "step": [
+    "talk",
+    "brannic",
+    "wage entry"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Two hours, signed, paid.\" Brannic turns the book so you can copy the line. \"The protocol wants a third. Somebody always wants a third.\"",
+    "offered": [
+     "◆ Can I see the wage entry for that repair shift?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 51 09:25",
+   "pos": [
+    7,
+    -10.8
+   ],
+   "active": {
+    "mbx_m02": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 10,
+   "step": [
+    "talk",
+    "dorran",
+    "tool checkout"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Dorran Kade: \"Three hours on the chit. Tools out at noon, back at three.\" Dorran wipes his hands. \"The book says two. One of them is wrong, and it isn't my chit.\"",
+    "offered": [
+     "◆ What does your tool checkout say for that shift?",
+     "◆ That new well bucket of yours. How heavy is it full?",
+     "Gear and repairs"
+    ],
+    "who": "Dorran Kade, blacksmith"
+   },
+   "at": "day 51 11:13",
+   "pos": [
+    24.3,
+    18.5
+   ],
+   "active": {
+    "mbx_m02": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 11,
+   "step": [
+    "at",
+    0,
+    13
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     51,
+     13
+    ]
+   },
+   "at": "day 51 13:16",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_m02": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 12,
+   "step": [
+    "talk",
+    "yara",
+    "how long someone"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Yara Fen: \"I can tell you when a person came in hurt and when they walked out. I won't tell you who.\" She writes two times and nothing else. \"That's all a ledger needs.\"",
+    "offered": [
+     "◆ Could you say how long someone was with you that day, without saying who?",
+     "◆ I'd rather not ask about anyone's treatment at all.",
+     "◆ People are talking about your moonpetal."
+    ],
+    "who": "Yara Fen, herbalist"
+   },
+   "at": "day 51 14:50",
+   "pos": [
+    -11.4,
+    1.9
+   ],
+   "active": {
+    "mbx_m02": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 13,
+   "step": [
+    "use",
+    "mbx_notice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 6,
+    "logged": [
+     "You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (Yara's times). Laid out in a row, the missing hour was plainly worked.",
+     "The Unpaid Hour: Take the correction to Brannic (ledger desk, 08:00–17:00) and decide how it is published."
+    ]
+   },
+   "at": "day 51 18:34",
+   "pos": [
+    7.8,
+    -3.8
+   ],
+   "active": {
+    "mbx_m02": 3
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 14,
+   "step": [
+    "talk",
+    "brannic",
+    "Publish the correction",
+    true
+   ],
+   "tries": 3,
+   "res": {
+    "line": "Brannic: \"Posted.\" He blots the line. \"That bell should stop now.\"",
+    "offered": [
+     "? What happens if the correction is published?",
+     "? And if the supporting note is sealed?",
+     "⚑ Publish the correction with a general explanation. (final)",
+     "⚑ Post the hour and seal the supporting note. (final)"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 52 10:18",
+   "pos": [
+    6.9,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 15,
+   "step": [
+    "chain",
+    "M03"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 52 10:18",
+   "pos": [
+    6.9,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 16,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     53,
+     10
+    ]
+   },
+   "at": "day 53 10:13",
+   "pos": [
+    -23,
+    -7.5
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 17,
+   "step": [
+    "talk",
+    "lira",
+    "replaying old orders"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"The service stone at the Old Mill.\" Lira lowers her voice, out of habit rather than need. \"It has repeated the same mill-race order every evening since the wards settled. The mill is quiet; the order isn't. Go and look at it in daylight. I can read what it measures. Tolan can read how it files. Neither of us can read both.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ Have you seen anything else replaying old orders?"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 53 11:43",
+   "pos": [
+    -30.6,
+    20
+   ],
+   "active": {
+    "mbx_m03": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 18,
+   "step": [
+    "use",
+    "mbx_m_stone"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 30,
+    "logged": [
+     "It drops and stays down. (Hollow Hound)",
+     "Done. Breathe. (Hollow Hound)",
+     "A waist-high service stone on the mill's east wall, its ward light running now from the Spire vault. Three dated impressions, pressed into the soft face: \"RACE CLEARED\", \"WHEEL GREASED\", and a third, the same job again, \"RACE CLEARED: HALE HOUSEHOLD\". The third glows each evening as if it were new.",
+     "The Stone That Kept Receipts: Match the stone's impressions to the safe service diagram: with Lira (Lira: the Spire steps, 07:00–20:00), or with Tolan (Counting House counter, 07:00–19:00) and Lira's public diagram, more slowly."
+    ]
+   },
+   "at": "day 53 13:48",
+   "pos": [
+    -38.7,
+    61.8
+   ],
+   "active": {
+    "mbx_m03": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 19,
+   "step": [
+    "talk",
+    "lira",
+    "safe service diagram"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"The first two, yes: race cleared, wheel greased, both in order.\" Lira lays the diagram over your notes. \"The third is the same job, done, but filed to a household. Mills don't belong to households. Somebody entered it under whoever paid for it, and that household is gone.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ Which of these impressions match the safe service diagram?"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 53 15:30",
+   "pos": [
+    -30.6,
+    19.8
+   ],
+   "active": {
+    "mbx_m03": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 20,
+   "step": [
+    "use",
+    "mbx_m_switch"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 18,
+    "logged": [
+     "You turn the brass hand switch to its test notch. The first two impressions stay dark; the third flickers and, instead of glowing as an order, shows an amber bar. Turned back, it glows again. Isolated, it is an error, not a chore.",
+     "The Stone That Kept Receipts: Ask Tolan (Counting House counter, 07:00–19:00) which household the order was filed under, and record it."
+    ]
+   },
+   "at": "day 53 15:49",
+   "pos": [
+    -38.8,
+    63.6
+   ],
+   "active": {
+    "mbx_m03": 3
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 21,
+   "step": [
+    "talk",
+    "tolan",
+    "household was the mill-race order"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"The Hale household, Millbrook.\" A page turns. \"Ysolde Hale paid for the race to be cleared one bad winter, and the clerks of the day filed the job to her as if it were her chore. When she died the household closed. The stone still sends the work to a door that has no household behind it. Your door, now, though it isn't yours to answer for.\"",
+    "offered": [
+     "◆ You look like a man with a page that bothers him.",
+     "◆ Which household was the mill-race order filed under?",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 53 16:11",
+   "pos": [
+    18.2,
+    -7.7
+   ],
+   "active": {
+    "mbx_m03": 4
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 22,
+   "step": [
+    "talk",
+    "tolan",
+    "Cross-reference it",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"Cross-referenced.\" A stamp, and a second card. \"Questions to the living, chores to nobody.\"",
+    "offered": [
+     "◆ You look like a man with a page that bothers him.",
+     "? What does keeping the old reference mean?",
+     "? And cross-referencing it to whoever lives there now?",
+     "⚑ Keep the Hale reference, marked historical; the stone reports errors. (final)",
+     "⚑ Cross-reference it to the present occupants; the original archived. (final)",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 53 16:12",
+   "pos": [
+    18.2,
+    -7.7
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 23,
+   "step": [
+    "chain",
+    "M04"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 53 16:12",
+   "pos": [
+    18.2,
+    -7.7
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 24,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     54,
+     10
+    ]
+   },
+   "at": "day 54 10:05",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 25,
+   "step": [
+    "talk",
+    "renn",
+    "wrong at the East Gate"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Captain Ilsa Renn of the Watch: \"The brook's low and the diversion is choosing.\" Renn frowns. \"It sends what there is to the town cistern by an old list, and leaves the East Road ford so deep my patrols can't cross. Hobb Varley says the Brookfield households are short too. Everyone's right and there isn't enough. Somebody has to find out why.\"",
+    "offered": [
+     "◆ Is the roster right?",
+     "◆ Is something wrong at the East Gate?",
+     "Hand in raider tags (6)"
+    ],
+    "who": "Captain Ilsa Renn of the Watch"
+   },
+   "at": "day 54 11:43",
+   "pos": [
+    3.6,
+    -0.9
+   ],
+   "active": {
+    "mbx_m04": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 26,
+   "step": [
+    "use",
+    "mbx_m_divboard"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 14,
+    "logged": [
+     "The diversion board inside the East Gate. Two claims pinned side by side: the Watch's (\"Ford crossing: one low hour each morning\") and Brookfield's (\"Household supply as before\"). Under them, in the protocol's stamped letters: \"PRIORITY BY REGISTER. VARLEY HOUSEHOLD: INSPECTION IN DEFAULT.\""
+    ]
+   },
+   "at": "day 54 13:25",
+   "pos": [
+    40.7,
+    10.1
+   ],
+   "active": {
+    "mbx_m04": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 27,
+   "step": [
+    "use",
+    "mbx_m_branches"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 18,
+    "logged": [
+     "Just outside the East Gate the brook splits at the diversion. The town branch runs a hand deep; the ford branch, toward the road, runs past a knee mark painted on a post. Neither is what the board's old list expects. Upstream, the brook itself looks thin.",
+     "Where the Water Waits: Ask the households (Hobb Varley: the Brookfield fields on the East Road, 06:00–12:00) and the patrol (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00) what each needs."
+    ]
+   },
+   "at": "day 54 15:14",
+   "pos": [
+    45.1,
+    -4.1
+   ],
+   "active": {
+    "mbx_m04": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 28,
+   "step": [
+    "talk",
+    "hobb",
+    "Brookfield need"
+   ],
+   "tries": 2,
+   "res": {
+    "line": "Hobb Varley: \"Water for the house, the beasts and the beans, same as always.\" Hobb leans on his spade. \"Since the wards settled, the brook below our place runs thin, and the notice on the board says the Varley household is in default on an inspection. I never had an inspection to do. Nobody ever told me I had one.\"",
+    "offered": [
+     "◆ You look like a man who isn't sleeping.",
+     "◆ What does Brookfield need from the brook?",
+     "Buy and sell"
+    ],
+    "who": "Hobb Varley, farmer"
+   },
+   "at": "day 55 07:49",
+   "pos": [
+    97.6,
+    15.6
+   ],
+   "active": {
+    "mbx_m04": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 29,
+   "step": [
+    "talk",
+    "renn",
+    "patrol need"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Captain Ilsa Renn of the Watch: \"An hour each morning when the ford is knee-deep, not waist-deep. That's all.\" Renn spreads her hands. \"I won't take water from people to get it. But a patrol that can't cross is a road nobody watches.\"",
+    "offered": [
+     "◆ Is the roster right?",
+     "◆ What does the patrol need at the ford?",
+     "Hand in raider tags (6)"
+    ],
+    "who": "Captain Ilsa Renn of the Watch"
+   },
+   "at": "day 55 08:13",
+   "pos": [
+    3.9,
+    29.8
+   ],
+   "active": {
+    "mbx_m04": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 30,
+   "step": [
+    "talk",
+    "renn",
+    "Start at the crossing",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Captain Ilsa Renn of the Watch: \"The crossing, then.\" She writes the allocation on the board herself. \"Hobb gets his barrels. Walk the ford with my people; it starts there.\"",
+    "offered": [
+     "◆ Is the roster right?",
+     "? Does anyone go without drinking water meanwhile?",
+     "? What does starting upstream with the water users cost?",
+     "? And starting at the crossing with the patrol?",
+     "? Let it hold as it is for now.",
+     "⚑ Start upstream with the water users; the ford gets one low hour at dawn. (final)",
+     "⚑ Start at the crossing with the patrol; the households get a water cart. (final)",
+     "Hand in raider tags (6)"
+    ],
+    "who": "Captain Ilsa Renn of the Watch"
+   },
+   "at": "day 55 08:14",
+   "pos": [
+    3.9,
+    29.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 31,
+   "step": [
+    "chain",
+    "M05"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 55 08:14",
+   "pos": [
+    3.9,
+    29.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 32,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     55,
+     10
+    ]
+   },
+   "at": "day 55 10:14",
+   "pos": [
+    -19.5,
+    -4.5
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 33,
+   "step": [
+    "talk",
+    "lira",
+    "help me measure"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Yes. Go where Renn's allocation says the inspection starts: the East Road ford. Bring me what you see, and I'll find the last time anyone signed for it.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ The brook is blocked somewhere. Will you help me measure it?"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 55 11:55",
+   "pos": [
+    -30.6,
+    19.8
+   ],
+   "active": {
+    "mbx_m05": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 34,
+   "step": [
+    "use",
+    "mbx_m_ford"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 24,
+    "logged": [
+     "With Renn's patrol you wade the ford by its marker posts. Downstream of the crossing, a stone channel that should carry the brook's overflow back is dry and silted, so the ford holds all the water there is. Wedged in the channel mouth, a rotted plank: \"BROOK CREW\". A guard shrugs. \"Before my time. Before anybody's.\"",
+     "The Measure of a Promise: Compare the blocked channel with its last signed inspection, in the archive with Tolan (Counting House counter, 07:00–19:00)."
+    ]
+   },
+   "at": "day 55 12:21",
+   "pos": [
+    69.8,
+    8.6
+   ],
+   "active": {
+    "mbx_m05": 1
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 35,
+   "step": [
+    "talk",
+    "tolan",
+    "last inspected"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tolan: \"The Brook Crew, every spring.\" A drawer, a dusty folder. \"Last signature: thirty-one years ago. Then a letter: the Brook Crew reassigned to the palisade after the bad winter, 'inspection duties to follow'. They never followed.\" A long pause. \"The protocol still expects the inspection. When it doesn't come, it looks for whoever is nearest the channel on its list, and finds the Varleys.\"",
+    "offered": [
+     "◆ You look like a man with a page that bothers him.",
+     "◆ When was the brook channel last inspected, and by whom?",
+     "The debt book and the Trust"
+    ],
+    "who": "Tolan, Aldric's clerk"
+   },
+   "at": "day 55 12:34",
+   "pos": [
+    21,
+    -9.9
+   ],
+   "active": {
+    "mbx_m05": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 36,
+   "step": [
+    "use",
+    "mbx_m_sluice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 16,
+    "logged": [
+     "You close the old priority gate. (1 of 3; take your time; the next is to drop the latch.)"
+    ]
+   },
+   "at": "day 55 14:14",
+   "pos": [
+    45.2,
+    -0.3
+   ],
+   "active": {
+    "mbx_m05": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 37,
+   "step": [
+    "use",
+    "mbx_m_sluice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 20,
+    "logged": [
+     "You drink, refill, drink again. Thirst is a quiet thief.",
+     "You drop the latch. (2 of 3; take your time; the next is to hang the inspection tag.)"
+    ]
+   },
+   "at": "day 55 17:06",
+   "pos": [
+    45.2,
+    -0.2
+   ],
+   "active": {
+    "mbx_m05": 2
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 38,
+   "step": [
+    "use",
+    "mbx_m_sluice"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 14,
+    "logged": [
+     "You hang the inspection tag. The old instruction is isolated: the gate no longer obeys the register, and the stamped notice on the board reads \"INSPECTION: SUSPENDED, CHECK MANUALLY\". Nobody is in default now.",
+     "The Measure of a Promise: Decide what holds the brook now, with Lira (Lira: the Spire steps, 07:00–20:00)."
+    ]
+   },
+   "at": "day 55 18:57",
+   "pos": [
+    45.1,
+    -0.2
+   ],
+   "active": {
+    "mbx_m05": 3
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 39,
+   "step": [
+    "talk",
+    "lira",
+    "Keep the channel isolated",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Isolated, the ditch for now.\" She writes the card. \"Slower, and safe, and honest about both.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "? Is the Varley household in default?",
+     "? What would a manual bypass mean?",
+     "? And keeping the channel isolated?",
+     "? Let me think.",
+     "⚑ Open a manual bypass, with a weekly signed inspection posted. (final)",
+     "⚑ Keep the channel isolated; Brookfield takes the longer field ditch. (final)"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 56 07:18",
+   "pos": [
+    -31.6,
+    19.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 40,
+   "step": [
+    "chain",
+    "E"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 56 07:18",
+   "pos": [
+    -31.6,
+    19.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 41,
+   "step": [
+    "go",
+    250,
+    12.5,
+    "Ashford high street"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "cap",
+    "sec": 1800,
+    "nav": {
+     "failures": 0,
+     "last": null,
+     "stuckEvents": 0,
+     "via": null
+    }
+   },
+   "at": "day 56 08:12",
+   "pos": [
+    206.1,
+    11.3
+   ],
+   "active": {},
+   "hp": 86,
+   "collapses": 13
+  },
+  {
+   "i": 42,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     56,
+     10
+    ]
+   },
+   "at": "day 56 10:14",
+   "pos": [
+    -23.4,
+    -6.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 43,
+   "step": [
+    "talk",
+    "greta",
+    "bathhouse is half empty"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Greta Holm: \"Low at my end, full at Harl's.\" Greta wrings a cloth harder than it needs. \"The gauge at the bridge says the leat takes less than it did. So where does it go? Past his allotment, that's where. I don't want a fight. I want my tubs full.\"",
+    "offered": [
+     "◆ The bathhouse is half empty. Is the leat low?"
+    ],
+    "who": "Greta Holm, bathhouse keeper"
+   },
+   "at": "day 56 12:58",
+   "pos": [
+    294.3,
+    18.9
+   ],
+   "active": {
+    "mbx_e01": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 44,
+   "step": [
+    "use",
+    "mbx_eg_gauge"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 78,
+    "logged": [
+     "A new gauge board on a fresh oak post at the leat head, its feet painted to the post's own ground line, not the abutment's. A chalked note in Edda's hand: \"Refitted after the storm. Reads from the new post.\""
+    ]
+   },
+   "at": "day 56 16:14",
+   "pos": [
+    216.6,
+    0.7
+   ],
+   "active": {
+    "mbx_e01": 0
+   },
+   "hp": 100,
+   "collapses": 13
+  },
+  {
+   "i": 45,
+   "step": [
+    "use",
+    "mbx_eg_mount"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 52,
+    "logged": [
+     "One less thing in the Vale. (Ash Road Crossbowman)",
+     "On the bridge's east abutment, four rusted bolt holes where the old gauge hung, and a painted flood line above them: \"SPRING FLOOD, THE YEAR OF THE WARDS\". The old scale itself is under the water now. A rubbing of it, taken when it was fitted, is pinned inside the watch hut's door; you read that instead.",
+     "The Upstream Mark: Hear Old Harl (Old Harl: his bench on Ashford high street, 09:00–19:00) and Greta (Greta: the Ashford bathhouse, 06:00–22:00); ask Lira whether the two gauges can be compared (Lira: the Spire steps in Millbrook, 07:00–20:00)."
+    ]
+   },
+   "at": "day 57 10:24",
+   "pos": [
+    216.7,
+    7.3
+   ],
+   "active": {
+    "mbx_e01": 1
+   },
+   "hp": 74,
+   "collapses": 14
+  },
+  {
+   "i": 46,
+   "step": [
+    "talk",
+    "harl",
+    "allotment takes"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Old Harl: \"Does she.\" Harl takes his pipe out. \"I take one bucket at dawn for the beans and one at dusk. Same as for twenty years. The leat used to sing past my gate. Since the storm it mutters.\" He sounds more sad than cross. \"Somebody should look at it. Not at me.\"",
+    "offered": [
+     "◆ Greta thinks your allotment takes the bathhouse's water."
+    ],
+    "who": "Old Harl, retired miner"
+   },
+   "at": "day 57 13:30",
+   "pos": [
+    263.6,
+    16.4
+   ],
+   "active": {
+    "mbx_e01": 1
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 47,
+   "step": [
+    "talk",
+    "greta",
+    "what the bathhouse gets"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Greta Holm: \"Four tubs by noon before the storm. Two now, and the second slow.\" She counts on wet fingers. \"I wrote it down. I'm not making it up. I just may have guessed who to blame.\"",
+    "offered": [
+     "◆ Tell me what the bathhouse gets now, against before."
+    ],
+    "who": "Greta Holm, bathhouse keeper"
+   },
+   "at": "day 57 18:26",
+   "pos": [
+    294.1,
+    19
+   ],
+   "active": {
+    "mbx_e01": 1
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 48,
+   "step": [
+    "talk",
+    "lira",
+    "compared with the new one"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Not as they stand.\" Lira sketches it. \"The old scale was bolted to the abutment; the new one is on a fresh post a hand higher. Same water, lower number. A low reading now isn't a low flow then. If somebody wants to know what the leat carries, measure it once, together, at one place.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ Can a reading from the old gauge be compared with the new one?"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 58 07:10",
+   "pos": [
+    -30.6,
+    22
+   ],
+   "active": {
+    "mbx_e01": 2
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 49,
+   "step": [
+    "talk",
+    "garrow",
+    "Suspend the complaint",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Reeve Hollis Garrow: \"Suspended, pending a joint measurement.\" He writes it on the board in a plain hand. \"Uncertain, not guilty. That's the word.\"",
+    "offered": [
+     "◆ A dispatch from Millbrook's Watch.",
+     "? So did Harl take the water?",
+     "? What would suspending the complaint mean?",
+     "? And a provisional allocation?",
+     "? Let me think.",
+     "⚑ Suspend the complaint until a joint measurement; nobody's share changes. (final)",
+     "⚑ A provisional share for the bathhouse, reviewed in seven days. (final)"
+    ],
+    "who": "Reeve Hollis Garrow"
+   },
+   "at": "day 58 09:58",
+   "pos": [
+    263.9,
+    -13.1
+   ],
+   "active": {},
+   "hp": 91,
+   "collapses": 14
+  },
+  {
+   "i": 50,
+   "step": [
+    "at",
+    1,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     57,
+     10
+    ]
+   },
+   "at": "day 58 09:58",
+   "pos": [
+    263.9,
+    -13.1
+   ],
+   "active": {},
+   "hp": 91,
+   "collapses": 14
+  },
+  {
+   "i": 51,
+   "step": [
+    "talk",
+    "tam",
+    "clear Ashford"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tam Ferrow: \"We did. The mine crew, every spring, as part of our wash share.\" Tam shrugs at the empty quay. \"No mine, no crew, no clearing. I'd wager it's silted behind Hale's yard, where it runs under the lane. I'll do the digging. Somebody has to ask before we go anywhere near a gunsmith's range.\"",
+    "offered": [
+     "◆ Who used to clear Ashford's leat?"
+    ],
+    "who": "Tam Ferrow, miner"
+   },
+   "at": "day 58 12:35",
+   "pos": [
+    222.7,
+    44.9
+   ],
+   "active": {
+    "mbx_e02": 0
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 52,
+   "step": [
+    "use",
+    "mbx_eg_lane"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 20,
+    "logged": [
+     "Through the iron grating in the lane, the culvert under the street is choked with silt and old leaves, a hand below the top. Beyond it, toward the gunsmith's yard, the water barely moves.",
+     "A Channel for Two: Ask Corwin Hale about a short, scheduled crossing of his yard (Corwin Hale: his shop in Ashford, 08:00–18:00); close the leat at its sluice so the channel is safe to work."
+    ]
+   },
+   "at": "day 58 12:56",
+   "pos": [
+    276.1,
+    -6.3
+   ],
+   "active": {
+    "mbx_e02": 1
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 53,
+   "step": [
+    "talk",
+    "corwin",
+    "cross your yard"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Corwin Hale: \"Across the proving yard?\" Corwin wipes his hands slowly. \"On a Tuesday morning, nine to eleven, range cold, every gun locked, and the crew sweeps my yard when they're done. That I'll agree to. Any other time, no, and I'd rather you took the lane than argued.\"",
+    "offered": [
+     "◆ May the leat crew cross your yard, briefly, to reach the blocked culvert?",
+     "Buy and sell"
+    ],
+    "who": "Corwin Hale, gunsmith"
+   },
+   "at": "day 58 17:40",
+   "pos": [
+    279.4,
+    1.2
+   ],
+   "active": {
+    "mbx_e02": 1
+   },
+   "hp": 100,
+   "collapses": 14
+  },
+  {
+   "i": 54,
+   "step": [
+    "use",
+    "mbx_eg_sluice"
+   ],
+   "tries": 1,
+   "res": {
+    "done": "done:used",
+    "sec": 58,
+    "logged": [
+     "You turn the sluice wheel down until the gate seats. The leat below it falls to a trickle and then stops. Safe to work in. You hang the tag on the wheel: \"Shut for clearing. Do not open.\"",
+     "A Channel for Two: Decide the route with Tam (Tam Ferrow: the Ashford quay, 08:00–20:00)."
+    ]
+   },
+   "at": "day 59 12:44",
+   "pos": [
+    217.4,
+    -2.3
+   ],
+   "active": {
+    "mbx_e02": 2
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 55,
+   "step": [
+    "talk",
+    "tam",
+    "The longer public route",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tam Ferrow: \"The long way, then. Muddier and nobody's favour.\" He seems almost pleased. \"Two days.\"",
+    "offered": [
+     "? What does the short way through Hale's yard cost?",
+     "? And the long way round by the lane?",
+     "? Not yet.",
+     "⚑ The short crossing on Hale's terms, paid back in a morning's carrying. (final)",
+     "⚑ The longer public route, by the lane hatch; nobody's yard. (final)"
+    ],
+    "who": "Tam Ferrow, miner"
+   },
+   "at": "day 59 16:19",
+   "pos": [
+    222.6,
+    45
+   ],
+   "active": {
+    "mbx_e02": 3
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 56,
+   "step": [
+    "at",
+    3,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     61,
+     10
+    ]
+   },
+   "at": "day 61 10:01",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_e02": 3
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 57,
+   "step": [
+    "use",
+    "mbx_eg_lane"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 72,
+    "logged": [
+     "It drops and stays down. (Ash Road Crossbowman)",
+     "Done. Breathe. (Ash Road Crossbowman)",
+     "The culvert is clear. Tam's crew worked back from the lane hatch over two muddy days. The leat runs under the lane again.",
+     "Task complete: A Channel for Two. The leat runs full to the bathhouse again. The block was silt, not a neighbour.",
+     "Tam's crew, still muddy, are buying each other drinks at the Drowned Lantern. The leat is singing past Harl's gate again."
+    ]
+   },
+   "at": "day 61 12:53",
+   "pos": [
+    276,
+    -6.1
+   ],
+   "active": {},
+   "hp": 62,
+   "collapses": 15
+  },
+  {
+   "i": 58,
+   "step": [
+    "talk",
+    "garrow",
+    "still lists the ore-wash"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Reeve Hollis Garrow: \"It does, and the new family by the north lane has a letter pinned under it asking for any share at all.\" Garrow sighs. \"Moving three shares is easy. Agreeing what the rule is next time somebody moves in is not.\"",
+    "offered": [
+     "◆ A dispatch from Millbrook's Watch.",
+     "◆ The board still lists the ore-wash."
+    ],
+    "who": "Reeve Hollis Garrow"
+   },
+   "at": "day 62 08:26",
+   "pos": [
+    263.9,
+    -13.3
+   ],
+   "active": {
+    "mbx_e03": 0
+   },
+   "hp": 77,
+   "collapses": 15
+  },
+  {
+   "i": 59,
+   "step": [
+    "talk",
+    "tam",
+    "Copper Hollow wash"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tam Ferrow: \"Not a drop. The lift house is shut and the trough's cracked. Three shares on a board for a trough full of leaves.\" He shakes his head. \"Give them to people.\"",
+    "offered": [
+     "◆ Does the Copper Hollow wash still draw its shares?"
+    ],
+    "who": "Tam Ferrow, miner"
+   },
+   "at": "day 62 08:45",
+   "pos": [
+    225.7,
+    43.1
+   ],
+   "active": {
+    "mbx_e03": 0
+   },
+   "hp": 80,
+   "collapses": 15
+  },
+  {
+   "i": 60,
+   "step": [
+    "use",
+    "mbx_eg_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 66,
+    "logged": [
+     "Ashford's allocation board, on the Reeve's Hall front. \"Copper Hollow ore-wash: 3 shares.\" Below that, the street cistern, the bathhouse and Old Harl. Pinned under it, a letter from the new household by the north lane: \"Two grown, one small. Drinking, cooking, washing. Any share will do.\" It names no hours and no habits, and nobody asked for any. \"Bathhouse complaint: suspended pending a joint measurement. Uncertain, not guilty.\"",
+     "The Share Nobody Drank: Garrow posts a trial allocation for one day; check the board the next day to see how it went."
+    ]
+   },
+   "at": "day 62 11:57",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {
+    "mbx_e03": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 61,
+   "step": [
+    "use",
+    "mbx_eg_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 2,
+    "logged": [
+     "Ashford's allocation board, on the Reeve's Hall front. Trial allocation posted for tomorrow: the wash's three shares to the street and the new household. Results to be written here. Pinned under it, a letter from the new household by the north lane: \"Two grown, one small. Drinking, cooking, washing. Any share will do.\" It names no hours and no habits, and nobody asked for any. \"Bathhouse complaint: suspended pending a joint measurement. Uncertain, not guilty.\""
+    ]
+   },
+   "at": "day 62 12:01",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {
+    "mbx_e03": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 62,
+   "step": [
+    "at",
+    4,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     63,
+     10
+    ]
+   },
+   "at": "day 63 10:20",
+   "pos": [
+    -19.2,
+    -5.2
+   ],
+   "active": {
+    "mbx_e03": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 63,
+   "step": [
+    "use",
+    "mbx_eg_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 68,
+    "logged": [
+     "It falls. Your hands are shaking. (Ash Road Crossbowman)",
+     "Ashford's allocation board, on the Reeve's Hall front. Trial day, recorded: the wash's three shares went to the street and the new household. Every present household's minimum first. Then the emergency share: 2 of 12. the street cistern (most households): 6 (minimum 6); the bathhouse: 2 (minimum 2); Old Harl's house and allotment: 1 (minimum 1); the new household by the north lane: 1 (minimum 1). Every listed minimum is met. Nobody went below a minimum. Pinned under it, a letter from the new household by the north lane: \"Two grown, one small. Drinking, cooking, washing. Any share will do.\" It names no hours and no habits, and nobody asked for any. \"Bathhouse complaint: suspended pending a joint measurement. Uncertain, not guilty.\"",
+     "The Share Nobody Drank: Choose the rule for the future with Reeve Garrow (Reeve Garrow: the Reeve's Hall in Ashford, 08:00–17:00)."
+    ]
+   },
+   "at": "day 63 13:00",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {
+    "mbx_e03": 2
+   },
+   "hp": 75,
+   "collapses": 15
+  },
+  {
+   "i": 64,
+   "step": [
+    "talk",
+    "garrow",
+    "Every present household",
+    true
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Reeve Hollis Garrow: \"Households first.\" He rewrites the board from the top. \"And under it, plainly, what that leaves for a fire or a flood.\"",
+    "offered": [
+     "◆ A dispatch from Millbrook's Watch.",
+     "? What does \"emergency share first\" promise, and what doesn't it?",
+     "? And \"every household's minimum first\"?",
+     "? Let me talk to people first.",
+     "⚑ Emergency share first, then households. (final)",
+     "⚑ Every present household's minimum first, then the reserve. (final)"
+    ],
+    "who": "Reeve Hollis Garrow"
+   },
+   "at": "day 64 08:48",
+   "pos": [
+    263.9,
+    -13.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 65,
+   "step": [
+    "at",
+    5,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     61,
+     10
+    ]
+   },
+   "at": "day 64 08:48",
+   "pos": [
+    263.9,
+    -13.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 66,
+   "step": [
+    "talk",
+    "lira",
+    "leat is running again"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Good. Now it will silt up again.\" Lira smiles slightly. \"Every repair is a promise somebody has to keep. Who keeps this one, and who do people go to when it fails? If nobody is named, it's nobody.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ The Ashford leat is running again."
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 64 10:30",
+   "pos": [
+    -30.6,
+    19.8
+   ],
+   "active": {
+    "mbx_e04": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 67,
+   "step": [
+    "use",
+    "mbx_eg_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 66,
+    "logged": [
+     "Ashford's allocation board, on the Reeve's Hall front. Rule: Every present household's minimum first. Then the emergency share: 2 of 12. the street cistern (most households): 6 (minimum 6); the bathhouse: 2 (minimum 2); Old Harl's house and allotment: 1 (minimum 1); the new household by the north lane: 1 (minimum 1). Every listed minimum is met. \"Bathhouse complaint: suspended pending a joint measurement. Uncertain, not guilty.\" Last week's cycle, written up: every share delivered, nobody short."
+    ]
+   },
+   "at": "day 64 13:11",
+   "pos": [
+    269.8,
+    -1.1
+   ],
+   "active": {
+    "mbx_e04": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 68,
+   "step": [
+    "talk",
+    "edda",
+    "check the leat gauge"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Corporal Edda Strand: \"Each week, paid, and I can say no to a week if the bridge needs me.\" Edda considers the river. \"Then yes. I read that gauge every morning anyway.\"",
+    "offered": [
+     "◆ Would you check the leat gauge and the board each week, paid?",
+     "Hand in Ash Road tags (6)"
+    ],
+    "who": "Corporal Edda Strand, bridge watch"
+   },
+   "at": "day 64 17:40",
+   "pos": [
+    217.5,
+    8.3
+   ],
+   "active": {
+    "mbx_e04": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 69,
+   "step": [
+    "talk",
+    "tam",
+    "stand in for Edda"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tam Ferrow: \"Stand in, yes. Be the only one, no.\" Tam nods. \"Write my name second.\"",
+    "offered": [
+     "◆ Would you stand in for Edda when the bridge keeps her?"
+    ],
+    "who": "Tam Ferrow, miner"
+   },
+   "at": "day 64 17:50",
+   "pos": [
+    225.6,
+    42.9
+   ],
+   "active": {
+    "mbx_e04": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 70,
+   "step": [
+    "talk",
+    "garrow",
+    "Tam as paid leat-keeper",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Reeve Hollis Garrow: \"A keeper, then.\" He posts it beside the rule. \"With both names, and the money it comes from.\"",
+    "offered": [
+     "◆ A dispatch from Millbrook's Watch.",
+     "? What would a rotating inspection cost?",
+     "? And a contracted keeper?",
+     "? I'll come back to this.",
+     "⚑ A rotating inspection, Edda then Tam, paid weekly; appeals to the Reeve. (final)",
+     "⚑ Tam as paid leat-keeper with published checks; Edda as backup and appeal. (final)"
+    ],
+    "who": "Reeve Hollis Garrow"
+   },
+   "at": "day 65 08:28",
+   "pos": [
+    263.9,
+    -13.3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 71,
+   "step": [
+    "at",
+    6,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     62,
+     10
+    ]
+   },
+   "at": "day 65 08:28",
+   "pos": [
+    263.9,
+    -13.3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 72,
+   "step": [
+    "use",
+    "mbx_eg_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 66,
+    "logged": [
+     "Cold water, no soap. Better than nothing, and you feel human again.",
+     "Ashford's allocation board, on the Reeve's Hall front. Rule: Every present household's minimum first. Then the emergency share: 2 of 12. the street cistern (most households): 6 (minimum 6); the bathhouse: 2 (minimum 2); Old Harl's house and allotment: 1 (minimum 1); the new household by the north lane: 1 (minimum 1). Every listed minimum is met. \"Bathhouse complaint: suspended pending a joint measurement. Uncertain, not guilty.\" \"Leat-keeper: Tam Ferrow, two crowns a week, checks posted here. Backup and appeals: Corporal Edda Strand.\""
+    ]
+   },
+   "at": "day 65 11:32",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 73,
+   "step": [
+    "expect",
+    "E done",
+    "mbx_e04"
+   ],
+   "tries": 0,
+   "res": {
+    "quest": "mbx_e04",
+    "state": "done"
+   },
+   "at": "day 65 11:32",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 74,
+   "step": [
+    "chain",
+    "W"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 65 11:32",
+   "pos": [
+    269.7,
+    -1.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 75,
+   "step": [
+    "use",
+    "west_gate"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 10,
+    "logged": [
+     "The padlock gives with a shriek of rust. You lift the bar and put your shoulder to the gate; it groans open on nine years of weeds. West: heath, a road, and a long way off, the glint of a lake.",
+     "The Sealed Gate: Follow the West Road over the heath to Fernhollow, on Lake Hallow."
+    ]
+   },
+   "at": "day 65 15:46",
+   "pos": [
+    -40.6,
+    4.6
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 76,
+   "step": [
+    "go",
+    -258,
+    14,
+    "Fernhollow"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:arrived",
+    "sec": 68
+   },
+   "at": "day 65 19:21",
+   "pos": [
+    -255.3,
+    14.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 77,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     66,
+     10
+    ]
+   },
+   "at": "day 66 10:14",
+   "pos": [
+    -19,
+    -5
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 78,
+   "step": [
+    "talk",
+    "nettle",
+    "off the road"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Nettle Smeath: \"Because the road has a hole in it, near enough.\" Nettle doesn't look up from the fire. \"The culvert by the village sags. We go round, on the grass. Then the headwoman's men tell us we're tearing up the verge, and the road wage goes to mending a stretch we can't use. Go and look. Walk it the way we do.\"",
+    "offered": [
+     "◆ Your clamp has gone cold. Where is your husband?",
+     "◆ Your carts come into Fernhollow off the road. Why?"
+    ],
+    "who": "Nettle Smeath, charcoal burner"
+   },
+   "at": "day 66 12:25",
+   "pos": [
+    -104,
+    -24.3
+   ],
+   "active": {
+    "mbx_w01": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 79,
+   "step": [
+    "use",
+    "mbx_wr_detour"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 34,
+    "logged": [
+     "You follow the worn grass track south round the culvert and back up onto the road: about 40 paces more than the straight way, with a steep, rutted pull up the bank at the end. Wheel marks run every which way."
+    ]
+   },
+   "at": "day 66 13:01",
+   "pos": [
+    -243.2,
+    17.8
+   ],
+   "active": {
+    "mbx_w01": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 80,
+   "step": [
+    "use",
+    "mbx_wr_culvert"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 64,
+    "logged": [
+     "One less thing in the Vale. (Thornwood Wolf)",
+     "Done. Breathe. (Thornwood Wolf)",
+     "It falls. Your hands are shaking. (Thornwood Wolf)",
+     "From behind a rail at the roadside: the culvert's stone mouth has slumped and the road above it dips a hand's depth. A carved work marker beside it reads \"MENDED, SPRING, YEAR OF THE LONG RAIN\". Nothing since. You don't need to go down to it.",
+     "A Road Worn Crooked: Ask Orla Hesk which stretch the road wage pays for (Orla Hesk: the longhouse in Fernhollow, 07:00–16:00); ask Nettle which way the carts really go (Nettle Smeath: the Smeaths' camp on the heath, 06:00–22:00)."
+    ]
+   },
+   "at": "day 66 17:42",
+   "pos": [
+    -239.7,
+    14.1
+   ],
+   "active": {
+    "mbx_w01": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 81,
+   "step": [
+    "talk",
+    "hesk",
+    "road wage pay"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Orla Hesk: \"The road as the map draws it. Straight over the culvert.\" Hesk unrolls it on the longhouse table. \"The map is older than me. The carts went round before I was headwoman. I fined two carters last spring for the verge.\" She stops. \"Ah.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "◆ Which stretch does the road wage pay to mend?"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 67 08:28",
+   "pos": [
+    -276.4,
+    -11.1
+   ],
+   "active": {
+    "mbx_w01": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 82,
+   "step": [
+    "talk",
+    "nettle",
+    "really go"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Nettle Smeath: \"South round the culvert, over the grass and back. About forty paces more, and a hard pull up the bank when it's wet.\" He shrugs. \"Nobody wants the verge. We want to not tip over.\"",
+    "offered": [
+     "◆ Your clamp has gone cold. Where is your husband?",
+     "◆ Which way do the carts really go, and how much further is it?"
+    ],
+    "who": "Nettle Smeath, charcoal burner"
+   },
+   "at": "day 67 09:09",
+   "pos": [
+    -106.8,
+    -27
+   ],
+   "active": {
+    "mbx_w01": 2
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 83,
+   "step": [
+    "talk",
+    "hesk",
+    "Mark the detour officially",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Orla Hesk: \"Marked.\" She amends the map in red. \"The road is where the road is.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "? Do the carters owe a fine for the verge?",
+     "? What would marking the detour officially do?",
+     "? And closing the bad stretch?",
+     "? Let me think on it.",
+     "⚑ Mark the detour officially and move the wage to it while the culvert is surveyed. (final)",
+     "⚑ Close the sagging stretch; staff the detour on market days. (final)"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 67 11:53",
+   "pos": [
+    -276.4,
+    -10.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 84,
+   "step": [
+    "at",
+    1,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     67,
+     10
+    ]
+   },
+   "at": "day 67 11:53",
+   "pos": [
+    -276.4,
+    -10.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 85,
+   "step": [
+    "talk",
+    "nettle",
+    "Where's your cart"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Nettle Smeath: \"Behind the longhouse, wheel off, held as evidence.\" Nettle laughs without much in it. \"Evidence of what my cart did on their culvert. I need it to carry the charcoal to pay for mending it. They need it to prove the culvert broke it. We're both right and I'm the one sitting here.\"",
+    "offered": [
+     "◆ Your clamp has gone cold. Where is your husband?",
+     "◆ Where's your cart?"
+    ],
+    "who": "Nettle Smeath, charcoal burner"
+   },
+   "at": "day 67 16:06",
+   "pos": [
+    -104,
+    -24.3
+   ],
+   "active": {
+    "mbx_w02": 0
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 86,
+   "step": [
+    "use",
+    "mbx_wr_cart"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 98,
+    "logged": [
+     "Nettle's charcoal cart, propped on blocks beside the longhouse. One wheel joint has sheared clean across; the joint on the other side is whole. You lay a sheet over each and rub them with charcoal from the cart's own bed: two tracings, signed and dated, that will outlast the cart.",
+     "The Cart Left Standing: Show the tracing to Dorran in Millbrook (the forge, 07:00–18:00)."
+    ]
+   },
+   "at": "day 67 19:21",
+   "pos": [
+    -282.8,
+    1.6
+   ],
+   "active": {
+    "mbx_w02": 1
+   },
+   "hp": 100,
+   "collapses": 15
+  },
+  {
+   "i": 87,
+   "step": [
+    "talk",
+    "dorran",
+    "read a cart joint"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Dorran Kade: \"From this? Easily.\" Dorran lays the two tracings side by side. \"The good joint is pegged and sound. The broken one sheared across the grain, all at once, the way it does when a wheel drops into a hole with a load on. Not rot, not neglect. A bump it was never built for.\" He signs the corner. \"Tell them a smith said so.\"",
+    "offered": [
+     "◆ That new well bucket of yours. How heavy is it full?",
+     "◆ Can you read a cart joint from a tracing?",
+     "Gear and repairs"
+    ],
+    "who": "Dorran Kade, blacksmith"
+   },
+   "at": "day 68 09:37",
+   "pos": [
+    24.2,
+    18.5
+   ],
+   "active": {
+    "mbx_w02": 2
+   },
+   "hp": 100,
+   "collapses": 16
+  },
+  {
+   "i": 88,
+   "step": [
+    "talk",
+    "hesk",
+    "Release the cart with a temporary wheel",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Orla Hesk: \"Released, half loads, new wheel on the first.\" She files the tracing. \"And it says why it broke.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "? Does the cart itself need to stay held now?",
+     "? What would a load limit mean for Nettle?",
+     "? And a shared cart?",
+     "? Not yet.",
+     "⚑ Release the cart with a temporary wheel and a half-load limit until its repair date. (final)"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 68 11:56",
+   "pos": [
+    -276.4,
+    -11.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 16
+  },
+  {
+   "i": 89,
+   "step": [
+    "at",
+    2,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     68,
+     10
+    ]
+   },
+   "at": "day 68 11:56",
+   "pos": [
+    -276.4,
+    -11.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 16
+  },
+  {
+   "i": 90,
+   "step": [
+    "talk",
+    "marra",
+    "marsh boardwalk safe"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Marra Quill: \"Today? Yes. I walked it last week.\" Marra frowns. \"But the certificate at the head of it was signed in a hurry when the old inspector left, and it has a line for the next inspection with nobody's name in it. Sound now isn't sound next spring.\"",
+    "offered": [
+     "◆ Is the marsh boardwalk safe?"
+    ],
+    "who": "Marra Quill, boatwright"
+   },
+   "at": "day 69 12:27",
+   "pos": [
+    -289.3,
+    10.9
+   ],
+   "active": {
+    "mbx_w03": 0
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 91,
+   "step": [
+    "use",
+    "mbx_wr_trestle"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 58,
+    "logged": [
+     "The first trestle at the boardwalk's head, on dry ground: oak piles branded with an inspector's mark and three dates, the last two springs ago. The timber is hard under your thumbnail. Out over the reeds the boards run on, level."
+    ]
+   },
+   "at": "day 69 15:31",
+   "pos": [
+    -261.5,
+    58.1
+   ],
+   "active": {
+    "mbx_w03": 0
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 92,
+   "step": [
+    "use",
+    "mbx_wr_cert"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 58,
+    "logged": [
+     "A certificate nailed to a post at the boardwalk's head: \"Sound for foot traffic and hand-carts.\" Signed in a rush. Underneath: \"Next inspection: ____ by ____.\"",
+     "What Holds the Bridge: Ask Marra to show what the boardwalk will take (Marra Quill: her boat shed in Fernhollow, 07:00–18:00); ask Captain Renn what the patrols advise (the South Gate in Millbrook, 06:00–23:00)."
+    ]
+   },
+   "at": "day 69 20:51",
+   "pos": [
+    -260.5,
+    55.8
+   ],
+   "active": {
+    "mbx_w03": 1
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 93,
+   "step": [
+    "talk",
+    "marra",
+    "safely take"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Marra Quill: \"On the first span, with my sandbags, where it's shallow.\" She stacks four sacks on the boards, then six; the boards settle a finger's width and no more. \"Walkers and hand-carts, yes. A loaded charcoal cart, not till the piles are looked at properly. That's all I'll put my name to.\"",
+    "offered": [
+     "◆ Can you show me what the boardwalk will safely take?"
+    ],
+    "who": "Marra Quill, boatwright"
+   },
+   "at": "day 70 12:20",
+   "pos": [
+    -289.3,
+    10.9
+   ],
+   "active": {
+    "mbx_w03": 1
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 94,
+   "step": [
+    "talk",
+    "renn",
+    "Fernhollow boardwalk"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Captain Ilsa Renn of the Watch: \"Walk it, don't drive it, don't fight on it.\" Renn taps her map. \"If something comes at you out there, go back to the head and let it come to dry ground. Nobody's made to cross.\"",
+    "offered": [
+     "◆ Is the roster right?",
+     "◆ What do your patrols say about the Fernhollow boardwalk?",
+     "Hand in raider tags (6)"
+    ],
+    "who": "Captain Ilsa Renn of the Watch"
+   },
+   "at": "day 70 18:43",
+   "pos": [
+    1,
+    27.5
+   ],
+   "active": {
+    "mbx_w03": 2
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 95,
+   "step": [
+    "talk",
+    "hesk",
+    "reduced-load permit with Marra",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Orla Hesk: \"Marra's name on the line, walkers and hand-carts.\" She writes it out. \"Sound, and owned.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "? Is the boardwalk unsafe, then?",
+     "? What would a reduced-load permit mean?",
+     "? And diverting heavy traffic until a contracted inspection?",
+     "? I'll come back.",
+     "⚑ A reduced-load permit with Marra named as inspector. (final)",
+     "⚑ Divert carts by the lane until a contracted inspection. (final)"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 71 08:30",
+   "pos": [
+    -276.4,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 96,
+   "step": [
+    "at",
+    3,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     69,
+     10
+    ]
+   },
+   "at": "day 71 08:30",
+   "pos": [
+    -276.4,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 97,
+   "step": [
+    "talk",
+    "hesk",
+    "How will the road be paid"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Orla Hesk: \"That's the argument.\" Hesk sighs. \"Tobin wants a contract. Nettle wants no toll at all. Everybody wants the road mended. Get me both sums written plainly and I'll put them up.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "◆ How will the road be paid for now?"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 71 11:27",
+   "pos": [
+    -276.4,
+    -10.9
+   ],
+   "active": {
+    "mbx_w04": 0
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 98,
+   "step": [
+    "talk",
+    "tobin",
+    "cost to keep the road"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Tobin Crake: \"A day a week from me and a lad, eight crowns a week, plus timber in spring. A contract from the village fund, posted so everybody sees what they get.\" He folds his arms. \"Paid work, not favours.\"",
+    "offered": [
+     "◆ What would it cost to keep the road mended?"
+    ],
+    "who": "Tobin Crake, smith"
+   },
+   "at": "day 71 16:28",
+   "pos": [
+    -263.7,
+    28.2
+   ],
+   "active": {
+    "mbx_w04": 0
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 99,
+   "step": [
+    "talk",
+    "nettle",
+    "how would you pay"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Nettle Smeath: \"A levy on loads, not on people. A copper a cart, capped at a crown a week, whatever the carrier. Walkers free.\" He pokes the fire. \"If it must be.\"",
+    "offered": [
+     "◆ Your clamp has gone cold. Where is your husband?",
+     "◆ If the road must be paid for, how would you pay?"
+    ],
+    "who": "Nettle Smeath, charcoal burner"
+   },
+   "at": "day 71 17:07",
+   "pos": [
+    -105.9,
+    -23.4
+   ],
+   "active": {
+    "mbx_w04": 1
+   },
+   "hp": 100,
+   "collapses": 17
+  },
+  {
+   "i": 100,
+   "step": [
+    "talk",
+    "hesk",
+    "A capped levy",
+    true
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Orla Hesk: \"The levy, capped.\" She posts the free-crossing line first, at the top. \"And the contract behind it, if it ever falls short.\"",
+    "offered": [
+     "◆ Millbrook sends its regards. And asks why the post stopped.",
+     "? What does the levy cost, and who?",
+     "? And the public contract?",
+     "? Let me think.",
+     "⚑ A capped levy on loaded carts; walkers and essentials free. (final)",
+     "⚑ A scheduled public contract with Tobin; no toll at all. (final)"
+    ],
+    "who": "Orla Hesk, headwoman of Fernhollow"
+   },
+   "at": "day 72 08:06",
+   "pos": [
+    -276.4,
+    -11.2
+   ],
+   "active": {
+    "mbx_w04": 2
+   },
+   "hp": 55,
+   "collapses": 18
+  },
+  {
+   "i": 101,
+   "step": [
+    "at",
+    4,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     73,
+     9
+    ]
+   },
+   "at": "day 73 12:27",
+   "pos": [
+    -24.6,
+    -8
+   ],
+   "active": {
+    "mbx_w04": 2
+   },
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 102,
+   "step": [
+    "use",
+    "mbx_wr_board"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 54,
+    "logged": [
+     "Fernhollow's road board, where the Heath Road comes in. At the top, first: \"Anyone carrying water, food, medicine or the sick, and anyone who cannot pay, crosses free.\" \"Levy: one copper a loaded cart, no more than a crown a week. Shortfall three weeks running: contract replaces levy.\" First week: Tobin's shift done, paid, ticked. A walker with an empty purse went by without a word asked.",
+     "Task complete: The First Paid Crossing. The West's road dossier is complete: the road as used, evidence kept without stranding a carrier, a crossing owned, a budget posted, and free passage for anyone who can't pay."
+    ]
+   },
+   "at": "day 73 16:16",
+   "pos": [
+    -250.7,
+    15.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 103,
+   "step": [
+    "expect",
+    "W done",
+    "mbx_w04"
+   ],
+   "tries": 0,
+   "res": {
+    "quest": "mbx_w04",
+    "state": "done"
+   },
+   "at": "day 73 16:16",
+   "pos": [
+    -250.7,
+    15.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 104,
+   "step": [
+    "chain",
+    "GAP"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 73 16:16",
+   "pos": [
+    -250.7,
+    15.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 105,
+   "step": [
+    "at",
+    0,
+    9
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     74,
+     9
+    ]
+   },
+   "at": "day 74 09:21",
+   "pos": [
+    -19.1,
+    -5.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 106,
+   "step": [
+    "blast"
+   ],
+   "tries": 0,
+   "res": {
+    "before": [
+     76,
+     1,
+     false
+    ],
+    "attempts": [],
+    "set": {
+     "done": "done:used",
+     "sec": 58,
+     "logged": [
+      "One less thing in the Vale. (Shade Caster)",
+      "It falls. Your hands are shaking. (Shade Caster)",
+      "You pack the charge into a crack under the biggest boulder and light the fuse. It fizzes. 8 seconds. Walk."
+     ]
+    },
+    "walkAway": {
+     "done": "done:arrived",
+     "sec": 8
+    },
+    "open": true
+   },
+   "at": "day 74 10:51",
+   "pos": [
+    3.1,
+    119.6
+   ],
+   "active": {},
+   "hp": 85,
+   "collapses": 18
+  },
+  {
+   "i": 107,
+   "step": [
+    "chain",
+    "CO"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 74 10:51",
+   "pos": [
+    3.1,
+    119.6
+   ],
+   "active": {},
+   "hp": 85,
+   "collapses": 18
+  },
+  {
+   "i": 108,
+   "step": [
+    "go",
+    72,
+    334,
+    "Gullhaven quay"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:arrived",
+    "sec": 78
+   },
+   "at": "day 74 15:44",
+   "pos": [
+    73,
+    331.4
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 109,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     75,
+     10
+    ]
+   },
+   "at": "day 75 10:07",
+   "pos": [
+    -19.2,
+    -5.2
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 110,
+   "step": [
+    "talk",
+    "morwenna",
+    "harbour bell"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Morwenna Kitto: \"Mind it? We set our tea by it.\" Morwenna laughs, then doesn't. \"It rings at fixed times, fair or foul. Nobody looks up any more. One day it'll ring because it means it and we'll all go on gutting fish.\"",
+    "offered": [
+     "◆ Doesn't anybody mind the harbour bell?",
+     "Sell fish (she pays ×1.3)"
+    ],
+    "who": "Morwenna Kitto, fish auction"
+   },
+   "at": "day 75 13:14",
+   "pos": [
+    89.1,
+    361.2
+   ],
+   "active": {
+    "mbx_co01": 0
+   },
+   "hp": 65,
+   "collapses": 18
+  },
+  {
+   "i": 111,
+   "step": [
+    "use",
+    "mbx_co_bell"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 72,
+    "logged": [
+     "The board on the bell post shows nothing but a painted bell. The rope chart: \"Ring at 05:00, 06:30, 16:00 and 18:00, for the Register of the Pilchard Fleet.\" The register's pages are foxed; the last entry is forty years old."
+    ]
+   },
+   "at": "day 75 15:52",
+   "pos": [
+    49.1,
+    362.9
+   ],
+   "active": {
+    "mbx_co01": 0
+   },
+   "hp": 100,
+   "collapses": 18
+  },
+  {
+   "i": 112,
+   "step": [
+    "use",
+    "mbx_co_board"
+   ],
+   "tries": 1,
+   "res": {
+    "done": "done:used",
+    "sec": 92,
+    "logged": [
+     "It falls. Your hands are shaking. (Shade Caster)",
+     "It falls. Your hands are shaking. (Shade Caster)",
+     "Bree's departure board on her office wall: six boats, all named, chalked out between 05:00 and 07:00 and back between 16:00 and 19:00. No pilchard boats. None for forty years.",
+     "A Warning on a Clear Day: Ask what the bell means to the boats (Morwenna Kitto: the fish auction, 06:00–18:00) and to the keeper (Amos Trewin: the lighthouse on the headland, 06:00–22:00)."
+    ]
+   },
+   "at": "day 76 13:21",
+   "pos": [
+    55.1,
+    357.8
+   ],
+   "active": {
+    "mbx_co01": 1
+   },
+   "hp": 83,
+   "collapses": 19
+  },
+  {
+   "i": 113,
+   "step": [
+    "talk",
+    "morwenna",
+    "mean to the boats"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Morwenna Kitto: \"Nothing. It means it's four o'clock.\" She shrugs. \"When it rang for the pilchard boats it meant go now. The pilchard boats went with my grandmother.\"",
+    "offered": [
+     "◆ What does the bell mean to the boats now?",
+     "Sell fish (she pays ×1.3)"
+    ],
+    "who": "Morwenna Kitto, fish auction"
+   },
+   "at": "day 76 16:29",
+   "pos": [
+    85.1,
+    361.1
+   ],
+   "active": {
+    "mbx_co01": 1
+   },
+   "hp": 100,
+   "collapses": 19
+  },
+  {
+   "i": 114,
+   "step": [
+    "talk",
+    "trewin",
+    "supposed to warn"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Amos Trewin: \"Weather turning, a boat overdue, a light seen where no light should be.\" Trewin knocks out his pipe. \"That's what it's for. What it does is read an old register and ring for boats that don't exist. The bell's fine. The list is dead.\"",
+    "offered": [
+     "◆ You look worried, keeper.",
+     "◆ What is the harbour bell supposed to warn of?"
+    ],
+    "who": "Amos Trewin, lighthouse keeper"
+   },
+   "at": "day 77 13:11",
+   "pos": [
+    148,
+    384.3
+   ],
+   "active": {
+    "mbx_co01": 2
+   },
+   "hp": 67,
+   "collapses": 20
+  },
+  {
+   "i": 115,
+   "step": [
+    "talk",
+    "bree",
+    "Keep the hourly stroke",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Bree Calloway: \"Three strokes and the cross.\" She chalks it on her board. \"I'll read it out at the auction till they're sick of it.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "? Should the bell just be silenced?",
+     "? What would warning by hand look like?",
+     "? And keeping it automatic, with a second signal?",
+     "? Let me think.",
+     "⚑ Stop the schedule; ring by hand for real warnings, with the board turned to show it. (final)",
+     "⚑ Keep the hourly stroke; a real warning is three strokes and the board turned. (final)",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 77 15:25",
+   "pos": [
+    55.5,
+    354.4
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 20
+  },
+  {
+   "i": 116,
+   "step": [
+    "use",
+    "mbx_co_bell"
+   ],
+   "tries": 1,
+   "res": {
+    "done": "done:used",
+    "sec": 80,
+    "logged": [
+     "One less thing in the Vale. (Shade Caster)",
+     "It falls. Your hands are shaking. (Shade Caster)",
+     "The board on the bell post: \"One stroke on the hour: scheduled. Three strokes and the board turned to WARNING (a black cross on white): confirmed. Board turned to TEST (a ring): a test.\" The hours are painted down the side."
+    ]
+   },
+   "at": "day 78 17:08",
+   "pos": [
+    49.1,
+    362.7
+   ],
+   "active": {},
+   "hp": 82,
+   "collapses": 21
+  },
+  {
+   "i": 117,
+   "step": [
+    "at",
+    1,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     76,
+     10
+    ]
+   },
+   "at": "day 78 17:08",
+   "pos": [
+    49.1,
+    362.7
+   ],
+   "active": {},
+   "hp": 82,
+   "collapses": 21
+  },
+  {
+   "i": 118,
+   "step": [
+    "talk",
+    "trewin",
+    "Who watches the light"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Amos Trewin: \"The register says I do.\" Trewin puts down a lamp with its glass out. \"Pasco pays me for the afternoons; the harbour pays me for the light. Both are true. I can't be in two places. Nobody wanted to hear it.\"",
+    "offered": [
+     "◆ You look worried, keeper.",
+     "◆ Who watches the light while you're mending lamps?"
+    ],
+    "who": "Amos Trewin, lighthouse keeper"
+   },
+   "at": "day 79 09:43",
+   "pos": [
+    149.1,
+    383.3
+   ],
+   "active": {
+    "mbx_co02": 0
+   },
+   "hp": 59,
+   "collapses": 22
+  },
+  {
+   "i": 119,
+   "step": [
+    "talk",
+    "bree",
+    "really go out"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Bree Calloway: \"Out between five and seven, in between four and seven in the evening. Middle of the day, nothing moves.\" She looks at Trewin's hours chalked beside her own. \"So the light matters at dawn and dusk. Not at two in the afternoon.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "◆ When do the boats really go out and come in?",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 79 12:43",
+   "pos": [
+    55.5,
+    354.8
+   ],
+   "active": {
+    "mbx_co02": 0
+   },
+   "hp": 87,
+   "collapses": 22
+  },
+  {
+   "i": 120,
+   "step": [
+    "use",
+    "mbx_co_locker"
+   ],
+   "tries": 1,
+   "res": {
+    "done": "done:used",
+    "sec": 96,
+    "logged": [
+     "It drops and stays down. (Shade Caster)",
+     "Done. Breathe. (Shade Caster)",
+     "The backup locker on the lighthouse cottage wall: a hand lamp, two signal flags (a ring and a cross), matches in a tin, and a register page that says \"keeper on watch: always\".",
+     "The Keeper's Other Shift: Agree a watch arrangement and its backup (Amos Trewin: the lighthouse on the headland, 06:00–22:00; Pasco Hendy: his chandlery, 07:00–19:00)."
+    ]
+   },
+   "at": "day 80 09:37",
+   "pos": [
+    148.9,
+    377.9
+   ],
+   "active": {
+    "mbx_co02": 1
+   },
+   "hp": 46,
+   "collapses": 23
+  },
+  {
+   "i": 121,
+   "step": [
+    "talk",
+    "pasco",
+    "light's backup"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Pasco Hendy: \"Me? On the headland?\" Pasco considers. \"Evenings, yes, if somebody shows me the locker and pays me for it. Not mornings; I open the shop. And I want it written that I said yes, not that somebody said I would.\"",
+    "offered": [
+     "◆ Would you be the light's backup, paid, when Trewin can't be?",
+     "Buy and sell"
+    ],
+    "who": "Pasco Hendy, chandler"
+   },
+   "at": "day 80 17:00",
+   "pos": [
+    104.9,
+    342.7
+   ],
+   "active": {
+    "mbx_co02": 1
+   },
+   "hp": 100,
+   "collapses": 23
+  },
+  {
+   "i": 122,
+   "step": [
+    "talk",
+    "trewin",
+    "Trewin contracted",
+    true
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Amos Trewin: \"Contracted, with Pasco for the evenings he said yes to.\" He writes Pasco's own words in the register. \"Nobody volunteered by rumour.\"",
+    "offered": [
+     "◆ You look worried, keeper.",
+     "? What would a rotating watch for departures cost?",
+     "? And a contracted keeper with a backup?",
+     "? Let me talk to people first.",
+     "⚑ A paid rotating watch at dawn and dusk; afternoons are his own work. (final)",
+     "⚑ Trewin contracted as keeper; Pasco, who agreed, as evening backup. (final)"
+    ],
+    "who": "Amos Trewin, lighthouse keeper"
+   },
+   "at": "day 81 17:09",
+   "pos": [
+    144.9,
+    382.6
+   ],
+   "active": {
+    "mbx_co02": 2
+   },
+   "hp": 58,
+   "collapses": 24
+  },
+  {
+   "i": 123,
+   "step": [
+    "at",
+    4,
+    17
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     79,
+     17
+    ]
+   },
+   "at": "day 81 17:09",
+   "pos": [
+    144.9,
+    382.6
+   ],
+   "active": {
+    "mbx_co02": 2
+   },
+   "hp": 58,
+   "collapses": 24
+  },
+  {
+   "i": 124,
+   "step": [
+    "use",
+    "mbx_co_locker"
+   ],
+   "tries": 1,
+   "res": {
+    "done": "done:used",
+    "sec": 2,
+    "logged": [
+     "Seventeen o'clock: Trewin shows Pasco the locker: the hand lamp, the two flags, the matches. Pasco lights the hand lamp twice and signs the register. It takes six minutes.",
+     "Task complete: The Keeper's Other Shift. The light is watched when it matters, by people who agreed to it, and the keeper gets his afternoons.",
+     "Trewin is seen in the chandlery at three in the afternoon, mending lamps without once looking up at the headland."
+    ],
+    "waitedAtLocker": 205.99999997025589
+   },
+   "at": "day 82 17:03",
+   "pos": [
+    148.9,
+    378
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 25
+  },
+  {
+   "i": 125,
+   "step": [
+    "at",
+    5,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     80,
+     10
+    ]
+   },
+   "at": "day 82 17:03",
+   "pos": [
+    148.9,
+    378
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 25
+  },
+  {
+   "i": 126,
+   "step": [
+    "talk",
+    "treloar",
+    "lost something on the road"
+   ],
+   "tries": 2,
+   "res": {
+    "line": "Old Treloar: \"A light.\" Treloar pats his mule's neck. \"Coming down the Saltway after dark, I steered by the lighthouse glow over the rise. Since they fitted the new shutter it all goes out to sea. Good for boats. I nearly put the cart in the ditch Tuesday.\"",
+    "offered": [
+     "◆ You look like a man who lost something on the road."
+    ],
+    "who": "Old Treloar, salt carter"
+   },
+   "at": "day 83 11:23",
+   "pos": [
+    20.3,
+    201.5
+   ],
+   "active": {
+    "mbx_co03": 0
+   },
+   "hp": 89,
+   "collapses": 26
+  },
+  {
+   "i": 127,
+   "step": [
+    "at",
+    5,
+    21
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     80,
+     21
+    ]
+   },
+   "at": "day 83 11:23",
+   "pos": [
+    20.3,
+    201.5
+   ],
+   "active": {
+    "mbx_co03": 0
+   },
+   "hp": 89,
+   "collapses": 26
+  },
+  {
+   "i": 128,
+   "step": [
+    "use",
+    "mbx_co_sea"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 2,
+    "logged": [
+     "From the end of the quay the light sweeps out to sea, bright and steady, every boat's mark. The new shutter keeps all of it seaward."
+    ]
+   },
+   "at": "day 83 20:03",
+   "pos": [
+    109.1,
+    364.4
+   ],
+   "active": {
+    "mbx_co03": 0
+   },
+   "hp": 100,
+   "collapses": 26
+  },
+  {
+   "i": 129,
+   "step": [
+    "use",
+    "mbx_co_inland"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 20,
+    "logged": [
+     "From the Saltway on the rise, after dark: the lighthouse is a faint smudge over the headland. Nothing marks where the road comes down into the street.",
+     "The Light Facing Inland: Ask Trewin what could be done (Amos Trewin: the lighthouse on the headland, 06:00–22:00)."
+    ]
+   },
+   "at": "day 83 20:25",
+   "pos": [
+    71.3,
+    311.5
+   ],
+   "active": {
+    "mbx_co03": 1
+   },
+   "hp": 100,
+   "collapses": 26
+  },
+  {
+   "i": 130,
+   "step": [
+    "at",
+    6,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     81,
+     10
+    ]
+   },
+   "at": "day 83 20:25",
+   "pos": [
+    71.3,
+    311.5
+   ],
+   "active": {
+    "mbx_co03": 1
+   },
+   "hp": 100,
+   "collapses": 26
+  },
+  {
+   "i": 131,
+   "step": [
+    "talk",
+    "trewin",
+    "serve the Saltway"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Amos Trewin: \"Two ways.\" He sketches. \"A small marker lamp on a post where the Saltway meets the street: a hooded lamp with a slatted cross, so it reads as a shape, not a colour. Someone must fill and trim it. Or I turn the shutter inland for a count of two long flashes every hour after dark, and we publish the times.\" He taps the paper. \"Either costs oil.\"",
+    "offered": [
+     "◆ You look worried, keeper.",
+     "◆ Could the light serve the Saltway too?"
+    ],
+    "who": "Amos Trewin, lighthouse keeper"
+   },
+   "at": "day 84 09:20",
+   "pos": [
+    149.1,
+    383.6
+   ],
+   "active": {
+    "mbx_co03": 2
+   },
+   "hp": 55,
+   "collapses": 27
+  },
+  {
+   "i": 132,
+   "step": [
+    "talk",
+    "bree",
+    "A small inland marker",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Bree Calloway: \"A marker lamp, Pasco to keep.\" She writes the dues for it. \"Now somebody find the oil.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "? What would a marker lamp take?",
+     "? And timed flashes inland?",
+     "? Not yet.",
+     "⚑ A small inland marker lamp, kept by Pasco. (final)",
+     "⚑ Timed inland flashes on the hour after dark, times posted on the Saltway. (final)",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 84 15:19",
+   "pos": [
+    55.5,
+    354.4
+   ],
+   "active": {
+    "mbx_co03": 3
+   },
+   "hp": 100,
+   "collapses": 27
+  },
+  {
+   "i": 133,
+   "step": [
+    "talk",
+    "pasco",
+    "work an hour"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Pasco Hendy: An hour shifting rope coils and lamp glass in the back of the chandlery. Pasco sends the flask up to the lighthouse himself. \"Paid for. Fair.\"",
+    "offered": [
+     "◆ I'll work an hour for a flask of oil for the light.",
+     "Buy and sell"
+    ],
+    "who": "Pasco Hendy, chandler"
+   },
+   "at": "day 85 11:53",
+   "pos": [
+    104.9,
+    342.6
+   ],
+   "active": {},
+   "hp": 95,
+   "collapses": 28
+  },
+  {
+   "i": 134,
+   "step": [
+    "at",
+    6,
+    21
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     81,
+     21
+    ]
+   },
+   "at": "day 85 11:53",
+   "pos": [
+    104.9,
+    342.6
+   ],
+   "active": {},
+   "hp": 95,
+   "collapses": 28
+  },
+  {
+   "i": 135,
+   "step": [
+    "use",
+    "mbx_co_inland"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 74,
+    "logged": [
+     "From the Saltway where it comes over the rise, Gullhaven's roofs and the headland. Nothing is lit by day."
+    ]
+   },
+   "at": "day 85 14:42",
+   "pos": [
+    71.1,
+    311.1
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 28
+  },
+  {
+   "i": 136,
+   "step": [
+    "use",
+    "mbx_co_sea"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 104,
+    "logged": [
+     "From the end of the quay the light sweeps out to sea, bright and steady, every boat's mark. The new shutter keeps all of it seaward."
+    ]
+   },
+   "at": "day 85 22:30",
+   "pos": [
+    109.1,
+    364.2
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 28
+  },
+  {
+   "i": 137,
+   "step": [
+    "at",
+    7,
+    11
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     82,
+     11
+    ]
+   },
+   "at": "day 85 22:30",
+   "pos": [
+    109.1,
+    364.2
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 28
+  },
+  {
+   "i": 138,
+   "step": [
+    "talk",
+    "bree",
+    "tested the whole warning"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Bree Calloway: \"Not the whole of it. Not with people who aren't sailors.\" Bree looks along the quay. \"A drill, clearly called a drill, the board turned to the ring first. Then we see who knows where to go.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "◆ Has anyone ever tested the whole warning?",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 86 08:37",
+   "pos": [
+    61.2,
+    362
+   ],
+   "active": {
+    "mbx_co04": 0
+   },
+   "hp": 66,
+   "collapses": 29
+  },
+  {
+   "i": 139,
+   "step": [
+    "talk",
+    "bree",
+    "Call the drill"
+   ],
+   "tries": 1,
+   "res": {
+    "line": "Bree Calloway: \"Drill, drill, drill.\" Bree turns the board on the bell post to the ring first, then rings. Up and down the quay heads turn to the post before anyone moves. She reads it out at the auction steps too: \"This is a drill. Nothing is wrong.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "◆ Call the drill: board to TEST first, then the bell.",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 87 08:57",
+   "pos": [
+    61.3,
+    361.8
+   ],
+   "active": {
+    "mbx_co04": 1
+   },
+   "hp": 65,
+   "collapses": 30
+  },
+  {
+   "i": 140,
+   "step": [
+    "use",
+    "mbx_co_bell"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 82,
+    "logged": [
+     "The board on the bell post: \"One stroke on the hour: scheduled. Three strokes and the board turned to WARNING (a black cross on white): confirmed. Board turned to TEST (a ring): a test.\" The hours are painted down the side. During the drill: the board shows the ring, TEST. On the quay people look to the post first, then walk to the auction steps, the muster point painted on the stone."
+    ]
+   },
+   "at": "day 87 15:05",
+   "pos": [
+    49.1,
+    362.9
+   ],
+   "active": {
+    "mbx_co04": 1
+   },
+   "hp": 100,
+   "collapses": 30
+  },
+  {
+   "i": 141,
+   "step": [
+    "use",
+    "mbx_co_inland"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 76,
+    "logged": [
+     "Eight hours. The body takes its due.",
+     "From the Saltway where it comes over the rise, Gullhaven's roofs and the headland. Nothing is lit by day. For the drill, a card on the marker post: \"A drill is a drill. On a real warning, carters wait at the shrine until the board shows clear.\""
+    ]
+   },
+   "at": "day 87 19:54",
+   "pos": [
+    71.1,
+    311.1
+   ],
+   "active": {
+    "mbx_co04": 1
+   },
+   "hp": 100,
+   "collapses": 30
+  },
+  {
+   "i": 142,
+   "step": [
+    "talk",
+    "lowdy",
+    "ran off the flats"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lowdy Pengelly: \"I didn't see the board. I heard bells and ran.\" Lowdy is red to the ears. You show her the post: the ring for a test, the cross for real. \"Oh. So I look first.\" She laughs. \"I ran the right way, though.\" Nobody writes her name down.",
+    "offered": [
+     "◆ You ran off the flats when the bell went. Are you all right?"
+    ],
+    "who": "Lowdy Pengelly, mussel-picker"
+   },
+   "at": "day 88 16:55",
+   "pos": [
+    65.1,
+    363.3
+   ],
+   "active": {
+    "mbx_co04": 2
+   },
+   "hp": 95,
+   "collapses": 30
+  },
+  {
+   "i": 143,
+   "step": [
+    "talk",
+    "bree",
+    "Small drills by appointment",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Bree Calloway: \"By appointment, then.\" She paints the next inspection under the board: Trewin, the spring tide. \"And Lowdy's first.\"",
+    "offered": [
+     "◆ The Salt Gap is open. Millbrook would like its salt.",
+     "? What does a regular public drill cost?",
+     "? And small drills by appointment?",
+     "? Let me think.",
+     "⚑ A regular public drill, first market day, noon; next inspection posted. (final)",
+     "⚑ Small drills by appointment for newcomers; next inspection posted. (final)",
+     "Harbour notices"
+    ],
+    "who": "Bree Calloway, harbourmaster"
+   },
+   "at": "day 88 19:31",
+   "pos": [
+    67.3,
+    362.1
+   ],
+   "active": {},
+   "hp": 83,
+   "collapses": 30
+  },
+  {
+   "i": 144,
+   "step": [
+    "use",
+    "mbx_co_bell"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 84,
+    "logged": [
+     "Lowdy is out on the flats again. When a gull clangs a buoy, she looks at the bell post first, sees nothing turned, and goes on picking.",
+     "One less thing in the Vale. (Shade Caster)",
+     "It falls. Your hands are shaking. (Shade Caster)",
+     "The board on the bell post: \"One stroke on the hour: scheduled. Three strokes and the board turned to WARNING (a black cross on white): confirmed. Board turned to TEST (a ring): a test.\" The hours are painted down the side. During the drill: the board shows the ring, TEST. On the quay people look to the post first, then walk to the auction steps, the muster point painted on the stone."
+    ]
+   },
+   "at": "day 89 09:17",
+   "pos": [
+    49.1,
+    362.8
+   ],
+   "active": {},
+   "hp": 61,
+   "collapses": 31
+  },
+  {
+   "i": 145,
+   "step": [
+    "use",
+    "mbx_co_inland"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 76,
+    "logged": [
+     "One less thing in the Vale. (Cove Smuggler)",
+     "From the Saltway where it comes over the rise, Gullhaven's roofs and the headland. Nothing is lit by day. For the drill, a card on the marker post: \"A drill is a drill. On a real warning, carters wait at the shrine until the board shows clear.\""
+    ]
+   },
+   "at": "day 89 12:08",
+   "pos": [
+    71.1,
+    311.3
+   ],
+   "active": {},
+   "hp": 86,
+   "collapses": 31
+  },
+  {
+   "i": 146,
+   "step": [
+    "expect",
+    "CO done",
+    "mbx_co04"
+   ],
+   "tries": 0,
+   "res": {
+    "quest": "mbx_co04",
+    "state": "done"
+   },
+   "at": "day 89 12:08",
+   "pos": [
+    71.1,
+    311.3
+   ],
+   "active": {},
+   "hp": 86,
+   "collapses": 31
+  },
+  {
+   "i": 147,
+   "step": [
+    "journal"
+   ],
+   "tries": 0,
+   "res": {
+    "finishedCounts": {
+     "When the Water Returns": 1,
+     "The First Paid Crossing": 1,
+     "When the Bell Is Answered": 1
+    },
+    "dossiers": [
+     true,
+     true,
+     true
+    ]
+   },
+   "at": "day 89 12:08",
+   "pos": [
+    71.1,
+    311.3
+   ],
+   "active": {},
+   "hp": 86,
+   "collapses": 31
+  },
+  {
+   "i": 148,
+   "step": [
+    "chain",
+    "M06"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 89 12:08",
+   "pos": [
+    71.1,
+    311.3
+   ],
+   "active": {},
+   "hp": 86,
+   "collapses": 31
+  },
+  {
+   "i": 149,
+   "step": [
+    "go",
+    4,
+    6,
+    "Millbrook square"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:arrived",
+    "sec": 12
+   },
+   "at": "day 89 13:57",
+   "pos": [
+    1.2,
+    5.4
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 150,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     90,
+     10
+    ]
+   },
+   "at": "day 90 10:54",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 151,
+   "step": [
+    "talk",
+    "brannic",
+    "what the ward protocol is for"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"There's a drawer at the back of the archive that every clerk is told not to open, and none ever asked why.\" Brannic takes a key off his chain. \"I think it's time somebody did, with a witness. That's you.\"",
+    "offered": [
+     "◆ Is there a record of what the ward protocol is for?",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 90 11:02",
+   "pos": [
+    6.9,
+    -10.8
+   ],
+   "active": {
+    "mbx_m06": 0
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 152,
+   "step": [
+    "use",
+    "mbx_m_archive"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 8,
+    "logged": [
+     "The drawer's mandate, in a founder's round hand: \"That no keeper of the wards be left unpaid for work promised and done, the protocol shall reconcile every order against its wage, its tool and its signature.\" Pinned behind it, one known correction, sixty years old: \"Ferry wages paid in fish to be entered as paid.\" Someone taught it one exception, once.",
+     "The Quiet Auditor: Ask Aldric what the ward settlement changed, technically (Aldric Voss: the Spire, 08:00–20:00)."
+    ]
+   },
+   "at": "day 90 11:12",
+   "pos": [
+    14.6,
+    -12.3
+   ],
+   "active": {
+    "mbx_m06": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 153,
+   "step": [
+    "talk",
+    "aldric",
+    "settling the wards change"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Aldric Voss: \"Both stones sit in my vault, so the protocol draws a steady, single current from the Spire. It has never had a steady current before.\" Aldric folds his hands. \"A steady current means it can finish a cycle. It is not angry. It is catching up, on forty years of work orders written the way its founders wrote them.\"",
+    "offered": [
+     "◆ What did settling the wards change, in the workings?"
+    ],
+    "who": "Aldric Voss, Town Mage"
+   },
+   "at": "day 90 11:27",
+   "pos": [
+    -29.4,
+    23.6
+   ],
+   "active": {
+    "mbx_m06": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 154,
+   "step": [
+    "talk",
+    "brannic",
+    "Can we show it that"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Let's write them the way it reads.\" Brannic drafts two entries in the old form. \"One: a crew moved, inspection never reassigned, read as a household's default. Two: an hour spent helping an injured worker, read as an hour nobody worked.\" \"It has no box for either. That's the finding.\"",
+    "offered": [
+     "◆ The protocol misread a reassigned crew and an hour of care. Can we show it that?",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 90 11:41",
+   "pos": [
+    8.8,
+    -9.4
+   ],
+   "active": {
+    "mbx_m06": 3
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 155,
+   "step": [
+    "talk",
+    "brannic",
+    "Keep it offline",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Offline, then. Pen and paper.\" He writes the terms on the drawer's inside lid. \"It learns what we choose to write.\"",
+    "offered": [
+     "? Can it read anyone's private business, or their thoughts?",
+     "? What does a supervised read of public data mean?",
+     "? And keeping it offline?",
+     "? Not yet.",
+     "⚑ A supervised one-hour read of public maintenance data only. (final)",
+     "⚑ Keep it offline; transcribe its questions by hand. (final)",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 90 11:42",
+   "pos": [
+    8.8,
+    -9.4
+   ],
+   "active": {
+    "mbx_m06": 4
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 156,
+   "step": [
+    "use",
+    "mbx_m_protocol"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 2,
+    "logged": [
+     "Offline. You copy the questions the stone shows, one by one, onto paper: \"WHO DID THE WORK?\" \"WHERE IS THE SIGNATURE?\" \"WHY IS THE HOUR EMPTY?\" Brannic answers each in the margin, in plain words. The stone reads none of it. It only keeps asking.",
+     "Quest complete: The Quiet Auditor. You know what the Quiet Auditor is: a protocol built to make sure repair work was never left unpaid, which never learned what care looks like. The hearing can be prepared."
+    ]
+   },
+   "at": "day 90 11:45",
+   "pos": [
+    11,
+    -12.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 157,
+   "step": [
+    "chain",
+    "M07"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 90 11:45",
+   "pos": [
+    11,
+    -12.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 158,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     91,
+     10
+    ]
+   },
+   "at": "day 91 10:02",
+   "pos": [
+    -19,
+    -5
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 159,
+   "step": [
+    "talk",
+    "brannic",
+    "What else does the hearing need"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Evidence that isn't ours. Water at Ashford, the road at Fernhollow, the warning at Gullhaven.\" Brannic taps three empty folders. \"If you've helped them, bring what they agreed. If you haven't, the regional ledgers in the corner are public; read them and I'll file what the record shows. Less personal. Just as true.\"",
+    "offered": [
+     "◆ What else does the hearing need?",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 91 11:48",
+   "pos": [
+    7.1,
+    -10.8
+   ],
+   "active": {
+    "mbx_m07": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 160,
+   "step": [
+    "talk",
+    "brannic",
+    "people still argue about"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: Brannic writes three lines, one under each folder. the Ashford leat (water allocation): \"that a gauge reading means the same thing after the gauge is moved\"; the Fernhollow road (road maintenance): \"that the road on the map is the road people use\"; the Gullhaven warning (coastal signals): \"that a post with a name on it is always staffed\". He looks at the folders. \"All three with firsthand witnesses. That's rare.\"",
+    "offered": [
+     "◆ One assumption from each region that people still argue about.",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 91 11:49",
+   "pos": [
+    7.1,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 161,
+   "step": [
+    "expect",
+    "M07 done with three dossiers",
+    "mbx_m07"
+   ],
+   "tries": 0,
+   "res": {
+    "quest": "mbx_m07",
+    "state": "done"
+   },
+   "at": "day 91 11:49",
+   "pos": [
+    7.1,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 162,
+   "step": [
+    "chain",
+    "M08"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 91 11:49",
+   "pos": [
+    7.1,
+    -10.8
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 163,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     92,
+     10
+    ]
+   },
+   "at": "day 92 14:46",
+   "pos": [
+    -17.2,
+    -3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 164,
+   "step": [
+    "talk",
+    "lira",
+    "test before it chooses"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Who gets to say yes to a repair.\" Lira shows you two job cards. \"Tomorrow the Watch works crew mends a split rail in their repair yard, on Renn's order. The same day, the east-row households re-seat a drain cover that straddles two yards, by agreement between them. Go with one. Look at the other afterwards. Neither is rigged to fail.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ What should the town test before it chooses?"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 92 14:54",
+   "pos": [
+    -30.6,
+    19.8
+   ],
+   "active": {
+    "mbx_m08": 0
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 165,
+   "step": [
+    "talk",
+    "lira",
+    "Go with the east-row households",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"The households, then. Tomorrow from nine.\" She pencils your name on one card only. \"One trial, one reservation.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "? What happens to the trial I don't go with?",
+     "? What is the central crew's trial?",
+     "? And the households' trial?",
+     "? Let me think about it.",
+     "⚑ Go with the central works crew in the Watch repair yard. (final)",
+     "⚑ Go with the east-row households on their shared drain. (final)"
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 92 14:55",
+   "pos": [
+    -30.6,
+    19.8
+   ],
+   "active": {
+    "mbx_m08": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 166,
+   "step": [
+    "at",
+    1,
+    18
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     93,
+     18
+    ]
+   },
+   "at": "day 93 18:16",
+   "pos": [
+    -23.1,
+    -7.5
+   ],
+   "active": {
+    "mbx_m08": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 167,
+   "step": [
+    "use",
+    "mbx_m_trialrow"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 14,
+    "logged": [
+     "The trial day passed without you. Nothing was left half-done: the job card is simply moved to day 95, 09:00."
+    ]
+   },
+   "at": "day 93 18:32",
+   "pos": [
+    33.5,
+    -4.5
+   ],
+   "active": {
+    "mbx_m08": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 168,
+   "step": [
+    "at",
+    2,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     94,
+     10
+    ]
+   },
+   "at": "day 94 10:22",
+   "pos": [
+    -25.3,
+    -8.6
+   ],
+   "active": {
+    "mbx_m08": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 169,
+   "step": [
+    "use",
+    "mbx_m_trialrow"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 14,
+    "logged": [
+     "You go with the east-row households. Agreeing where one yard stops takes most of the morning. Before anyone lifts the cover you notice nobody has tagged the water shut-off at the boundary; you tag it and both households are told. One safety oversight, put right. The cover goes down by early afternoon.",
+     "Borrowed Authority: Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)."
+    ]
+   },
+   "at": "day 94 14:09",
+   "pos": [
+    33.4,
+    -4.6
+   ],
+   "active": {
+    "mbx_m08": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 170,
+   "step": [
+    "at",
+    2,
+    17
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     94,
+     17
+    ]
+   },
+   "at": "day 94 17:16",
+   "pos": [
+    -19,
+    -5.1
+   ],
+   "active": {
+    "mbx_m08": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 171,
+   "step": [
+    "use",
+    "mbx_m_trialyard"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 12,
+    "logged": [
+     "The Watch repair yard: the tool-rack rail is new and square. The lantern hooks have been moved back to where the night watch expects them, with a chalked note: \"ask the watch\"."
+    ]
+   },
+   "at": "day 94 19:03",
+   "pos": [
+    9.5,
+    18
+   ],
+   "active": {
+    "mbx_m08": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 172,
+   "step": [
+    "at",
+    3,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     95,
+     10
+    ]
+   },
+   "at": "day 95 10:33",
+   "pos": [
+    -23,
+    -7.4
+   ],
+   "active": {
+    "mbx_m08": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 173,
+   "step": [
+    "talk",
+    "renn",
+    "yard rail"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Captain Ilsa Renn of the Watch: \"Done in fifty minutes. Good work.\" Renn frowns at the rack. \"They moved the lantern hooks to fit the new rail, and the night watch couldn't find their lanterns. Nobody told them where things live. Fixed by supper. Fast isn't the same as right first time.\"",
+    "offered": [
+     "◆ Is the roster right?",
+     "◆ How did the yard rail go?",
+     "Hand in raider tags (6)"
+    ],
+    "who": "Captain Ilsa Renn of the Watch"
+   },
+   "at": "day 95 12:15",
+   "pos": [
+    3.7,
+    -0.9
+   ],
+   "active": {
+    "mbx_m08": 3
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 174,
+   "step": [
+    "talk",
+    "lira",
+    "what each trial was good at"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Lira Voss: \"Central crew: fast, one signature, one hour; cost, it didn't know where things live, and a watch went looking for lanterns. Households: knew the site, and it's better seated than ever; cost, a morning, two households' time, and it only worked because they could agree.\" Lira pins the card to the hearing board. \"Both honest. Neither a verdict.\"",
+    "offered": [
+     "◆ What are you measuring?",
+     "◆ Let's write down what each trial was good at, and what it cost."
+    ],
+    "who": "Lira Voss, scholar of the Spire"
+   },
+   "at": "day 95 15:29",
+   "pos": [
+    -31.6,
+    19.6
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 175,
+   "step": [
+    "chain",
+    "M09"
+   ],
+   "tries": 0,
+   "res": null,
+   "at": "day 95 15:29",
+   "pos": [
+    -31.6,
+    19.6
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 176,
+   "step": [
+    "at",
+    0,
+    10
+   ],
+   "tries": 0,
+   "res": {
+    "at": [
+     96,
+     10
+    ]
+   },
+   "at": "day 96 10:11",
+   "pos": [
+    -9.4,
+    1.9
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 177,
+   "step": [
+    "talk",
+    "brannic",
+    "ready to hear it"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"As ready as it gets.\" Brannic straightens his cuffs. \"In the square, by the well, so nobody has to climb stairs. I'll chair. You present. Bring facts; leave people's private reasons where they belong.\"",
+    "offered": [
+     "◆ Is the town ready to hear it?",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 96 10:18",
+   "pos": [
+    7.2,
+    -10.8
+   ],
+   "active": {
+    "mbx_m09": 0
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 178,
+   "step": [
+    "use",
+    "mbx_m_hearing"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 8,
+    "logged": [
+     "The evidence board in the square, short enough to read standing up. Findings: a reassigned crew read as a household's default; care that no form can record; three regions that keep things working in ways the protocol cannot see. Trial notes: central crew fast, missed where things live; households knew the site, took a morning and needed agreement. Regional evidence: east: firsthand, west: firsthand, coast: firsthand.",
+     "A Public Accounting: Present the three required findings, with Brannic in the chair (Brannic: the ledger desk in the Counting House, 08:00–17:00)."
+    ]
+   },
+   "at": "day 96 10:28",
+   "pos": [
+    4.6,
+    10
+   ],
+   "active": {
+    "mbx_m09": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 179,
+   "step": [
+    "shot",
+    "hearing-board"
+   ],
+   "tries": 0,
+   "res": {
+    "shot": "hearing-board.png"
+   },
+   "at": "day 96 10:28",
+   "pos": [
+    4.6,
+    10
+   ],
+   "active": {
+    "mbx_m09": 1
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 180,
+   "step": [
+    "talk",
+    "brannic",
+    "Present the findings"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: Maren speaks first, for the households' trial. Then you: one, the protocol read a crew reassigned thirty-one years ago as a household's default. Two, it has no form for care, such as the unpaid hour, and so to it that hour never happened. Three, the regions keep their protection working in ways it cannot see (firsthand from Ashford; firsthand from Fernhollow; firsthand from Gullhaven). As support: the protocol's own questions, transcribed by hand. Brannic writes each finding on the board in a single line. Nobody is named as a cause.",
+    "offered": [
+     "◆ Present the findings to the hearing.",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 96 10:35",
+   "pos": [
+    8.8,
+    -9.4
+   ],
+   "active": {
+    "mbx_m09": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 181,
+   "step": [
+    "talk",
+    "brannic",
+    "written objection on file"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"From Master Voss, delivered this morning.\" Brannic reads it aloud: \"Who pays for a service everybody needs and some cannot maintain?\"",
+    "offered": [
+     "◆ Is there a written objection on file?",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 96 10:36",
+   "pos": [
+    8.8,
+    -9.4
+   ],
+   "active": {
+    "mbx_m09": 2
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 182,
+   "step": [
+    "talk",
+    "brannic",
+    "doesn't settle who pays"
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"We don't know yet. The evidence shows who did the work, not who should pay for it. That's for the rules, and every rule on this board must say.\" Brannic notes: uncertainty admitted. A few people nod; one claps, briefly.",
+    "offered": [
+     "◆ Answer with the evidence: the free crossing and the allocation minimums.",
+     "◆ Say plainly: the evidence doesn't settle who pays.",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 96 10:37",
+   "pos": [
+    8.8,
+    -9.4
+   ],
+   "active": {
+    "mbx_m09": 3
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 183,
+   "step": [
+    "use",
+    "mbx_m_hearing"
+   ],
+   "tries": 0,
+   "res": {
+    "done": "done:used",
+    "sec": 8,
+    "logged": [
+     "The evidence board in the square, short enough to read standing up. Findings: a reassigned crew read as a household's default; care that no form can record; three regions that keep things working in ways the protocol cannot see. Trial notes: central crew fast, missed where things live; households knew the site, took a morning and needed agreement. Regional evidence: east: firsthand, west: firsthand, coast: firsthand. What each would require. Custodial Register: a register keeper at the Counting House reviews and authorises every repair and publishes decisions; one paid keeper; appeals in writing, answered within a week. For: one accountable office (Aldric). Against: care that never reaches the office stays invisible (Maren). Household Consent: each household or block consents to ward work at its own door, under a shared safety floor; meetings at every boundary; a neighbour mediator for appeals. For: privacy and local knowledge (Maren). Against: a patrol crossing four boundaries waits on four answers (Renn). Separate Circuits: essential services cut off from the Auditor and kept by hand on a posted schedule; regular manual inspections; complaints to the schedule's signer. For: no automated order can coerce anyone again (Renn). Against: the inspections cost more than the fault ever did (Brannic). Living Charter board: a rotating board of three combines technical review, consent and paid maintenance; the most meetings; can fail if nobody serves; appeals at the next board night. For: several kinds of evidence correct one another (Brannic). Against: a committee is not a craft, and meetings eat repair days (Aldric). Every policy must name a maintainer, a complaint channel and a budget line, and keep the safety floor: drinking water, gate crossings and the clinic always available.",
+     "A Public Accounting: Decide what supporting testimony is made public, with Brannic (Brannic: the ledger desk in the Counting House, 08:00–17:00)."
+    ]
+   },
+   "at": "day 96 10:46",
+   "pos": [
+    4.6,
+    10.2
+   ],
+   "active": {
+    "mbx_m09": 4
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 184,
+   "step": [
+    "talk",
+    "tolan",
+    "roles and budget"
+   ],
+   "tries": 0,
+   "res": {
+    "optional": true,
+    "reason": "The evidence board already advanced the hearing to the disclosure decision."
+   },
+   "at": "day 96 10:46",
+   "pos": [
+    4.6,
+    10.2
+   ],
+   "active": {
+    "mbx_m09": 4
+   },
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 185,
+   "step": [
+    "talk",
+    "brannic",
+    "Anonymised findings only",
+    true
+   ],
+   "tries": 0,
+   "res": {
+    "line": "Brannic: \"Facts, no names.\" He reads them out. The square is quiet, and then not.",
+    "offered": [
+     "? What does public testimony mean, for the people involved?",
+     "? And anonymised findings only?",
+     "? Give me a moment.",
+     "⚑ Name the consenting firsthand witnesses; keep private reasons private. (final)",
+     "⚑ Anonymised findings only. (final)",
+     "◆ Any public repairs going?",
+     "◆ Anything that needs carrying?"
+    ],
+    "who": "Brannic, keeper of the town ledger"
+   },
+   "at": "day 96 10:54",
+   "pos": [
+    8.9,
+    -9.3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 186,
+   "step": [
+    "expect",
+    "M09 done: the hearing",
+    "mbx_m09"
+   ],
+   "tries": 0,
+   "res": {
+    "quest": "mbx_m09",
+    "state": "done"
+   },
+   "at": "day 96 10:54",
+   "pos": [
+    8.9,
+    -9.3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  },
+  {
+   "i": 187,
+   "step": [
+    "journal"
+   ],
+   "tries": 0,
+   "res": {
+    "finishedCounts": {
+     "When the Water Returns": 1,
+     "The First Paid Crossing": 1,
+     "When the Bell Is Answered": 1
+    },
+    "dossiers": [
+     true,
+     true,
+     true
+    ]
+   },
+   "at": "day 96 10:54",
+   "pos": [
+    8.9,
+    -9.3
+   ],
+   "active": {},
+   "hp": 100,
+   "collapses": 31
+  }
+ ],
+ "chainBase": {
+  "M01": 50,
+  "M02": 51,
+  "M03": 53,
+  "M04": 54,
+  "M05": 55,
+  "E": 56,
+  "W": 66,
+  "GAP": 74,
+  "CO": 75,
+  "M06": 90,
+  "M07": 91,
+  "M08": 92,
+  "M09": 96
+ },
+ "status": "done",
+ "chain": "M09"
+}

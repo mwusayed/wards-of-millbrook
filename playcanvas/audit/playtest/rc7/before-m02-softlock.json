@@ -1,0 +1,1707 @@
+{
+ "interventions": [
+  {
+   "at": "day 50 08:56",
+   "quest": "mbx_m01",
+   "waiting": "Keep it at home. File a copy / Place it in public custody",
+   "botTask": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Keep it at home. File",
+   "reply": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D"
+  }
+ ],
+ "trace": [
+  {
+   "at": "day 49 14:09",
+   "pos": [
+    3,
+    85.4
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 14:38",
+   "pos": [
+    1.6,
+    56.9
+   ],
+   "hp": 100,
+   "task": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:05",
+   "pos": [
+    5.6,
+    98.3
+   ],
+   "hp": 100,
+   "task": "◇ Bring the ring to Widow Cael",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:40",
+   "pos": [
+    -19.1,
+    -2.5
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:10",
+   "pos": [
+    15.2,
+    -1
+   ],
+   "hp": 100,
+   "task": "Strolling to the well",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:40",
+   "pos": [
+    19.4,
+    16.1
+   ],
+   "hp": 100,
+   "task": "Strolling to the well",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 19:09",
+   "pos": [
+    -19,
+    -2.9
+   ],
+   "hp": 100,
+   "task": "Strolling to the home",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 07:03",
+   "pos": [
+    -24.8,
+    -11.1
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 07:59",
+   "pos": [
+    -17.2,
+    -6.5
+   ],
+   "hp": 100,
+   "task": "◆ Read the receipt by the hearth at home",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 08:26",
+   "pos": [
+    -17.6,
+    51.2
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (1/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 08:56",
+   "pos": [
+    18.3,
+    -7.7
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "waiting": "Keep it at home. File a copy / Place it in public custody",
+   "main": "mbx_m01:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 09:25",
+   "pos": [
+    10.3,
+    12.8
+   ],
+   "hp": 100,
+   "task": "◇ Ask Bram (his stall, 06:00–20:00) and Dorran (the forge, 07:00–18:00) whether the shelf settled the price",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 09:52",
+   "pos": [
+    9.8,
+    -3.5
+   ],
+   "hp": 100,
+   "task": "◇ Compare Tolan's copy with the original in Brannic's ledger (08:00–17:00), and look for a dated mark under the town well's winch",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 10:17",
+   "pos": [
+    -0.5,
+    6.2
+   ],
+   "hp": 100,
+   "task": "◇ Pour a pail from Sera's rain barrel over the awning and watch where it runs (her store door, the east side)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 10:43",
+   "pos": [
+    13.7,
+    14.1
+   ],
+   "hp": 100,
+   "task": "◇ Look at the well's lift and where a hook could hang within easy reach (the well, in the square)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 11:12",
+   "pos": [
+    -24.7,
+    -8.8
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 11:42",
+   "pos": [
+    -9,
+    -16.5
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 12:07",
+   "pos": [
+    -13.5,
+    -17.5
+   ],
+   "hp": 100,
+   "task": "◇ Decide with Maren how the damper gets to her (Maren: the chapel, 06:00–22:00); Bram's chapel round passes Dorran's every morning",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 12:36",
+   "pos": [
+    7.4,
+    41.8
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 66 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 13:04",
+   "pos": [
+    0.3,
+    18
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 13:34",
+   "pos": [
+    0,
+    100.1
+   ],
+   "hp": 74,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 14:03",
+   "pos": [
+    -1.9,
+    28.7
+   ],
+   "hp": 78,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 14:33",
+   "pos": [
+    0,
+    18.1
+   ],
+   "hp": 84,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 17:09",
+   "pos": [
+    -20.7,
+    -4.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 17:39",
+   "pos": [
+    0.5,
+    94.4
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 63 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 18:09",
+   "pos": [
+    2.1,
+    0.8
+   ],
+   "hp": 100,
+   "task": "Tolan, Aldric's clerk has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 07:03",
+   "pos": [
+    -24.7,
+    -12.6
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 07:41",
+   "pos": [
+    6.3,
+    -2.5
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 08:11",
+   "pos": [
+    -4.9,
+    17.8
+   ],
+   "hp": 56,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 08:38",
+   "pos": [
+    6,
+    -1.2
+   ],
+   "hp": 63,
+   "task": "Tolan, Aldric's clerk has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 09:08",
+   "pos": [
+    0.2,
+    12.2
+   ],
+   "hp": 71,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 09:38",
+   "pos": [
+    21.1,
+    67.4
+   ],
+   "hp": 78,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 10:08",
+   "pos": [
+    -21.2,
+    -0.7
+   ],
+   "hp": 84,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 11:03",
+   "pos": [
+    3.7,
+    34.7
+   ],
+   "hp": 97,
+   "task": "Notice: Sweep: 3 Road Raiders (1/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 11:33",
+   "pos": [
+    11.4,
+    49.3
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 71 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 12:02",
+   "pos": [
+    4,
+    -5.5
+   ],
+   "hp": 100,
+   "task": "◆ Find out where the third hour went: ask Yara for times without names (her market table, 12:00–18:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 12:32",
+   "pos": [
+    0.2,
+    60.3
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 13:01",
+   "pos": [
+    -0.2,
+    2.5
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 13:31",
+   "pos": [
+    -6.6,
+    15.3
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 14:01",
+   "pos": [
+    -1.1,
+    60
+   ],
+   "hp": 100,
+   "task": "◆ Find out where the third hour went: ask Yara for times without names (her market table, 12:00–18:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 14:31",
+   "pos": [
+    -24.8,
+    -9.5
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 16:59",
+   "pos": [
+    5.9,
+    -4.4
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 17:24",
+   "pos": [
+    14.7,
+    -3.7
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 17:54",
+   "pos": [
+    0.2,
+    84.1
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 18:24",
+   "pos": [
+    -2.2,
+    35.7
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 18:53",
+   "pos": [
+    -1.4,
+    1.2
+   ],
+   "hp": 100,
+   "task": "Tolan, Aldric's clerk has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 07:16",
+   "pos": [
+    -12.1,
+    -0.2
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 07:49",
+   "pos": [
+    -20.2,
+    54.3
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 08:18",
+   "pos": [
+    -4.8,
+    5.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (2/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 08:48",
+   "pos": [
+    -13.4,
+    48.5
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 80 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 09:18",
+   "pos": [
+    10.6,
+    -7.3
+   ],
+   "hp": 100,
+   "task": "Brannic, keeper of the town ledger has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 09:47",
+   "pos": [
+    19.3,
+    64.1
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 4 Shade Casters (0/4)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 10:17",
+   "pos": [
+    -6.2,
+    12.8
+   ],
+   "hp": 91,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 10:45",
+   "pos": [
+    2.9,
+    7
+   ],
+   "hp": 98,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 11:15",
+   "pos": [
+    -1.7,
+    42.6
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 11:53",
+   "pos": [
+    -14.9,
+    2.9
+   ],
+   "hp": 100,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 12:23",
+   "pos": [
+    -0.3,
+    75
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 12:53",
+   "pos": [
+    -6.5,
+    48.3
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 13:22",
+   "pos": [
+    -17.1,
+    -4.8
+   ],
+   "hp": 100,
+   "task": "Grubby: taking a shower",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 14:09",
+   "pos": [
+    4.3,
+    12.6
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 14:38",
+   "pos": [
+    -2.2,
+    32.5
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:04",
+   "pos": [
+    -24.7,
+    -12.9
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:37",
+   "pos": [
+    7.6,
+    -3.3
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:58",
+   "pos": [
+    2.5,
+    0.3
+   ],
+   "hp": 100,
+   "task": "◆ Pin the shift, hour by hour, on the old notice under the contract board (looking nearby)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 18:31",
+   "pos": [
+    3.5,
+    61.7
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 19:00",
+   "pos": [
+    2.7,
+    111.7
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 19:30",
+   "pos": [
+    -4.1,
+    39
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 07:03",
+   "pos": [
+    -25,
+    -9.4
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 07:41",
+   "pos": [
+    7.6,
+    -4.5
+   ],
+   "hp": 100,
+   "task": "Tolan, Aldric's clerk has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 08:10",
+   "pos": [
+    -17.4,
+    51.1
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Shade Casters (1/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 08:39",
+   "pos": [
+    1.8,
+    -2.1
+   ],
+   "hp": 100,
+   "task": "Sera Vint, store owner has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 09:08",
+   "pos": [
+    5.4,
+    37.9
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 09:38",
+   "pos": [
+    -2.7,
+    22.9
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 10:06",
+   "pos": [
+    6.4,
+    -3.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 10:36",
+   "pos": [
+    0.2,
+    36.3
+   ],
+   "hp": 100,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 11:09",
+   "pos": [
+    -18.9,
+    -2.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 11:39",
+   "pos": [
+    0,
+    86.1
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 12:14",
+   "pos": [
+    -1.8,
+    46.6
+   ],
+   "hp": 65,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 12:43",
+   "pos": [
+    0.1,
+    44.6
+   ],
+   "hp": 72,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:13",
+   "pos": [
+    -0.4,
+    94.9
+   ],
+   "hp": 78,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:42",
+   "pos": [
+    -5.9,
+    3.8
+   ],
+   "hp": 85,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 14:11",
+   "pos": [
+    0.9,
+    3.8
+   ],
+   "hp": 93,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 14:41",
+   "pos": [
+    -16.7,
+    0.7
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 17:12",
+   "pos": [
+    -5.8,
+    22.6
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 17:40",
+   "pos": [
+    -12.7,
+    54.2
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 41 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 18:33",
+   "pos": [
+    -23.2,
+    -7.7
+   ],
+   "hp": 100,
+   "task": "◆ Pin the shift, hour by hour, on the old notice under the contract board",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 18:54",
+   "pos": [
+    10.3,
+    -4
+   ],
+   "hp": 100,
+   "task": "◆ Pin the shift, hour by hour, on the old notice under the contract board (looking nearby)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 07:04",
+   "pos": [
+    -24.7,
+    -12.9
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 07:36",
+   "pos": [
+    9.1,
+    -3.2
+   ],
+   "hp": 100,
+   "task": "◆ Pin the shift, hour by hour, on the old notice under the contract board (looking nearby)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 08:01",
+   "pos": [
+    -6.5,
+    37.4
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 08:36",
+   "pos": [
+    5.6,
+    -0.1
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 50 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 09:05",
+   "pos": [
+    2.6,
+    32.3
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Road Raiders (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 09:35",
+   "pos": [
+    0.3,
+    3.1
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Road Raiders (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 10:05",
+   "pos": [
+    13.3,
+    53.1
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 10:38",
+   "pos": [
+    -24.8,
+    -11.4
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 11:07",
+   "pos": [
+    18.6,
+    62.7
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Road Raiders (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 11:37",
+   "pos": [
+    7.3,
+    19.1
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 57 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 12:06",
+   "pos": [
+    0.8,
+    12.7
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 12:36",
+   "pos": [
+    0.2,
+    93.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Shade Casters (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 13:11",
+   "pos": [
+    -0.2,
+    12.7
+   ],
+   "hp": 100,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 13:40",
+   "pos": [
+    6.7,
+    -3.2
+   ],
+   "hp": 100,
+   "task": "Looking for work at the contract board",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 14:09",
+   "pos": [
+    4,
+    80.4
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 14:38",
+   "pos": [
+    3.7,
+    93.4
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 15:08",
+   "pos": [
+    -11.9,
+    21.7
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 17:38",
+   "pos": [
+    -22.3,
+    -6.2
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:2",
+   "navFail": 0,
+   "stuck": 0
+  }
+ ],
+ "stalls": [
+  {
+   "at": "day 54 17:38",
+   "main": "mbx_m01:D mbx_m02:2",
+   "task": "Restocking at the market",
+   "history": [
+    {
+     "id": 311,
+     "label": "Thirsty: drinking at the well",
+     "layer": "safety",
+     "outcome": "done",
+     "why": "used",
+     "from": 2993.6,
+     "to": 3010.3
+    },
+    {
+     "id": 312,
+     "label": "Restocking at the market",
+     "layer": "story",
+     "outcome": "done",
+     "why": "used",
+     "from": 3012,
+     "to": 3014.2
+    },
+    {
+     "id": 313,
+     "label": "Notice done: collecting 57 crowns",
+     "layer": "story",
+     "outcome": "done",
+     "why": "used",
+     "from": 3015.4,
+     "to": 3020.1
+    },
+    {
+     "id": 313,
+     "label": "Notice done: collecting 57 crowns",
+     "layer": "story",
+     "outcome": "menu-timeout",
+     "why": "no menu answered",
+     "from": 3015.4,
+     "to": 3024.2
+    },
+    {
+     "id": 314,
+     "label": "Sera Vint, store owner has something to say",
+     "layer": "story",
+     "outcome": "done",
+     "why": "used",
+     "from": 3020.2,
+     "to": 3024.2
+    },
+    {
+     "id": 315,
+     "label": "Brannic, keeper of the town ledger has something to say",
+     "layer": "story",
+     "outcome": "replaced",
+     "why": "Looking for work at the contract board",
+     "from": 3024.4,
+     "to": 3032.4
+    },
+    {
+     "id": 316,
+     "label": "Looking for work at the contract board",
+     "layer": "story",
+     "outcome": "done",
+     "why": "used",
+     "from": 3032.4,
+     "to": 3037.4
+    },
+    {
+     "id": 317,
+     "label": "Notice: Courier: sealed letter",
+     "layer": "story",
+     "outcome": "done",
+     "why": "used",
+     "from": 3038.3,
+     "to": 3083.8
+    },
+    {
+     "id": 318,
+     "label": "Notice done: collecting 40 crowns",
+     "layer": "story",
+     "outcome": "preempted",
+     "why": "Exhausted: going to bed",
+     "from": 3085.1,
+     "to": 3091.5
+    },
+    {
+     "id": 319,
+     "label": "Exhausted: going to bed",
+     "layer": "safety",
+     "outcome": "replaced",
+     "why": "Needs the privy",
+     "from": 3091.5,
+     "to": 3093.1
+    },
+    {
+     "id": 320,
+     "label": "Needs the privy",
+     "layer": "safety",
+     "outcome": "done",
+     "why": "used",
+     "from": 3093.1,
+     "to": 3143.8
+    },
+    {
+     "id": 321,
+     "label": "Exhausted: going to bed",
+     "layer": "safety",
+     "outcome": "done",
+     "why": "used",
+     "from": 3146.1,
+     "to": 3151
+    }
+   ],
+   "log": [
+    "Sera Vint, store owner has something to say",
+    "Sera Vint, store owner → Goodbye",
+    "Brannic, keeper of the town ledger has something to say",
+    "Looking for work at the contract board",
+    "Paused → Resume",
+    "Contract board → Take notice",
+    "Took the notice: Courier: sealed letter",
+    "Contract board → Close",
+    "Notice: Courier: sealed letter",
+    "Paused → Resume",
+    "Notice done: collecting 40 crowns",
+    "Exhausted: going to bed",
+    "Needs the privy",
+    "Exhausted: going to bed",
+    "Restocking at the market"
+   ]
+  }
+ ],
+ "result": "stalled: no main-line stage moved for three game days",
+ "opened": "ContinueDay 49, 13:36",
+ "build": {
+  "commit": "456bf2f746e7",
+  "dirty": true,
+  "game": "0.9.4"
+ },
+ "started": {
+  "on": true,
+  "mode": "story"
+ },
+ "end": {
+  "day": 54,
+  "clock": "17:38",
+  "x": -22.3,
+  "z": -6.2,
+  "hp": 100,
+  "crowns": 1182,
+  "debt": 0,
+  "needs": {
+   "calories": 1632,
+   "hydration": 1535,
+   "bladder": 48,
+   "bowel": 27,
+   "hygiene": 41,
+   "comfort": 0,
+   "fatigue": 63,
+   "stress": 95
+  },
+  "collapses": 13,
+  "active": {
+   "mbx_s01": 2,
+   "mbx_s08": 2,
+   "mbx_t01": 2,
+   "mbx_s04": 2,
+   "mbx_s06": 2,
+   "mbx_ya01": 3,
+   "mbx_ma01": 3,
+   "mbx_s05": 2,
+   "mbx_m02": 2
+  },
+  "done": 1,
+  "discovered": [],
+  "bot": {
+   "on": true,
+   "mode": "story",
+   "layer": "story",
+   "task": "Restocking at the market",
+   "age": 3.8,
+   "pending": null,
+   "navFail": 0,
+   "lastNavFail": null,
+   "stuck": 0
+  }
+ },
+ "endMain": "mbx_m01:D mbx_m02:2",
+ "errors": [],
+ "lessons": [
+  "Left a decision for the player: Keep it at home. File a copy / Place it in public custody",
+  "\"mbx_m02:2\": nothing here answers; leaving it for a day",
+  "\"Follow the East Road out of the East Gate, over the River We\" stalled: trying something different",
+  "\"Unbar the West Gate, in the west wall of Millbrook, past you\" stalled: trying something different",
+  "\"Set the charge at the rockfall in the Salt Gap, south of the\" stalled: trying something different",
+  "\"Gather 3 moonpetals in the Vale at night (0/3)\" stalled: trying something different",
+  "\"After dark, pour the salt into the well in the square and de\" stalled: trying something different",
+  "\"Decide how the record is corrected\" stalled: trying something different",
+  "\"Tell Brannic how the old account should stand (ledger desk, \" stalled: trying something different",
+  "\"Agree the fix with Sera (Sera: her store, 07:00–19:00)\" stalled: trying something different",
+  "\"Decide what to offer (the chapel, 06:00–22:00)\" stalled: trying something different",
+  "\"Agree with Dorran what to add beside the big bucket (the for\" stalled: trying something different",
+  "\"Agree the readable version with Tolan (Counting House counte\" stalled: trying something different",
+  "\"Decide with Yara what to tell people (Yara: her herb beds by\" stalled: trying something different",
+  "\"Decide with Maren how the damper gets to her (Maren: the cha\" stalled: trying something different",
+  "\"mbx_m02:2\": nothing here answers; leaving it for a day",
+  "\"Pin the shift, hour by hour, on the old notice under the con\" stalled: trying something different",
+  "\"mbx_m02:2\": nothing here answers; leaving it for a day"
+ ],
+ "saved": "Saved to slot 1.",
+ "wallMin": 1.3
+}

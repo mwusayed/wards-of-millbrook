@@ -1,0 +1,1936 @@
+{
+ "interventions": [
+  {
+   "at": "day 50 09:00",
+   "quest": "mbx_m01",
+   "waiting": "Keep it at home. File a copy / Place it in public custody",
+   "botTask": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Keep it at home. File",
+   "reply": "Tolan: \"Copy filed.\" A stamp, a line in the book. \"Mind the drawer.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D"
+  },
+  {
+   "at": "day 51 12:39",
+   "quest": "mbx_m02",
+   "waiting": "Publish the correction with a general explanation / Post the hour and seal the supporting note",
+   "botTask": "Waiting for your decision: Publish the correction with a general explanation / Post the hour and seal the supporting note",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Publish the correction",
+   "reply": "Brannic: \"Posted.\" He blots the line. \"That bell should stop now.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D"
+  },
+  {
+   "at": "day 52 07:50",
+   "quest": "mbx_m03",
+   "waiting": "Keep the Hale reference, marked historical; the stone reports errors / Cross-reference it to the present occupants; the original archived",
+   "botTask": "Waiting for your decision: Keep the Hale reference, marked historical; the stone reports errors / Cross-reference it to the present occupants; the original archived",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Cross-reference it",
+   "reply": "Tolan: \"Cross-referenced.\" A stamp, and a second card. \"Questions to the living, chores to nobody.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D"
+  },
+  {
+   "at": "day 52 09:47",
+   "quest": "mbx_m04",
+   "waiting": "Start upstream with the water users; the ford gets one low hour at dawn / Start at the crossing with the patrol; the households get a water cart",
+   "botTask": "Thirsty: drinking at the well",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Start at the crossing",
+   "reply": "Captain Ilsa Renn of the Watch: \"The crossing, then.\" She writes the allocation on the board herself. \"Hobb gets his barrels. Walk the ford with my people; it s",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D"
+  },
+  {
+   "at": "day 52 11:16",
+   "quest": "mbx_m05",
+   "waiting": "Open a manual bypass, with a weekly signed inspection posted / Keep the channel isolated; Brookfield takes the longer field ditch",
+   "botTask": "Restocking at the market",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Keep the channel isolated",
+   "reply": "Lira Voss: \"Isolated, the ditch for now.\" She writes the card. \"Slower, and safe, and honest about both.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D"
+  },
+  {
+   "at": "day 52 13:07",
+   "quest": "mbx_m06",
+   "waiting": "A supervised one-hour read of public maintenance data only / Keep it offline; transcribe its questions by hand",
+   "botTask": "Waiting for your decision: A supervised one-hour read of public maintenance data only / Keep it offline; transcribe its questions by hand",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Keep it offline",
+   "reply": "Brannic: \"Offline, then. Pen and paper.\" He writes the terms on the drawer's inside lid. \"It learns what we choose to write.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:4"
+  },
+  {
+   "at": "day 52 13:59",
+   "quest": "mbx_m08",
+   "waiting": "Go with the central works crew in the Watch repair yard / Go with the east-row households on their shared drain",
+   "botTask": "Waiting for your decision: Go with the central works crew in the Watch repair yard / Go with the east-row households on their shared drain",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Go with the east-row households",
+   "reply": "Lira Voss: \"The households, then. Tomorrow from nine.\" She pencils your name on one card only. \"One trial, one reservation.\"",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1"
+  },
+  {
+   "at": "day 54 09:18",
+   "quest": "mbx_m09",
+   "waiting": "Name the consenting firsthand witnesses; keep private reasons private / Anonymised findings only",
+   "botTask": "Waiting for your decision: Name the consenting firsthand witnesses; keep private reasons private / Anonymised findings only",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Anonymised findings only",
+   "reply": "Brannic: \"Facts, no names.\" He reads them out. The square is quiet, and then not.",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:0"
+  },
+  {
+   "at": "day 54 10:12",
+   "quest": "mbx_m10",
+   "waiting": "Activate the drafted policy for Millbrook",
+   "botTask": "Waiting for your decision: Activate the drafted policy for Millbrook",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Activate the drafted policy",
+   "reply": "Brannic: \"The Living Charter board, activated.\" He signs the public version and pins it over the draft. Brannic beams. Aldric says a committee is not a craft, a",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D"
+  },
+  {
+   "at": "day 54 12:43",
+   "quest": "mbx_m11",
+   "waiting": "Contain the projection at the junction while the team isolates the clause / The ordered shutdown, under the patrol's cover",
+   "botTask": "Waiting for your decision: Contain the projection at the junction while the team isolates the clause / The ordered shutdown, under the patrol's cover",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "Contain the projection",
+   "reply": "Captain Ilsa Renn of the Watch: \"Contain it, then. We'll be at your back.\" She checks her own buckles twice.",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:3"
+  },
+  {
+   "at": "day 55 08:01",
+   "quest": "mbx_m12",
+   "waiting": "Go home, read the new maintenance notice, and choose how the evening ends",
+   "botTask": "Waiting for your decision: Go home, read the new maintenance notice, and choose how the evening ends",
+   "releasedOnTakeover": {
+    "on": false,
+    "held": [],
+    "task": null
+   },
+   "choice": "a quiet evening at home",
+   "resumed": {
+    "on": true,
+    "mode": "story"
+   },
+   "after": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D mbx_m12:D"
+  }
+ ],
+ "trace": [
+  {
+   "at": "day 49 14:09",
+   "pos": [
+    2.7,
+    76.8
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 14:38",
+   "pos": [
+    2.3,
+    62.6
+   ],
+   "hp": 100,
+   "task": "◇ Search the tallest of the Whisper Stones for a ring",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:06",
+   "pos": [
+    5,
+    86.1
+   ],
+   "hp": 100,
+   "task": "◇ Bring the ring to Widow Cael",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 15:41",
+   "pos": [
+    -25.9,
+    -8.6
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:12",
+   "pos": [
+    0.7,
+    -1.9
+   ],
+   "hp": 100,
+   "task": "Widow Cael has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 18:42",
+   "pos": [
+    -3,
+    -0.5
+   ],
+   "hp": 100,
+   "task": "Strolling to the chapel",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 49 19:10",
+   "pos": [
+    -1,
+    -5.4
+   ],
+   "hp": 100,
+   "task": "Strolling to the chapel",
+   "layer": "story",
+   "waiting": null,
+   "main": "",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 07:10",
+   "pos": [
+    -24.7,
+    -8.4
+   ],
+   "hp": 100,
+   "task": "◆ Read the receipt by the hearth at home",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 08:03",
+   "pos": [
+    3.6,
+    -4.8
+   ],
+   "hp": 100,
+   "task": "◆ Read the receipt by the hearth at home",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 08:31",
+   "pos": [
+    -16.5,
+    49.8
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 86 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 09:00",
+   "pos": [
+    18.4,
+    -7.8
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Keep it at home. File a copy / Place it in public custody",
+   "layer": "story",
+   "waiting": "Keep it at home. File a copy / Place it in public custody",
+   "main": "mbx_m01:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 09:29",
+   "pos": [
+    10.4,
+    12.9
+   ],
+   "hp": 100,
+   "task": "◇ Ask Bram (his stall, 06:00–20:00) and Dorran (the forge, 07:00–18:00) whether the shelf settled the price",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 09:58",
+   "pos": [
+    17.7,
+    61.2
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 10:27",
+   "pos": [
+    1.1,
+    2.8
+   ],
+   "hp": 100,
+   "task": "◇ Look at the well's lift and where a hook could hang within easy reach (the well, in the square)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 10:53",
+   "pos": [
+    -8.4,
+    -16.7
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 11:25",
+   "pos": [
+    5,
+    -5.3
+   ],
+   "hp": 100,
+   "task": "◇ Read the courier notice on the contract board; ask Tolan (Counting House counter, 07:00–19:00) what the parcel is, from its manifest (nobody opens it)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 11:50",
+   "pos": [
+    -14,
+    -16.6
+   ],
+   "hp": 100,
+   "task": "◇ Bring both back to Tolan (Counting House counter, 07:00–19:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 12:18",
+   "pos": [
+    -6.9,
+    6
+   ],
+   "hp": 100,
+   "task": "◇ Ask Tolan (Counting House counter, 07:00–19:00) for leave to test the drill notice; read it (the back of the contract board)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 12:44",
+   "pos": [
+    24.1,
+    18.4
+   ],
+   "hp": 100,
+   "task": "◇ Measure the two gutter routes from Dorran's corner beside the door, and ask Dorran what he could make (the forge, 07:00–18:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 13:11",
+   "pos": [
+    0.4,
+    1.4
+   ],
+   "hp": 100,
+   "task": "Sera Vint, store owner has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 13:40",
+   "pos": [
+    0.2,
+    76.7
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 14:10",
+   "pos": [
+    -2.2,
+    35.1
+   ],
+   "hp": 63,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 14:43",
+   "pos": [
+    -27.6,
+    -9.7
+   ],
+   "hp": 71,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 17:14",
+   "pos": [
+    0.1,
+    90.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (1/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 17:44",
+   "pos": [
+    6.2,
+    3.6
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 63 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 18:14",
+   "pos": [
+    3,
+    47.4
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 50 18:43",
+   "pos": [
+    -6.9,
+    19.6
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 07:22",
+   "pos": [
+    -11.8,
+    -0.2
+   ],
+   "hp": 100,
+   "task": "◆ Get the wage entry from Brannic (ledger desk, 08:00–17:00) and the tool checkout from Dorran (forge, 07:00–18:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 07:52",
+   "pos": [
+    4.4,
+    93.5
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 08:20",
+   "pos": [
+    4.3,
+    0.2
+   ],
+   "hp": 100,
+   "task": "◆ Get the wage entry from Brannic (ledger desk, 08:00–17:00) and the tool checkout from Dorran (forge, 07:00–18:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 08:49",
+   "pos": [
+    1.5,
+    30.8
+   ],
+   "hp": 100,
+   "task": "Notice: Courier: sealed letter",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 09:18",
+   "pos": [
+    4.8,
+    81.4
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 44 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 10:11",
+   "pos": [
+    -24.7,
+    -12.4
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 10:43",
+   "pos": [
+    2.5,
+    7.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 4 Hollow Hounds (0/4)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 11:13",
+   "pos": [
+    -4.9,
+    4.7
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 11:41",
+   "pos": [
+    7,
+    40.9
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 12:10",
+   "pos": [
+    0.1,
+    2.7
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 12:39",
+   "pos": [
+    10.6,
+    -8.3
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Publish the correction with a general explanation / Post the hour and seal the supporting note",
+   "layer": "story",
+   "waiting": "Publish the correction with a general explanation / Post the hour and seal the supporting note",
+   "main": "mbx_m01:D mbx_m02:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 13:11",
+   "pos": [
+    -37.7,
+    61.5
+   ],
+   "hp": 100,
+   "task": "◆ By daylight, read the service stone on the Old Mill's east wall, outside (the Mill Road, in the Vale)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 13:43",
+   "pos": [
+    -5.6,
+    35.6
+   ],
+   "hp": 100,
+   "task": "◆ By daylight, read the service stone on the Old Mill's east wall, outside (the Mill Road, in the Vale)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 14:18",
+   "pos": [
+    -10.1,
+    11.5
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 16:47",
+   "pos": [
+    -1,
+    1.7
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 17:17",
+   "pos": [
+    -3.9,
+    24.4
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 18:46",
+   "pos": [
+    -7.3,
+    37.4
+   ],
+   "hp": 100,
+   "task": "◆ Try the stone's hand switch: isolate the third order and watch what the stone does (the Old Mill's east wall)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 51 19:14",
+   "pos": [
+    -5.2,
+    24.4
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 07:19",
+   "pos": [
+    -28,
+    -12.3
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 07:50",
+   "pos": [
+    18.5,
+    -7.9
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Keep the Hale reference, marked historical; the stone reports errors / Cross-reference it to the present occupants; the original archived",
+   "layer": "story",
+   "waiting": "Keep the Hale reference, marked historical; the stone reports errors / Cross-reference it to the present occupants; the original archived",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:4",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 08:17",
+   "pos": [
+    45.1,
+    -3.4
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 08:42",
+   "pos": [
+    8.9,
+    45.5
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (2/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 09:12",
+   "pos": [
+    77.6,
+    28.3
+   ],
+   "hp": 100,
+   "task": "◆ Ask the households (Hobb Varley: the Brookfield fields on the East Road, 06:00–12:00) and the patrol (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00) what each needs",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 09:47",
+   "pos": [
+    1.5,
+    27.4
+   ],
+   "hp": 100,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": "Start upstream with the water users; the ford gets one low hour at dawn / Start at the crossing with the patrol; the households get a water cart",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 10:22",
+   "pos": [
+    -28.1,
+    19.7
+   ],
+   "hp": 100,
+   "task": "◆ Walk the East Road ford with the patrol, a little way outside the East Gate",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 10:50",
+   "pos": [
+    35.4,
+    -2.8
+   ],
+   "hp": 100,
+   "task": "◆ Compare the blocked channel with its last signed inspection, in the archive with Tolan (Counting House counter, 07:00–19:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 11:16",
+   "pos": [
+    2.2,
+    10.6
+   ],
+   "hp": 100,
+   "task": "Restocking at the market",
+   "layer": "story",
+   "waiting": "Open a manual bypass, with a weekly signed inspection posted / Keep the channel isolated; Brookfield takes the longer field ditch",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 11:51",
+   "pos": [
+    -4.9,
+    9.8
+   ],
+   "hp": 100,
+   "task": "◆ Ask Aldric what the ward settlement changed, technically (Aldric Voss: the Spire, 08:00–20:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 12:23",
+   "pos": [
+    -23,
+    -7.1
+   ],
+   "hp": 100,
+   "task": "Grubby: taking a shower",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 13:07",
+   "pos": [
+    7,
+    -10.8
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: A supervised one-hour read of public maintenance data only / Keep it offline; transcribe its questions by hand",
+   "layer": "story",
+   "waiting": "A supervised one-hour read of public maintenance data only / Keep it offline; transcribe its questions by hand",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 13:30",
+   "pos": [
+    -16.4,
+    9.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 13:59",
+   "pos": [
+    -31.6,
+    19.6
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Go with the central works crew in the Watch repair yard / Go with the east-row households on their shared drain",
+   "layer": "story",
+   "waiting": "Go with the central works crew in the Watch repair yard / Go with the east-row households on their shared drain",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 14:34",
+   "pos": [
+    -25.1,
+    -9
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 16:57",
+   "pos": [
+    32.8,
+    -4.7
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:17",
+   "pos": [
+    33.2,
+    -4.4
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:35",
+   "pos": [
+    28.4,
+    -6.5
+   ],
+   "hp": 100,
+   "task": "◆ Go with your trial (the east-row lane) on day 54, between 09:00 and 17:00, and put right the safety oversight you find; a missed day moves it to the next workday",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 17:53",
+   "pos": [
+    33.2,
+    -4.3
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 18:18",
+   "pos": [
+    35.2,
+    64.3
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (2/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 52 18:48",
+   "pos": [
+    -18.8,
+    -2.2
+   ],
+   "hp": 100,
+   "task": "Exhausted: going to bed",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 07:29",
+   "pos": [
+    2.5,
+    -3.7
+   ],
+   "hp": 100,
+   "task": "◆ Go with your trial (the east-row lane) on day 54, between 09:00 and 17:00, and put right the safety oversight you find; a missed day moves it to the next workday",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 07:49",
+   "pos": [
+    33.3,
+    -4.3
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 08:14",
+   "pos": [
+    32.7,
+    -4.8
+   ],
+   "hp": 100,
+   "task": "◆ Go with your trial (the east-row lane) on day 54, between 09:00 and 17:00, and put right the safety oversight you find; a missed day moves it to the next workday",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 08:42",
+   "pos": [
+    21.4,
+    -5
+   ],
+   "hp": 100,
+   "task": "Thirsty: drinking at the well",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 09:09",
+   "pos": [
+    9.6,
+    19.3
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 09:29",
+   "pos": [
+    8.7,
+    20.7
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 09:57",
+   "pos": [
+    -24.7,
+    -12.7
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 10:25",
+   "pos": [
+    8.1,
+    22.1
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 10:44",
+   "pos": [
+    9.4,
+    19.1
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 11:02",
+   "pos": [
+    7.3,
+    23.7
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 11:22",
+   "pos": [
+    9.4,
+    19.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 11:40",
+   "pos": [
+    9.1,
+    19.8
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 12:00",
+   "pos": [
+    8.7,
+    20.8
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 12:19",
+   "pos": [
+    9.4,
+    19.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 12:38",
+   "pos": [
+    7.3,
+    23.7
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:01",
+   "pos": [
+    1.7,
+    4.3
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:21",
+   "pos": [
+    7.9,
+    22.4
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:40",
+   "pos": [
+    9.4,
+    19.1
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 13:59",
+   "pos": [
+    7.5,
+    23.4
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 14:27",
+   "pos": [
+    -24.8,
+    -12.6
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 14:50",
+   "pos": [
+    7.9,
+    22.5
+   ],
+   "hp": 100,
+   "task": "◆ Look at the other trial by its result (the repair yard's rail) and ask someone who did it (Captain Renn: the South Gate, or the square 10:00–14:00; 06:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 15:15",
+   "pos": [
+    9.4,
+    19.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 17:39",
+   "pos": [
+    -28.5,
+    -10.1
+   ],
+   "hp": 100,
+   "task": "Grubby: taking a shower",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 18:24",
+   "pos": [
+    -29.2,
+    22.1
+   ],
+   "hp": 100,
+   "task": null,
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 18:53",
+   "pos": [
+    18.7,
+    62.8
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (2/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 53 19:23",
+   "pos": [
+    5.9,
+    -0.1
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 71 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 07:16",
+   "pos": [
+    -20.2,
+    -0.5
+   ],
+   "hp": 100,
+   "task": "◇ Walk both: note the dip on Lira's line (by the south palisade, from its dry edge) and the resting log on Fenn's (by the street)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 07:42",
+   "pos": [
+    -11.5,
+    21.5
+   ],
+   "hp": 100,
+   "task": "◇ Tell Lira what each walk was like (the Spire steps, 07:00–20:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 08:26",
+   "pos": [
+    5.7,
+    -0.5
+   ],
+   "hp": 100,
+   "task": "◆ Review the evidence board set up in the square",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 08:53",
+   "pos": [
+    0.1,
+    -9.3
+   ],
+   "hp": 100,
+   "task": "◆ Present the three required findings, with Brannic in the chair (Brannic: the ledger desk in the Counting House, 08:00–17:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 09:18",
+   "pos": [
+    10.6,
+    -8.4
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Name the consenting firsthand witnesses; keep private reasons private / Anonymised findings only",
+   "layer": "story",
+   "waiting": "Name the consenting firsthand witnesses; keep private reasons private / Anonymised findings only",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:4",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 09:45",
+   "pos": [
+    -10.4,
+    -2.5
+   ],
+   "hp": 100,
+   "task": "◆ Try a policy on as your draft, with Brannic (Brannic: the ledger desk in the Counting House, 08:00–17:00); a draft changes nothing and can be changed as often as you like",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 10:12",
+   "pos": [
+    7.2,
+    -10.9
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Activate the drafted policy for Millbrook",
+   "layer": "story",
+   "waiting": "Activate the drafted policy for Millbrook",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 10:51",
+   "pos": [
+    -21.6,
+    19.5
+   ],
+   "hp": 100,
+   "task": "◆ Ask Lira for the isolation plan under the Living Charter board (Lira: the Spire steps, 07:00–20:00), and assign the prepared roles with Tolan (Counting House counter, 07:00–19:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 11:23",
+   "pos": [
+    37.8,
+    2.6
+   ],
+   "hp": 100,
+   "task": "◆ Put right the three service faults: the diversion sluice (East Gate), the mill's service stone (Old Mill, outside), the protocol stone (Counting House archive). 0 of 3 done; each stays done",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 11:49",
+   "pos": [
+    -27.8,
+    55.1
+   ],
+   "hp": 100,
+   "task": "◆ Put right the three service faults: the diversion sluice (East Gate), the mill's service stone (Old Mill, outside), the protocol stone (Counting House archive). 1 of 3 done; each stays done",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 12:15",
+   "pos": [
+    5.9,
+    -0.4
+   ],
+   "hp": 100,
+   "task": "◆ Put right the three service faults: the diversion sluice (East Gate), the mill's service stone (Old Mill, outside), the protocol stone (Counting House archive). 2 of 3 done; each stays done",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 12:43",
+   "pos": [
+    8.4,
+    -2.2
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Contain the projection at the junction while the team isolates the clause / The ordered shutdown, under the patrol's cover",
+   "layer": "story",
+   "waiting": "Contain the projection at the junction while the team isolates the clause / The ordered shutdown, under the patrol's cover",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:2",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 13:14",
+   "pos": [
+    -5.1,
+    3.8
+   ],
+   "hp": 100,
+   "task": "◆ At the service junction beside the Old Mill, put down the projection's 3 pieces (3 of 3), then confirm essential service at the junction",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:3",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 13:43",
+   "pos": [
+    -9.1,
+    39.4
+   ],
+   "hp": 100,
+   "task": "◇ Ask Fenn which part of the work he wants on the record (Fenn: the Gilded Tankard, 09:00–23:00)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 14:09",
+   "pos": [
+    3.2,
+    4.9
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 14:44",
+   "pos": [
+    -24.8,
+    -9.2
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 17:12",
+   "pos": [
+    -10.8,
+    9.7
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 2 Hollow Hounds (0/2)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 17:42",
+   "pos": [
+    1.5,
+    28
+   ],
+   "hp": 100,
+   "task": "Notice done: collecting 50 crowns",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 18:11",
+   "pos": [
+    -3.9,
+    -8.2
+   ],
+   "hp": 100,
+   "task": "Maren Soloway, priestess of the Quiet Flame has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 54 18:41",
+   "pos": [
+    9.7,
+    -4.4
+   ],
+   "hp": 100,
+   "task": "Tolan, Aldric's clerk has something to say",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 55 07:00",
+   "pos": [
+    -30.3,
+    -11.2
+   ],
+   "hp": 100,
+   "task": "Needs the privy",
+   "layer": "safety",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 55 07:38",
+   "pos": [
+    2.7,
+    1.2
+   ],
+   "hp": 100,
+   "task": "◆ On an ordinary morning: read the public board in the square; ask Sera how the week went (her store, 07:00–19:00); read the regional follow-up at the Counting House ledgers",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D mbx_m12:0",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 55 08:01",
+   "pos": [
+    -8.5,
+    1.9
+   ],
+   "hp": 100,
+   "task": "Waiting for your decision: Go home, read the new maintenance notice, and choose how the evening ends",
+   "layer": "story",
+   "waiting": "Go home, read the new maintenance notice, and choose how the evening ends",
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D mbx_m12:1",
+   "navFail": 0,
+   "stuck": 0
+  },
+  {
+   "at": "day 55 08:40",
+   "pos": [
+    -15.9,
+    48.7
+   ],
+   "hp": 100,
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "layer": "story",
+   "waiting": null,
+   "main": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D mbx_m12:D",
+   "navFail": 0,
+   "stuck": 0
+  }
+ ],
+ "stalls": [],
+ "result": "finished: M12 done",
+ "opened": "ContinueDay 49, 13:36",
+ "build": {
+  "commit": "85230c5339fa",
+  "dirty": false,
+  "game": "0.9.11"
+ },
+ "started": {
+  "on": true,
+  "mode": "story"
+ },
+ "reloads": [
+  {
+   "after": "mbx_m02",
+   "saved": "Saved to slot 1.",
+   "at": "13:11",
+   "same": true,
+   "differs": []
+  },
+  {
+   "after": "mbx_m05",
+   "saved": "Saved to slot 1.",
+   "at": "11:51",
+   "same": true,
+   "differs": []
+  },
+  {
+   "after": "mbx_m10",
+   "saved": "Saved to slot 1.",
+   "at": "10:51",
+   "same": true,
+   "differs": []
+  }
+ ],
+ "end": {
+  "day": 55,
+  "clock": "08:40",
+  "x": -15.9,
+  "z": 48.7,
+  "hp": 100,
+  "crowns": 545,
+  "debt": 0,
+  "needs": {
+   "calories": 1692,
+   "hydration": 1526,
+   "bladder": 140,
+   "bowel": 88,
+   "hygiene": 37,
+   "comfort": 0,
+   "fatigue": 16,
+   "stress": 85
+  },
+  "collapses": 13,
+  "active": {
+   "mbx_s01": 2,
+   "mbx_s06": 2,
+   "mbx_s08": 2,
+   "mbx_ya01": 3,
+   "mbx_ma01": 3,
+   "mbx_s05": 2,
+   "mbx_t01": 2,
+   "mbx_s04": 2,
+   "mbx_l01": 3,
+   "mbx_re01": 3,
+   "mbx_fe01": 3
+  },
+  "done": 12,
+  "discovered": [
+   "place:east_gate"
+  ],
+  "bot": {
+   "on": true,
+   "mode": "story",
+   "layer": "story",
+   "task": "Notice: Sweep: 3 Road Raiders (0/3)",
+   "age": 18.4,
+   "pending": null,
+   "navFail": 0,
+   "lastNavFail": null,
+   "stuck": 0
+  }
+ },
+ "endMain": "mbx_m01:D mbx_m02:D mbx_m03:D mbx_m04:D mbx_m05:D mbx_m06:D mbx_m07:D mbx_m08:D mbx_m09:D mbx_m10:D mbx_m11:D mbx_m12:D",
+ "errors": [],
+ "lessons": [
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "\"mbx_m08:2\": nothing here answers yet; leaving it for a while",
+  "Left a decision for the player: Name the consenting firsthand witnesses; keep private reasons private / Anonymised findings only",
+  "Left a decision for the player: Activate the drafted policy for Millbrook",
+  "Left a decision for the player: Contain the projection at the junction while the team isolates the clause / The ordered shutdown, under the patrol's cover",
+  "Left a decision for the player: Go home, read the new maintenance notice, and choose how the evening ends"
+ ],
+ "saved": "Saved to slot 1.",
+ "wallMin": 1.9
+}

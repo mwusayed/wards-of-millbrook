@@ -25,6 +25,7 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
 - [Auto Play](reference/AUTOPLAY.md): the five modes, how a task is chosen and recovered, the reviewed legacy checks, and
   the test driver.
 - [Test records](dev/TESTS.md): every suite and harness, how to run it, and the latest results.
+- [Requirement matrix](dev/REQUIREMENTS.md): every P, N and Charter id, where it lives, what ran, and what is left.
 - [Versions](dev/VERSIONS.md): the public build, the development branch and each tested candidate.
 - [Changelog](CHANGELOG.md) (newest first, with an Unreleased section) and [decision records](ADR.md).
 

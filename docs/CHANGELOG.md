@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased (development branch `playcanvas-port`)
+
+**0.9.11 candidate (22 Dec 2026).** Evidence: [test records](dev/TESTS.md#0911-candidate-22-december-2026), [requirement matrix](dev/REQUIREMENTS.md).
+- **Fixed a permanent softlock in the Charter's main story.** *The Unpaid Hour* (M02) and *A Remedy and a Rumor* both kept their
+  evidence as `timeline`. Asking Maren first meant the shift could never be pinned up, and nothing after M02 could start; the
+  other way round, the remedy story skipped Maren. Each has its own id now. Old saves carry on, stuck ones included.
+- **Dungeon waystones are no longer a death trap** (also in the public 0.9.9). Waking in the chapel, the mill or the mine with 30–45 health
+  beside the enemy that felled you could repeat every few seconds, losing a day and gaining a wound each time. Falling again within a
+  minute now takes you home. The collapse also runs once; it used to play twice.
+- **A frightened enemy finds its way home.** It used to push at a wall for the rest of the fight (also in the public 0.9.9).
+- **E speaks to the person you are facing,** not merely the nearest (Aldric and Lira stand side by side).
+- **The title menu fits a short window.** *How to play* and *Credits* were off-screen with no way to scroll. The title shows
+  the real version; it had said v0.9.3 since November.
+- Two internal quest codes no longer appear in dialogue and reward text.
+- **Auto Play plays the Charter from M01 to M12,** leaving every one-way choice to the player. It now asks for the next main
+  quest itself, comes back to a step that opens at set hours, and stops saying it is waiting once you have chosen.
+- The loader gives up after 60 seconds, rejects a bad download, and offers a reload button.
+
 - Clear movement usually skips the full collision scan. Contacts still use the original collision order.
 - Third-person carriers now keep both arms braced while standing or turning. Held weapons are put away during the carry pose.
 - The PlayCanvas bridge compares transforms at source precision so stationary meshes avoid redundant updates.

@@ -23,6 +23,37 @@
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
 
+## 0.9.11 candidate (22 December 2026)
+
+Everything here ran on one clean build: commit `85230c5`, `game.js.gz` 539,111 B, sha256 `ce18d2cb…` (`playcanvas/audit/evidence/rc7/`).
+Headless Chromium with a software renderer; nothing here says how fast or smooth the game is on a real machine.
+Run data: `playcanvas/audit/playtest/rc7/`. Per-requirement view: [requirement matrix](REQUIREMENTS.md).
+
+**Played: real saves, real inputs, no teleports, refills or clock changes.**
+
+| Run | Result |
+|---|---|
+| Auto Play, post-ending save to M12, seeds 601–605. The harness presses only the one-way choices. Three saves, page reloads and loads in each | 5/5 finished; all 15 reloads identical; no new collapses; lowest sampled health 63; no page errors |
+| Three regions and the hearing on one save, 188 scripted steps | 188/188 in two segments, no blocks, no page errors. 18 collapses: the script gives Self-care short slices, so it runs out of money |
+| Base game by Auto Play, new game to the true ending, 18 seeds (101–106, 201–206, 301–306) | 18/18, days 7–47, no missed payments, no page errors |
+
+**Fixture starts, then played with real inputs** (`gaps.cjs`, `broke.cjs`, `ui.cjs`).
+
+| Check | Result |
+|---|---|
+| K02 delivery through payout, a second claim, a third after a reload | paid 12 once, then 0 and 0 |
+| M03 through the clerk instead of Lira | passed. The three clerks never work without Lira on duty, so nobody can need this in a normal game |
+| M11 fight with the body as the rules left it | won. Three samples: 6–21 seconds, 0–2 hits taken, lowest health 76 |
+| Self-care, ten days from no money and no food (an earlier 0.9.11 build) | 0 collapses, 76 crowns |
+| Title menu in short windows; speaking to the person faced | passed |
+| Falling at a lit waystone in the chapel, the mill and the mine, pressing nothing for two minutes | the second fall wakes you at home; 2 collapses each. The build before: 17 each |
+
+**Browser suites:** 14 Charter routes 621/621 (labelled fixtures and top-ups), control 11/11, modes 7/7, planners 9/9, life 11/11,
+fixtures 5/5, qol 5/5, enemy-ai 6/6, enemy-sense 8/8, enemy-nav, habits, lights, ui and waystone passed, loader 11/11.
+**Headless:** 581 checks, 0 failures; both type checks clean.
+
+**Not covered:** a real GPU, a person playing for a long session, the sound, and the five-person newcomer study.
+
 ## Playtest pass (December 2026)
 **Revision under test:** game code `1da55cb` (candidate 6 / 0.9.10); the latest GitHub branch head `456bf2f` follows
 release-record/evidence-only commits `9e41e19` and `456bf2f`, recorded in [Versions](VERSIONS.md). The final candidate is not the public primary. Each harness opens a disposable copy of the legitimate post-ending save in its own page or

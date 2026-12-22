@@ -51,6 +51,9 @@ The Editor holds only the scene, the loader and the bundle; everything else is i
 
 The history and each candidate's checks are in `playcanvas/audit/P24_RELEASE.md`.
 
+**One playable file:** `node playcanvas/build.mjs && node playcanvas/standalone.mjs` writes `Millbrook.html` with the engine, the game and the fonts
+inside. It opens from disk; its saves are separate from the hosted game's.
+
 ## Recovery
 - **Roll back the public build** **(owner)**: make an earlier build primary (see [Versions](VERSIONS.md)). If the
   loader changed, restore it too: 0.9.8 runs only with the original loader from `e6ca586`; 0.9.9 needs the

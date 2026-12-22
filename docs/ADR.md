@@ -179,3 +179,10 @@ marked *Superseded by ADR-n*, not deleted.
   with push. Both invalidate the index. Never edit horizontal bounds in place. No index is saved.
 - The bridge now compares its last transform at the precision of the source matrix. The 16-value CPU copy
   costs an extra 64 bytes per entry. GPU data remains unchanged. Sprites still face the camera every frame.
+
+## ADR-025: One owner per evidence id; quest order is tested at random (22 Dec 2026)
+**Context.** Two quests wrote the same evidence id. Every scripted route did them in the one order that worked, so 133 tests and 14
+browser routes passed while the main story could be stopped for good.
+**Decision.** An evidence id belongs to one quest, checked from the sources. `tests/charter_order.test.ts` also plays the Charter
+with random players, who must finish every one-time quest. Old ids are read, told apart by provenance, and never rewritten.
+**Consequences.** No migration. A new quest that reuses an id fails the suite.

@@ -81,3 +81,14 @@ The one-save route through M09 completed 188 steps across 14 saved segments on f
 The delivered version approaches the notice from the east. A prepared test reached the decision before and
 after the adjustment. Repeat the long Story test to investigate the stall. Check real hardware performance
 and the high collapse count during automated travel. Lira's absence is still untested. See docs/dev/TESTS.md.
+
+## Where it stands: 22 December 2026 (read this first)
+
+- **Candidate 0.9.11 is built and tested, not uploaded.** Code commit `85230c5`; bundle in `playcanvas/audit/evidence/rc7/`.
+- The M02 stall was a permanent softlock in the game (two quests, one evidence id), not a bot problem. It is in 0.9.10 (804921).
+- A one-file playable build: `node playcanvas/build.mjs && node playcanvas/standalone.mjs`.
+- What ran: `docs/dev/TESTS.md`. What is done and left, per id: `docs/dev/REQUIREMENTS.md`.
+- **Upload:** replace the bundle (asset 319178817) and the loader script (asset 319090645) together, then check both hashes. The PlayCanvas
+  branch `startup-recovery` holds the ChatGPT pass's copy of the new loader.
+- **Owner decisions:** the debt HUD line, K02 route choice, K03 yard, E03 household, W03 bridge, how hard the M11 fight is, who lives where (O, D21-D23).
+- **Needs people or hardware:** P19 (GPU) and the P25 study.
