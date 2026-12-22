@@ -16,8 +16,10 @@ export const FACTS_YARA = {
   labelExposes: 'The remedy\'s label states in plain words what it is for; anyone glancing at it would know.',
 } as const;
 
+/** mbx_ya01's slip from Maren. Builds up to 0.9.10 kept it as 'timeline', shared by mistake with mbx_m02's notice. */
+const illnessTimeline = (s: GameState) => C.evidence(s, 'illnessTimeline') > 0 || C.evidence(s, 'timeline') === C.PROV.statement;
 K.objectives([
-  { id: 'mbx_ya01_timeline', q: 'mbx_ya01', st: 0, holds: has('timeline') },
+  { id: 'mbx_ya01_timeline', q: 'mbx_ya01', st: 0, holds: s => illnessTimeline(s) },
   { id: 'mbx_ya01_batch', q: 'mbx_ya01', st: 1, holds: has('batchLog') },
   { id: 'mbx_ya01_sorted', q: 'mbx_ya01', st: 2, holds: s => C.knows(s, 'knownVsGuessed') },
   { id: 'mbx_ya02_rack', q: 'mbx_ya02', st: 0, holds: has('rackDamp') },
@@ -46,9 +48,9 @@ const YA01: Quest = {
   stages: [
     stage('mbx_ya01', 0, { text: `Ask, through Maren, for the ill person's timeline of what and when, without their name (${CHAPEL})`, where: 'npc:maren',
       talks: [
-        { npc: 'maren', label: 'Would the person who was ill share what they ate and drank, and when, without their name?', cond: both(duty('maren'), not(has('timeline'))),
+        { npc: 'maren', label: 'Would the person who was ill share what they ate and drank, and when, without their name?', cond: both(duty('maren'), not(illnessTimeline)),
           reply: '"I asked. They agreed to times and things, not to who." She hands you a slip in her own hand: supper, the tea, the morning after. "That is what they are willing to give. It is enough to begin."',
-          then: s => { C.gain(s, 'timeline', C.PROV.statement); } },
+          then: s => { C.gain(s, 'illnessTimeline', C.PROV.statement); } },
         { npc: 'maren', label: 'Could I know who it was?', cond: duty('maren'), preview: true,
           reply: '"No. They said times, not names." Maren does not soften it. "You do not need a name to find a damp batch."' },
       ] }),

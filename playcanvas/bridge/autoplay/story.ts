@@ -135,7 +135,25 @@ export function productiveUse(g: any, key: string, id: string): string | null {
   if (t.misses < 2) return t.id;
   const it = g.world.interactables.find((i: any) => i.id === id), near = it ? g.world.interactables.filter((i: any) => !i.hidden && !PICKUP.test(i.id) && !t.tried.includes(i.id) && i.pos.distanceTo(it.pos) < 8).sort((a: any, b: any) => a.pos.distanceTo(it.pos) - b.pos.distanceTo(it.pos)) : [];
   if (near.length) { t.id = near[0].id; t.tried.push(t.id); t.misses = 0; say(`Using ${id} changed nothing twice: trying ${t.id} beside it`); return t.id; }
-  t.restUntil = now + 1440; t.id = id; t.tried = [id]; t.misses = 0; learn(`"${key}": nothing here answers; leaving it for a day`); return null;
+  // the main line rests five hours, not a day: a step that opens at set hours (M08's trial, 09:00–17:00) tried once in the
+  // evening was otherwise tried every evening, for good
+  t.restUntil = now + (/^mbx_m\d/.test(key) ? 300 : 1440); t.id = id; t.tried = [id]; t.misses = 0; learn(`"${key}": nothing here answers yet; leaving it for a while`); return null;
+}
+
+/** Between the Charter's main quests nothing is active: the next one is offered in a conversation. Without this the bot
+ *  took notice after notice from the board and never got round to asking (M03 after M02, 22 Dec 2026). */
+export function charterOffer(g: any): { id: string; npc: string; label: string; f: any } | null {
+  const s = g.s; if (!s.story.freePlay) return null;
+  const mains = g.S.QUESTS.filter((q: any) => q.kind === 'main' && q.id.startsWith('mbx_'));
+  if (mains.some((q: any) => s.quests[q.id]?.state === 'active')) return null;
+  const q = mains.find((q: any) => !s.quests[q.id] && q.offer && (!q.available || q.available(s)) && (!q.offer.cond || q.offer.cond(s))); if (!q) return null;
+  const f = g.folk.find((f: any) => f.def.id === q.offer.npc && f.present);
+  return f ? { id: q.id, npc: q.offer.npc, label: q.offer.label, f } : null;
+}
+
+/** The decision it was waiting on is made (or its person has gone home for the night): stop saying so. */
+export function clearSettledWait(g: any, objs: { id: string; stage: number }[]) {
+  if (bot.waitWhy && !objs.some(o => decisionWaiting(g, o)?.label === bot.waitWhy)) bot.waitWhy = '';
 }
 
 /** What the Story needs from safety: the main quest, whether it is a night stage, the big fight ahead and what to
@@ -143,6 +161,7 @@ export function productiveUse(g: any, key: string, id: string): string | null {
 function context(g: any): PlanCtx {
   const s = g.s, G = g.GS, h = G.hour(s), day = G.day(s);
   const objs = objectives(g), main = objs.find(o => o.id.startsWith('mq'));
+  clearSettledWait(g, objs);
   const nightStage = !!main && /20:00|after dark|tonight|Hold the South Gate/i.test(main.text);
   const big = main && /Old Mill|mill|Patriarch|Sunken Chapel|Wraith|sluice|South Gate|gate/i.test(main.text + (main.where ?? '')) ? (/[Cc]hapel|Wraith|sluice/.test(main.text) ? 'chapel' : /[Gg]ate/.test(main.text) ? 'gate' : 'mill') : null;
   const want = big ? prepFor(big) : null;
@@ -204,7 +223,9 @@ function plan(g: any, ctx: PlanCtx): Task | null {
   if (buy.length && spare >= 4 && ready('market')) { const t = shopTask(g, buy, big ? `Getting ready for the ${big === 'gate' ? 'South Gate' : big === 'mill' ? 'Old Mill' : 'Sunken Chapel'}: shopping` : 'Restocking at the market', spare); if (t) return t; }
   // ---- steady pay: a ledger shift for Brannic when coin is short (a clerk who knows double entry) ----
   if (g.GS.canStartShift(s).ok && s.crowns < reserve + 90 + (want ? 60 : 0) && ready('desk') && !(nightStage && night(h))) return ledgerTask(g);
-  // ---- the quest chain ----
+  // ---- the quest chain (the next main quest's offer first, when no main quest is under way) ----
+  { const o = s.hp >= 45 && h >= 6 && h < 22 ? charterOffer(g) : null;
+    if (o && ready('talk:' + o.npc) && areaAt(o.f.pos.x, o.f.pos.z)) { const t = talkTask(g, o.f, ['offer:' + o.id], `◆ Asking ${o.f.def.name}: ${o.label}`); if (t) return t; } }
   for (const o of objs) { const t = questTask(g, o, want, big, h); if (t) return t; }
   // ---- coin: notices from the board ----
   const c = s.active;

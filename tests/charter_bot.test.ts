@@ -32,7 +32,7 @@ t('an accepted policy entry would allow exactly the choice it names', () => {
 
 // ── playtest pass: decision stages and the wait ──
 const { bot } = await import('../playcanvas/bridge/autoplay/state');
-const { decisionWaiting, productiveUse } = await import('../playcanvas/bridge/autoplay/story');
+const { decisionWaiting, productiveUse, clearSettledWait, charterOffer } = await import('../playcanvas/bridge/autoplay/story');
 const C = await import('../src/sim/charter');
 const { freePlay, setHour } = await import('./charter_helpers');
 C.CHARTER.enabled = true;
@@ -71,6 +71,33 @@ t('bounded retries: two uses that change nothing at the Whisper Stones cairn mov
   use('offering'); use('offering'); productiveUse(g, 'ring:0', 'cairn_whisper_stones'); use('offering');
   assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), null, 'nothing nearby answers: rest');
   s.minutes += 1441; assert.equal(productiveUse(g, 'ring:0', 'cairn_whisper_stones'), 'cairn_whisper_stones', 'a day later it tries again');
+});
+
+t('once the player has chosen, the bot stops reporting that it is waiting (22 Dec: it kept saying so for good)', () => {
+  const s = freePlay(); s.quests.mbx_m01 = { stage: 3, state: 'active', startDay: 1, doneDay: 0 }; setHour(s, 10);
+  const g = { S, s }, open = [{ id: 'mbx_m01', stage: 3 }]; bot.waitWhy = decisionWaiting(g, open[0])!.label;
+  clearSettledWait(g, open); assert.notEqual(bot.waitWhy, '', 'still undecided: still waiting');
+  clearSettledWait(g, []); assert.equal(bot.waitWhy, '');
+});
+
+t('between main quests, the next one\'s offer is the next step: M03 from Lira once M02 is done, in her hours, once, and never before the ending', () => {
+  const s = freePlay(); for (const q of ['mbx_m01', 'mbx_m02']) s.quests[q] = { stage: 4, state: 'done', startDay: 1, doneDay: 2 };
+  const g = { S, s, folk: ['lira', 'renn', 'brannic'].map(id => ({ def: { id }, present: true, pos: { x: 0, z: 0 } })) };
+  setHour(s, 10); const o = charterOffer(g); assert.equal(o?.id, 'mbx_m03'); assert.equal(o?.npc, 'lira');
+  setHour(s, 23); assert.equal(charterOffer(g), null, 'she is off duty');
+  setHour(s, 10); g.folk[0].present = false; assert.equal(charterOffer(g), null, 'she is not here'); g.folk[0].present = true;
+  s.quests.mbx_m03 = { stage: 0, state: 'active', startDay: 3, doneDay: 0 }; assert.equal(charterOffer(g), null, 'a main quest is already under way');
+  delete s.quests.mbx_m03; s.story.freePlay = false; assert.equal(charterOffer(g), null);
+});
+
+t('a main step that opens at set hours is met: tried at 17:30 the evening before (M08\'s trial, 09:00–17:00), the bot is back inside the window the next day', () => {
+  const v = (x: number, z: number) => ({ x, z, distanceTo(o: any) { return Math.hypot(o.x - x, o.z - z); } });
+  const s = freePlay(); s.quests.mbx_m08 = { stage: 1, state: 'active', startDay: 1, doneDay: 0 }; s.minutes = 21 * 1440 + 17.5 * 60;
+  const g = { s, world: { interactables: [{ id: 'mbx_m_trialrow', pos: v(30, -3) }] } }; const hits: number[] = [];
+  bot.lastUsed = ''; bot.lastUsedAt = -1;
+  for (const end = s.minutes + 1440; s.minutes < end; s.minutes += 5) { const h = (s.minutes / 60) % 24; if (h < 7 || h >= 20) continue;
+    if (productiveUse(g, 'mbx_m08:1', 'mbx_m_trialrow')) { bot.lastUsed = 'mbx_m_trialrow'; bot.lastUsedAt = s.minutes; hits.push(h); } }
+  assert.ok(hits.some(h => h >= 9 && h < 17), hits.map(h => h.toFixed(1)).join(' '));
 });
 
 console.log(`${passed} passed`);

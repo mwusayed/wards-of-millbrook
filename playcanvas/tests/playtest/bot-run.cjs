@@ -4,13 +4,15 @@
 // is waiting for a decision (diag.waiting: a one-way choice it leaves alone), the harness acts as the player: "]" to
 // take over (the bot lets go), walk to the person (or the thing) and make the choice in the normal talk window (two
 // presses) or dialog, then "]" to hand back. Every intervention is logged with its game time. Nothing else is done for
-// the bot: no teleport, no refills, no clock changes. Stops at the finale (M11 done), a stall (no main-line stage moved
+// the bot: no teleport, no refills, no clock changes. Saves, reloads the page and loads slot 1 at three points. Stops at the last scene (M12 done), a stall (no main-line stage moved
 // for three game days, reported with where it stood), or the wall-clock cap.
 const fs = require('fs'), path = require('path');
-const { launch, openPost, ev, snap, run, press, saveSlot1 } = require('./session.cjs');
+const { launch, openPost, ev, snap, run, press, saveSlot1, reloadSlot1 } = require('./session.cjs');
 const D = require('./drive.cjs');
 const OUT = process.argv[2] || '/tmp/pt-bot'; fs.mkdirSync(OUT, { recursive: true });
-const WALL = Number(process.argv[3] || 150);
+const WALL = Number(process.argv[3] || 150), SEED = Number(process.env.SEED || 601);
+// after these quests the harness saves to slot 1, reloads the page and loads slot 1 from the title screen (RELOAD=0: off)
+const RELOAD_AFTER = process.env.RELOAD === '0' ? [] : ['mbx_m02', 'mbx_m05', 'mbx_m10'];
 // the player's choices (the same as the continuous run's), by quest
 const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correction', mbx_m03: 'Cross-reference it', mbx_m04: 'Start at the crossing', mbx_m05: 'Keep the channel isolated',
   mbx_m06: 'Keep it offline', mbx_m08: 'Go with the east-row households', mbx_m09: 'Anonymised findings only', mbx_m10: 'Activate the drafted policy', mbx_m11: 'Contain the projection' };
@@ -19,7 +21,7 @@ const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correct
   const b = await launch(); const out = { interventions: [], trace: [], stalls: [], result: null };
   const t0 = Date.now();
   try {
-    const { p, errs, cont } = await openPost(b, 601);
+    const { p, errs, cont } = await openPost(b, SEED);
     out.opened = cont.trim(); out.build = await ev(p, () => window.__autoplay.build);
     await press(p, 'BracketRight'); await run(p, 1);
     out.started = await ev(p, () => ({ on: window.__autoplay.on, mode: window.__autoplay.mode }));
@@ -32,7 +34,13 @@ const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correct
       out.trace.push({ at: `day ${sn.day} ${sn.clock}`, pos: [sn.x, sn.z], hp: sn.hp, task: sn.bot?.task, layer: sn.bot?.layer, waiting: w, main: st, navFail: sn.bot?.navFail, stuck: sn.bot?.stuck });
       fs.writeFileSync(path.join(OUT, 'bot-partial.json'), JSON.stringify(out,null,1));
       if (st !== lastStage) { lastStage = st; lastMove = now; console.log(`day ${sn.day} ${sn.clock}`, st); }
-      if (/mbx_m11:D/.test(st)) { out.result = 'finale reached: M11 done'; break; }
+      if (/mbx_m12:D/.test(st)) { out.result = 'finished: M12 done'; break; }
+      const due = RELOAD_AFTER.find(q => st.includes(q + ':D') && !(out.reloads ??= []).some(r => r.after === q));
+      if (due) {
+        const rec = { after: due, ...await reloadSlot1(p) }; out.reloads.push(rec); console.log('RELOAD', JSON.stringify(rec));
+        if (!rec.same) { out.result = 'reload changed the game after ' + due; break; }
+        await press(p, 'BracketRight'); await run(p, 1); continue;
+      }
       if (w) {
         // ── the player steps in ──
         const q = await ev(p, () => { const s = window.__game.s; return Object.keys(s.quests).filter(k => /^mbx_m\d\d$/.test(k) && s.quests[k].state === 'active').sort()[0]; });

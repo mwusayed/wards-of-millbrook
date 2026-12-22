@@ -2757,6 +2757,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
   /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
    *  every resident far while the player fights, to show presentation never reaches combat randomness. */
+  /** What E would act on now: an object's id, or 'folk:<id>' (read-only; Auto Play checks it before pressing). */
+  focus: (): string | null => { const it = nearestInteractable(); if (it) return it.id; const t = nearestFolk(); return t ? 'folk:' + t.def.id : null; },
   /** Playtest pass (trace): seconds each walker passed through walls in view, and where (read-only). */
   ghosts: () => JSON.parse(JSON.stringify(Townsfolk.ghost)),
   folkEye: (pt: [number, number] | null) => { folkEye = pt ? new THREE.Vector3(pt[0], 0, pt[1]) : null; },

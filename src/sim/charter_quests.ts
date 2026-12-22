@@ -42,6 +42,10 @@ export const FACTS = {
 
 const { stage, has, duty, both, not, qDone, atCounter, clerkName, counterText, final, NOTHING_YET, at } = K;
 
+/** mbx_m02's pinned-up shift. Builds up to 0.9.10 kept it as 'timeline', an id mbx_ya01 wrote too (so the remedy story
+ *  first meant M02 could never finish); an old save's entry still counts, told apart by how it was held. */
+const shiftPosted = (s: GameState) => C.evidence(s, 'shiftTimeline') > 0 || C.evidence(s, 'timeline') === C.PROV.posted;
+
 // ───────────── objectives ─────────────
 K.objectives([
   { id: 'mbx_m01_read', q: 'mbx_m01', st: 0, holds: has('receipt') },
@@ -51,7 +55,7 @@ K.objectives([
   { id: 'mbx_m02_wage', q: 'mbx_m02', st: 0, holds: has('wage') },
   { id: 'mbx_m02_tools', q: 'mbx_m02', st: 0, holds: has('tools') },
   { id: 'mbx_m02_hour', q: 'mbx_m02', st: 1, holds: has('hour') },
-  { id: 'mbx_m02_timeline', q: 'mbx_m02', st: 2, holds: s => C.evidence(s, 'timeline') === C.PROV.posted },
+  { id: 'mbx_m02_timeline', q: 'mbx_m02', st: 2, holds: s => shiftPosted(s) },
   { id: 'mbx_t01_orig', q: 'mbx_t01', st: 0, holds: has('winchNote') },
   { id: 'mbx_t01_mark', q: 'mbx_t01', st: 0, holds: has('toolMark') },
   { id: 'mbx_t01_return', q: 'mbx_t01', st: 1, holds: s => C.knows(s, 'marginNamesWorker') },
@@ -317,7 +321,7 @@ export function useCharterProp(s: GameState, id: string): string | null {
   }
   if (id === 'mbx_notice') {
     C.learn(s, 'noticeSeal'); C.hear(s, 'watchOilClaim');
-    if (at(s, 'mbx_m02', 2) && has('wage')(s) && has('tools')(s) && has('hour')(s) && C.gain(s, 'timeline', C.PROV.posted)) {
+    if (at(s, 'mbx_m02', 2) && has('wage')(s) && has('tools')(s) && has('hour')(s) && !shiftPosted(s) && C.gain(s, 'shiftTimeline', C.PROV.posted)) {
       const src = C.evidence(s, 'hour') === C.PROV.gateLog ? 'the gate log' : 'Yara\'s times';
       return `You pin the shift up, hour by hour: tools out at noon (Dorran's chit), two hours paid (Brannic's book), back at three (${src}). Laid out in a row, the missing hour was plainly worked.`;
     }

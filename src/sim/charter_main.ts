@@ -465,7 +465,7 @@ const M09: Quest = {
     stage('mbx_m09', 3, { text: s => livingCharterSupport(s) || C.knows(s, 'charterPlanned') ? 'Read what each policy would require, on the evidence board' : `Read what each policy would require, on the evidence board; and, since nobody yet stands ready for a Living Charter board, name three accountable roles and a budget from the public records with ${counterText(s)}`,
       where: s => !C.knows(s, 'policiesRead') ? 'mbx_m_hearing' : `npc:${C.clerk(s)}`,
       talks: atCounter({ label: 'Which public roles and budget could a Living Charter board draw on?', cond: s => !livingCharterSupport(s) && !C.knows(s, 'charterPlanned'),
-        reply: '"From the public records: a technical member from the Counting House\'s own staff; a consent member chosen by the block mediators; a maintenance member paid from the repair fund, the same line that paid M02\'s hour. Budget: the repair fund\'s spare and a board night at the Tankard each season." A card for the board. "Accountable, not volunteered."',
+        reply: '"From the public records: a technical member from the Counting House\'s own staff; a consent member chosen by the block mediators; a maintenance member paid from the repair fund, the same line that paid for the forge crew\'s third hour. Budget: the repair fund\'s spare and a board night at the Tankard each season." A card for the board. "Accountable, not volunteered."',
         then: s => C.learn(s, 'charterPlanned') }) }),
     stage('mbx_m09', 4, { text: `Decide what supporting testimony is made public, with Brannic (${BRANNIC})`, where: 'npc:brannic',
       talks: [
@@ -481,7 +481,7 @@ const M09: Quest = {
       ] }, true),
   ],
   reward: s => { C.pay(s, 'mbx_m09', s => C.learn(s, 'fourPolicies')); },
-  rewardText: 'The hearing is done. Four policies are explained on the board, each with its costs, and the town can choose (M10).',
+  rewardText: 'The hearing is done. Four policies are explained on the board, each with its costs, and the town can choose.',
 };
 
 export const MAIN_QUESTS_C: Quest[] = [M08, M09];

@@ -87,4 +87,15 @@ async function saveSlot1(p) {
   await p.evaluate(() => { const c = [...document.querySelectorAll('.modal [data-back],.modal [data-close]')].pop(); c?.click(); });
   return msg;
 }
-module.exports = { launch, openPost, openProfile, saveSlot1, ev, snap, run, press, FIX, KEY };
+/** Save to slot 1, reload the page, load slot 1 from the title screen, and compare the story state either side. */
+async function reloadSlot1(p) {
+  const story = () => ev(p, () => { const s = window.__game.s; return JSON.stringify({ q: s.quests, f: s.story, crowns: s.crowns, debt: s.debt, inv: s.inventory, coll: s.stats.collapses, day: window.__game.GS.day(s) }); });
+  const saved = await module.exports.saveSlot1(p), before = await story(), errs0 = await ev(p, () => window.__game.GS.clock(window.__game.s));
+  await p.goto(URL); await p.waitForFunction(() => window.__game && window.__game.S && document.querySelector('#go'), null, { timeout: 120000 });
+  await ev(p, () => document.querySelector('#loadslot').click()); await p.waitForTimeout(400);
+  await ev(p, () => document.querySelector('.modal [data-slot="1"]').click()); await p.waitForTimeout(1500);
+  p.renderSkipped = false;
+  const after = await story(), a = JSON.parse(before), b = JSON.parse(after);
+  return { saved, at: errs0, same: before === after, differs: Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])) };
+}
+module.exports = { reloadSlot1, launch, openPost, openProfile, saveSlot1, ev, snap, run, press, FIX, KEY };

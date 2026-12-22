@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {m03:save}=require('../../../tests/fixtures/playtest-fixtures.json');
 const {s}=save;
 s.quests.mbx_m02={state:'active',stage:2,startDay:52};
-for(const k of ['mbx:e:timeline','mbx:o:mbx_m02_timeline','mbx:d:mbx_m02','mbx:dd:mbx_m02','q:mbx_m02:3','mbx:p:mbx_m02','mbx:c:m02']) delete s.story.flags[k];
+for(const k of ['mbx:e:timeline','mbx:e:shiftTimeline','mbx:o:mbx_m02_timeline','mbx:d:mbx_m02','mbx:dd:mbx_m02','q:mbx_m02:3','mbx:p:mbx_m02','mbx:c:m02']) delete s.story.flags[k];
 delete s.quests.mbx_m03;
 (async()=>{
  const b=await launch();
