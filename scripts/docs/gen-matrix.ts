@@ -45,7 +45,7 @@ const P: [string, string, string, string, string][] = [
   ['P15', 'Help calls and pack roles', '`src/sim/calls.ts`', 'enemy-ai', 'On.'],
   ['P16', 'Cover and fear', '`src/sim/cover.ts`', 'enemy-ai', 'On.'],
   ['P17', 'Day and night habits', '`src/sim/habits.ts`, `src/render/enemies.ts`', 'habits', 'Wired since 0.9.8.'],
-  ['P18', 'Household lights and smoke', '`src/sim/envlife.ts`, `src/main.ts`', 'lights', 'Window glow is in the game. **The chimney-smoke pool is rules only, not drawn.**'],
+  ['P18', 'Household lights and smoke', '`src/sim/envlife.ts`, `src/render/smoke.ts`, `src/main.ts`', 'lights', 'Windows glow and chimneys smoke (smoke drawn since 0.9.13; `polish.cjs`).'],
   ['P19', 'Frame budgets on real hardware', '—', 'blocked', '**Not done:** needs a real GPU and a person at the machine.'],
   ['P20', 'Loader, lifecycle, saves', '`playcanvas/wardsgame.js`', 'loader', 'New loader (60 s limit, reload button) is not in any published build.'],
   ['P21', 'Life in the Eastern Reach', '`src/render/npcs_east.ts`', 'headless', 'Owner choices D21-1…5.'],

@@ -23,6 +23,22 @@
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
 
+## 0.9.13 candidate (23 December 2026)
+
+One clean build: commit `717ae6e`, `game.js.gz` 542,763 B, sha256 `e21e39d9…` (`playcanvas/audit/evidence/rc9/`). Headless Chromium with a
+software renderer, so nothing here says how fast it is on a real machine. Run data: `playcanvas/audit/playtest/rc9/`.
+
+- **Played, no teleports, refills or clock changes:** Auto Play M01–M12, seeds 601–605: 5/5, all 15 reloads identical. Three regions and the
+  hearing on one save: 188/188 scripted steps. Base game from a new game to the true ending: 18/18 seeds, days 7–33, no missed payments, no page errors.
+- **Browser suites** (some with labelled fixtures): 14 Charter routes 621/621, control 11/11, modes 7/7, planners 9/9, life 11/11, fixtures 5/5,
+  qol 5/5, enemy-ai 6/6, enemy-sense 8/8, enemy-nav, habits, lights, ui, waystone, gaps passed, loader 11/11.
+- **New, `polish.cjs`:** 23/23. It covers the HUD at five window sizes, the map sheets, chimney smoke, the title picture and the cleared debt.
+  Its first draft failed 11 checks on 0.9.12, so it does catch the old problems.
+- **Headless:** 588 checks, 0 failures; both type checks clean. New: `tests/polish.test.ts`.
+- **Looked at by eye:** all five map sheets, the HUD at 960, 1272 and 1920 wide, smoke in four places, the title, menu and desk.
+
+**Not covered:** a real GPU, a person playing for a long session, the sound, and the five-person newcomer study.
+
 ## 0.9.11 candidate (22 December 2026)
 
 Everything here ran on one clean build: commit `85230c5`, `game.js.gz` 539,111 B, sha256 `ce18d2cb…` (`playcanvas/audit/evidence/rc7/`).

@@ -1,0 +1,43 @@
+bot-601 RESULT finished: M12 done
+bot-602 RESULT finished: M12 done
+bot-603 RESULT finished: M12 done
+bot-604 RESULT finished: M12 done
+bot-605 RESULT finished: M12 done
+gaps exit 0
+regions 188 steps, 1 done
+polish exit 0
+ui exit 0
+waystone exit 0
+enemy-nav exit 0
+enemy-ai exit 0
+enemy-sense exit 0
+habits exit 0
+lights exit 0
+control exit 0
+modes exit 0
+planners exit 0
+life exit 0
+fixtures exit 0
+qol exit 0
+loader exit 0
+charter-Q exit 0 ok 128
+charter-A exit 0 ok 66
+charter-B exit 0 ok 47
+charter-C exit 0 ok 7
+charter-L exit 0 ok 34
+charter-M exit 0 ok 40
+charter-Y exit 0 ok 35
+charter-R exit 0 ok 36
+charter-F exit 0 ok 44
+charter-V exit 0 ok 40
+charter-W exit 0 ok 29
+charter-E exit 0 ok 37
+charter-X exit 0 ok 34
+charter-K exit 0 ok 44
+story 101 102 103 exit 0
+story 104 105 106 exit 0
+story 201 202 203 exit 0
+story 204 205 206 exit 0
+story 301 302 303 exit 0
+story 304 305 306 exit 0
+ALLDONE
