@@ -471,7 +471,10 @@ export class EnemyManager {
           break;
         }
         case 'return': {
-          const w = e.home.clone().sub(e.pos), homeD = w.length(); face(e.home); move(w, D.speed * 0.8);
+          const w = e.home.clone().sub(e.pos), homeD = w.length(); face(e.home);
+          // a fleeing enemy (P16) walks the whole way, so it needs a way round: straight for home it pushed at its own
+          // camp's wall for the rest of the fight (a bandit at the toll tower). The source's one-tick return is unchanged.
+          if (e.fear.fleeing) go(e.home, 'home', w, D.speed * 0.8); else move(w, D.speed * 0.8);
           // the source tests w after move() has shrunk it, so a return ends after one tick (kept as the source); a
           // fleeing enemy (P16) uses the real distance, so it stays in 'return' until it is home
           if ((e.fear.fleeing ? homeD : w.length()) < 2) { e.state = 'idle'; e.t = 0; if (!e.retreated) e.hp = Math.min(D.hp, e.hp + 20); }
