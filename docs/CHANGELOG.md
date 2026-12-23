@@ -2,7 +2,7 @@
 
 ## Unreleased (development branch `playcanvas-port`)
 
-**0.9.14 (23 Dec 2026): a Sync mouse button.** Some pages, such as the preview in a chat app, do not let a game take the mouse, so
+**0.9.14 (23 Dec 2026), the public build: a Sync mouse button.** Some pages, such as the preview in a chat app, do not let a game take the mouse, so
 the pointer moved but the view did not turn. A **Sync mouse** button now sits in the middle of the screen whenever the mouse is not steering.
 Where the browser allows it, the mouse is captured as before; where it does not, the view follows the pointer and keeps turning while the
 pointer is held at an edge. Esc frees the pointer. Settings → Mouse → Steering can choose this by hand. The click that syncs the mouse no
@@ -72,7 +72,7 @@ longer fires the gun, and the title says so when a page cannot keep saves.
 **The Charter of the Living** (N00–N11, 19–20 Dec 2026, not published): 60 quests after the true ending. Records:
 [`narrative/N11_HANDOVER.md`](../narrative/N11_HANDOVER.md) and [story catalogue](reference/STORIES.md).
 
-**The P pack** (P00–P25, 3–13 Dec 2026), published as PlayCanvas 0.9.5–0.9.9 (0.9.9, build 804814, is public):
+**The P pack** (P00–P25, 3–13 Dec 2026), published as PlayCanvas 0.9.5–0.9.9 (0.9.9, build 804814, was public until 23 Dec):
 Auto Play rebuilt with five modes, homes and daily life for every resident, town navigation, enemy senses, calls,
 cover and packs, animal habits, window lights, quality-of-life batch, regional residents, and the release work.
 Records: [`playcanvas/audit/`](../playcanvas/audit/) (P24_RELEASE.md for builds), [versions](dev/VERSIONS.md).

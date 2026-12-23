@@ -16,19 +16,19 @@ loads too (`playcanvas/tests/fixtures.cjs`).
 | Candidate 2 (F5) | `cc334b1` | 13 Dec | 0.9.6 | 802535 | yes | P24 §7 |
 | Candidate 3 (P18 glow) | `9b235f4` (record `bd1a132`) | 13 Dec | 0.9.7 | 802536 | yes (primary, then replaced) | P24 §8 |
 | Candidate 4 (P17) | record `e32de6c` | 13 Dec | 0.9.8 | 802542 | yes (primary until 19 Dec) | P24 §9, `evidence/rc4/` |
-| Candidate 5 | bundle from `a81465b`; loader fix and publish record `a4fc6aa` | 19 Dec | 0.9.9 | **804814 (primary)**; 804813 broken, kept | **yes: the public build** at https://playcanv.as/p/C17x3tGW/ | P24 §10, `evidence/rc5/` (sha256 `3714c6b9…`) |
+| Candidate 5 | bundle from `a81465b`; loader fix and publish record `a4fc6aa` | 19 Dec | 0.9.9 | 804814 (job #132888); 804813 broken, kept | public from 19 Dec until 23 Dec; the build to roll back to | P24 §10, `evidence/rc5/` (sha256 `3714c6b9…`) |
 | N-pack (the Charter) | `819f80a` | 19–20 Dec | — | — | no (development branch) | `narrative/N11_HANDOVER.md` |
-| Candidate 6 (the Charter) | `1da55cb`, built clean (`dirty: false`) | 20 Dec | 0.9.10 | 804921 (https://playcanv.as/b/c4e4ec3c), **not primary** | published, not public: 804814 stays primary | `playcanvas/audit/evidence/rc6/` (sha256 `1a247b2f…`) |
+| Candidate 6 (the Charter) | `1da55cb`, built clean (`dirty: false`) | 20 Dec | 0.9.10 | 804921 (https://playcanv.as/b/c4e4ec3c), **not primary** | published, never public | `playcanvas/audit/evidence/rc6/` (sha256 `1a247b2f…`) |
 | Candidate 7 | `85230c5`, built clean (`dirty: false`) | 22 Dec | 0.9.11 | not uploaded | **no** | `playcanvas/audit/evidence/rc7/` (game.js.gz 539,111 B, sha256 `ce18d2cb…`), [tests](TESTS.md#0911-candidate-22-december-2026) |
 | Candidate 8 | `7768e38`, built clean | 23 Dec | 0.9.12 | approved as the public build by the owner on 23 Dec; not uploaded (Chrome was not reachable), replaced by candidate 9 | not yet | `playcanvas/audit/evidence/rc8/` (game.js.gz 539,143 B, sha256 `836141cb…`): candidate 7 plus the "Debt cleared" line. Rerun on it: 581 headless checks, loader, ui, waystone, control, fixtures, one full Charter run |
 | Candidate 9 | `717ae6e`, built clean (`dirty: false`) | 23 Dec | 0.9.13 | not uploaded, replaced by candidate 10 | not yet | `playcanvas/audit/evidence/rc9/` (game.js.gz 542,763 B, sha256 `e21e39d9…`), [tests](TESTS.md#0913-candidate-23-december-2026) |
-| Candidate 10 | `3ec525e`, built clean (`dirty: false`) | 23 Dec | 0.9.14 | job #135195, https://playcanv.as/b/1d8c6b94 | published, **not primary yet**: 0.9.9 is still at the public link | `playcanvas/audit/evidence/rc10/` (game.js.gz 543,797 B, sha256 `6aa9b3b4…`), [tests](TESTS.md#0914-candidate-23-december-2026) |
+| Candidate 10 | `3ec525e`, built clean (`dirty: false`) | 23 Dec | 0.9.14 | job #135195, https://playcanv.as/b/1d8c6b94 | **yes: the public build** at https://playcanv.as/p/C17x3tGW/ since 23 Dec 2026 | `playcanvas/audit/evidence/rc10/` (game.js.gz 543,797 B, sha256 `6aa9b3b4…`), [tests](TESTS.md#0914-candidate-23-december-2026) |
 
 **Candidate 6 notes.** Asset 319178817's file was replaced in place with the 537,517 B bundle (served bytes checked against the
 hash, gzip magic present), with the loader unchanged since `a4fc6aa`. Checked locally before upload: it boots to the title and starts a
 new game with no page errors. Checked on the published build URL (https://playcanv.as/b/c4e4ec3c): it boots to the title, and the running game reports build `1da55cb849c4`, `dirty: false`.
-**Don't make 804921 primary:** it has the M02 softlock (fixed in 0.9.11). **The Editor now holds the 0.9.10 bundle:** any new
-publish ships it. To put 0.9.9 back in the Editor, rebuild it from `a81465b` in a clean checkout (`node playcanvas/build.mjs`), check sha256 `3714c6b9…` and 431,566 B, then upload it the same way (the `evidence/rc5/` folder is not in the repo).
+**Don't make 804921 primary:** it has the M02 softlock (fixed in 0.9.11). The Editor's `main` branch now holds the 0.9.14 bundle: any new
+publish from it ships that. To put 0.9.9 back in the Editor, rebuild it from `a81465b` in a clean checkout (`node playcanvas/build.mjs`), check sha256 `3714c6b9…` and 431,566 B, then upload it the same way (the `evidence/rc5/` folder is not in the repo).
 
 **Unverified mappings.** Which PlayCanvas build id carried 0.9.5 is not recorded (799017 is the likely one); marked as
 such rather than guessed. The candidate rows' bundle hashes are in

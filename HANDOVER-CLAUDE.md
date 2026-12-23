@@ -93,10 +93,10 @@ and the high collapse count during automated travel. Lira's absence is still unt
 - **Owner decisions:** K02 route choice, K03 yard, E03 household, W03 bridge, how hard the M11 fight is, who lives where (O, D21-D23).
 - **Needs people or hardware:** P19 (GPU) and the P25 study.
 
-## 23 December 2026: publish 0.9.14 (the owner approved making the build public when it was 0.9.11/0.9.12; 0.9.13 added the polish pass, 0.9.14 the Sync mouse button)
+## 23 December 2026: 0.9.14 is public (the owner approved making the build public when it was 0.9.11/0.9.12; 0.9.13 added the polish pass, 0.9.14 the Sync mouse button)
 
 Done on 23 December: the Editor is on **main**, both assets are replaced (ids kept, hashes checked), and 0.9.14 is published as job #135195,
 https://playcanv.as/b/1d8c6b94. The Editor's launcher shows the title at v0.9.14 on the owner's computer with engine 2.24.4.
-**One step left:** Editor > Builds & Publish > the "..." beside #135195 > Set Primary Build; then check https://playcanv.as/p/C17x3tGW/.
+It was made the primary build the same day; https://playcanv.as/p/C17x3tGW/ serves app 1d8c6b94 (checked from outside the owner's network).
 On the owner's network playcanv.as gave ERR_CERT_AUTHORITY_INVALID for every link, old ones too; it opens normally from outside.
-5. Rollback: make 804814 (0.9.9) primary again. Delete nothing.
+Rollback: Editor > Builds & Publish > job #132888 (0.9.9, build 804814) > Set Primary Build. Delete nothing.
