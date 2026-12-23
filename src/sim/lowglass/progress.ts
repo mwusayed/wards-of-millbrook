@@ -61,10 +61,16 @@ const CHOICES = { account: 2, margin: 2, outlet: 3 } as const;
 export type ChoiceId = keyof typeof CHOICES;
 /** A permanent choice: 0 not made, 1… made, null when the stored number cannot be one. */
 export function choice(s: GameState, id: ChoiceId): number | null { const v = read(s, id); return v !== null && v <= CHOICES[id] ? v : null; }
+/** Make a permanent choice, once. False, and nothing written, when it is made already or its moment has not come. */
+export function choose(s: GameState, id: ChoiceId, v: number): boolean {
+  if (!eligible(s) || choice(s, id) !== 0 || !(Number.isInteger(v) && v >= 1 && v <= CHOICES[id])) return false;
+  if (id === 'outlet' && (!paid(s, 'LG08') || mechanism(s, 'PU09') !== 7)) return false; put(s, id, v); return true;
+}
 /** Legal settled states. PU02: 1 the 3 shoe is on, 2 lowered, 3 docked. PU07: bit 1 is the stair support and comes first.
  *  PU09 is the governor's completed prefix. The rest are solved or not until their own unit gives them more. */
 const LEGAL: Record<string, readonly number[]> = {
   PU01: [0, 1], PU02: [0, 1, 2, 3], PU03: [0, 1, 2, 3], PU04: [0, 1], PU05: [0, 1], PU06: [0, 1], PU07: [0, 1, 3, 5, 7, 15], PU08: [0, 1, 2, 3], PU09: [0, 1, 3, 7], PU10: [0, 1], PU11: [0, 1], PU12: [0, 1],
+  /** the Rest Keeper's release wheels: 1 west, 2 east */ H7: [0, 1, 2, 3],
 };
 export function mechanism(s: GameState, id: string): number | null { const v = read(s, 'mechanism:' + id); return v !== null && LEGAL[id]?.includes(v) ? v : null; }
 export function setMechanism(s: GameState, id: string, v: number) {

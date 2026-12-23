@@ -8,8 +8,8 @@ import * as P from './progress';
 import { missing } from './progress';
 const done = (id: string, n: number) => (s: GameState) => !!P.stepDay(s, id, n);
 const at = (s: GameState, id: string, n: number) => { const p = s.quests['lg_' + id.toLowerCase()]; return p?.state === 'active' && p.stage === n; };
-const stage = (id: string, n: number, d: Omit<Stage, 'done'>): Stage => ({ ...d, done: done(id, n) });
-const reward = (id: string) => (s: GameState) => { const r = P.grant(s, id); if (!r.ok) G.log(s, `The record of this job does not add up (${r.why}). Nothing more will be paid until it does. Your save has not been changed.`, 'warn'); };
+export const stage = (id: string, n: number, d: Omit<Stage, 'done'>): Stage => ({ ...d, done: done(id, n) });
+export const reward = (id: string) => (s: GameState) => { const r = P.grant(s, id); if (!r.ok) G.log(s, `The record of this job does not add up (${r.why}). Nothing more will be paid until it does. Your save has not been changed.`, 'warn'); };
 export const heardVeya = (s: GameState) => !!P.marked(s, 'veya'), traced = (s: GameState) => (P.marked(s, 'z1_old') ? 1 : 0) + (P.marked(s, 'z1_new') ? 1 : 0);
 const lira = (o: Omit<TalkOpt, 'npc'>): TalkOpt => ({ npc: 'lira', ...o }), veya = (o: Omit<TalkOpt, 'npc'>): TalkOpt => ({ npc: 'veya', ...o });
 

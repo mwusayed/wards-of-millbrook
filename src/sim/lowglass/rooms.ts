@@ -2,6 +2,7 @@
 // at the floor's centre, north is -Z, east is +X. The render side (render/lowglass/room.ts) builds one room at a time from these.
 import type { GameState } from '../state';
 import type { Pipe, Seam } from './fork';
+import type { StripDef } from './weather';
 export type RoomId = 'Z1' | 'Z2' | 'Z3' | 'Z4' | 'Z5' | 'Z6' | 'Z7';
 export interface Box2 { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
 /** `part` names a box that can move or go (a gate); the others never change. */
@@ -15,7 +16,13 @@ export interface Lip { id: string; top: Box2; dir: [number, number] }
 /** A fixed hauling line (TR2) between two cleats: where you stand, how high, and the ring overhead. */
 export interface Cleat { at: [number, number]; y: number; ring: [number, number, number] }
 export interface Line { id: string; name: string; a: Cleat; b: Cleat }
-export interface RoomDef { lips?: Lip[]; lines?: Line[]; seams?: Seam[]; pipes?: Pipe[]; id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
+/** A wet channel you cannot keep your feet in: step into it and you are carried back to the bank you came from. */
+export interface Slip { id: string; box: Box2; name: string }
+/** A striped drop where the coat may be opened (TR4). */
+export interface Chute { id: string; box: Box2 }
+/** The relief cage (TR5): the two docks you stand in, 2 m square. */
+export interface CageDef { name: string; docks: [[number, number], [number, number]] }
+export interface RoomDef { strips?: StripDef[]; slips?: Slip[]; chutes?: Chute[]; cage?: CageDef; /** shallow water: whoever stands in it is wet */ spills?: Box2[]; lips?: Lip[]; lines?: Line[]; seams?: Seam[]; pipes?: Pipe[]; id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
 
 export const BODY_R = 0.35;
 const gap = (b: Box2, x: number, z: number) => Math.hypot(x - Math.max(b.minX, Math.min(x, b.maxX)), z - Math.max(b.minZ, Math.min(z, b.maxZ)));

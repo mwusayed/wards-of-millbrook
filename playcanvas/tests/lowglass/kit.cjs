@@ -59,4 +59,10 @@ async function open(b, { save = FIX.after, seed = 910, view = null, size = null 
   };
   return K;
 }
-module.exports = { launch, ev, ts, open, FIX, ROOT };
+/** FIXTURE: a copy of the save with these jobs already settled, as play would have left them (steps, receipt, result, journal), and
+ *  their machines with them. For looking at a later room without playing the earlier ones; the whole chapter is played elsewhere. */
+const SPECS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/sim/lowglass/data.ts'), 'utf8').match(/QUEST_SPECS[^=]*= (\[[\s\S]*?\n\]);/)[1].replace(/,\s*\]/, ']')), MACH = { LG01: { PU01: 1 }, LG02: { PU02: 3 }, LG03: { PU03: 3 }, LG04: { PU04: 1 }, LG05: { PU05: 1 }, LG06: { PU06: 1, H7: 3 }, LG07: { PU07: 15 }, LG08: { PU08: 3 }, LG09: { PU09: 7 }, LS03: { PU10: 1 }, LS04: { PU11: 1 }, LS06: { PU12: 1 } };
+function done(ids, more = {}, minutes = null) { const v = JSON.parse(JSON.stringify(FIX.after)), f = v.s.story.flags, day = Math.floor(v.s.minutes / 1440); for (const id of ids) { const q = SPECS.find(k => k.id === id); for (let i = 0; i < q.steps; i++) f[`lg:step:${id}:${i}`] = day; f['lg:paid:' + id] = day; if (q.fact) f['lg:fact:' + q.fact] = day; for (const [k, n] of Object.entries(MACH[id] ?? {})) f['lg:mechanism:' + k] = n; v.s.quests[q.key] = { stage: q.steps, state: 'done', startDay: day, doneDay: day }; }
+  if (ids.includes('LG02')) f['lg:foe:Z1:H1'] = 2; if (ids.includes('LG06')) f['lg:foe:Z5:H7'] = 2; Object.assign(f, more); if (minutes !== null) v.s.minutes = day * 1440 + minutes; return v; }
+const MAIN = ['LG01', 'LG02', 'LG03', 'LG04', 'LG05', 'LG06', 'LG07', 'LG08', 'LG09', 'LG10'];
+module.exports = { launch, ev, ts, open, FIX, ROOT, done, MAIN };

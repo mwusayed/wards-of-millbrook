@@ -19,11 +19,13 @@ export const ahead = (x: number, z: number, yaw: number, to: readonly [number, n
 // ───────────── who may strike when ─────────────
 /** One swing and one shot may be on their way at once, and never two impacts within 12 ticks: there is always time to dodge both. */
 export class Slots {
-  static readonly GAP = 12; private on = new Map<number, { kind: 'melee' | 'ranged'; from: number; to: number }>();
+  static readonly GAP = 12; private on = new Map<number, { kind: 'melee' | 'ranged' | 'boss'; from: number; to: number }>();
   /** `impact`: ticks until its blow can first land; `span`: how long it may still be landing (a rush, a bolt on its way). */
   ask(id: number, kind: 'melee' | 'ranged', now: number, impact: number, span = 0): boolean {
     const from = now + impact, to = from + span; for (const [k, v] of this.on) { if (v.to + Slots.GAP <= now) { this.on.delete(k); continue; } if (k === id) continue; if ((v.kind === kind && v.to >= now) || from < v.to + Slots.GAP && v.from < to + Slots.GAP) return false; } this.on.set(id, { kind, from, to }); return true;
   }
+  /** Something that keeps its own time (the Governor) books its next blow ahead, so the others can keep clear of it. */
+  book(id: number, now: number, impact: number, span = 0) { this.on.set(id, { kind: 'boss', from: now + impact, to: now + impact + span }); }
   free(id: number) { this.on.delete(id); }
   clear() { this.on.clear(); }
 }

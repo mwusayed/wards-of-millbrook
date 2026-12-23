@@ -22,6 +22,9 @@ import * as P from './sim/lowglass/progress';
 import { registerQuests } from './sim/story';
 import { nameHits } from './sim/recap';
 import { LOWGLASS_QUESTS } from './sim/lowglass/quests';
+import { jobs } from './sim/lowglass/jobs';
+import { WIND, PEAL, RIME, gust, peal, pealNow, pushed, type Mark } from './sim/lowglass/weather';
+import type { Enemy } from './render/enemies';
 
 export interface Body { pos: THREE.Vector3; vy: number; yaw: number; pitch: number; onGround: boolean; view: 'first' | 'third'; lastCombat: number; dodgeT: number; action: unknown }
 export interface Host {
@@ -45,6 +48,8 @@ export interface Host {
   breath(): number; breathe(ticks: number): void;
   /** Running over the ground (heard further than a walk). */
   running(): boolean;
+  /** The setting that lets a tap of Peal ring to the full without holding. */
+  fullPeal(): boolean;
   key(a: string): string; busy(): boolean; bot(): boolean;
   /** Move the quests along now, with the game's own sound and line for it. */
   story(): void;
@@ -53,7 +58,7 @@ export interface Host {
   landed(impact: number): void;
 }
 /** What the player is doing this tick, read from the replayable keys: jump held, any movement key held. */
-export interface Input { jump: boolean; move: boolean }
+export interface Input { jump: boolean; move: boolean; /** the cast button is down (Peal is held to charge it) */ hold?: boolean }
 const WHY: Record<string, string> = { target: 'No ring there. Aim at a ring over a line.', body: 'Your body has nothing left to burn. Eat before you cast again.', tired: 'You are too winded to pull yourself up.', blocked: 'Something is in the way.', occupied: 'Someone is standing where you would land.', far: 'Stand by one end of the line.', line: 'This line is not fit to use.' };
 /** Things to sound outside the works (the mill siding), in world metres, and where the borrowed fork may be used. */
 export interface OutsideSite { at: [number, number]; near: number; seams: Seam[]; pipes: Pipe[] }
@@ -83,7 +88,7 @@ export class Lowglass {
   trouble: string | null = null;
   /** The chapter's places, machines and people (src/lowglass_play.ts). */
   readonly play: Play;
-  constructor(readonly h: Host) { nameHits('gauge_hound', 'leap from a gauge hound', 'leaps from a gauge hound'); registerQuests(LOWGLASS_QUESTS); this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); this.play = new Play(this); }
+  constructor(readonly h: Host) { nameHits('gauge_hound', 'leap from a gauge hound', 'leaps from a gauge hound'); registerQuests(LOWGLASS_QUESTS); registerQuests(jobs()); this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); this.play = new Play(this); }
 
   get room(): RoomId | null { return this.stage.live?.def.id ?? null; }
   get inside() { return !!this.stage.live; }
@@ -107,7 +112,7 @@ export class Lowglass {
   private put(p: Parameters<RoomStage['commit']>[0], pad: string) {
     this.clearThreats(); this.events.clear();
     this.stage.commit(p, this.ctl.generation); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
-    this.stand(pad); this.play.entered();
+    this.stand(pad); this.play.entered(pad);
   }
   private stand(pad: string) { const a = this.stage.live!.def.pads.find(q => q.id === pad)!, b = this.h.player; b.pos.copy(this.stage.point(...a.at)); b.vy = 0; b.onGround = true; b.yaw = a.yaw; b.pitch = 0; this.safe = pad; }
   /** Back outside, to the place you came in by. */
@@ -123,7 +128,7 @@ export class Lowglass {
     if (was && this.h.world.dungeon === 'lowglass') { this.h.world.setDungeon(null); this.h.enemies.nav?.maps.invalidate(); }
   }
   /** Something bigger takes over (a fall, a load, a door): every command, line and cast in hand is gone, and the body is free. */
-  interrupt() { this.ctl.begin(); this.travel.clear(); this.onRide = null; this.fork.cancel(); this.queued = null; this.plate.drop(); this.thrown.clear(); this.fx.clear(); this.h.hands(null); }
+  interrupt() { this.charge = -1; this.play?.works.interrupt(); this.ctl.begin(); this.travel.clear(); this.onRide = null; this.fork.cancel(); this.queued = null; this.plate.drop(); this.thrown.clear(); this.fx.clear(); this.h.hands(null); }
   /** A load or a new game: out of the works, the fork away, nothing cooling. */
   reset() { this.drop(); this.putAway(); this.fork.reset(); this.hud(); }
   /** A menu opened or the window lost focus: on the next tick, let go of anything that has not taken yet. */
@@ -147,10 +152,11 @@ export class Lowglass {
   // ───────────── every tick ─────────────
   tick(inp: Input) {
     const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
-    if (lost) { this.fork.cancel(); this.queued = null; } if (this.fork.open && this.h.bot()) this.putAway(); P.observe(this.h.s());
+    if (lost) { this.fork.cancel(); this.queued = null; if (this.charge >= 0) { this.charge = -1; this.h.hands(null); } } if (this.fork.open && this.h.bot()) this.putAway(); P.observe(this.h.s());
     if (this.queued && this.h.tick() >= this.queued.at) { const q = this.queued; this.queued = null; if (this.fork.open && this.fork.tech === q.id) this.cast(); }
-    { const id = this.fork.casting; if (this.fork.due(this.h.tick())) { if (id === 'MX03') this.raise(); else this.land(); } }
-    this.play.tick();
+    { const id = this.fork.casting; if (this.fork.due(this.h.tick())) { if (id === 'MX03') this.raise(); else if (id === 'MX04') this.freeze(); else if (id === 'MX05') this.blow(); else if (id === 'MX06') this.charge = this.h.tick() - tech('MX06').startup; else this.land(); } }
+    if (this.charge >= 0) { const r = pealNow(this.h.tick() - this.charge, !!inp.hold, this.h.fullPeal()); if (r) { this.charge = -1; this.ring(r === 'full'); } }
+    this.play.tick({ jump: inp.jump, move: inp.move, tap: inp.jump && !was.jump }); this.play.works.after();
     if (!l) return;
     this.events.sweep(this.h.tick());
     if (this.travel.plan) { this.ride(inp, was, lost); return; }
@@ -183,14 +189,14 @@ export class Lowglass {
     if (o.took && p.kind === 'line') { this.h.hands('ride', (LINE.ride + LINE.settle) / 30); this.h.sound('swing'); }
     if (o.arrived) this.h.landed(p.kind === 'lip' ? 2.4 : 3);
     if (o.end) { this.h.say('lgTravel', `${WHY[o.why ?? ''] ?? o.why} ${o.end === 'let go' ? 'You let go. Nothing spent.' : 'You are back on your feet.'}`, 'explore', 2, 0); if (o.end === 'let go' && p.kind === 'lip') b.onGround = false; else b.onGround = true; }
-    if (o.done) { const then = this.onRide; this.free(!!o.end); then?.(o); }
+    if (o.done) { const then = this.onRide; this.free(!!o.end); then?.(o); if (!o.end && p.kind === 'line') { const l = this.stage.live?.def.lines?.find(q => q.id === p.id); if (l) this.play.works.rode(l); } }
   }
   // ───────────── the fork ─────────────
   /** A press the chapter wants. True: it is dealt with. */
   press(a: string): boolean {
     if (this.holds) return true;
     if (a === 'forkBank') { this.bank(); return true; }
-    if (this.fork.casting) { if (a === 'dodge' || a === 'holster' || a.startsWith('slot')) { this.fork.cancel(); this.h.hands(null); } else if (a === 'attack' || a === 'melee' || a === 'reload') return true; }
+    if (this.fork.casting || this.charge >= 0) { if (a === 'dodge' || a === 'holster' || a.startsWith('slot')) { this.fork.cancel(); this.charge = -1; this.h.hands(null); } else if (a === 'attack' || a === 'melee' || a === 'reload') return true; }
     if (!this.fork.open) return false;
     const n = /^slot(\d)$/.exec(a); if (n) { const s = this.h.s(), at = this.place(), id = TECHS[+n[1] - 1]; if (this.fork.pick(s, +n[1], at)) { if (id !== 'MX03') this.plate.drop(); this.queued = null; this.h.sound('ui'); } else this.h.say('lgLocked' + n[1], this.fork.why(s, id, at)!, 'magic', 2, 1); this.hud(); return true; }
     if (a === 'attack') { this.cast(); return true; }
@@ -215,17 +221,18 @@ export class Lowglass {
   private rings(): Ring[] { return (this.stage.live?.def.lines ?? []).flatMap(l => [{ id: l.id + ':a', at: l.a.ring, line: l.id, end: 'a' as const }, { id: l.id + ':b', at: l.b.ring, line: l.id, end: 'b' as const }]); }
   /** The line the reticle is on, planned from where you stand, or the first thing wrong with it. */
   private haul(): { line: Line; why: Why | null } | null {
-    const hit = pickRing(this.aim(), this.rings(), this.around()); if (!hit) return null; const line = this.stage.live!.def.lines!.find(l => l.id === hit.ring.line)!;
+    const hit = pickRing(this.aim(), this.rings(), this.around()); if (!hit) return null; const line = this.stage.live!.def.lines!.find(l => l.id === hit.ring.line)!; if (this.play.retired(line)) return { line, why: 'line' };
     if (!hit.clear) return { line, why: 'blocked' }; const f = this.feet(), end = hit.ring.end === 'a' ? line.a : line.b, p = planLine(f, line, 'cast', this.ground());
     if (!p.ok) return { line, why: p.why as Why }; return { line, why: Math.hypot(p.plan.to[0] - end.at[0], p.plan.to[2] - end.at[1]) < 0.01 ? null : 'far' };
   }
-  private refusal(id: TechId): Why | null { const h = id === 'MX02' ? this.haul() : null; return refuse(this.h.s(), id, { owned: !this.fork.why(this.h.s(), id, this.place()), target: id !== 'MX02' || !!h, line: h?.why ?? null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); }
+  private refusal(id: TechId): Why | null { const h = id === 'MX02' ? this.haul() : null, r = id === 'MX04' ? this.play.works.rime(this.aim()) : null, other = id === 'MX02' && !h && !!this.play.works.haulAt(this.aim()); return refuse(this.h.s(), id, { owned: !this.fork.why(this.h.s(), id, this.place()), target: id === 'MX02' ? !!h || other : id !== 'MX04' || !!r, line: h?.why ?? (r?.kind === 'strip' && !r.seen ? 'blocked' : null), ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); }
   private tell(id: TechId, w: Why) {
     const s = this.h.s(), t = tech(id); this.h.sound('dry');
     this.h.say('lgCast' + w, w === 'owned' ? this.fork.why(s, id, this.place())! : w === 'mana' ? `${t.name} takes ${techCost(s, id)} mana. You have ${Math.floor(s.mana)}.` : w === 'cooldown' ? `${t.name} is not ready (${(this.fork.readyIn(id, this.h.tick()) / 30).toFixed(1)} s).` : WHY[w] ?? w, 'magic', 2, 1);
   }
   private cast() {
-    const id = this.fork.tech; if (this.fork.casting || this.h.busy()) return; const w = this.refusal(id); if (w === 'cooldown') { const left = Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()); if (left <= 3) { this.queued = { id, at: this.h.tick() + left }; return; } } if (w) { this.tell(id, w); return; }
+    const id = this.fork.tech; if (this.fork.casting || this.charge >= 0 || this.h.busy()) return; const w = this.refusal(id); if (w === 'cooldown') { const left = Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()); if (left <= 3) { this.queued = { id, at: this.h.tick() + left }; return; } } if (w) { this.tell(id, w); return; }
+    if (id === 'MX02' && !this.haul()) { const o = this.play.works.haulAt(this.aim())!; if (this.payFor(id, true)) return; this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); const a = this.h.aim(); this.fx.taut(this.h.hand(), a.eye.clone().addScaledVector(a.dir, 9), this.h.now() + 0.35); o.do(); return; }
     if (id === 'MX02') { const line = this.haul()!.line, from = this.h.hand(), end = pickRing(this.aim(), this.rings(), this.around())!.ring.at; const why = this.line(line, 'cast', () => this.payFor(id, true)); if (why) { this.tell(id, why as Why); return; } this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); this.fx.taut(from, new THREE.Vector3(end[0] + STAGE.x, end[1], end[2] + STAGE.z), this.h.now() + (LINE.cast + LINE.ride) / 30); return; }
     if (this.fork.begin(id, this.h.tick())) { if (id === 'MX03') this.h.hands('brace', (tech(id).startup + PLATE.active) / 30); else this.h.hands('tap', (tech(id).startup + 9) / 30); }
   }
@@ -233,7 +240,7 @@ export class Lowglass {
   private payFor(id: TechId, useful: boolean): string | null { const s = this.h.s(), w = refuse(s, id, { owned: !this.fork.why(s, id, this.place()), target: true, line: null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); if (w) { this.tell(id, w); return w; } this.fork.pay(s, id, useful); this.fork.settled(id, this.h.tick()); this.h.breathe(9); return null; }
   // ───────────── blows ─────────────
   /** Return Plate goes up, facing the way you face now. */
-  private raise() { if (this.payFor('MX03', this.h.enemies.list.some(e => e.alive && e.pos.distanceTo(this.h.player.pos) < 14))) return; this.plateYaw = this.h.player.yaw; this.plate.raise(this.h.tick(), this.plateYaw); this.h.sound('ward'); }
+  private raise() { this.play.works.plateUp(); if (this.payFor('MX03', this.h.enemies.list.some(e => e.alive && e.pos.distanceTo(this.h.player.pos) < 14))) return; this.plateYaw = this.h.player.yaw; this.plate.raise(this.h.tick(), this.plateYaw); this.h.sound('ward'); }
   get plateUp() { return !!this.plate.state(this.h.tick()); }
   /** A blow from one of the chapter's own threats: once per token, then down the game's one path. False: it had already landed. */
   strike(h: Hit, src: string, from: THREE.Vector3): boolean { if (!this.events.emit({ token: h.token, tick: this.h.tick(), target: 'player', kind: 'hit', value: h.amount })) return false; this.coming = h; this.h.hurt(h.amount, src, from); this.coming = null; return true; }
@@ -262,16 +269,38 @@ export class Lowglass {
     const [ox, oz] = this.origin; this.h.sound('knocks'); this.fx.sound(this.h.hand(), this.h.aim().dir, this.h.now(), range); this.fx.reveal(found.map(q => new THREE.Vector3(q.at[0] + ox, q.at[1], q.at[2] + oz)), this.h.now() + SOUND.show / 30);
     const t = found.find(q => q.trace), first = found[0];
     this.h.say('lgSound', t ? `Three clicks go out and something answers: ${t.trace!.join(', ')}. ${t.text}` : first ? `Three clicks. ${first.text}${found.length > 1 ? ` (${found.length} things answer)` : ''}` : 'Three clicks go out. Nothing here answers.', 'magic', 2, 0);
-    this.onSound?.(found);
+    this.onSound?.(found); this.play.works.sounded(range);
+  }
+  // ───────────── the last three ─────────────
+  /** Peal is being held: the tick its press began, or -1. */
+  private charge = -1;
+  private freeze() { const a = this.aim(), r = this.play.works.rime(a); if (!r || r.kind === 'strip' && !r.seen) { this.tell('MX04', r ? 'blocked' : 'target'); return; } if (this.payFor('MX04', true)) return; this.play.works.castRime(a); this.h.sound('frost'); this.fx.sound(this.h.hand(), this.h.aim().dir, this.h.now(), RIME.range); }
+  /** Ordinary creatures near you (the works' own machines are the chapter's to move). */
+  private wild(): (Mark & { e: Enemy })[] { const [ox, oz] = this.origin, p = this.h.player.pos; return this.h.enemies.list.filter(e => e.alive && !e.external && Math.hypot(e.pos.x - p.x, e.pos.z - p.z) < 18).map(e => ({ id: e.id, at: [e.pos.x - ox, e.pos.y + e.def.height * 0.55, e.pos.z - oz], r: e.def.radius, light: !e.elite && e.def.radius <= 0.5 && e.def.hp < 100, wet: false, e })); }
+  private blow() {
+    const a = this.aim(), s = this.h.s(), deg = P.fact(s, 'mirror') ? WIND.mastery : WIND.cone, wild = this.wild(), g = gust(a, wild, this.around(), deg), b = this.h.player; if (this.payFor('MX05', wild.length > 0 || this.play.works.marks().length > 0)) return;
+    this.h.sound('swing'); this.fx.sound(this.h.hand(), this.h.aim().dir, this.h.now(), WIND.range); for (const m of g.push as (Mark & { e: Enemy })[]) { const to = pushed({ size: [4000, 4000] }, this.around(), [m.at[0], m.at[2]], [a.dir[0], a.dir[2]], WIND.push, m.r); m.e.pos.x = to[0] + this.origin[0]; m.e.pos.z = to[1] + this.origin[1]; }
+    let n = g.push.length; if (this.inside) { n += this.play.works.castWind(a, deg); const me = this.stage.local(b.pos); if (!b.onGround && b.vy < 0 && this.stage.live!.def.chutes?.some(c => me[0] > c.box.minX && me[0] < c.box.maxX && me[1] > c.box.minZ && me[1] < c.box.maxZ) && this.play.works.coat.open(this.h.tick(), true)) n++; }
+    if (!n) this.h.say('lgWind', 'The air goes out ahead of you and finds nothing to push.', 'magic', 1, 4);
+  }
+  /** Peal lands: one body or one drum, and at the full a jump to two that are wet. */
+  private ring(full: boolean) {
+    const a = this.aim(), s = this.h.s(), inside = this.inside, w = inside ? null : peal(a, this.wild(), [], this.around(), full), show = P.fact(s, 'hammer') ? PEAL.outline : 30; if (this.payFor('MX06', inside ? this.play.works.marks().length > 0 || !!this.play.works.puzzle() : !!w?.body)) { this.h.hands(null); return; }
+    this.h.hands('tap', 0.3); this.h.sound('bell'); let at: [number, number, number][] = []; if (inside) at = this.play.works.castPeal(a, full, show).at; else if (w?.seen && w.body) { for (const m of [w.body, ...w.others] as (Mark & { e: Enemy })[]) { this.h.enemies.damage(m.e, w.damage, this.h.now(), undefined, 'spark'); at.push(m.at); } }
+    const [ox, oz] = this.origin; for (const p of at.slice(0, 1)) this.fx.taut(this.h.hand(), new THREE.Vector3(p[0] + ox, p[1], p[2] + oz), this.h.now() + 0.22); const near = [...(inside ? this.play.works.marks() : this.wild())].filter(m => Math.hypot(m.at[0] - (a.hand ?? a.eye)[0], m.at[2] - (a.hand ?? a.eye)[2]) < PEAL.range); if (near.length) this.fx.reveal(near.map(m => new THREE.Vector3(m.at[0] + ox, m.at[1] + 0.6, m.at[2] + oz)), this.h.now() + show / 30);
+    if (!at.length) this.h.say('lgPeal', 'One clear note, and nothing for it to land on.', 'magic', 1, 3);
   }
   /** The bank in the hotbar's place, with a line about what the reticle is on. */
   hud() {
     if (!this.fork.open) { this.strip?.show(null); return; } const s = this.h.s(), at = this.place(), tk = this.h.tick(), id = this.fork.tech; let hint = '', bad = false;
     const own = this.fork.why(s, id, at); if (own) { hint = own; bad = true; }
-    else if (id === 'MX02') { const h = this.haul(); if (!h) hint = 'Haul: aim at the ring over the far end of a line'; else { const w = h.why ?? (this.refusal('MX02') as Why | null); hint = w ? `${h.line.name}: ${w === 'mana' ? `needs ${techCost(s, 'MX02')} mana` : w === 'cooldown' ? 'getting your breath back' : (WHY[w] ?? w)}` : `${h.line.name}: clear. Click to haul yourself across`; bad = !!w; } }
+    else if (id === 'MX02') { const h = this.haul(); if (!h) { const o = this.play.works.haulAt(this.aim()); hint = o ? `Haul: click to pull ${o.name}` : 'Haul: aim at the ring over the far end of a line'; } else { const w = h.why ?? (this.refusal('MX02') as Why | null); hint = w ? `${h.line.name}: ${w === 'mana' ? `needs ${techCost(s, 'MX02')} mana` : w === 'cooldown' ? 'getting your breath back' : (WHY[w] ?? w)}` : `${h.line.name}: clear. Click to haul yourself across`; bad = !!w; } }
     else if (id === 'MX03') hint = this.plateUp ? 'Return Plate: up' : 'Return Plate: face the blow and click just before it lands';
+    else if (id === 'MX04') { const r = this.play.works.rime(this.aim()); hint = !r ? 'Rime Rail: aim at the wet lip of a race' : r.kind === 'chill' ? 'Rime Rail: click to chill what is wet' : r.seen ? 'Rime Rail: clear. Click, and a rail of ice stands for a while' : 'Rime Rail: something is in the way'; bad = r?.kind === 'strip' && !r.seen; }
+    else if (id === 'MX05') hint = 'Crosswind: click to push what is light, seven metres ahead';
+    else if (id === 'MX06') hint = this.charge >= 0 ? (this.h.tick() - this.charge < PEAL.cap ? 'Peal: let go to strike, or hold for the full note' : '') : 'Peal: click for a short note, hold for the full one';
     else if (id === 'MX01') hint = loaned(s) ? 'Sounding: point the borrowed fork at the siding and click' : 'Sounding: click, and what is hollow answers';
-    const v: BankView = { title: loaned(s) ? 'Borrowed fork' : 'Rain fork', away: `${this.h.key('forkBank')}: put away`, hint: this.holds ? '' : hint, bad, cast: this.fork.progress(tk), slots: TECHS.map((t, i) => { const why = this.fork.why(s, t, at), k = known(s, t) || (loaned(s) && t === 'MX01'), cd = this.fork.readyIn(t, tk); return { key: this.h.key('slot' + (i + 1)), name: tech(t).name, sub: k ? `${techCost(s, t)} mana\n${tech(t).kcal} kcal` : `with ${tech(t).unlock}`, sel: t === id, off: !!why || s.mana < techCost(s, t), locked: !k, cool: Math.min(1, cd / tech(t).cooldown) }; }) };
+    const v: BankView = { title: loaned(s) ? 'Borrowed fork' : 'Rain fork', away: `${this.h.key('forkBank')}: put away`, hint: this.holds ? '' : hint, bad, cast: this.charge >= 0 ? Math.min(1, (tk - this.charge) / PEAL.cap) : this.fork.progress(tk), slots: TECHS.map((t, i) => { const why = this.fork.why(s, t, at), k = known(s, t) || (loaned(s) && t === 'MX01'), cd = this.fork.readyIn(t, tk); return { key: this.h.key('slot' + (i + 1)), name: tech(t).name, sub: k ? `${techCost(s, t)} mana\n${tech(t).kcal} kcal` : `with ${tech(t).unlock}`, sel: t === id, off: !!why || s.mana < techCost(s, t), locked: !k, cool: Math.min(1, cd / tech(t).cooldown) }; }) };
     (this.strip ??= new BankStrip()).show(v);
   }
   /** Each drawn frame. */
@@ -282,10 +311,11 @@ export class Lowglass {
   /** E on something of the chapter's. */
   use(it: Interactable): boolean {
     const l = this.stage.live, m = /^lg_line_(.+)_[ab]$/.exec(it.id), ln = m && l?.def.lines?.find(q => q.id === m[1]);
+    if (ln && this.play.retired(ln)) { this.h.sound('dry'); this.h.say('lgLine', 'RETIRED, says the tag. The hook is off the rope. It is twelve paces, and you have feet.', 'explore', 2, 1); return true; }
     if (ln) { const why = this.line(ln, 'crank'); if (why) this.h.say('lgLine', WHY[why] ?? why, 'explore', 2, 1); return true; }
     const d = l?.def.doors.find(q => q.id === it.id); if (!d) return this.play.use(it.id);
     if (d.open && !d.open(this.h.s())) { this.h.say('lgShut', d.shut ?? 'It does not move.', 'explore', 2, 3); this.h.sound('dry'); return true; }
-    if (d.to.room === 'Z0') this.leave('You climb back toward the daylight…'); else if (!this.rooms[d.to.room]) this.h.say('lgLater', `It is unlatched now. What lies beyond is still being built, and is not in this version.`, 'explore', 3, 2); else this.enter(d.to.room, d.to.pad, 'You go through…');
+    if (d.to.room === 'Z0') this.leave('You climb back toward the daylight…'); else this.enter(d.to.room, d.to.pad, 'You go through…');
     return true;
   }
 }

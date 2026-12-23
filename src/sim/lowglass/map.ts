@@ -24,6 +24,11 @@ const z1Sockets: Socket[] = [
   { id: 'lg_mark_a', at: [3.0, -3.1], r: 0.8, face: N, label: 'Put your finger on the old mark' }, { id: 'lg_mark_b', at: [4.7, -3.1], r: 0.8, face: N, label: 'Put your finger on the new mark' },
   { id: 'lg_veya', at: [6.3, -2.6], r: 1.4, face: N, label: 'Talk to Veya Marr' }, { id: 'lg_pull', at: [6.2, 4.2], r: 1.0, face: N, label: 'Ring the desk pull' },
   { id: 'lg_stair', at: [0, -9.6], r: 1.3, face: N, label: 'Speak at the stair' }, { id: 'lg_plate_h1', at: [-2.7, -1.3], r: 0.7, face: E, label: 'Take a rubbing of the maker\'s mark' },
+  // what comes out later: the crew after hours, the small weights, the card box, the letterbox, the side archive, the walking arch
+  { id: 'lg_ors1', at: [14.4, -3.6], r: 1.2, face: N, label: 'Talk to Ors Flint' }, { id: 'lg_nessa1', at: [15.3, 9.6], r: 1.2, face: E, label: 'Talk to Nessa Wren' }, { id: 'lg_berrit1', at: [2.8, -9.4], r: 1.0, face: N, label: 'Talk to Berrit Coil' },
+  { id: 'lg_ls_shoe', at: [7.7, 3.0], r: 0.8, face: W, label: 'Look at the small brass shoe' }, { id: 'lg_ls_mate', at: [-6.7, 4.2], r: 0.8, face: N, label: 'Look under the cradle' }, { id: 'lg_ls_scale', at: [4.7, 3.0], r: 0.8, face: E, label: 'Stand both shoes on the scale' },
+  { id: 'lg_cards', at: [-2.6, 9.4], r: 0.9, face: N, label: 'Open the card box' }, { id: 'lg_letterbox', at: [-4.4, 11.9], r: 0.9, face: S, label: 'Look in the letterbox' }, { id: 'lg_rota', at: [0, -1.0], r: 0.9, face: S, label: 'Read the works rota' },
+  { id: 'lg_archive', at: [16.8, 6.5], r: 1.0, face: E, label: 'Open the side archive' }, { id: 'lg_site1', at: [3.6, 11.2], r: 1.1, face: S, label: 'Look at the new walking arch' },
 ];
 export const Z1: RoomDef = /* @__PURE__ */ (() => ({
   id: 'Z1', name: 'Chalk Landing', size: [36, 26], height: 5, entry: 'south',
@@ -42,7 +47,7 @@ export const Z1: RoomDef = /* @__PURE__ */ (() => ({
     at(-9.55, 4.45, 2.6, 0.5, 0.9), at(-4.05, 4.45, 2.2, 0.5, 0.95), // the rack of shoes, the two levers
     at(2.6, 5.8, 2.2, 0.8, 0.75), at(6.2, 3.0, 1.7, 0.75, 0.85), // the dry bench, the freight desk
     at(3.85, -4.4, 3.4, 0.4, 2.4), // the survey slab with the two marks
-    at(-11, 0, 1.3, 1.0, 1.1), // the west winch
+    at(-11, 0, 1.3, 1.0, 1.1), at(-2.6, 8.5, 0.5, 0.35, 1.3), // the west winch, the card box
     at(0, -11.15, 3.2, 0.7, 0.3), at(0, -11.85, 3.2, 0.7, 0.6), at(0, -12.6, 3.2, 0.8, 0.9), // three steps to the hatch
     at(7.2, -12, 2, 1.9, 1.9), at(10.6, -12, 2, 1.9, 1.9), at(14, -12, 2, 1.9, 1.9), // the bunks
     at(12.4, -6.8, 2.2, 0.8, 0.75), at(12.4, -5.9, 2.2, 0.35, 0.45), at(12.4, -7.7, 2.2, 0.35, 0.45), // the crew's table and benches

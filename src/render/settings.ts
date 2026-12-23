@@ -59,10 +59,10 @@ export interface Settings {
   musicVolume: number;       // 0..1
   hudScale: number;          // 0.85 .. 1.3
   /** v0.8 accessibility (UX A7, A8): scale for head bob, shake and recoil kick (0 = none); run by toggling Shift. */
-  camMotion: number; runToggle: boolean;
+  camMotion: number; runToggle: boolean; /** The Weight of Rain: a click of Peal rings to the full without holding */ fullPeal: boolean;
   bindings: Record<Action, string>;
 }
-export const DEFAULTS: Settings = { resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
+export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';
 export function loadSettings(): Settings {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: withNewKeys({ ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) }, o.bindings ?? {}) }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }

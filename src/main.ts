@@ -385,12 +385,13 @@ function pressAction(a: Press) {
 /** QoL: auto-walk (bound to X by default). Cleared by forward/back, a collapse, or any menu. */
 let autoWalk = false;
 addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('mouseup', e => { if (e.button === 0) keys.delete('Mouse0'); });   // Peal is held to charge it (src/lowglass.ts)
 addEventListener('blur', () => { keys.clear(); lowglass?.lose(); });
 canvas.addEventListener('mousedown', e => {
   if (!started || hud.modalOpen) return;
   sfx.start();
   if (!mouseSynced()) { syncMouse(); return; }   // the click that syncs the mouse does not also fire
-  if (e.button === 0) queuePress('attack');
+  if (e.button === 0) { queuePress('attack'); if (lowglass?.forkOut) keys.add('Mouse0'); }
   if (e.button === 2) queuePress('melee');
 });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
@@ -1406,7 +1407,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   hold: h => { player.reloading = 0; if (!h) { holstered = false; vm.setWeapon('fork'); return; } player.slot = h.slot as Slot; holstered = h.holstered; vm.setWeapon(holstered ? 'none' : player.slot === 'carbine' ? 'carbine' : 'staff'); },
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
-  running: () => player.sprinting && player.moving && player.onGround,
+  running: () => player.sprinting && player.moving && player.onGround, fullPeal: () => cfg.fullPeal,
   key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
   story: () => storyTick(),
   modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
@@ -1792,7 +1793,8 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Music and ambience</span>${sel('musicVolume', [['0', 'Off'], ['0.3', '30%'], ['0.6', '60%'], ['1', '100%']])}</div>
       <div class="row2"><span>HUD size</span>${sel('hudScale', [['0.85', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
       <div class="row2"><span>Camera motion (head bob, shake, recoil kick)</span>${sel('camMotion', [['1', 'Full'], ['0.5', 'Reduced'], ['0', 'None']])}</div>
-      <div class="row2"><span>Run</span>${sel('runToggle', [['false', 'Hold the run key'], ['true', 'Press to toggle']])}</div></div>
+      <div class="row2"><span>Run</span>${sel('runToggle', [['false', 'Hold the run key'], ['true', 'Press to toggle']])}</div>${typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? `
+      <div class="row2"><span>Peal (rain fork, 6)</span>${sel('fullPeal', [['false', 'Click short, hold for the full note'], ['true', 'A click rings the full note']])}</div>` : ''}</div>
       <div class="card settings"><h3>Keys</h3><p style="color:var(--muted)">Click a key, then press the new one. Esc cancels. If the key is in use, the two actions swap.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 18px">${ACTIONS.map(a => `<div class="row2" style="padding:3px 0"><span>${a.label}</span><button class="btn" style="min-width:92px" data-bind="${a.id}">${bindingNow === a.id ? 'Press a key…' : keyName(cfg.bindings[a.id])}</button></div>`).join('')}</div>
       <p><button class="btn" data-keys>Reset keys</button></p></div>
@@ -2704,7 +2706,7 @@ function update(dt: number) {
   // the Barrow of King Orm
   updateCoast(dt);
   if (world.dungeon === 'barrow') barrowTick(dt);
-  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick({ jump: down('jump'), move: down('forward') || down('back') || down('left') || down('right') });
+  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick({ jump: down('jump'), move: down('forward') || down('back') || down('left') || down('right'), hold: keys.has('Mouse0') });
   const fordWade = !world.dungeon && !s.gear.waders && !s.gear.seaboots && (world.inFord(player.pos) || world.inMarsh(player.pos));
   player.wading = player.wading || fordWade || coastWading;
   wadeK = coastWading && !fordWade && world.dungeon !== 'chapel' ? coastWadeK : 0.62;
