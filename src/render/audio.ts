@@ -97,6 +97,11 @@ export class Sfx {
   /** The brass plate: a double clang for a clean catch, one dull knock for a late one. */
   clang() { for (const d of [0, 90]) setTimeout(() => { this.tone(1180, 1150, 0.22, 0.5, 'triangle', 0.002); this.tone(2370, 2300, 0.1, 0.3, 'sine', 0.002); }, d); }
   dull() { this.noise(260, 2, 0.5, 0.12, 'lowpass', 0.002); this.tone(190, 120, 0.3, 0.16, 'triangle', 0.002); }
+  /** The works' machines: a flag plate snapping up, a spring let go, a load set down hard. */
+  snap() { this.noise(2600, 5, 0.3, 0.04, 'bandpass', 0.001); this.tone(760, 720, 0.12, 0.08, 'square', 0.001); }
+  spring() { this.tone(180, 520, 0.22, 0.16, 'sawtooth', 0.004); this.noise(1200, 3, 0.2, 0.1, 'bandpass', 0.004); }
+  clunk() { this.noise(180, 1.4, 0.6, 0.18, 'lowpass', 0.002); this.tone(120, 70, 0.4, 0.2, 'sine', 0.002); }
+  chain() { for (let i = 0; i < 6; i++) setTimeout(() => this.noise(2200 + (i % 2) * 500, 6, 0.16, 0.04, 'bandpass', 0.001), i * 60); }
   rope() { this.noise(700, 5, 0.3, 0.3, 'bandpass', 0.05); setTimeout(() => this.noise(1100, 7, 0.22, 0.16, 'bandpass', 0.02), 200); }
   ui() { this.tone(900, 800, 0.08, 0.05, 'triangle'); }
   scribble() { for (let i = 0; i < 5; i++) setTimeout(() => this.noise(4000, 3, 0.07, 0.07), i * 120); }

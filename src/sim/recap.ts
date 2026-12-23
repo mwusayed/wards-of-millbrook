@@ -13,7 +13,7 @@ const NOUN: Record<string, [string, string]> = {
   drowned: ['drowned blow', 'drowned blows'], shade: ['shade strike', 'shade strikes'], wisp: ['wisp burst', 'wisp bursts'],
   imp: ['imp scratch', 'imp scratches'], crab: ['crab pinch', 'crab pinches'], wraith: ['Wraith strike', 'Wraith strikes'],
   orm: ['blow from King Orm', 'blows from King Orm'], mother: ['blow from the Wreck-Mother', 'blows from the Wreck-Mother'],
-  engine: ['engine blow', 'engine blows'],
+  engine: ['engine blow', 'engine blows'], gauge_hound: ['leap from a gauge hound', 'leaps from a gauge hound'],
 };
 const clock = (min: number) => { const m = ((Math.round(min) % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 

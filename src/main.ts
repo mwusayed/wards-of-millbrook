@@ -149,7 +149,7 @@ let now = 0;
 const enemies = new EnemyManager(world.scene, world.colliders, {
   hurtPlayer: (amt, src, from) => hurtPlayer(amt, src, from),
   hour: () => (s.minutes / 60) % 24,              // P17: species habits
-  killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); if (e.tag === 'mbx_projection') CQ.projectionDown(s); if (e.tag === CQ.K03_TAG) CQ.hazardDown(s); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
+  killed: (e: Enemy) => { if (e.tag === 'lg') { lowglass?.play.downed(e); return; } if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); if (e.tag === 'mbx_projection') CQ.projectionDown(s); if (e.tag === CQ.K03_TAG) CQ.hazardDown(s); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
   playerShielded: () => !lowglass?.plateUp && player.shield > 0 && absorb(14),
 });
@@ -577,7 +577,7 @@ function fire() {
   const shot = G.tryFire(s);
   if (shot === 'empty') { sfx.dry(); startReload(); return; }
   if (shot === 'misfire') { sfx.dry(); player.fireCd = 0.5; feed.push(s, 'misfire', 'Click. The fouled revolver misfires. Clean it: gun oil from your pack, or Dorran for three crowns.', 'combat', 3, 20); return; }
-  enemySounds.emit('gunshot', 'player', player.pos.x, player.pos.z, now);   // P14: a shot is heard 30 m off
+  enemySounds.emit('gunshot', 'player', player.pos.x, player.pos.z, now); lowglass?.play.noiseAt(player.pos);   // P14: a shot is heard 30 m off
   const gun = G.firearm(s), GD = B.GUNS[gun], rifle = gun !== 'revolver', silver = gun === 'revolver' && G.lastSilver;
   player.fireCd = gun === 'revolver' ? 0.4 : GD.cooldown; player.lastCombat = now;
   sfx.shot(); if (gun === 'scattergun') setTimeout(() => sfx.shot(), 18); if (rifle) setTimeout(() => sfx.reload(), gun === 'longrifle' ? 420 : 260);
@@ -1406,6 +1406,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   hold: h => { player.reloading = 0; if (!h) { holstered = false; vm.setWeapon('fork'); return; } player.slot = h.slot as Slot; holstered = h.holstered; vm.setWeapon(holstered ? 'none' : player.slot === 'carbine' ? 'carbine' : 'staff'); },
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
+  running: () => player.sprinting && player.moving && player.onGround,
   key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
   modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
@@ -2825,7 +2826,7 @@ function updateHud() {
   const bossInfo = bossBar();
   hud.boss(bossInfo);
   if (bossInfo || holstered) hud.target(null);
-  else { const o = camera.getWorldPosition(camEye), hit = enemies.raycast(o, forward(_fwd), 45); hud.target(hit && !hit.e.external ? { name: hit.e.elite ? 'Elite ' + ENEMY_NAMES[hit.e.kind].toLowerCase() : ENEMY_NAMES[hit.e.kind], hp: hit.e.hp / hit.e.def.hp } : null); }
+  else { const o = camera.getWorldPosition(camEye), hit = enemies.raycast(o, forward(_fwd), 45); hud.target(hit?.e.tag === 'lg' && lowglass ? lowglass.play.target(hit.e) : hit && !hit.e.external ? { name: hit.e.elite ? 'Elite ' + ENEMY_NAMES[hit.e.kind].toLowerCase() : ENEMY_NAMES[hit.e.kind], hp: hit.e.hp / hit.e.def.hp } : null); }
 }
 function bossBar(): { name: string; hp: number; stagger?: number; note?: string } | null {
   if (boss.active && !boss.dead) return { name: 'The Shade Patriarch', hp: boss.hpFrac, stagger: boss.staggerT > 0 ? 1 : boss.stagger / 100, note: boss.staggerT > 0 ? 'Staggered: double damage' : boss.phase === 1 ? 'Bound to the millstone · fire staggers him' : boss.phase === 2 ? 'Free · watch the floor' : 'Guttering · hide from the wail behind a pillar' };

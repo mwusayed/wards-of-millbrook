@@ -53,3 +53,24 @@ export function faults(def: RoomDef, solids: readonly Box2[] = def.solids): stri
 }
 /** A room whose lasting ways out are all shut would hold the player: the door it was entered by is always usable from inside. */
 export const wayBack = (def: RoomDef, s: GameState) => def.doors.some(d => d.to.room === 'Z0' && (!d.open || d.open(s)));
+
+// ───────────── walking about in a room (threats) ─────────────
+/** What a low body steps over: kerbs and pallets, not stairs. */
+export const LOW = 0.2;
+/** Whether a body of radius r can go straight from a to b. */
+export function sweepClear(def: Pick<RoomDef, 'size'>, solids: readonly Box2[], a: readonly [number, number], b: readonly [number, number], r: number): boolean {
+  const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2)); for (let i = 1; i <= n; i++) { const k = i / n; if (!discClear(def, solids, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, r, LOW)) return false; } return true;
+}
+/** The next point to walk to on the shortest way from a to b (half-metre grid, corners cut where the way is clear), or null when
+ *  there is no way. A shut grille is simply a wall here. */
+export function nextStep(def: Pick<RoomDef, 'size'>, solids: readonly Box2[], a: readonly [number, number], b: readonly [number, number], r: number): [number, number] | null {
+  if (sweepClear(def, solids, a, b, r)) return [b[0], b[1]];
+  const C = 0.5, [W, D] = def.size, nx = Math.round(W / C), nz = Math.round(D / C), at = (k: number): [number, number] => [-W / 2 + (k % nx + 0.5) * C, -D / 2 + (Math.floor(k / nx) + 0.5) * C], ok = new Int8Array(nx * nz);
+  const free = (k: number) => { if (!ok[k]) { const [x, z] = at(k); ok[k] = discClear(def, solids, x, z, r, LOW) ? 1 : -1; } return ok[k] > 0; };
+  const near = (p: readonly [number, number]) => { const i = Math.floor((p[0] + W / 2) / C), j = Math.floor((p[1] + D / 2) / C); let best = -1, bd = 1.6; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const x = i + di, z = j + dj; if (x < 0 || z < 0 || x >= nx || z >= nz) continue; const k = z * nx + x, [px, pz] = at(k), d = Math.hypot(px - p[0], pz - p[1]); if (d < bd && free(k)) { bd = d; best = k; } } return best; };
+  const s = near(a), t = near(b); if (s < 0 || t < 0) return null;
+  // breadth first from the goal, so every cell knows its way there; neighbours in one fixed order
+  const from = new Int32Array(nx * nz).fill(-1), q = [t]; from[t] = t; for (let n = 0; n < q.length && from[s] < 0; n++) { const k = q[n], i = k % nx, j = Math.floor(k / nx); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const x = i + di, z = j + dj, m = z * nx + x; if (x >= 0 && z >= 0 && x < nx && z < nz && from[m] < 0 && free(m)) { from[m] = k; q.push(m); } } }
+  if (from[s] < 0) return null;
+  let k = s, best = at(s); for (let n = 0; n < 40 && k !== t; n++) { k = from[k]; const p = at(k); if (sweepClear(def, solids, a, p, r)) best = p; else break; } return best;
+}

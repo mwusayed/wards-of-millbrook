@@ -7,6 +7,7 @@
 //   lg:paid:<job>          the day a job's grant was applied (fact, crowns and receipt are one transaction)
 //   lg:mechanism:<PUxx>    a mechanism's settled state: a small enum or a legal bit mask
 //   lg:account|margin|outlet  a permanent choice (1…)
+//   lg:foe:<room>:<Hx>     how a threat was settled: 1 broken, 2 shut in
 //   lg:mark:<name>         the day something was first found or read
 //   lg:m12seen             only when a finished Charter carries no date: the day it was first seen here
 // Days are stored as max(1, day), so day 0 still reads as set. Every number is checked when it is read: anything not finite,
@@ -121,6 +122,12 @@ export function audit(s: GameState): string[] {
   if (choice(s, 'outlet') && !paid(s, 'LG08')) out.push('an outlet is on record before the pressure was made safe');
   return out;
 }
+
+// ───────────── what is settled about a threat ─────────────
+/** 0 it is at its work, 1 broken, 2 shut in and left to it. Once settled either way it never comes out again. */
+export type Settled = 0 | 1 | 2;
+export function settled(s: GameState, id: string): Settled { const v = read(s, 'foe:' + id); return v === 1 || v === 2 ? v : 0; }
+export function settle(s: GameState, id: string, how: 1 | 2) { if (!settled(s, id)) put(s, 'foe:' + id, how); }
 
 // ───────────── a visit inside the works (extra.lowglass) ─────────────
 export interface VisitV1 { v: 1; safe: { room: string; pad: string }; outside: [number, number]; yaw: number }

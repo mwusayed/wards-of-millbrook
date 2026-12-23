@@ -40,6 +40,8 @@ export interface Host {
   aim(): { eye: THREE.Vector3; dir: THREE.Vector3; from: THREE.Vector3 }; hand(): THREE.Vector3;
   /** Ticks before the staff or revolver could act again, and starting that breath. */
   breath(): number; breathe(ticks: number): void;
+  /** Running over the ground (heard further than a walk). */
+  running(): boolean;
   key(a: string): string; busy(): boolean; bot(): boolean;
   /** Open a panel the game's own way (Esc closes it); `mount` gets the panel and a function that closes it. */
   modal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void): void;
@@ -99,8 +101,8 @@ export class Lowglass {
   }
   private put(p: Parameters<RoomStage['commit']>[0], pad: string) {
     this.clearThreats(); this.events.clear();
-    this.stage.commit(p, this.ctl.generation); this.play.entered(); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
-    this.stand(pad);
+    this.stage.commit(p, this.ctl.generation); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
+    this.stand(pad); this.play.entered();
   }
   private stand(pad: string) { const a = this.stage.live!.def.pads.find(q => q.id === pad)!, b = this.h.player; b.pos.copy(this.stage.point(...a.at)); b.vy = 0; b.onGround = true; b.yaw = a.yaw; b.pitch = 0; this.safe = pad; }
   /** Back outside, to the place you came in by. */
@@ -121,7 +123,7 @@ export class Lowglass {
   reset() { this.drop(); this.putAway(); this.fork.reset(); this.hud(); }
   /** A menu opened or the window lost focus: on the next tick, let go of anything that has not taken yet. */
   lose() { this.lost = true; }
-  private clearThreats() { this.h.enemies.clearTag('lg'); }
+  private clearThreats() { this.play.left(); this.h.enemies.clearTag('lg'); }
   private fail(why: string): false { this.trouble = why; console.warn('lowglass: ' + why); this.h.say('lgTrouble', `That way is not safe to use (${why}). You stay where you are.`, 'explore', 3, 0); return false; }
 
   // ───────────── save and load ─────────────

@@ -13,6 +13,9 @@ export const Z1_GRILLE: Solid = { minX: -8, maxX: -5, minZ: -3.35, maxZ: -3.15, 
 /** Where the last parcel is set down: nobody may stand here while it comes. */
 export const Z1_PALLET: Box2 = { minX: -7, maxX: -5, minZ: 1.6, maxZ: 3.4, h: 0.12 };
 export const Z1_PARCEL: Solid = { minX: -6.6, maxX: -5.4, minZ: 1.95, maxZ: 3.05, h: 1, part: 'parcel' };
+/** The hound's round, up and down its rail, all of it within hearing of the cradle; and the red line you cross onto its ground. */
+export const Z1_ROUND = [[-12.6, -6.3], [-4.6, -6.3]] as const;
+export const Z1_YARD: Box2 = { minX: -18, maxX: -2.5, minZ: -13, maxZ: -2.7, h: 0 };
 const z1Sockets: Socket[] = [
   { id: 'lg_shoe_1', at: [-10.4, 5.3], r: 0.75, face: N, label: 'Shoe marked 1' }, { id: 'lg_shoe_3', at: [-9.55, 5.3], r: 0.75, face: N, label: 'Shoe marked 3' }, { id: 'lg_shoe_4', at: [-8.7, 5.3], r: 0.75, face: N, label: 'Shoe marked 4' },
   { id: 'lg_lower', at: [-4.7, 5.3], r: 0.85, face: N, label: 'Lower the cradle' }, { id: 'lg_return', at: [-3.4, 5.3], r: 0.85, face: N, label: 'Pull the return lever' },
