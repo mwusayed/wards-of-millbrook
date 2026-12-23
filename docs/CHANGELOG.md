@@ -5,6 +5,8 @@
 **In development, not in any public build: The Weight of Rain.** The first two jobs of a new chapter can be played from the kitchen to
 Chalk Landing, under the Old Mill, and home. It is switched off in ordinary builds. See docs/dev/LOWGLASS.md.
 
+**Fixed on this branch, not yet in the public build: the title.** In windows taller than 700 pixels the K of *Millbrook* was cut off.
+
 **0.9.14 (23 Dec 2026), the public build: a Sync mouse button.** Some pages, such as the preview in a chat app, do not let a game take the mouse, so
 the pointer moved but the view did not turn. A **Sync mouse** button now sits in the middle of the screen whenever the mouse is not steering.
 Where the browser allows it, the mouse is captured as before; where it does not, the view follows the pointer and keeps turning while the

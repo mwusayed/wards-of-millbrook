@@ -3,7 +3,7 @@
 //   map     the sheet opens on where you are, is drawn at its shown size, and a far goal is held at the edge
 //   smoke   lit chimneys smoke, dark ones do not, and it costs at most three draw calls and 24 puffs   (FIXTURE: clock and place set by hand)
 //   debt    menu, desk and slot list agree that it is cleared
-//   title   the town alone: no floating arm and gun in front of it
+//   title   the town alone: no floating arm and gun in front of it; the name is not cut off
 const { launch, openPost, ev, FIX, KEY } = require('./playtest/session.cjs'), { newPage, URL } = require('./browser.cjs');
 let bad = 0; const ok = (name, pass, info) => { console.log(pass ? 'ok  ' : 'FAIL', name, info ?? ''); if (!pass) bad++; };
 const wait = (p, ms) => p.waitForTimeout(ms);
@@ -11,7 +11,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   const b = await launch();
   const q = await newPage(b, { viewport: { width: 1272, height: 540 } }); await q.addInitScript(([k, s]) => localStorage.setItem(k, s), [KEY, JSON.stringify(FIX.free)]);
   await q.goto(URL); await q.waitForFunction(() => window.__game && document.querySelector('#go'), null, { timeout: 120000 }); await wait(q, 1500);
-  ok('title: no arm or gun over the town', await ev(q, () => window.__game.viewModel?.visible) === false); ok('title: announces the Charter', /Charter of the Living/.test(await ev(q, () => document.querySelector('.tnews').textContent))); await q.close();
+  ok('title: no arm or gun over the town', await ev(q, () => window.__game.viewModel?.visible) === false); ok('title: announces the Charter', /Charter of the Living/.test(await ev(q, () => document.querySelector('.tnews').textContent)));
+  // the word is 6.03 times its size wide in Cinzel, which this sandbox cannot load: the column must hold that much
+  for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [960, 540], [800, 600], [600, 900]]) { await q.setViewportSize({ width: w, height: h }); await wait(q, 200); const t = await ev(q, () => { const h = document.querySelector('#intro h1'); return [h.clientWidth, parseFloat(getComputedStyle(h).fontSize)]; }); ok(`title ${w}x${h}: room for the whole of "Millbrook"`, t[0] >= t[1] * 6.1, t.join(' px, ')); }
+  await q.close();
   const { p, errs } = await openPost(b, 900);
   const at = (x, z, yaw, h) => ev(p, ([x, z, yaw, h]) => { const g = window.__game; g.s.minutes = Math.floor(g.s.minutes / 1440) * 1440 + h * 60; g.teleport(x, z, yaw); }, [x, z, yaw, h]);
   for (const [w, h] of [[1920, 1080], [1366, 625], [1272, 540], [1100, 600], [960, 540]]) {

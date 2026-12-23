@@ -128,7 +128,7 @@ body.titling #sync,body.titling .hud,body.titling #feed{display:none!important}
 .detail .big{font-size:44px}.detail h3{margin:2px 0 4px}
 #intro{position:fixed;inset:0;z-index:30;background:linear-gradient(90deg,rgba(8,6,4,.92) 0,rgba(8,6,4,.78) 30%,rgba(8,6,4,.15) 62%,rgba(8,6,4,0) 100%),radial-gradient(ellipse at 70% 120%,rgba(0,0,0,.5),transparent 60%);display:flex;align-items:stretch;animation:tin 1.2s ease-out}
 @keyframes tin{from{opacity:0}to{opacity:1}}
-#intro .tside{width:min(440px,92vw);padding:7vh 0 4vh 6vw;display:flex;flex-direction:column}
+#intro .tside{width:min(420px + 6vw,92vw);padding:7vh 0 4vh 6vw;display:flex;flex-direction:column}
 #intro .crest{margin-bottom:10px;filter:drop-shadow(0 2px 6px #000)}
 #intro .kicker{font:600 12px/1.4 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#b89a62;margin:0 0 10px}
 #intro h1{font:700 64px/0.92 "Cinzel",Georgia,serif;color:var(--accent);margin:0 0 30px;letter-spacing:.02em;text-shadow:0 3px 18px rgba(0,0,0,.85),0 0 1px #000}
