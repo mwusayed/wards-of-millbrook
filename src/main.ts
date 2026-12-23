@@ -47,6 +47,7 @@ import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
 import { openMap as showMap, type MapMark } from './ui/map';
 import { sheetFor, edgePush } from './ui/layout';
 import { ChimneySmoke } from './render/smoke';
+import { Lowglass, surveyStage } from './lowglass';
 import * as R from './sim/reach';
 import * as RU from './ui/reach_ui';
 import { WardenEngine } from './render/mine';
@@ -360,6 +361,7 @@ addEventListener('keydown', e => {
 }, true);
 /** P1: a gameplay key press, run inside the tick that consumes it. */
 function pressAction(a: Press) {
+  if (lowglass?.holds) return;   // the chapter has the body (a door, a line, a cast)
   switch (a) {
     case 'attack': attack(); break;
     case 'interact': interact(); break;
@@ -489,6 +491,7 @@ let busyCollapse = false;
 let runLatched = false, runWasDown = false;
 function onCollapse() {
   G.consumeRespawn();   // this fade is the respawn: left pending, it ran a second time as soon as you woke
+  lowglass?.ctl.begin();   // a door you were going through is off
   busyCollapse = true; player.action = null; sfx.death();
   // P1: movement unlocks on the simulation clock; only the overlay is visual
   simFade('You collapse…', 1600, () => { respawnHome(); busyCollapse = false; save(); });
@@ -498,6 +501,7 @@ function onCollapse() {
 let waystoneWake = -Infinity; const WAYSTONE_AGAIN_S = 60;
 function respawnHome() {
   const again = now - waystoneWake < WAYSTONE_AGAIN_S; if (!again) waystoneWake = now;
+  lowglass?.drop();   // out of the works; what you solved there stays solved
   boss.reset();
   wraith.reset();
   if (gate.active) { gate.active = false; enemies.clearTag('gate'); S.setFlag(s, 'gateStarted', 0); G.rep(s, 'town', -2, false); G.log(s, 'They carried you back through the gate. The Watch held it without you, barely. Renn wants you again tomorrow night.', 'warn'); }
@@ -760,6 +764,7 @@ function interact() {
   if (busy() || s.gameover) return;
   const it = nearestInteractable();
   if (!it) { const t = nearestFolk(); if (t) { sfx.ui(); openTalk(t); } return; }
+  if (it.id.startsWith('lg_') && lowglass?.use(it)) return;
   if (southInteract(it) || reachInteract(it) || westInteract(it) || charterInteract(it)) return;
   switch (it.id as InteractId) {
     case 'bed': {
@@ -1382,6 +1387,17 @@ function openClosing() {
     root.querySelectorAll<HTMLElement>('[data-closing]').forEach(b => b.addEventListener('click', () => { const line = CQ.chooseClosing(s, Number(b.dataset.closing)); if (line) G.log(s, line, 'good'); S.updateQuests(s); charter.sync(s); save(); close(); }));
   });
 }
+/** The Weight of Rain (src/lowglass.ts): null unless this build has the unfinished chapter switched on. The condition is written
+ *  out here (as in sim/lowglass/switch.ts) so the bundler can fold it: an ordinary build leaves the chapter out altogether. */
+declare const __WARDS_LOWGLASS__: boolean | undefined;
+const lowglass = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? new Lowglass({
+  world, enemies, player, s: () => s, tick: () => simTick, now: () => now,
+  fade: (text, ms, then) => simFade(text, ms, then),
+  say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
+  letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
+  save: () => save(), sound: n => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx); },
+}) : null;
+if (lowglass) for (const why of surveyStage(world)) console.error('lowglass: ' + why);
 /** N04 (mbx_l02): watching the gauge for a full cycle, a stated length of time the player chooses or declines. */
 function openWatch() {
   const m = CQ.watchOffer(s).minutes;
@@ -2176,17 +2192,25 @@ function slotMeta(id: SlotId): { day: number; time: string; crowns: number; debt
 function canStore() { try { localStorage.setItem('wards-of-millbrook-probe', '1'); localStorage.removeItem('wards-of-millbrook-probe'); return true; } catch { return false; } }
 function hasSave() { return (['auto', '1', '2', '3'] as SlotId[]).some(id => slotMeta(id)); }
 function saveExtra(where: unknown) {
-  return { pos: [player.pos.x, player.pos.z], yaw: player.yaw, view: player.view, slot: player.slot, holstered, where, savedAt: Date.now(), feed: feed.save(), p1: { tick: simTick, now, rng: gameplayRng.state, text: textRng.state, tq: tq.save(simTick), y: player.pos.y, vy: player.vy } };
+  // inside the works the ordinary fields say where you will stand outside, so any version can load the save; the room itself is
+  // only in extra.lowglass
+  const v = lowglass?.visit() ?? null;
+  return { pos: v ? v.outside : [player.pos.x, player.pos.z], yaw: v ? v.yaw : player.yaw, view: player.view, slot: player.slot, holstered, where, savedAt: Date.now(), feed: feed.save(), p1: { tick: simTick, now, rng: gameplayRng.state, text: textRng.state, tq: tq.save(simTick), y: v ? 0 : player.pos.y, vy: v ? 0 : player.vy }, ...(v ? { lowglass: v } : {}) };
 }
 function saveTo(id: SlotId): boolean {
   if (s.gameover) return false;
-  const where = world.inChapelArea(player.pos) ? 'the Sunken Chapel' : world.inMillArea(player.pos) ? 'the Old Mill' : world.inMineArea(player.pos) ? 'Copper Hollow' : world.insideBuilding(player.pos) ?? (player.pos.x > 42 ? world.regionAt(player.pos).name : player.pos.z > 32 ? 'the Whispering Vale' : 'Millbrook');
+  const where = lowglass?.inside ? `Lowglass, ${world.roomName}` : world.inChapelArea(player.pos) ? 'the Sunken Chapel' : world.inMillArea(player.pos) ? 'the Old Mill' : world.inMineArea(player.pos) ? 'Copper Hollow' : world.insideBuilding(player.pos) ?? (player.pos.x > 42 ? world.regionAt(player.pos).name : player.pos.z > 32 ? 'the Whispering Vale' : 'Millbrook');
   try { localStorage.setItem(slotKey(id), G.serialize(s, saveExtra(where))); return true; } catch { return false; }
 }
 function save() { saveTo('auto'); }
 function loadFrom(id: SlotId): boolean {
   let raw: string | null = null; try { raw = localStorage.getItem(slotKey(id)); } catch { return false; }
   if (!applySaveString(raw)) return false;
+  // a save made inside a place this build cannot open: you stand outside its door, and the save as it was is kept beside the slot
+  if (JSON.parse(raw!).extra?.lowglass && !lowglass?.inside) {
+    try { localStorage.setItem(`wards-of-millbrook-recovery-${id}`, raw!); } catch { /* no room for a copy: the game still loads */ }
+    G.log(s, 'This save was made in a room this version cannot open. You are standing outside instead, with everything you had. The save as it was has been kept.', 'warn');
+  }
   G.log(s, `Loaded ${id === 'auto' ? 'the autosave' : `slot ${id}`}.`, 'info');
   return true;
 }
@@ -2197,6 +2221,7 @@ function applySaveString(raw: string | null): boolean {
   feed.load(o.extra?.feed); // P1: always, so an older save without feed data starts the feed fresh
   if (o.extra?.pos) { player.pos.set(o.extra.pos[0], 0, o.extra.pos[1]); if (world.inMillArea(player.pos)) { world.setMillMode(true); spawnMill(); } else if (world.inChapelArea(player.pos)) { world.setDungeon('chapel'); spawnChapel(); } else if (world.inMineArea(player.pos)) { world.setDungeon('mine'); spawnMine(); } else if (world.inBarrowArea(player.pos)) { world.setDungeon('barrow'); barrowWoke = { ante: false, hall: false }; } else if (world.inSeaCaveArea(player.pos)) { world.setDungeon('seacave'); caveGuards = false; } else world.setDungeon(null); player.yaw = o.extra.yaw ?? 0; player.view = o.extra.view ?? 'first'; selectSlot(o.extra.slot ?? 'carbine'); if (o.extra.holstered) toggleHolster(); }
   applyClock(o.extra?.p1);
+  if (lowglass) { lowglass.trouble = null; lowglass.restore(o.extra?.lowglass); prevPos.copy(player.pos); }
   storyTick(true);
   gameoverShown = false;
   return true;
@@ -2214,7 +2239,7 @@ function applyClock(p1: { tick?: number; now?: number; rng?: number; text?: numb
   prevPos.copy(player.pos);
 }
 function resetWorldState() {
-  tq.clear(); busyCollapse = false; waystoneWake = -Infinity; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
+  lowglass?.drop(); tq.clear(); busyCollapse = false; waystoneWake = -Infinity; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
   for (const e of [...enemies.list]) enemies.remove(e);
   ambientDay = -1; player.action = null; player.shield = 0; player.reloading = 0;
   boss.reset(); if (s.flags.millCleared) { boss.dead = true; }
@@ -2537,7 +2562,7 @@ function compassMarks() {
   return marksOut;
 }
 function zoneOf(p: THREE.Vector3): typeof player.zone {
-  if (world.inMillArea(p) || world.inChapelArea(p) || world.inMineArea(p) || world.inBarrowArea(p) || world.inSeaCaveArea(p)) return 'mill';
+  if (world.dungeon === 'lowglass' || world.inMillArea(p) || world.inChapelArea(p) || world.inMineArea(p) || world.inBarrowArea(p) || world.inSeaCaveArea(p)) return 'mill';
   if (p.z > 136 && world.regionAt(p).id !== 'vale') { const r = world.regionAt(p).id; return r === 'gullhaven' || r === 'lighthouse' ? 'gullhaven' : 'coast'; }
   if (p.x < -42.4) { const r = world.regionAt(p).id; return r === 'fernhollow' ? 'fernhollow' : 'march'; }
   if (p.x > 42.4) { const r = world.regionAt(p).id; return r === 'ashford' || r === 'docks' ? 'ashford' : 'reach'; }
@@ -2556,7 +2581,7 @@ function update(dt: number) {
   updatePickups(dt);
   // movement
   const act = player.action;
-  const locked = !!act && !act.upper;
+  const locked = (!!act && !act.upper) || !!lowglass?.holds;
   let mx = 0, mz = 0;
   if (locked || hud.modalOpen || busyCollapse || s.gameover) autoWalk = false;
   if (!locked) {
@@ -2588,6 +2613,7 @@ function update(dt: number) {
     player.pos.x = x; player.pos.z = z;
   }
   player.dodgeCd = Math.max(0, player.dodgeCd - dt);
+  if (player.dodgeT > 0 && lowglass?.holds) player.dodgeT = 0;
   if (player.dodgeT > 0) {
     player.dodgeT -= dt;
     const [x, z] = collide(world.colliders, player.pos.x + player.dodgeX * 11 * dt, player.pos.z + player.dodgeZ * 11 * dt, 0.35, player.pos.y, STEP_UP);
@@ -2601,12 +2627,13 @@ function update(dt: number) {
   }
   // v0.9.4: support is the highest walkable top under the player (ground 0, ledges and platforms up to STEP_UP
   // are climbed, walkable tops of any height up to WALK_TOP_MAX are stood on). Walking off an edge starts a fall.
-  if (player.onGround) {
+  const own = !!lowglass?.holds;   // the chapter moves the body: no gravity, no floor search
+  if (own) { player.vy = 0; } else if (player.onGround) {
     const top = walkTop(world.colliders, player.pos.x, player.pos.z, player.pos.y + STEP_UP);
     if (top >= player.pos.y - 0.05) player.pos.y = top; else { player.onGround = false; player.vy = 0; }
   }
-  player.vy -= 15 * dt; player.pos.y += player.vy * dt;
-  const floor = walkTop(world.colliders, player.pos.x, player.pos.z, player.pos.y + 0.05);
+  if (!own) { player.vy -= 15 * dt; player.pos.y += player.vy * dt; }
+  const floor = own ? -Infinity : walkTop(world.colliders, player.pos.x, player.pos.z, player.pos.y + 0.05);
   if (player.pos.y <= floor) {
     if (!player.onGround) { const impact = -player.vy; if (impact > 4) sfx.land(); if (impact > 2) { player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; } }
     player.pos.y = floor; player.vy = 0; player.onGround = true;
@@ -2658,7 +2685,7 @@ function update(dt: number) {
   // the Barrow of King Orm
   updateCoast(dt);
   if (world.dungeon === 'barrow') barrowTick(dt);
-  updateFishing(dt); reachEvents(); westEvents();
+  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick();
   const fordWade = !world.dungeon && !s.gear.waders && !s.gear.seaboots && (world.inFord(player.pos) || world.inMarsh(player.pos));
   player.wading = player.wading || fordWade || coastWading;
   wadeK = coastWading && !fordWade && world.dungeon !== 'chapel' ? coastWadeK : 0.62;
@@ -2795,7 +2822,7 @@ function bossBar(): { name: string; hp: number; stagger?: number; note?: string 
 if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
 
 // ---------------- test hooks (used by scripts/playtest) ----------------
-(window as any).__game = { smoke, viewModel: vm.root,
+(window as any).__game = { smoke, viewModel: vm.root, lowglass,
   get s() { return s; }, player, world, enemies, camera,
   openPack: () => openInventory(), armoury: () => RU.openArmoury(ui, 'gunsmith'), reloadNow: () => startReload(), setGun: (g: B.FirearmId) => G.setFirearm(s, g),
   start: (d = 'standard') => { (document.querySelector('#go') as HTMLElement)?.click(); (document.querySelector(`[data-d="${d}"]`) as HTMLElement)?.click(); },

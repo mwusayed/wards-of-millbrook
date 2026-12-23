@@ -92,7 +92,9 @@ export class World {
   /** Today's weather (set by the game); greys the sky and pulls the fog in. */
   weather: Weather = 'clear'; fogFar = 150; flash = 0;
   /** Which sealed interior the player is in, if any. */
-  dungeon: null | 'mill' | 'chapel' | 'mine' | 'barrow' | 'seacave' = null;
+  dungeon: null | 'mill' | 'chapel' | 'mine' | 'barrow' | 'seacave' | 'lowglass' = null;
+  /** The Weight of Rain: the name of the room you are in (the works load one room at a time; see render/lowglass/room.ts). */
+  roomName = ''; roomCeiling = Infinity;
   get inMill() { return this.dungeon === 'mill'; }
   get inChapel() { return this.dungeon === 'chapel'; }
   get inMine() { return this.dungeon === 'mine'; }
@@ -645,7 +647,7 @@ export class World {
   inMineVault(p: THREE.Vector3) { const v = this.mine.vault; return p.x > v.minX && p.x < v.maxX && p.z > v.minZ && p.z < v.maxZ - 2; }
   inFord(p: THREE.Vector3) { const e = this.east; return p.x > e.river.minX - 0.5 && p.x < e.river.maxX + 0.5 && p.z > e.ford.minZ && p.z < e.ford.maxZ; }
   /** The named area at a point: an Eastern Reach region, the Vale, Millbrook or home. */
-  regionAt(p: THREE.Vector3): { id: string; name: string } { if (this.dungeon) return { id: this.dungeon, name: this.dungeon }; if (p.z > GAP.z1 || (p.z > 137 && p.x > GAP.minX - 1 && p.x < GAP.maxX + 1)) { for (const r of this.south.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; return { id: 'saltway', name: 'the Saltway' }; } if (p.x < -42.4 || (p.x < -40 && Math.abs(p.z - 4.5) < 3 && this.west.gate.open)) { for (const r of this.west.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; return { id: 'heath', name: 'the Heath Road' }; } if (p.x >= 42 || (p.x > 40 && Math.abs(p.z - 4.5) < 3)) { for (const r of this.east.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; } return p.z > 32 ? { id: 'vale', name: 'the Whispering Vale' } : { id: 'millbrook', name: 'Millbrook' }; }
+  regionAt(p: THREE.Vector3): { id: string; name: string } { if (this.dungeon) return { id: this.dungeon, name: this.dungeon === 'lowglass' ? this.roomName : this.dungeon }; if (p.z > GAP.z1 || (p.z > 137 && p.x > GAP.minX - 1 && p.x < GAP.maxX + 1)) { for (const r of this.south.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; return { id: 'saltway', name: 'the Saltway' }; } if (p.x < -42.4 || (p.x < -40 && Math.abs(p.z - 4.5) < 3 && this.west.gate.open)) { for (const r of this.west.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; return { id: 'heath', name: 'the Heath Road' }; } if (p.x >= 42 || (p.x > 40 && Math.abs(p.z - 4.5) < 3)) { for (const r of this.east.regions) if (p.x >= r.minX && p.x <= r.maxX && p.z >= r.minZ && p.z <= r.maxZ) return r; } return p.z > 32 ? { id: 'vale', name: 'the Whispering Vale' } : { id: 'millbrook', name: 'Millbrook' }; }
   inChapelArena(p: THREE.Vector3) { const O = this.chapel.origin; return p.z < O.z - 16.5 && p.z > O.z - 36 && Math.abs(p.x - O.x) < 10; }
   inArena(p: THREE.Vector3) { const O = this.mill.origin; return p.z < O.z - 20.5 && p.z > O.z - 42 && Math.abs(p.x - O.x) < 11; }
 
@@ -680,13 +682,13 @@ export class World {
     this.winLit.emissiveIntensity = night * 1.5; this.lampGlass.color.setHSL(0.11, 0.9, 0.3 + night * 0.4);
   }
   /** Sealed interiors: no sun, torchlight only, close fog. */
-  setDungeon(d: null | 'mill' | 'chapel' | 'mine' | 'barrow' | 'seacave') { this.dungeon = d; }
+  setDungeon(d: World['dungeon']) { this.dungeon = d; }
   setMillMode(on: boolean) { this.dungeon = on ? 'mill' : null; }
   /** v0.8: King Orm's second phase: the chamber goes nearly black. */
   barrowDark = false;
   dungeonAtmosphere() {
-    this.sun.intensity = 0.05; this.hemi.intensity = this.dungeon === 'chapel' ? 0.42 : this.dungeon === 'mine' ? 0.34 : this.dungeon === 'barrow' ? (this.barrowDark ? 0.08 : 0.34) : this.dungeon === 'seacave' ? 0.36 : 0.38;
-    const c = this.dungeon === 'chapel' ? [0.02, 0.04, 0.045] : this.dungeon === 'mine' ? [0.03, 0.026, 0.02] : this.dungeon === 'barrow' ? [0.012, 0.014, 0.018] : this.dungeon === 'seacave' ? [0.012, 0.026, 0.03] : [0.02, 0.025, 0.035];
+    this.sun.intensity = 0.05; this.hemi.intensity = this.dungeon === 'chapel' ? 0.42 : this.dungeon === 'mine' ? 0.34 : this.dungeon === 'barrow' ? (this.barrowDark ? 0.08 : 0.34) : this.dungeon === 'seacave' ? 0.36 : this.dungeon === 'lowglass' ? 0.62 : 0.38;
+    const c = this.dungeon === 'chapel' ? [0.02, 0.04, 0.045] : this.dungeon === 'mine' ? [0.03, 0.026, 0.02] : this.dungeon === 'barrow' ? [0.012, 0.014, 0.018] : this.dungeon === 'seacave' ? [0.012, 0.026, 0.03] : this.dungeon === 'lowglass' ? [0.075, 0.08, 0.082] : [0.02, 0.025, 0.035];
     (this.scene.background as THREE.Color).setRGB(c[0], c[1], c[2]); (this.scene.fog as THREE.Fog).color.setRGB(c[0], c[1], c[2]);
   }
   /** Sort everything the builders put in the scene into region groups (by where it is), so whole areas
@@ -777,6 +779,7 @@ export class World {
   }
   /** v0.9.5: the ceiling height over p if p is inside a roofed building, else Infinity (keeps the third-person camera indoors). */
   ceilingAt(p: THREE.Vector3): number {
+    if (this.dungeon === 'lowglass') return this.roomCeiling;
     for (const b of this.buildings) if (p.x > b.minX && p.x < b.maxX && p.z > b.minZ && p.z < b.maxZ) return b.roof.position.y;
     return Infinity;
   }

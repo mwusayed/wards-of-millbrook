@@ -4,7 +4,7 @@
 // when it has to move to another anchor it fades out, jumps, and fades back in, out of sight.
 import * as THREE from 'three';
 
-export type LightZone = 'out' | 'mill' | 'chapel' | 'mine' | 'barrow' | 'seacave';
+export type LightZone = 'out' | 'mill' | 'chapel' | 'mine' | 'barrow' | 'seacave' | 'lowglass';
 export interface LightAnchor {
   pos: THREE.Vector3; color: number; intensity: number; dist: number; decay: number;
   when: 'always' | 'night'; zone: LightZone; flicker: number; on: boolean; follow: boolean; seed: number;
