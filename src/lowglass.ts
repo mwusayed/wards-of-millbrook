@@ -9,6 +9,7 @@ import type { GameState } from './sim/state';
 import { MAT, M } from './render/world';
 import { Controller } from './sim/lowglass/controller';
 import { Travel, planLip, planLine, LIP, LINE, type Feet, type Ground, type Plan, type Out, type P3 } from './sim/lowglass/travel';
+import { Plate, PLATE, resolve, type Hit } from './sim/lowglass/combat';
 import { travelPose } from './render/lowglass/presentation';
 import { ForkFx } from './render/lowglass/effects';
 import { BankStrip, type BankView } from './ui/lowglass';
@@ -30,7 +31,9 @@ export interface Host {
   letGo(): void;
   save(): void; sound(name: string): void;
   /** First-person hands: play an action for this many seconds, or let go (null). */
-  hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | null, seconds?: number): void;
+  hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace' | null, seconds?: number): void;
+  /** The game's one path for a blow on you (dodge, ward, difficulty, collapse). */
+  hurt(amount: number, src: string, from: THREE.Vector3 | null): void; dodging(): boolean;
   /** What is in hand, and putting it back: the slot and whether it is holstered. Null takes the fork in hand instead. */
   held(): { slot: string; holstered: boolean }; hold(h: { slot: string; holstered: boolean } | null): void;
   /** Where you aim from (the simulation's own eye, never the drawn camera) and which way. The hand, for drawing only. */
@@ -56,6 +59,7 @@ export class Lowglass {
   readonly stage: RoomStage;
   readonly travel = new Travel();
   readonly fork = new Fork(); readonly fx: ForkFx; private strip: BankStrip | null = null;
+  readonly plate = new Plate(); private plateYaw = 0; private coming: Hit | null = null; private queued: { id: TechId; at: number } | null = null; private thrown = new Map<object, number>();
   siding: OutsideSite | null = null;
   /** Called when a sounding lands, with what it found, so a mechanism can answer it. */
   onSound: ((found: Seam[]) => void) | null = null;
@@ -112,7 +116,7 @@ export class Lowglass {
     if (was && this.h.world.dungeon === 'lowglass') { this.h.world.setDungeon(null); this.h.enemies.nav?.maps.invalidate(); }
   }
   /** Something bigger takes over (a fall, a load, a door): every command, line and cast in hand is gone, and the body is free. */
-  interrupt() { this.ctl.begin(); this.travel.clear(); this.onRide = null; this.fork.cancel(); this.fx.clear(); this.h.hands(null); }
+  interrupt() { this.ctl.begin(); this.travel.clear(); this.onRide = null; this.fork.cancel(); this.queued = null; this.plate.drop(); this.thrown.clear(); this.fx.clear(); this.h.hands(null); }
   /** A load or a new game: out of the works, the fork away, nothing cooling. */
   reset() { this.drop(); this.putAway(); this.fork.reset(); this.hud(); }
   /** A menu opened or the window lost focus: on the next tick, let go of anything that has not taken yet. */
@@ -136,8 +140,9 @@ export class Lowglass {
   // ───────────── every tick ─────────────
   tick(inp: Input) {
     const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
-    if (lost) this.fork.cancel(); if (this.fork.open && this.h.bot()) this.putAway();
-    if (this.fork.due(this.h.tick())) this.land();
+    if (lost) { this.fork.cancel(); this.queued = null; } if (this.fork.open && this.h.bot()) this.putAway();
+    if (this.queued && this.h.tick() >= this.queued.at) { const q = this.queued; this.queued = null; if (this.fork.open && this.fork.tech === q.id) this.cast(); }
+    { const id = this.fork.casting; if (this.fork.due(this.h.tick())) { if (id === 'MX03') this.raise(); else this.land(); } }
     this.play.tick();
     if (!l) return;
     this.events.sweep(this.h.tick());
@@ -180,12 +185,13 @@ export class Lowglass {
     if (a === 'forkBank') { this.bank(); return true; }
     if (this.fork.casting) { if (a === 'dodge' || a === 'holster' || a.startsWith('slot')) { this.fork.cancel(); this.h.hands(null); } else if (a === 'attack' || a === 'melee' || a === 'reload') return true; }
     if (!this.fork.open) return false;
-    const n = /^slot(\d)$/.exec(a); if (n) { const s = this.h.s(), at = this.place(), id = TECHS[+n[1] - 1]; if (this.fork.pick(s, +n[1], at)) this.h.sound('ui'); else this.h.say('lgLocked' + n[1], this.fork.why(s, id, at)!, 'magic', 2, 1); this.hud(); return true; }
+    const n = /^slot(\d)$/.exec(a); if (n) { const s = this.h.s(), at = this.place(), id = TECHS[+n[1] - 1]; if (this.fork.pick(s, +n[1], at)) { if (id !== 'MX03') this.plate.drop(); this.queued = null; this.h.sound('ui'); } else this.h.say('lgLocked' + n[1], this.fork.why(s, id, at)!, 'magic', 2, 1); this.hud(); return true; }
     if (a === 'attack') { this.cast(); return true; }
-    if (a === 'holster') { this.fork.toggle(this.h.held()); this.h.hold({ slot: this.h.held().slot, holstered: true }); this.hud(); return true; }
+    if (a === 'holster') { this.queued = null; this.plate.drop(); this.fork.toggle(this.h.held()); this.h.hold({ slot: this.h.held().slot, holstered: true }); this.hud(); return true; }
     return a === 'reload';
   }
   private bank() {
+    this.queued = null; this.plate.drop();
     const s = this.h.s(); if (this.h.busy()) return; if (!this.fork.open && !hasFork(s)) { this.h.say('lgNoFork', 'You have no fork to take out.', 'magic', 1, 3); return; }
     const back = this.fork.toggle(this.h.held()); this.h.hold(back); this.h.hands(null); if (!known(s, this.fork.tech)) this.fork.tech = 'MX01'; this.h.sound('ui'); this.hud();
   }
@@ -209,12 +215,34 @@ export class Lowglass {
     this.h.say('lgCast' + w, w === 'owned' ? this.fork.why(s, id, this.place())! : w === 'mana' ? `${t.name} takes ${techCost(s, id)} mana. You have ${Math.floor(s.mana)}.` : w === 'cooldown' ? `${t.name} is not ready (${(this.fork.readyIn(id, this.h.tick()) / 30).toFixed(1)} s).` : WHY[w] ?? w, 'magic', 2, 1);
   }
   private cast() {
-    const id = this.fork.tech; if (this.fork.casting || this.h.busy()) return; const w = this.refusal(id); if (w) { this.tell(id, w); return; }
+    const id = this.fork.tech; if (this.fork.casting || this.h.busy()) return; const w = this.refusal(id); if (w === 'cooldown') { const left = Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()); if (left <= 3) { this.queued = { id, at: this.h.tick() + left }; return; } } if (w) { this.tell(id, w); return; }
     if (id === 'MX02') { const line = this.haul()!.line, from = this.h.hand(), end = pickRing(this.aim(), this.rings(), this.around())!.ring.at; const why = this.line(line, 'cast', () => this.payFor(id, true)); if (why) { this.tell(id, why as Why); return; } this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); this.fx.taut(from, new THREE.Vector3(end[0] + STAGE.x, end[1], end[2] + STAGE.z), this.h.now() + (LINE.cast + LINE.ride) / 30); return; }
-    if (this.fork.begin(id, this.h.tick())) this.h.hands('tap', (tech(id).startup + 9) / 30);
+    if (this.fork.begin(id, this.h.tick())) { if (id === 'MX03') this.h.hands('brace', (tech(id).startup + PLATE.active) / 30); else this.h.hands('tap', (tech(id).startup + 9) / 30); }
   }
   /** Pay at the moment it lands. A reason: nothing is taken. */
   private payFor(id: TechId, useful: boolean): string | null { const s = this.h.s(), w = refuse(s, id, { owned: !this.fork.why(s, id, this.place()), target: true, line: null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); if (w) { this.tell(id, w); return w; } this.fork.pay(s, id, useful); this.fork.settled(id, this.h.tick()); this.h.breathe(9); return null; }
+  // ───────────── blows ─────────────
+  /** Return Plate goes up, facing the way you face now. */
+  private raise() { if (this.payFor('MX03', this.h.enemies.list.some(e => e.alive && e.pos.distanceTo(this.h.player.pos) < 14))) return; this.plateYaw = this.h.player.yaw; this.plate.raise(this.h.tick(), this.plateYaw); this.h.sound('ward'); }
+  get plateUp() { return !!this.plate.state(this.h.tick()); }
+  /** A blow from one of the chapter's own threats: once per token, then down the game's one path. False: it had already landed. */
+  strike(h: Hit, src: string, from: THREE.Vector3): boolean { if (!this.events.emit({ token: h.token, tick: this.h.tick(), target: 'player', kind: 'hit', value: h.amount })) return false; this.coming = h; this.h.hurt(h.amount, src, from); this.coming = null; return true; }
+  /** Called by the game after the dodge and before the ward: what of a blow is left once the plate has answered. With no plate
+   *  up it is returned untouched. A blow of the game's own is read by who struck it: a body beside you is a swing, a point in the
+   *  air a bolt, a dungeon's master or a blow with no side an area hit. */
+  guard(amount: number, from?: THREE.Vector3): number {
+    const tk = this.h.tick(); if (!this.plate.state(tk)) return amount; const b = this.h.player.pos, foe = from ? this.h.enemies.list.find(e => e.pos === from) : undefined;
+    const h: Hit = this.coming ?? { token: '', amount, from: from ? [from.x, from.z] : null, kind: !from || foe?.external ? 'area' : foe ? 'melee' : 'bolt', light: !!foe && !foe.elite && foe.def.radius <= 0.5 && foe.def.hp < 100 };
+    // which side it came from: a leaping striker may end the tick inside or past you, so its place at the tick's start decides
+    const side: [number, number] | null = this.coming ? this.coming.from : foe ? [foe.prevX, foe.prevZ] : from ? [from.x, from.z] : null;
+    const a = resolve({ ...h, from: side }, tk, [b.x, b.z], { dodging: false, plate: this.plate, ward: 0, taken: 1 }); if (a.outcome === 'hit') return amount;
+    if (a.outcome === 'perfect') { this.h.sound('clang'); if (P.fact(this.h.s(), 'marginFiled')) this.h.s().stamina = Math.min(100, this.h.s().stamina + PLATE.breath);
+      if (a.reflect && from) { const me = b.clone().setY(b.y + 1.2), dir = from.clone().sub(me).normalize(); this.h.enemies.fireProjectile(me.addScaledVector(dir, 0.6), dir, 'player', 'bolt', a.reflect, 'plate'); }
+      if (a.interrupt && foe) this.throwOff(foe); this.h.say('lgPerfect', a.reflect ? 'Clean. It goes back the way it came.' : 'Clean. The blow stops dead on the brass.', 'combat', 2, 2); return 0; }
+    this.h.sound('dull'); this.h.say('lgLate', `The plate takes ${a.plate} of it.`, 'combat', 1, 2); return a.taken;
+  }
+  /** A striker thrown off its stride: at most once in two seconds. */
+  private throwOff(e: { state: string; t: number; anim: number; lastHitBig: boolean; external: boolean }) { const tk = this.h.tick(); if (tk < (this.thrown.get(e) ?? 0)) return; this.thrown.set(e, tk + 60); if (e.external) this.play.staggered(e); else { e.state = 'hit'; e.t = 0; e.anim = 0; e.lastHitBig = true; } }
   /** Sounding lands: what it reaches shows for five seconds. It opens nothing, wakes nobody and takes nothing. */
   private land() {
     const s = this.h.s(), a = this.aim(), l = this.stage.live, here = this.place().siding ? this.siding! : null, range = soundRange(s);
@@ -231,12 +259,13 @@ export class Lowglass {
     if (!this.fork.open) { this.strip?.show(null); return; } const s = this.h.s(), at = this.place(), tk = this.h.tick(), id = this.fork.tech; let hint = '', bad = false;
     const own = this.fork.why(s, id, at); if (own) { hint = own; bad = true; }
     else if (id === 'MX02') { const h = this.haul(); if (!h) hint = 'Haul: aim at the ring over the far end of a line'; else { const w = h.why ?? (this.refusal('MX02') as Why | null); hint = w ? `${h.line.name}: ${w === 'mana' ? `needs ${techCost(s, 'MX02')} mana` : w === 'cooldown' ? 'getting your breath back' : (WHY[w] ?? w)}` : `${h.line.name}: clear. Click to haul yourself across`; bad = !!w; } }
+    else if (id === 'MX03') hint = this.plateUp ? 'Return Plate: up' : 'Return Plate: face the blow and click just before it lands';
     else if (id === 'MX01') hint = loaned(s) ? 'Sounding: point the borrowed fork at the siding and click' : 'Sounding: click, and what is hollow answers';
     const v: BankView = { title: loaned(s) ? 'Borrowed fork' : 'Rain fork', away: `${this.h.key('forkBank')}: put away`, hint: this.holds ? '' : hint, bad, cast: this.fork.progress(tk), slots: TECHS.map((t, i) => { const why = this.fork.why(s, t, at), k = known(s, t) || (loaned(s) && t === 'MX01'), cd = this.fork.readyIn(t, tk); return { key: this.h.key('slot' + (i + 1)), name: tech(t).name, sub: k ? `${techCost(s, t)} mana\n${tech(t).kcal} kcal` : `with ${tech(t).unlock}`, sel: t === id, off: !!why || s.mana < techCost(s, t), locked: !k, cool: Math.min(1, cd / tech(t).cooldown) }; }) };
     (this.strip ??= new BankStrip()).show(v);
   }
   /** Each drawn frame. */
-  draw(view: THREE.Quaternion, dt: number) { this.play.draw(this.h.now(), dt); if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }
+  draw(view: THREE.Quaternion, dt: number) { this.fx.plate(this.h.player.pos, this.plateYaw, this.plate.state(this.h.tick()), dt); this.play.draw(this.h.now(), dt); if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }
   private free(hands = true) { this.travel.clear(); this.onRide = null; this.ctl.release('travel'); if (hands) this.h.hands(null); }
   /** The third-person body while the chapter moves it. */
   pose() { return travelPose(this.travel, this.h.now()); }

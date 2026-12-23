@@ -39,6 +39,8 @@ export class Play {
     const L = this.L, s = L.h.s(); if (id === 'lg_arch') { if (!P.eligible(s)) return false; if (this.archOpen) L.enter('Z1', 'south', 'You go down under the mill, into cold air and chalk…', 'siding'); else L.h.say('lgArch', 'The arch is shut. Three pins hold its latch, and three bars hang beside it: a small, a middle and a large.', 'explore', 2, 3); return true; }
     const text = LOOK[id]; if (!text) return false; L.h.sound('ui'); L.h.say('lgLook' + id, text, 'explore', 2, 0); return true;
   }
+  /** A plate threw one of the chapter's own threats off its stride. */
+  staggered(_e: unknown) {}
   draw(t: number, dt: number) { this.above.animate(t, dt); const l = this.L.stage.live; if (l) { const b = this.L.h.player.pos; this.z1.face = b.distanceTo(this.L.stage.point(this.z1.veya === 'line' ? 6.3 : 9, this.z1.veya === 'line' ? -3.9 : -10.4)) < 7 ? new THREE.Vector3(b.x, b.y + 1.6, b.z) : null; l.animate?.(t, dt); } }
   // ───────────── the sketch ─────────────
   marks(): SketchMark[] {

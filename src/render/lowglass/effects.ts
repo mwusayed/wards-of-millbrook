@@ -14,7 +14,10 @@ export class ForkFx {
   private rings: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = []; private ringT = -1; private ringAt = new THREE.Vector3(); private ringDir = new THREE.Vector3(); private range = 12;
   private marks: { m: THREE.Group; ring: THREE.MeshBasicMaterial; until: number }[] = [];
   private rope = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1, 5), mat(0xffb84a)); private ropeUntil = -1; private a = new THREE.Vector3(); private b = new THREE.Vector3();
+  private fan = new THREE.Group(); private fanMat = mat(0xe9b24e); private rim = mat(0xfff1c8); private ghost = 0;
   constructor(scene: THREE.Scene) {
+    // the plate: five square leaves over 110 degrees, each with a bright top edge, so it reads as a shape and not only a glow
+    for (let i = 0; i < 5; i++) { const a = (i - 2) * 22 * Math.PI / 180, leaf = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.72), this.fanMat), top = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.05), this.rim); for (const [m, y] of [[leaf, 1.08], [top, 1.46]] as const) { m.position.set(-Math.sin(a) * 0.8, y, -Math.cos(a) * 0.8); m.rotation.y = a; this.fan.add(m); } } this.fan.visible = false; scene.add(this.fan);
     // three broken rings: four arcs each, so they read as "broken" without colour
     for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 6, 1, k * Math.PI / 2 + 0.2, Math.PI / 2 - 0.4), mat(BRASS)); m.visible = false; scene.add(m); this.rings.push(m); }
     const g = new THREE.RingGeometry(0.15, 0.2, 4), dot = new THREE.CircleGeometry(0.05, 6);
@@ -26,7 +29,9 @@ export class ForkFx {
   taut(from: THREE.Vector3, to: THREE.Vector3, until: number) { this.a.copy(from); this.b.copy(to); this.ropeUntil = until; }
   /** The line follows the hand while it carries you. */
   hold(from: THREE.Vector3) { if (this.ropeUntil > 0) this.a.copy(from); }
-  clear() { this.ringT = -1; this.ropeUntil = -1; for (const k of this.marks) k.until = -1; }
+  /** The plate this frame: 'perfect' is bright and solid, 'late' is dull and thin, null is down (it folds away in a blink). */
+  plate(at: THREE.Vector3, yaw: number, st: 'perfect' | 'late' | null, dt: number) { if (st) { this.fan.position.copy(at); this.fan.rotation.y = yaw; this.ghost = 1; } else this.ghost = Math.max(0, this.ghost - dt * 7); this.fan.visible = this.ghost > 0; this.fanMat.opacity = (st === 'perfect' ? 0.6 : 0.26) * this.ghost; this.rim.opacity = (st === 'perfect' ? 1 : 0.55) * this.ghost; }
+  clear() { this.ringT = -1; this.ropeUntil = -1; this.ghost = 0; for (const k of this.marks) k.until = -1; }
   update(now: number, view: THREE.Quaternion) {
     for (let i = 0; i < this.rings.length; i++) { const m = this.rings[i], t = this.ringT < 0 ? 2 : (now - this.ringT - Math.floor(i / 4) * 0.13) / 0.55; m.visible = t > 0 && t < 1; if (!m.visible) continue; const d = 0.5 + t * Math.min(6, this.range * 0.5); m.position.copy(this.ringAt).addScaledVector(this.ringDir, d); m.lookAt(this.ringAt); m.scale.setScalar(0.15 + d * 0.3); m.material.opacity = 0.75 * (1 - t); }
     for (const k of this.marks) { const left = k.until - now; k.m.visible = left > 0; if (k.m.visible) { k.m.quaternion.copy(view); k.ring.opacity = Math.min(1, left / 0.6) * (0.75 + 0.25 * Math.sin(now * 5)); } }

@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { makeRevolver, makeStaff, makeLoaf, makeCarbine, makeTool, ease } from './rig';
 
-export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride' | 'tap' | 'draw';
+export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace';
 type Held = 'carbine' | 'staff' | 'none' | 'fork';
 export type Firearm = 'revolver' | 'carbine' | 'scattergun' | 'longrifle';
 const skinM = new THREE.MeshStandardMaterial({ color: 0xd9a77a, roughness: 0.8, flatShading: true });
@@ -263,6 +263,11 @@ export class Viewmodel {
       case 'tap': { // Sounding: the fork drawn back, tapped on the open palm, held up while it rings
         const back = ease.bell(k / 0.24) * (k < 0.24 ? 1 : 0), hit = ease.outCubic((k - 0.12) / 0.12) * (1 - ease.inOut((k - 0.7) / 0.3));
         R.position.x += back * 0.05 - hit * 0.12; R.position.y += back * 0.02 + hit * 0.05; R.rotation.z += -back * 0.4 + hit * 0.35; L.position.set(-0.06, -0.16 + hit * 0.03, -0.44); L.rotation.set(0.9 * hit, 0, -0.5);
+        break;
+      }
+      case 'brace': { // Return Plate: the forearm seated across the body, the fork upright behind it
+        const seat = ease.outCubic(k / 0.12) * (1 - ease.inOut((k - 0.86) / 0.14));
+        L.position.set(-0.05, -0.34 + seat * 0.2, -0.4); L.rotation.set(0.5, -1.1 * seat, 0.2); R.position.x -= seat * 0.08; R.position.y += seat * 0.03; R.rotation.z += seat * 0.25;
         break;
       }
       case 'draw': { // Haul: the open hand closes on the line and draws it in

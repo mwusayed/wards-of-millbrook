@@ -151,7 +151,7 @@ const enemies = new EnemyManager(world.scene, world.colliders, {
   hour: () => (s.minutes / 60) % 24,              // P17: species habits
   killed: (e: Enemy) => { if (e.tag === 'patriarch' || e.tag === 'wraith' || e.tag === 'engine' || e.tag === 'mother' || e.tag === 'orm') return; G.onKill(s, e.kind, e.tag); if (e.tag === 'mbx_projection') CQ.projectionDown(s); if (e.tag === CQ.K03_TAG) CQ.hazardDown(s); feed.push(s, 'kill', EVENTS.kill(s, e.kind), 'combat', 2, 1); if (e.kind !== 'hound') sfx.death(); hud.hitmarker(); dropLoot(e); onEnemyDown(e); },
   sound: (n, pan) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, pan); },
-  playerShielded: () => player.shield > 0 && absorb(14),
+  playerShielded: () => !lowglass?.plateUp && player.shield > 0 && absorb(14),
 });
 // P15: a call is heard only in the caller's region (a dungeon is one region)
 enemies.regionOf = (x, z) => world.regionAt(new THREE.Vector3(x, 0, z)).id;
@@ -475,6 +475,7 @@ function absorb(amount: number): boolean { if (player.shield <= 0) return false;
 function hurtPlayer(amount: number, src: EnemyKind | string, from?: THREE.Vector3) {
   if (s.gameover || busyCollapse || player.dodgeT > 0.1) return;
   player.lastCombat = now;
+  if (lowglass) { amount = lowglass.guard(amount, from); if (amount <= 0) return; }   // Return Plate: after the dodge, before the ward
   if (player.shield > 0) { const a = Math.min(player.shield, amount); player.shield -= a; amount -= a; sfx.hit(); if (amount <= 0) return; }
   amount = Math.round(amount * G.damageTakenMult(s));
   sfx.hurt(); hud.hurt(amount, hitBearing(player.pos.x, player.pos.z, player.yaw, from?.x, from?.z)); player.hitT = 0.3;
@@ -1399,7 +1400,8 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
   letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
   save: () => save(), sound: n => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx); },
-  hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw') tpOverlay = { clip: 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw'].includes(vm.action)) vm.action = 'none'; },
+  hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw' || a === 'brace') tpOverlay = { clip: a === 'brace' ? 'crossArms' : 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw', 'brace'].includes(vm.action)) vm.action = 'none'; },
+  hurt: (amount, src, from) => hurtPlayer(amount, src, from ?? undefined), dodging: () => player.dodgeT > 0.1,
   held: () => ({ slot: player.slot, holstered }),
   hold: h => { player.reloading = 0; if (!h) { holstered = false; vm.setWeapon('fork'); return; } player.slot = h.slot as Slot; holstered = h.holstered; vm.setWeapon(holstered ? 'none' : player.slot === 'carbine' ? 'carbine' : 'staff'); },
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
@@ -2668,7 +2670,7 @@ function update(dt: number) {
   syncContractEnemies();
   enemies.update(dt, now, player.pos, !busyCollapse, (p, e, at) => {
     puff(at, p.kind === 'fire' ? 0xff7a2a : 0x9fe8ff, 0.35);
-    if (e) { enemies.damage(e, p.dmg * G.dealtMult(s), now, p.kind === 'fire' ? 'burn' : 'slow', p.kind === 'fire' ? 'fire' : 'frost'); hud.hitmarker(); }
+    if (e) { const plain = p.kind === 'bolt'; enemies.damage(e, p.dmg * G.dealtMult(s), now, plain ? undefined : p.kind === 'fire' ? 'burn' : 'slow', plain ? 'bullet' : p.kind === 'fire' ? 'fire' : 'frost'); hud.hitmarker(); }
     if (p.kind === 'fire' && world.dungeon === 'barrow') { const b = world.barrow.braziers.find(x => !x.lit && Math.hypot(x.pos.x - at.x, x.pos.z - at.z) < 1.6); if (b) lightBrazier(b.id, 'fire'); }
   });
   // v0.9.3: enemies beyond the fog are not drawn (the coast's site groups were adding draw calls and shadows to
