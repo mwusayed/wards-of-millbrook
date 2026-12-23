@@ -32,6 +32,7 @@ simulation is unchanged, so the long runs were sampled rather than repeated in f
   Its first version failed 6 checks on 0.9.13. The delivered HTML file was also run inside a sandboxed frame.
 - Passed on this build: polish, ui, waystone, control, modes, planners, life, fixtures, qol, loader, enemy-ai, enemy-sense, enemy-nav, habits, lights;
   Auto Play M01–M12 on seeds 601 and 603; base campaigns 101, 201 and 302 to the true ending. Headless: 589 checks, 0 failures.
+- **On engine 2.24.4** (what PlayCanvas publishes with; the suites above use 2.24.3): polish, waystone, mousesync, and campaign 302 to the true ending.
 - **Not repeated since 0.9.13:** the 14 Charter routes, the regional run, and the other seeds. **Not tried:** the real preview in the Claude app.
 
 ## 0.9.13 candidate (23 December 2026)

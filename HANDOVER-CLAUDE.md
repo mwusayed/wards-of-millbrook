@@ -95,9 +95,8 @@ and the high collapse count during automated travel. Lira's absence is still unt
 
 ## 23 December 2026: publish 0.9.14 (the owner approved making the build public when it was 0.9.11/0.9.12; 0.9.13 added the polish pass, 0.9.14 the Sync mouse button)
 
-Not done yet: the owner's Chrome was not reachable. Steps, in the Editor's **main** branch (the ChatGPT pass left the Editor on `startup-recovery`; check first):
-1. Replace asset 319178817 with `playcanvas/audit/evidence/rc10/game.js.gz` (543,797 B, sha256 `6aa9b3b4…`), keeping its id and preload off.
-2. Replace the text of script 319090645 with `playcanvas/wardsgame.js` (sha256 `b761d147…`) and parse it.
-3. Publish as 0.9.14. Description: "A survival life-sim RPG of debts, wards and gunpowder." Not the pre-filled "v0.9.4" text.
-4. Open the new build's own link. It must reach the title and show v0.9.14. Only then make it primary, and check https://playcanv.as/p/C17x3tGW/.
+Done on 23 December: the Editor is on **main**, both assets are replaced (ids kept, hashes checked), and 0.9.14 is published as job #135195,
+https://playcanv.as/b/1d8c6b94. The Editor's launcher shows the title at v0.9.14 on the owner's computer with engine 2.24.4.
+**One step left:** Editor > Builds & Publish > the "..." beside #135195 > Set Primary Build; then check https://playcanv.as/p/C17x3tGW/.
+On the owner's network playcanv.as gave ERR_CERT_AUTHORITY_INVALID for every link, old ones too; it opens normally from outside.
 5. Rollback: make 804814 (0.9.9) primary again. Delete nothing.
