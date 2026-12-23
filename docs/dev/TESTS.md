@@ -23,6 +23,17 @@
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
 
+## 0.9.14 candidate (23 December 2026)
+
+Commit `3ec525e`, `game.js.gz` 543,797 B, sha256 `6aa9b3b4…` (`playcanvas/audit/evidence/rc10/`). 0.9.13 plus the Sync mouse button; the
+simulation is unchanged, so the long runs were sampled rather than repeated in full.
+
+- **New, `mousesync.cjs`:** two sandboxed frames, a page that never answers the capture request, the Settings choice, and a normal tab: all pass.
+  Its first version failed 6 checks on 0.9.13. The delivered HTML file was also run inside a sandboxed frame.
+- Passed on this build: polish, ui, waystone, control, modes, planners, life, fixtures, qol, loader, enemy-ai, enemy-sense, enemy-nav, habits, lights;
+  Auto Play M01–M12 on seeds 601 and 603; base campaigns 101, 201 and 302 to the true ending. Headless: 589 checks, 0 failures.
+- **Not repeated since 0.9.13:** the 14 Charter routes, the regional run, and the other seeds. **Not tried:** the real preview in the Claude app.
+
 ## 0.9.13 candidate (23 December 2026)
 
 One clean build: commit `717ae6e`, `game.js.gz` 542,763 B, sha256 `e21e39d9…` (`playcanvas/audit/evidence/rc9/`). Headless Chromium with a

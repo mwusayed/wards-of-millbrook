@@ -1,0 +1,20 @@
+{
+  "built": "2026-12-23T05:05:14.225Z",
+  "commit": "3ec525e7e99d658ac271ca2395eed61b91c928f9",
+  "dirty": false,
+  "versions": {
+    "game": "0.9.14",
+    "three": "0.170.0",
+    "playcanvas": "2.24.3",
+    "esbuild": "0.23.1",
+    "node": "v22.23.5"
+  },
+  "game.js": {
+    "bytes": 1672528,
+    "sha256": "541a3c0c3c2f163dda79496c4bf5f0fca918fa839707c47861cbaef82e7f1f4f"
+  },
+  "game.js.gz": {
+    "bytes": 543797,
+    "sha256": "6aa9b3b40670908e0c1ac3bd6983a1735d0dc7a19a6f147d4ffa224c00896270"
+  }
+}

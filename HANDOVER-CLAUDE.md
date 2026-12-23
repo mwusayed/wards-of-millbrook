@@ -93,11 +93,11 @@ and the high collapse count during automated travel. Lira's absence is still unt
 - **Owner decisions:** K02 route choice, K03 yard, E03 household, W03 bridge, how hard the M11 fight is, who lives where (O, D21-D23).
 - **Needs people or hardware:** P19 (GPU) and the P25 study.
 
-## 23 December 2026: publish 0.9.13 (the owner approved making the build public when it was 0.9.11/0.9.12; 0.9.13 adds the polish pass)
+## 23 December 2026: publish 0.9.14 (the owner approved making the build public when it was 0.9.11/0.9.12; 0.9.13 added the polish pass, 0.9.14 the Sync mouse button)
 
 Not done yet: the owner's Chrome was not reachable. Steps, in the Editor's **main** branch (the ChatGPT pass left the Editor on `startup-recovery`; check first):
-1. Replace asset 319178817 with `playcanvas/audit/evidence/rc9/game.js.gz` (542,763 B, sha256 `e21e39d9…`), keeping its id and preload off.
+1. Replace asset 319178817 with `playcanvas/audit/evidence/rc10/game.js.gz` (543,797 B, sha256 `6aa9b3b4…`), keeping its id and preload off.
 2. Replace the text of script 319090645 with `playcanvas/wardsgame.js` (sha256 `b761d147…`) and parse it.
-3. Publish as 0.9.13. Description: "A survival life-sim RPG of debts, wards and gunpowder." Not the pre-filled "v0.9.4" text.
-4. Open the new build's own link. It must reach the title and show v0.9.13. Only then make it primary, and check https://playcanv.as/p/C17x3tGW/.
+3. Publish as 0.9.14. Description: "A survival life-sim RPG of debts, wards and gunpowder." Not the pre-filled "v0.9.4" text.
+4. Open the new build's own link. It must reach the title and show v0.9.14. Only then make it primary, and check https://playcanv.as/p/C17x3tGW/.
 5. Rollback: make 804814 (0.9.9) primary again. Delete nothing.
