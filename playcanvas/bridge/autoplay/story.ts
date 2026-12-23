@@ -1,6 +1,7 @@
 // The Story plan: the quest chain to the true ending (the wards settled, the debt cleared). Its choices, preparation
 // and dungeon tactics are the original bot's, moved here unchanged (P03).
-import { CHAPTER_BUILD, chapterTask } from './works';
+import { chapterTask } from './works';
+declare const __WARDS_LOWGLASS__: boolean | undefined;   // checked here and not through a shared constant: only then does an ordinary build drop the code
 import * as B from '../../../src/sim/balance';
 import { bot, ready, Task, unreachable, VALE_SITES, W } from './state';
 import { mem, learn } from './memory';
@@ -228,7 +229,7 @@ function plan(g: any, ctx: PlanCtx): Task | null {
   { const o = s.hp >= 45 && h >= 6 && h < 22 ? charterOffer(g) : null;
     if (o && ready('talk:' + o.npc) && areaAt(o.f.pos.x, o.f.pos.z)) { const t = talkTask(g, o.f, ['offer:' + o.id], `◆ Asking ${o.f.def.name}: ${o.label}`); if (t) return t; } }
   // The Weight of Rain (a build that has it) is the main line once the Charter is done: after the older main lines, before side work
-  const below = CHAPTER_BUILD ? chapterTask(g) : null;
+  const below = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? chapterTask(g) : null;
   for (const o of objs) { if (below && !(o.kind === 'main' && (o.id.startsWith('mq') || o.id.startsWith('mbx_')))) return below; const t = questTask(g, o, want, big, h); if (t) return t; }
   if (below) return below;
   // ---- coin: notices from the board ----

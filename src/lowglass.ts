@@ -37,7 +37,7 @@ export interface Host {
   letGo(): void;
   save(): void; sound(name: string, n?: number): void;
   /** First-person hands: play an action for this many seconds, or let go (null). */
-  hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace' | null, seconds?: number): void;
+  hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace' | 'sweep' | 'fan' | 'gather' | null, seconds?: number): void;
   /** The game's one path for a blow on you (dodge, ward, difficulty, collapse). */
   hurt(amount: number, src: string, from: THREE.Vector3 | null): void; dodging(): boolean;
   /** What is in hand, and putting it back: the slot and whether it is holstered. Null takes the fork in hand instead. */
@@ -152,6 +152,13 @@ export class Lowglass {
   }
 
   // ───────────── every tick ─────────────
+  /** What a room sounds like when nobody does anything: quarry and a drip, leaves and glass, or idle pulleys. Once the governor has
+   *  stopped, its room has no sound at all. Nothing here tells you anything you need. */
+  private aired = 0;
+  private air(id: RoomId | null) {
+    const k = !id ? 0 : id === 'Z7' && P.mechanism(this.h.s(), 'PU09') === 7 ? 0 : id === 'Z3' || id === 'Z4' ? 2 : id === 'Z6' || id === 'Z7' ? 3 : 1; if (k !== this.aired) { this.aired = k; this.h.sound('bed', k); }
+    const t = this.h.tick(); if (k && (t % 210 === 60 || t % 330 === 200)) this.h.sound(['', 'drip', 'chime', 'pulley'][k]);
+  }
   tick(inp: Input) {
     const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
     if (lost) { this.fork.cancel(); this.queued = null; if (this.charge >= 0) { this.charge = -1; this.h.hands(null); } } if (this.fork.open && this.h.bot()) this.putAway(); P.observe(this.h.s());
@@ -159,6 +166,7 @@ export class Lowglass {
     { const id = this.fork.casting; if (this.fork.due(this.h.tick())) { if (id === 'MX03') this.raise(); else if (id === 'MX04') this.freeze(); else if (id === 'MX05') this.blow(); else if (id === 'MX06') this.charge = this.h.tick() - tech('MX06').startup; else this.land(); } }
     if (this.charge >= 0) { const r = pealNow(this.h.tick() - this.charge, !!inp.hold, this.h.fullPeal()); if (r) { this.charge = -1; this.ring(r === 'full'); } }
     this.play.tick({ jump: inp.jump, move: inp.move, tap: inp.jump && !was.jump }); this.play.works.after();
+    this.air(l?.def.id ?? null);
     if (!l) return;
     this.events.sweep(this.h.tick());
     if (this.travel.plan) { this.ride(inp, was, lost); return; }
@@ -236,7 +244,7 @@ export class Lowglass {
     const id = this.fork.tech; if (this.fork.casting || this.charge >= 0 || this.h.busy()) return; const w = this.refusal(id); if (w === 'cooldown') { const left = Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()); if (left <= 3) { this.queued = { id, at: this.h.tick() + left }; return; } } if (w) { this.tell(id, w); return; }
     if (id === 'MX02' && !this.haul()) { const o = this.play.works.haulAt(this.aim())!; if (this.payFor(id, true)) return; this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); const a = this.h.aim(); this.fx.taut(this.h.hand(), a.eye.clone().addScaledVector(a.dir, 9), this.h.now() + 0.35); o.do(); return; }
     if (id === 'MX02') { const line = this.haul()!.line, from = this.h.hand(), end = pickRing(this.aim(), this.rings(), this.around())!.ring.at; const why = this.line(line, 'cast', () => this.payFor(id, true)); if (why) { this.tell(id, why as Why); return; } this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); this.fx.taut(from, new THREE.Vector3(end[0] + STAGE.x, end[1], end[2] + STAGE.z), this.h.now() + (LINE.cast + LINE.ride) / 30); return; }
-    if (this.fork.begin(id, this.h.tick())) { if (id === 'MX03') this.h.hands('brace', (tech(id).startup + PLATE.active) / 30); else this.h.hands('tap', (tech(id).startup + 9) / 30); }
+    if (this.fork.begin(id, this.h.tick())) { const up = tech(id).startup; if (id === 'MX03') this.h.hands('brace', (up + PLATE.active) / 30); else if (id === 'MX06') this.h.hands('gather', (PEAL.cap + 6) / 30); else this.h.hands(id === 'MX04' ? 'sweep' : id === 'MX05' ? 'fan' : 'tap', (up + 9) / 30); }
   }
   /** Pay at the moment it lands. A reason: nothing is taken. */
   private payFor(id: TechId, useful: boolean): string | null { const s = this.h.s(), w = refuse(s, id, { owned: !this.fork.why(s, id, this.place()), target: true, line: null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); if (w) { this.tell(id, w); return w; } this.fork.pay(s, id, useful); this.fork.settled(id, this.h.tick()); this.h.breathe(9); return null; }

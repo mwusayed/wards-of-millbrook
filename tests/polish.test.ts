@@ -6,7 +6,7 @@ import * as B from '../src/sim/balance';
 import { Feed } from '../src/sim/feed';
 import { greet } from '../src/sim/dialogue';
 import { chimneyLit } from '../src/sim/envlife';
-import { hudLayout, edgeMark, sheetFor, edgePush } from '../src/ui/layout';
+import { hudLayout, feedPlace, edgeMark, sheetFor, edgePush } from '../src/ui/layout';
 import * as W from '../src/sim/charter_work';
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
@@ -38,6 +38,14 @@ t('HUD: vitals, hotbar and log never cover each other, at any window width or HU
     assert.ok(L.barLeft >= 0 && barR <= w, `hotbar on screen at ${w} × ${k}`);
   }
   assert.equal(hudLayout(1920, 1, 600, 58).barLeft, 660, 'a wide window keeps it centred'); assert.equal(hudLayout(1920, 1, 600, 58).logLift, 0);
+});
+t('HUD: the message lines never run under the needs, the quest box or the prompt, at any window width or HUD size', () => {
+  for (let w = 800; w <= 2560; w += 20) for (const h of [540, 600, 768, 1080]) for (const k of [0.85, 1, 1.15, 1.3]) {
+    const needs = 12 + (w <= 900 ? 190 : 228) * k, col = w - 12 - 250 * k, bottom = 12 + 195 * k, F = feedPlace(w, h, k, bottom), at = `${w} × ${h} × ${k}: ${JSON.stringify(F)}`;
+    assert.ok(F.width >= 240 && F.left >= 0 && F.left + F.width <= w, 'on the screen ' + at);
+    if (F.aside) { assert.ok(F.top >= bottom, 'over the quest box ' + at); assert.ok(F.left >= w / 2 + 120, 'over the prompt ' + at); } else { assert.equal(F.top, 168); assert.ok(F.left >= needs && F.left + F.width <= col, 'under a side panel ' + at); assert.ok(h >= 620 || F.width >= 400, 'too narrow for the height: it would grow down over the prompt ' + at); }
+  }
+  const big = feedPlace(1920, 1080, 1, 200); assert.deepEqual(big, { aside: false, left: 680, top: 168, width: 560 }, 'a wide window is as it was');
 });
 t('map: a quest marker off the sheet is held at the edge, one on it stays put', () => {
   assert.deepEqual(edgeMark(50, 40, 400, 300, 14), { x: 50, y: 40, off: false });

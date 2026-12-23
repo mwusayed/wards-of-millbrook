@@ -228,7 +228,7 @@ export class Works {
   }
   private cageTick(me: [number, number]) {
     if (this.here !== 'Z2' || this.cage.phase === 'idle') return; const L = this.L, c = this.cage, far = c.at ? 0 : 1, fx = far ? -13.5 : 13.5, blocked = this.foes.list.some(f => !f.still && f.h.up && Math.hypot(f.h.x - fx, f.h.z - 9.2) < 1.4), was = c.at, e = c.tick(blocked); this.look.cage_ride = c.aboard ? c.k : 0;
-    if (e === 'arrive' || e === 'back') { if (c.aboard && c.at !== was) { const b = L.h.player, p = L.stage.point(me[0] + (was === 0 ? -27 : 27), me[1]); b.pos.x = p.x; b.pos.z = p.z; } this.look.cage_e = this.look.cage_w = 0; L.h.sound('clunk'); if (e === 'back') L.h.say('lgCage', 'Something is standing at the far door. The box runs back.', 'explore', 2, 0); } if (e === 'open' && !c.aboard) L.h.sound('latch'); if (e) this.cageDoors(); if (e === 'arrive') this.now();
+    if (e === 'arrive' || e === 'back') { if (c.aboard && c.at !== was && /* only somebody who really is in the box is carried */ this.inDock(me) === was) { const b = L.h.player, p = L.stage.point(me[0] + (was === 0 ? -27 : 27), me[1]); b.pos.x = p.x; b.pos.z = p.z; } this.look.cage_e = this.look.cage_w = 0; L.h.sound('clunk'); if (e === 'back') L.h.say('lgCage', 'Something is standing at the far door. The box runs back.', 'explore', 2, 0); } if (e === 'open' && !c.aboard) L.h.sound('latch'); if (e) this.cageDoors(); if (e === 'arrive') this.now();
   }
   /** EV1: a second shower. Three knocks, a second's warning, a second of steam across one optional lane. */
   private shower(me: [number, number], t: number) {

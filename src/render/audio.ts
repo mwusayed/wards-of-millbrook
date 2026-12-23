@@ -33,7 +33,7 @@ export class Sfx {
       this.master = this.ctx.createGain(); this.master.gain.value = this.sfxVol; this.master.connect(this.out);
       const len = this.ctx.sampleRate * 1.5; this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      this.wind();
+      this.wind(); if (this.air) this.bed(this.air);
     } catch { this.ctx = null; }
   }
   sfxVol = 1;
@@ -92,6 +92,16 @@ export class Sfx {
   eat() { for (let i = 0; i < 4; i++) setTimeout(() => this.noise(2500 + Math.random() * 1500, 2, 0.15, 0.05), i * 260); }
   water() { for (let i = 0; i < 6; i++) setTimeout(() => this.tone(600 + Math.random() * 600, 300, 0.06, 0.12, 'sine'), i * 90); }
   coin() { this.tone(2400, 2300, 0.15, 0.25, 'triangle'); setTimeout(() => this.tone(3100, 3000, 0.12, 0.3, 'triangle'), 90); }
+  /** The rooms under the mill, very low: 1 quarry, 2 leaves behind glass, 3 idle rope and pulleys, 0 nothing. */
+  bed(k: number) {
+    this.air = k; if (!this.ctx) return; const c = this.ctx;
+    if (!this.airG) { if (!k) return; const s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; s.playbackRate.value = 0.6; this.airF = c.createBiquadFilter(); this.airF.type = 'bandpass'; this.airG = c.createGain(); this.airG.gain.value = 0; s.connect(this.airF).connect(this.airG).connect(this.master); s.start(); }
+    if (k) { this.airF!.frequency.setTargetAtTime([0, 95, 1700, 210][k], c.currentTime, 0.2); this.airF!.Q.value = [1, 0.8, 0.5, 2.5][k]; } this.airG.gain.setTargetAtTime([0, 0.16, 0.012, 0.11][k], c.currentTime, 0.5);
+  }
+  private air = 0; private airG: GainNode | null = null; private airF: BiquadFilterNode | null = null;
+  drip() { this.tone(1500, 620, 0.05, 0.09, 'sine', 0.002); setTimeout(() => this.tone(1100, 540, 0.02, 0.08, 'sine', 0.002), 160); }
+  chime() { this.tone(2650, 2630, 0.018, 0.5, 'triangle', 0.002); setTimeout(() => this.tone(3320, 3300, 0.012, 0.4, 'triangle', 0.002), 110); }
+  pulley() { this.noise(330, 9, 0.09, 0.45, 'bandpass', 0.12); }
   /** The rain fork: three wooden clicks, a rope drawn tight. */
   knocks(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => { this.noise(900 - i * 120, 6, 0.4, 0.05, 'bandpass', 0.002); this.tone(420 - i * 40, 300 - i * 30, 0.16, 0.07, 'triangle', 0.002); }, i * 170); }
   /** A hanging bar struck: small and high, middle, large and low. */

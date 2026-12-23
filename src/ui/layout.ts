@@ -10,6 +10,12 @@ export function hudLayout(width: number, scale: number, barW: number, barH: numb
   barLeft = Math.round(barLeft);
   return { barLeft, vitalsLift, logLift: barLeft + barW + GAP > width - LOG_W - EDGE ? barH + GAP : 0 };
 }
+/** The spoken lines sit in the middle, between the needs and the quest box. When that gap is too narrow, or the window so low that
+ *  narrow lines would grow down over the prompt, they go under the quest box instead, to the right of the prompt. */
+export function feedPlace(width: number, height: number, scale: number, colBottom: number): { aside: boolean; left: number; top: number; width: number } {
+  const gap = Math.round(width - 548 * scale); if (gap >= (height < 620 ? 400 : 240)) { const w = Math.min(560, gap); return { aside: false, left: Math.round((width - w) / 2), top: 168, width: w }; }
+  const left = Math.round(Math.max(width / 2 + 130, width - EDGE - 400)); return { aside: true, left, top: Math.round(colBottom + 8), width: width - EDGE - left };
+}
 /** Where a marker is drawn on a W × H sheet: in place, or held `pad` inside the edge it lies beyond. */
 export function edgeMark(x: number, y: number, W: number, H: number, pad: number): { x: number; y: number; off: boolean } {
   if (x >= 0 && x <= W && y >= 0 && y <= H) return { x, y, off: false };

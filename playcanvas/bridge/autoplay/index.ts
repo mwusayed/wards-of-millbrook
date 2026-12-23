@@ -25,7 +25,8 @@ import { PLANNERS } from './modes';
 import { coverage } from './explore';
 import { fortuneReport, setTarget, target } from './fortune';
 import { sideReport } from './sidestories';
-import { CHAPTER_BUILD, worksMenu, worksTick } from './works';
+import { worksMenu, worksTick } from './works';
+declare const __WARDS_LOWGLASS__: boolean | undefined;   // checked here and not through a shared constant: only then does an ordinary build drop the code
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 
 /** The plan the bot follows: the active mode's. */
@@ -62,9 +63,9 @@ function tick(dt: number) {
   if (!g.modalOpen()) bot.talkClicks = 0;
   // menus are answered every 0.45 s; a ledger shift that a mode switch is waiting on is worked faster, so the switch
   // lands within the 3 s target (D07) without walking out of the shift (which costs pay and attention)
-  if (CHAPTER_BUILD && g.modalOpen() && g.lowglass?.inside && !bot.driverOn) { releaseAll(); if (bot.bt > bot.menuAt + 0.45) { bot.menuAt = bot.bt; const why = worksMenu(g); if (why) stop(why); } return; }
+  if (typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ && g.modalOpen() && g.lowglass?.inside && !bot.driverOn) { releaseAll(); if (bot.bt > bot.menuAt + 0.45) { bot.menuAt = bot.bt; const why = worksMenu(g); if (why) stop(why); } return; }
   if (g.modalOpen()) { releaseAll(); if (bot.driverOn) return; if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
-  if (CHAPTER_BUILD && g.lowglass?.inside && !bot.driverOn) { const why = worksTick(g, dt); if (why) stop(why); return; }   // under the mill: its own rooms, its own plan
+  if (typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ && g.lowglass?.inside && !bot.driverOn) { const why = worksTick(g, dt); if (why) stop(why); return; }   // under the mill: its own rooms, its own plan
   const a = areaAt(P.pos.x, P.pos.z); if (a) bot.lastArea = a.id;
   if (a?.id === 'vale') { bot.fellHere = false; bot.retreating = ''; }
   if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'mill' || a.id === 'chapel' ? 8000 : 30000))) buildGrid(g, a);

@@ -9,8 +9,6 @@ import { face } from './combat';
 import { click } from './world';
 import { useTask } from './actions';
 interface Box2 { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
-declare const __WARDS_LOWGLASS__: boolean | undefined;
-export const CHAPTER_BUILD = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ === true;
 const MAIN = ['lg_lg01', 'lg_lg02', 'lg_lg03', 'lg_lg04', 'lg_lg05', 'lg_lg06', 'lg_lg07', 'lg_lg08', 'lg_lg09', 'lg_lg10'];
 const main = (g: any) => { for (const id of MAIN) { const p = g.s.quests[id]; if (p?.state === 'active') { const st = g.S.quest(id).stages[p.stage]; if (st) return { id, n: p.stage as number, where: (typeof st.where === 'function' ? st.where(g.s) : st.where) as string, text: (typeof st.text === 'function' ? st.text(g.s) : st.text) as string }; } } return null; };
 const offered = (g: any, id: string) => !g.s.quests[id] && !!g.S.quest(id)?.available(g.s);
@@ -23,7 +21,7 @@ const NOTE: Record<string, string> = { lg_nessa3: 'lg_card3', lg_berrit4: 'lg_ta
 // ───────────── above ground ─────────────
 /** The chapter's next step when it is above ground (or the way down), as an ordinary task of the Story plan. */
 export function chapterTask(g: any): Task | null {
-  if (!CHAPTER_BUILD || !g.lowglass || g.lowglass.inside || g.s.hp < 60 || g.s.needs.fatigue > 75) return null; const h = g.GS.hour(g.s), o = main(g), L = '◆ ', go = (m: HTMLElement) => click(m, '[data-go]') || 'done' as const;
+  if (!g.lowglass || g.lowglass.inside || g.s.hp < 60 || g.s.needs.fatigue > 75) return null; const h = g.GS.hour(g.s), o = main(g), L = '◆ ', go = (m: HTMLElement) => click(m, '[data-go]') || 'done' as const;
   if (offered(g, 'lg_lg01')) return h >= 6 && h < 20 ? useTask(g, L + 'Something is knocking in the kitchen', 'lg_cup', go, undefined, 'q:lg_cup', 6) : null; if (!o && !offered(g, 'lg_lg02')) return null; if (h < 6 || h >= 21) return null;
   if (o?.id === 'lg_lg01') { if (o.n === 3) return useTask(g, L + 'Tapping out the knock: one, three, two', 'lg_knock_' + ([1, 3, 2][g.lowglass.play.pu01.prefix] ?? 1), undefined, undefined, 'q:lg_knock', 1); return useTask(g, L + o.text, o.where, go, undefined, 'q:' + o.where, 4); }
   if (o?.id === 'lg_lg10') { if (o.n === 2) return useTask(g, L + 'Sleeping on it', 'bed', undefined, undefined, 'q:lg_bed', 4); if (o.n === 3) return useTask(g, L + o.text, 'lg_cup', go, undefined, 'q:lg_cup', 4); }

@@ -13,6 +13,7 @@ const KEY = 'wards-of-millbrook-save-v1';
 async function openPost(b, seed = 201, opts = {}) {
   const p = await newPage(b, { viewport: { width: 960, height: 540 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300)));
+  if (opts.settings) await p.addInitScript(v => { try { localStorage.setItem('wards-of-millbrook-settings', v); } catch { } }, JSON.stringify(opts.settings));
   await p.addInitScript(([sd, save, key]) => {
     let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     try { if (!sessionStorage.getItem('pt-loaded')) { localStorage.removeItem('wards-autoplay-memory'); localStorage.setItem(key, save); sessionStorage.setItem('pt-loaded', '1'); } } catch { }

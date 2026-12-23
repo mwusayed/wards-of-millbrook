@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { makeRevolver, makeStaff, makeLoaf, makeCarbine, makeTool, ease } from './rig';
 
-export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace';
+export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace' | 'sweep' | 'fan' | 'gather';
 type Held = 'carbine' | 'staff' | 'none' | 'fork';
 export type Firearm = 'revolver' | 'carbine' | 'scattergun' | 'longrifle';
 const skinM = new THREE.MeshStandardMaterial({ color: 0xd9a77a, roughness: 0.8, flatShading: true });
@@ -273,6 +273,21 @@ export class Viewmodel {
       case 'draw': { // Haul: the open hand closes on the line and draws it in
         const out = ease.outCubic(k / 0.35), close = ease.inOut((k - 0.45) / 0.35);
         L.position.set(-0.08, -0.12 + out * 0.04, -0.46 - out * 0.14 + close * 0.16); L.rotation.set(1.1 * out - 0.5 * close, 0, -0.2); R.position.y += out * 0.03; R.rotation.x -= out * 0.15;
+        break;
+      }
+      case 'sweep': { // Rime Rail: the fork goes low and out to the side, and comes across close to the ground
+        const low = ease.outCubic(k / 0.3), over = ease.inOut((k - 0.28) / 0.34), up = ease.inOut((k - 0.76) / 0.24), on = low * (1 - up);
+        R.position.x += on * (0.12 - over * 0.34); R.position.y -= on * 0.1; R.rotation.x -= on * 0.75; R.rotation.y += on * (over * 1.1 - 0.45); L.position.set(-0.22, -0.34, -0.36);
+        break;
+      }
+      case 'fan': { // Crosswind: the open hand cuts across in front, palm out, and the fork is held back out of its way
+        const cut = ease.inOut((k - 0.12) / 0.42), on = ease.outCubic(k / 0.16) * (1 - ease.inOut((k - 0.74) / 0.26));
+        L.position.set(-0.3 + on * cut * 0.4, -0.36 + on * 0.26, -0.44 - on * 0.06); L.rotation.set(1.25 * on, 0.9 * on - cut * 1.5 * on, -0.35 * on); R.position.x += on * 0.07; R.position.z += on * 0.05;
+        break;
+      }
+      case 'gather': { // Peal: both hands on the fork, drawn up and back, and held there while the note gathers
+        const up = ease.outCubic(k / 0.3), shake = up * Math.sin(this.t * 46) * 0.0025 * Math.min(1, k * 1.4);
+        R.position.x += -up * 0.09 + shake; R.position.y += up * 0.1; R.position.z += up * 0.05; R.rotation.x += up * 0.35; L.position.set(0.02 + shake, -0.36 + up * 0.2, -0.44); L.rotation.set(0.75 * up, -0.35 * up, -0.2);
         break;
       }
       case 'climb': { // the lip: both hands up onto the edge, then pressing down past you as you come over it

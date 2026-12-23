@@ -17,8 +17,8 @@ function way(a, b, boxes, r) {
   const out = []; let i = 0; while (i < pts.length - 1) { let j = Math.min(pts.length - 1, i + 90); while (j > i + 1 && !clear(pts[i], pts[j])) j--; out.push(pts[j]); i = j; } return out;
 }
 /** A page on the test's clock, opened on a copy of a fixture save. */
-async function open(b, { save = FIX.after, seed = 910, view = null, size = null } = {}) {
-  const { p, errs } = await openPost(b, seed, { save }); if (size) await p.setViewportSize(size);
+async function open(b, { save = FIX.after, seed = 910, view = null, size = null, settings = null } = {}) {
+  const { p, errs } = await openPost(b, seed, { save, settings }); if (size) await p.setViewportSize(size);
   const warns = []; p.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') warns.push(m.text().slice(0, 200)); });
   await ev(p, v => { const g = window.__game; g.sim.setExternalClock(true); window.__ts = 0; g.sim.frameAt(0, false); window.__frames = (n, draw) => { for (let i = 0; i < n; i++) { window.__ts += 1000 / 30; g.sim.frameAt(window.__ts, draw && i === n - 1); } }; if (v) g.player.view = v; }, view);
   const K = {

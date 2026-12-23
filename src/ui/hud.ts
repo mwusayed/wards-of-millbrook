@@ -4,7 +4,7 @@ import * as B from '../sim/balance';
 import * as G from '../sim/state';
 import type { GameState } from '../sim/state';
 import { feedVisible, FEED_SHOW } from '../sim/feed';
-import { hudLayout } from './layout';
+import { feedPlace, hudLayout } from './layout';
 
 const CSS = `
 :root{--ink:#efe6d2;--muted:#b9ad94;--panel:rgba(20,17,13,.72);--line:rgba(239,230,210,.18);--good:#8fc46a;--warn:#e0b14a;--bad:#e0644a;--mana:#5fa8ff;--stam:#d8c06a;--hp:#d0503c;--load:#9a8a6a;--accent:#e9b65c}
@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 .need .bar i,.vbar i{will-change:width}
 .tip{font-size:11px;color:var(--muted);margin-top:5px;border-top:1px solid var(--line);padding-top:4px}.tip b{color:var(--ink)}
 .dim{color:var(--muted);font-size:12.5px}.small{font-size:12px}
-#feed{left:50%;top:168px;transform:translateX(-50%);width:clamp(280px,calc(100vw - 548px*var(--hud,1)),560px);text-align:center;contain:layout paint}
+#feed{left:0;top:0;transform:translate(var(--feedx,20vw),var(--feedy,168px));width:var(--feedw,60vw);text-align:center;contain:layout paint}
 #feed p{width:fit-content;max-width:100%;margin:3px auto;padding:2px 12px;border-radius:5px;background:rgba(14,11,8,.55);font-size:14px;text-shadow:0 1px 2px #000;transition:opacity .6s}
 #feed p:empty{display:none}
 #buffs{left:12px;bottom:calc(var(--vtop,106px) + 12px);font-size:12px;color:#bfe39e;text-shadow:0 1px 2px #000}
@@ -79,6 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #warn{top:92px;left:50%;transform:translateX(-50%);font-size:13px;color:#f3c46a;text-shadow:0 1px 2px #000;text-align:center}
 .modal-wrap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .modal{width:min(640px,94vw);max-height:86vh;overflow:auto;background:#1b1712;border:1px solid #5a4a32;border-radius:8px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal :is(button,select,input,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .modal h2{margin:0 0 4px;font:700 22px "Cinzel",Georgia,serif;color:var(--accent)}
 .modal .sub{color:var(--muted);margin:0 0 12px}
 .modal p{margin:6px 0}
@@ -145,6 +146,7 @@ body.titling #sync,body.titling .hud,body.titling #feed{display:none!important}
 /* a short window (a laptop browser with its bars): the whole menu fits; anything shorter still scrolls */
 #intro .tside{box-sizing:border-box;max-height:100vh;overflow-y:auto}
 @media (max-height:700px){#intro .tside{padding-top:3vh;padding-bottom:2vh}#intro .crest{display:none}#intro .kicker{margin-bottom:6px}#intro h1{font-size:46px;margin-bottom:14px}#intro h1 small{font-size:18px;margin-top:0}#intro .tmenu{gap:2px}#intro .tbtn{padding:7px 14px}}
+body.feedaside #log{display:none}body.feedaside #feed{text-align:right}body.feedaside #feed p{margin:3px 0 3px auto}body.feedaside #prompt{top:auto;bottom:calc(42% - 21px);white-space:normal;width:max-content;max-width:252px;text-align:center}
 @media (max-width:900px){#log{display:none}#needs{width:190px}#contract{display:none}}
 `;
 
@@ -194,7 +196,7 @@ export class Hud {
     if (typeof ResizeObserver !== 'undefined') {
       const sizes = new ResizeObserver(() => this.layout());
       sizes.observe(this.el.weapons);
-      sizes.observe(this.el.vitals);
+      sizes.observe(this.el.vitals); sizes.observe(this.el.rightcol);
     }
     this.el.fade.style.zIndex = '15'; this.el.perf.style.display = 'none';
     const h = (tag: string, cls = '', parent?: HTMLElement, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent?.appendChild(e); return e; };
@@ -335,9 +337,10 @@ export class Hud {
   /** Place the hotbar, vitals and log so none covers another (layout.ts). Cheap: it writes only when something changed. */
   layout() {
     const bar = this.el.weapons; if (!bar?.offsetWidth) return;
-    const L = hudLayout(innerWidth, this.scale, bar.offsetWidth, bar.offsetHeight), vtop = Math.round(12 + L.vitalsLift + this.el.vitals.offsetHeight * this.scale), key = `${L.barLeft}|${L.vitalsLift}|${L.logLift}|${vtop}`;
+    const L = hudLayout(innerWidth, this.scale, bar.offsetWidth, bar.offsetHeight), vtop = Math.round(12 + L.vitalsLift + this.el.vitals.offsetHeight * this.scale), F = feedPlace(innerWidth, innerHeight, this.scale, 12 + this.el.rightcol.offsetHeight * this.scale), key = `${L.barLeft}|${L.vitalsLift}|${L.logLift}|${vtop}|${F.left}|${F.top}|${F.width}`;
     if (key === this.laid) return; this.laid = key;
     const st = document.documentElement.style; st.setProperty('--barx', L.barLeft + 'px'); st.setProperty('--vlift', L.vitalsLift + 'px'); st.setProperty('--llift', L.logLift + 'px'); st.setProperty('--vtop', vtop + 'px');
+    st.setProperty('--feedx', F.left + 'px'); st.setProperty('--feedy', F.top + 'px'); st.setProperty('--feedw', F.width + 'px'); document.body.classList.toggle('feedaside', F.aside);
   }
   perf(txt: string | null) { this.show(this.el.perf, !!txt); if (txt) this.text(this.el.perf, txt); }
   private hitT: ReturnType<typeof setTimeout> | undefined;

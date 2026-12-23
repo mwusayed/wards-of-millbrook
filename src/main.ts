@@ -345,12 +345,17 @@ function actionOf(code: string): Action | null {
   if (code === 'ShiftRight' && cfg.bindings.sprint === 'ShiftLeft') return 'sprint';
   return null;
 }
+/** Tab goes round the buttons of the panel that is up, and stays in it; Enter or Space presses the one that is marked. */
+function tabRound(back: boolean) {
+  const m = Array.from(document.querySelectorAll<HTMLElement>('.modal')).pop(), list = m ? Array.from(m.querySelectorAll<HTMLElement>('button,select,input,a[href]')).filter(q => !(q as HTMLButtonElement).disabled && q.offsetWidth > 0) : [];
+  if (!list.length) return; const i = list.indexOf(document.activeElement as HTMLElement); list[i < 0 ? (back ? list.length - 1 : 0) : (i + (back ? -1 : 1) + list.length) % list.length].focus();
+}
 const down = (a: Action) => keys.has(cfg.bindings[a]) || (a === 'sprint' && cfg.bindings.sprint === 'ShiftLeft' && keys.has('ShiftRight'));
 let rebinding: ((code: string) => void) | null = null;
 addEventListener('keydown', e => {
   if (rebinding) { e.preventDefault(); e.stopPropagation(); const f = rebinding; rebinding = null; f(e.code); return; }
   if (!started) return;
-  if (e.code === 'Tab') e.preventDefault();
+  if (e.code === 'Tab') { e.preventDefault(); if (hud.modalOpen) tabRound(e.shiftKey); }
   if (hud.modalOpen) { if (e.code === 'Escape') { escAt = performance.now(); closeTopModal(); } return; }
   keys.add(e.code);
   if (e.repeat) return;
@@ -1403,7 +1408,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
   letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) A.hush?.(); },
   save: () => save(), sound: (n, k) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, k); },
-  hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw' || a === 'brace') tpOverlay = { clip: a === 'brace' ? 'crossArms' : 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw', 'brace'].includes(vm.action)) vm.action = 'none'; },
+  hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (!['climb', 'crank', 'ride'].includes(a)) tpOverlay = { clip: a === 'brace' ? 'crossArms' : 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw', 'brace', 'sweep', 'fan', 'gather'].includes(vm.action)) vm.action = 'none'; },
   hurt: (amount, src, from) => hurtPlayer(amount, src, from ?? undefined), dodging: () => player.dodgeT > 0.1,
   held: () => ({ slot: player.slot, holstered }),
   hold: h => { player.reloading = 0; if (!h) { holstered = false; vm.setWeapon('fork'); return; } player.slot = h.slot as Slot; holstered = h.holstered; vm.setWeapon(holstered ? 'none' : player.slot === 'carbine' ? 'carbine' : 'staff'); },
