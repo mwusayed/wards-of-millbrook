@@ -384,7 +384,7 @@ function pressAction(a: Press) {
 /** QoL: auto-walk (bound to X by default). Cleared by forward/back, a collapse, or any menu. */
 let autoWalk = false;
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => keys.clear());
+addEventListener('blur', () => { keys.clear(); lowglass?.lose(); });
 canvas.addEventListener('mousedown', e => {
   if (!started || hud.modalOpen) return;
   sfx.start();
@@ -491,7 +491,7 @@ let busyCollapse = false;
 let runLatched = false, runWasDown = false;
 function onCollapse() {
   G.consumeRespawn();   // this fade is the respawn: left pending, it ran a second time as soon as you woke
-  lowglass?.ctl.begin();   // a door you were going through is off
+  lowglass?.interrupt();   // a door you were going through, or a line you were on, is off
   busyCollapse = true; player.action = null; sfx.death();
   // P1: movement unlocks on the simulation clock; only the overlay is visual
   simFade('You collapse…', 1600, () => { respawnHome(); busyCollapse = false; save(); });
@@ -739,7 +739,7 @@ function nearestFolk(): Townsfolk | null {
   return best;
 }
 function promptText(): string | null {
-  if (busy() || hud.modalOpen) return null;
+  if (busy() || hud.modalOpen || lowglass?.holds) return null;
   const it = nearestInteractable();
   if (it) {
     if (it.id.startsWith('cairn_')) { const site = it.id.slice(6) as SiteId; if (canAttune(site)) return 'Touch Lira\'s pebble to the waystone'; if (s.active?.kind === 'recovery' && s.active.site === site && !s.carryingCrate && s.active.progress < 1) return 'Take the stolen goods'; return s.active?.kind === 'courier' && s.active.site === site && s.carryingLetter ? 'Leave the sealed letter in the cairn' : 'Waystone cairn'; }
@@ -1396,6 +1396,8 @@ const lowglass = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
   letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
   save: () => save(), sound: n => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx); },
+  hands: (a, seconds = 0) => { if (a) vm.play(a, seconds); else if (vm.action === 'climb' || vm.action === 'crank' || vm.action === 'ride') vm.action = 'none'; },
+  landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
 }) : null;
 if (lowglass) for (const why of surveyStage(world)) console.error('lowglass: ' + why);
 /** N04 (mbx_l02): watching the gauge for a full cycle, a stated length of time the player chooses or declines. */
@@ -1806,6 +1808,7 @@ function openSettings(back?: () => void) {
 let introOpen = true;
 const modalClosers: (() => void)[] = [];
 function openModal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void) {
+  lowglass?.lose();
   document.exitPointerLock?.();
   let closeFn: () => void = () => {};
   closeFn = hud.modal(html, (root, close) => {
@@ -2685,7 +2688,7 @@ function update(dt: number) {
   // the Barrow of King Orm
   updateCoast(dt);
   if (world.dungeon === 'barrow') barrowTick(dt);
-  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick();
+  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick({ jump: down('jump'), move: down('forward') || down('back') || down('left') || down('right') });
   const fordWade = !world.dungeon && !s.gear.waders && !s.gear.seaboots && (world.inFord(player.pos) || world.inMarsh(player.pos));
   player.wading = player.wading || fordWade || coastWading;
   wadeK = coastWading && !fordWade && world.dungeon !== 'chapel' ? coastWadeK : 0.62;
@@ -2721,7 +2724,9 @@ function updatePlayerVisual(dt: number) {
   const carrying = s.carryingCrate || coast.carryingBell(s);
   const gaitKey = !player.onGround ? 'air' : player.dodgeT > 0 ? 'dodge' : player.sprinting ? 'run' : player.moving ? 'walk' : turning ? 'turn' : 'idle';
   let pose, key: string;
-  if (act && !act.upper) { pose = clip(act.clip, act.t); key = 'a:' + act.clip; }
+  const moved = lowglass?.pose();   // the chapter has the body: a lip, a line
+  if (moved) { pose = moved.pose; key = moved.key; }
+  else if (act && !act.upper) { pose = clip(act.clip, act.t); key = 'a:' + act.clip; }
   else {
     const tired = s.needs.fatigue > B.T.exhausted ? 1 : s.needs.fatigue > 60 ? 0.5 : 0;
     const legs = player.dodgeT > 0 ? clip('dodge', 0.32 - player.dodgeT) : !player.onGround ? airPose(player.vy, player.airT)
@@ -2738,7 +2743,7 @@ function updatePlayerVisual(dt: number) {
     key = gaitKey + '|' + (carrying ? 'carry' : gunUp ? (rifle ? 'r:' : 'p:') + gk : holdClip);
   }
   m.apply(pose, dt, tpOverlay?.clip === 'melee' ? 30 : 16, key);
-  const holding = !carrying && (!act || act.upper);
+  const holding = !carrying && (!act || act.upper) && !moved;
   const rifleOut = G.firearm(s) !== 'revolver';
   if (rifleOut && longTP.userData.k !== G.firearm(s)) { longTP.userData.k = G.firearm(s); showLong(longTP, G.firearm(s)); }
   { const slung = G.ownedGuns(s).filter(g => g !== 'revolver' && g !== G.firearm(s))[0]; if (backLong.userData.k !== slung) { backLong.userData.k = slung; if (slung) showLong(backLong, slung); } }

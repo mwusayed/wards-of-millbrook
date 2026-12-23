@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { type World, type Box, type Interactable } from '../world';
 import type { LightAnchor } from '../lights';
 import { faults, discClear, type RoomDef, type Box2 } from '../../sim/lowglass/rooms';
+import { moveFaults } from '../../sim/lowglass/travel';
 
 /** Where the staging space stands. Checked against every collider and dungeon test when the game starts (main.ts). */
 export const STAGE = { x: 1000, z: 800 } as const;
@@ -18,7 +19,7 @@ export class RoomStage {
   constructor(private world: World) {}
   /** Build and check a room without touching the one you are in. `solids` is the room as it is now (gates open or shut). */
   prepare(def: RoomDef, solids: Box2[], pad: string, build: Builder): Prepared {
-    const wrong = faults(def, solids); const p = def.pads.find(q => q.id === pad);
+    const wrong = [...faults(def, solids), ...moveFaults(def, solids)]; const p = def.pads.find(q => q.id === pad);
     if (!p) wrong.push(`${def.id}: no pad "${pad}"`); else if (!discClear(def, solids, p.at[0], p.at[1], 0.4)) wrong.push(`${def.id}: arrival "${pad}" is blocked`);
     if (wrong.length) return { ok: false, why: [...new Set(wrong)].join('; ') };
     try { return { ok: true, def, solids, view: build(def) }; } catch (e) { return { ok: false, why: `${def.id}: ${String(e)}` }; }
@@ -30,6 +31,8 @@ export class RoomStage {
     p.view.root.position.set(STAGE.x, 0, STAGE.z); w.scene.add(p.view.root);
     const boxes = new Map<Box2, Box>(); for (const b of [...p.solids, ...walls(p.def)]) boxes.set(b, box(b)); w.colliders.push(...boxes.values());
     const its = [...p.def.doors, ...p.def.sockets].map((d): Interactable => ({ id: d.id, pos: at(...d.at), radius: d.r, label: d.label, anim: 'interact', facing: d.face }));
+    // both ends of every line have a windlass: the free way across
+    for (const l of p.def.lines ?? []) for (const [k, c] of [['a', l.a], ['b', l.b]] as const) its.push({ id: `lg_line_${l.id}_${k}`, pos: new THREE.Vector3(STAGE.x + c.at[0], c.y, STAGE.z + c.at[1]), radius: 1.2, label: `Wind yourself across: ${l.name} (3 s, free)`, anim: 'interact' });
     w.interactables.push(...its);
     const anchors = (p.view.lights ?? []).map(l => w.lights.add(STAGE.x + l.x, l.y, STAGE.z + l.z, l.color, l.intensity, l.dist, 1.5, { zone: 'lowglass', flicker: l.flicker ?? 0 }));
     return this.live = { ...p.view, def: p.def, generation, boxes, its, anchors };

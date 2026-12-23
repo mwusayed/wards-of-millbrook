@@ -9,7 +9,12 @@ export interface Pad { id: string; at: [number, number]; yaw: number }
 /** A way out. `pad` is where you stand on this side when you arrive through it. */
 export interface Door { id: string; at: [number, number]; r: number; face: number; label: string; to: { room: RoomId | 'Z0'; pad: string }; pad: string; open?: (s: GameState) => boolean; shut?: string }
 export interface Socket { id: string; at: [number, number]; r: number; face: number; label: string }
-export interface RoomDef { id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
+/** A place to catch when you fall past it (TR1): a walkable top, and the one direction (into it) it is caught from. */
+export interface Lip { id: string; top: Box2; dir: [number, number] }
+/** A fixed hauling line (TR2) between two cleats: where you stand, how high, and the ring overhead. */
+export interface Cleat { at: [number, number]; y: number; ring: [number, number, number] }
+export interface Line { id: string; name: string; a: Cleat; b: Cleat }
+export interface RoomDef { lips?: Lip[]; lines?: Line[]; id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
 
 export const BODY_R = 0.35;
 const gap = (b: Box2, x: number, z: number) => Math.hypot(x - Math.max(b.minX, Math.min(x, b.maxX)), z - Math.max(b.minZ, Math.min(z, b.maxZ)));

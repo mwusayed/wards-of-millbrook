@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { makeRevolver, makeStaff, makeLoaf, makeCarbine, makeTool, ease } from './rig';
 
-export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect';
+export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride';
 export type Firearm = 'revolver' | 'carbine' | 'scattergun' | 'longrifle';
 const skinM = new THREE.MeshStandardMaterial({ color: 0xd9a77a, roughness: 0.8, flatShading: true });
 const sleeveM = new THREE.MeshStandardMaterial({ color: 0x3d4f63, roughness: 0.9, flatShading: true });
@@ -255,6 +255,25 @@ export class Viewmodel {
         L.position.set(0.05, -0.3 + up * 0.15, -0.3 + up * 0.08); L.rotation.set(0.3 + up * 0.8, 0, 0.5);
         break;
       }
+      case 'climb': { // the lip: both hands up onto the edge, then pressing down past you as you come over it
+        this.carbine.visible = this.staff.visible = this.long.visible = false;
+        const grab = ease.outCubic(k / 0.18), press = ease.inOut((k - 0.22) / 0.5), out = ease.inOut((k - 0.8) / 0.2);
+        const y = -0.42 + grab * 0.5 - press * 0.42 - out * 0.1;
+        R.position.set(0.2 - press * 0.04, y, -0.46 + press * 0.1); R.rotation.set(0.9 - press * 1.3, -0.15, 0.1); L.position.set(-0.2 + press * 0.04, y, -0.46 + press * 0.1); L.rotation.set(0.9 - press * 1.3, 0.15, -0.1);
+        break;
+      }
+      case 'crank': { // the windlass: both hands on the handle, a turn every half second
+        this.carbine.visible = this.staff.visible = this.long.visible = false;
+        const a = this.t * Math.PI * 4, r = 0.08;
+        R.position.set(0.1, -0.2 + Math.sin(a) * r, -0.46 + Math.cos(a) * r); R.rotation.set(0.2, -0.3, 0.1); L.position.set(-0.04, -0.2 + Math.sin(a) * r, -0.46 + Math.cos(a) * r); L.rotation.set(0.2, 0.3, -0.1);
+        break;
+      }
+      case 'ride': { // on the line: both hands closed on the ring above, easing open at the end
+        this.carbine.visible = this.staff.visible = this.long.visible = false;
+        const open = ease.inOut((k - 0.82) / 0.18), sw = Math.sin(this.t * 7) * 0.012;
+        R.position.set(0.14 + sw, 0.19 - open * 0.54, -0.5); R.rotation.set(1.05 - open * 0.8, 0.1, 0.14); L.position.set(-0.12 + sw, 0.16 - open * 0.52, -0.46); L.rotation.set(1.05 - open * 0.8, -0.1, -0.14);
+        break;
+      }
       case 'inspect': {
         // idle fidget: turn the gun over and spin the cylinder, or check the staff's crystal
         const tilt = ease.inOut(k / 0.25) * (1 - ease.inOut((k - 0.75) / 0.25));
@@ -264,7 +283,7 @@ export class Viewmodel {
         break;
       }
     }
-    if (this.action !== 'interact' && this.action !== 'write' && this.action !== 'wash' && this.action !== 'fish' && this.action !== 'reel' && this.action !== 'mine') this.applyVisible();
+    if (this.action !== 'interact' && this.action !== 'write' && this.action !== 'wash' && this.action !== 'fish' && this.action !== 'reel' && this.action !== 'mine' && this.action !== 'climb' && this.action !== 'crank' && this.action !== 'ride') this.applyVisible();
     if (this.action !== 'cast') { const cr = this.staff.getObjectByName('crystal') as THREE.Mesh; const m = cr.material as THREE.MeshStandardMaterial; m.emissive.setHex(0x3fa8ff); m.emissiveIntensity = 1.2 + Math.sin(this.bobT * 2) * 0.3; }
     // spent brass falls out of view
     for (const s of [...this.shells]) { s.life -= dt; s.v.y -= 2.4 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += dt * 14; s.m.rotation.z += dt * 9; if (s.life <= 0) { s.m.visible = false; this.shells.splice(this.shells.indexOf(s), 1); } }
