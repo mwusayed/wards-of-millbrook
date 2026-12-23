@@ -2,7 +2,8 @@
 // palisade, "The Vale" the country south of it, then one sheet for each region.
 // Your position, quest and notice markers, and walking to places you have already found.
 import { escapeHtml } from './hud';
-import { edgeMark } from './layout';
+import { edgeMark, sheetFor } from './layout';
+import { bearingWord } from '../sim/urgency';
 
 export interface MapMark { x: number; z: number; label: string; color: string; shape?: 'dot' | 'diamond' | 'square' | 'tri'; /** a goal: when it is off the sheet it is held at the edge */ goal?: boolean }
 export interface MapTravel { id: string; label: string; minutes: number }
@@ -27,15 +28,28 @@ const TOWN_NAMES: [RegExp, string][] = [[/Chapel of the Quiet Flame/, 'Chapel'],
 
 export function openMap(openModal: Open, d: MapData, onTravel: (id: string) => void, onClose: () => void) {
   let view: MapView = d.view ?? 'town';
+  const available = (v: MapView) => v === 'town' || v === 'local' || (v === 'west' ? d.westKnown : v === 'reach' ? d.reachKnown : d.coastKnown);
+  const hereSheet = view;
+  let cleanup = () => {};
   openModal('', (root, close) => {
     const draw = () => {
       const V = VIEWS[view];
+      const goals = d.marks.filter(m => m.goal);
+      const jump = (v: MapView, title: string, note: string) =>
+        `<button class="btn" data-locate="${v}" aria-current="${view === v}">${escapeHtml(title)}<span>${escapeHtml(note)}</span></button>`;
+      const shortcuts = goals.map(m => {
+        const dist = Math.round(Math.hypot(m.x - d.player.x, m.z - d.player.z));
+        const dir = bearingWord(d.player.x, d.player.z, m.x, m.z);
+        const target = sheetFor(m.x, m.z);
+        const note = dist < 2 ? 'Nearby' : `${dist} m ${dir} · straight line`;
+        return available(target) ? jump(target, m.label, note) : `<p class="small">${escapeHtml(m.label)} · ${note}</p>`;
+      }).join('');
       const tab = (v: MapView, name: string) => `<button class="btn ${view === v ? 'primary' : ''}" data-view="${v}">${name}</button>`;
       const tide = view === 'coast' && d.lowTideIn !== undefined ? ` · ${d.lowTideIn === 0 ? 'The tide is out: the flats and the wreck can be walked now.' : `Next low water in about ${d.lowTideIn >= 90 ? Math.round(d.lowTideIn / 6) / 10 + ' h' : d.lowTideIn + ' min'} (the spyglass and the tide board).`}` : '';
       root.innerHTML = `<div class="maphead"><h2>Map</h2><p class="sub">${escapeHtml(d.header)}${tide}</p>
         <div class="tabs">${tab('town', 'Millbrook')}${tab('local', 'The Vale')}${d.reachKnown ? tab('reach', 'The Eastern Reach') : ''}${d.westKnown ? tab('west', 'The Westmarch') : ''}${d.coastKnown ? tab('coast', 'The Saltway Coast') : ''}</div></div>
         <div class="mapwrap"><div class="mapleft"><canvas id="mapc"></canvas></div><div class="mapside">
-        <div class="card"><h3>Walk to a place you know</h3><p class="small" style="color:var(--muted)">${escapeHtml(d.travelNote)}</p><p>${d.travel.map(t => `<button class="btn" data-go="${t.id}">${escapeHtml(t.label)} · ${t.minutes >= 90 ? Math.round(t.minutes / 6) / 10 + ' h' : t.minutes + ' min'}</button>`).join('') || '<span style="color:var(--muted)">Nowhere yet. Waystone cairns and places you reach on foot appear here.</span>'}</p></div>
+        <div class="card"><div class="mapgoals"><h3>Find on map</h3>${jump(hereSheet, 'My position', 'Return to your current sheet')}${shortcuts}</div><h3>Walk to a place you know</h3><p class="small" style="color:var(--muted)">${escapeHtml(d.travelNote)}</p><p>${d.travel.map(t => `<button class="btn" data-go="${t.id}">${escapeHtml(t.label)} · ${t.minutes >= 90 ? Math.round(t.minutes / 6) / 10 + ' h' : t.minutes + ' min'}</button>`).join('') || '<span style="color:var(--muted)">Nowhere yet. Waystone cairns and places you reach on foot appear here.</span>'}</p></div>
         <button class="btn primary" data-close>Close</button></div></div>`;
       // the sheet is drawn at the size it is shown (and at the screen's own sharpness), so lettering stays readable
       const cv = root.querySelector('#mapc') as HTMLCanvasElement, side = root.querySelector('.mapside') as HTMLElement, head = root.querySelector('.maphead') as HTMLElement;
@@ -122,9 +136,30 @@ export function openMap(openModal: Open, d: MapData, onTravel: (id: string) => v
       // compass rose
       c.fillStyle = '#f4ecd8'; c.font = '700 13px Georgia,serif'; c.fillText('N', W - 22, ry + 20); c.fillText('S', W - 22, ry + 52); c.beginPath(); c.moveTo(W - 22, ry + 24); c.lineTo(W - 22, ry + 40); c.strokeStyle = '#f4ecd8'; c.lineWidth = 1.5; c.stroke();
       root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { close(); onTravel((b as HTMLElement).dataset.go!); }));
+      root.querySelectorAll<HTMLElement>('[data-locate]').forEach(b => b.addEventListener('click', () => {
+        view = b.dataset.locate as MapView;
+        draw();
+      }));
       root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = (b as HTMLElement).dataset.view as MapView; draw(); }));
       root.querySelector('[data-close]')!.addEventListener('click', () => close());
     };
     draw();
-  }, onClose);
+    // Refit the canvas without losing the player's current sheet or scroll position.
+    let frame = 0;
+    const resize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!root.isConnected) return;
+        const top = root.querySelector('.mapside .card')?.scrollTop ?? 0;
+        const focus = document.activeElement;
+        const index = Array.from(root.querySelectorAll('button')).findIndex(b => b === focus);
+        draw();
+        const side = root.querySelector('.mapside .card');
+        if (side) side.scrollTop = top;
+        if (index >= 0) root.querySelectorAll('button')[index]?.focus({ preventScroll: true });
+      });
+    };
+    window.addEventListener('resize', resize);
+    cleanup = () => { window.removeEventListener('resize', resize); cancelAnimationFrame(frame); };
+  }, () => { cleanup(); onClose(); });
 }

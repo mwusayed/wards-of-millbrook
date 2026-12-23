@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { QUESTS } from '../src/sim/story';
+import { sheetFor } from '../src/ui/layout';
+import { bearingWord } from '../src/sim/urgency';
+const plan=JSON.parse(readFileSync('narrative/design/Millbrook_Quest_Catalogue_v2.json','utf8')).quests;
+const rows=QUESTS.map(q=>({id:q.id,title:q.name,kind:q.kind,stages:q.stages.length}));
+const ids=rows.map(q=>q.id);
+assert.equal(new Set(ids).size,ids.length);
+assert.deepEqual(ids.filter(x=>x.startsWith('mbx_')).sort(),plan.map((q:{id:string})=>q.id).sort());
+assert.ok(rows.every(q=>q.stages>0));
+assert.equal(sheetFor(-270,145),'west');
+assert.equal(sheetFor(266,142),'reach');
+assert.equal(sheetFor(0,180),'coast');
+assert.equal(sheetFor(-10,-48),'reach');
+assert.deepEqual([[0,-10],[10,0],[0,10],[-10,0]].map(([x,z])=>bearingWord(0,0,x,z)),['N','E','S','W']);
+console.log(JSON.stringify(rows,null,2));

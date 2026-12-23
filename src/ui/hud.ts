@@ -103,11 +103,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #sync:hover{background:#4d3a1e}#sync small{display:block;font-size:12.5px;font-weight:500;color:#dccba6;margin-top:2px}
 body.titling #sync,body.titling .hud,body.titling #feed{display:none!important}
 .modal:has(.mapwrap){width:min(1240px,96vw);max-height:94vh;padding:14px 18px}
+.mapleft{min-width:0}.mapgoals .btn{white-space:normal;overflow-wrap:anywhere}
+.mapgoals .btn span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.mapgoals .btn[aria-current=true]{border-color:#b4985d}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
 .maphead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 6px}.maphead .sub{margin:0}.maphead .tabs{margin:0 0 0 auto}.maphead .tabs .btn{padding:6px 11px;font-size:13px;margin:0}
 .mapwrap canvas{display:block;margin:0 auto;border-radius:6px;background:#2b2a1f}
 .mapside{display:flex;flex-direction:column;gap:8px;min-height:0}.mapside > .btn{margin:0}.mapwrap .card{margin:0;overflow:auto;flex:1 1 auto;min-height:0}.mapwrap .card .btn{display:block;width:100%;text-align:left;margin:0 0 5px}
-@media (max-width:760px){.mapwrap{grid-template-columns:1fr}.mapside{height:auto!important}}
+@media (max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapside{height:auto!important}}
 .invwrap{display:grid;grid-template-columns:240px minmax(380px,1fr) 220px;gap:14px;align-items:start}
 @media (max-width:900px){.invwrap{grid-template-columns:1fr}}
 .invcol h3{margin:4px 0 8px}.invcol .gun{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:7px;border:1px solid #4a3e2c;border-radius:6px;margin-bottom:6px;background:#1b1610}
@@ -180,12 +183,19 @@ export class Hud {
   syncButton(show: boolean) { if (show !== this.syncOn) { this.syncOn = show; this.syncBtn.style.display = show ? 'block' : 'none'; } }
   constructor() {
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap'; document.head.appendChild(f);
+    if (!document.documentElement.hasAttribute('data-local-fonts')) { const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap'; document.head.appendChild(f); }
     const mk = (id: string, cls = 'hud') => { const d = document.createElement('div'); d.id = id; d.className = cls; document.body.appendChild(d); this.el[id] = d; return d; };
     mk('needs', 'hud panel'); mk('vitals', 'hud panel'); mk('rightcol'); mk('clock', 'panel'); mk('quest', 'panel'); mk('contract', 'panel'); mk('compass'); mk('boss'); mk('target');
     for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel');
     this.syncBtn.id = 'sync'; this.syncBtn.type = 'button'; this.syncBtn.innerHTML = 'Sync mouse<small>Click, and the mouse turns your view</small>';
     this.syncBtn.addEventListener('click', () => { this.syncBtn.blur(); this.onSync(); }); document.body.appendChild(this.syncBtn);
+    // Window changes and late font loads must not wait for ten HUD ticks.
+    window.addEventListener('resize', () => this.layout());
+    if (typeof ResizeObserver !== 'undefined') {
+      const sizes = new ResizeObserver(() => this.layout());
+      sizes.observe(this.el.weapons);
+      sizes.observe(this.el.vitals);
+    }
     this.el.fade.style.zIndex = '15'; this.el.perf.style.display = 'none';
     const h = (tag: string, cls = '', parent?: HTMLElement, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent?.appendChild(e); return e; };
     // needs

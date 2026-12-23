@@ -19,10 +19,10 @@ export function edgeMark(x: number, y: number, W: number, H: number, pad: number
 }
 /** The sheet that shows where you are standing: the town, the Vale south of it, or the region beyond. */
 export function sheetFor(x: number, z: number): 'town' | 'local' | 'reach' | 'west' | 'coast' {
-  if (z > 136) return 'coast';
+  if (z > 136 && x >= -130 && x <= 190) return 'coast';
   if (Math.abs(x) <= 48 && z <= 38 && z >= -30) return 'town';
   if (z >= 14 && Math.abs(x) <= 64) return 'local';
-  return x > 0 ? 'reach' : 'west';
+  return x > -30 ? 'reach' : 'west';
 }
 /** Follow-the-cursor look (where the browser will not hand the mouse over): how hard the pointer pushes past an edge,
  *  -1 (left / top) to 1 (right / bottom), 0 in the middle. The band is 12% of the width and 7% of the height. */
