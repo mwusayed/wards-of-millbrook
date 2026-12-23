@@ -7,9 +7,9 @@ export type RoomId = 'Z1' | 'Z2' | 'Z3' | 'Z4' | 'Z5' | 'Z6' | 'Z7';
 export interface Box2 { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
 /** `part` names a box that can move or go (a gate); the others never change. */
 export interface Solid extends Box2 { part?: string }
-export interface Pad { id: string; at: [number, number]; yaw: number }
+export interface Pad { id: string; at: [number, number]; yaw: number; /** the gate (a solid's `part`) that shuts it off from the entry for now */ behind?: string }
 /** A way out. `pad` is where you stand on this side when you arrive through it. */
-export interface Door { id: string; at: [number, number]; r: number; face: number; label: string; to: { room: RoomId | 'Z0'; pad: string }; pad: string; open?: (s: GameState) => boolean; shut?: string }
+export interface Door { id: string; /** as for a pad */ behind?: string; at: [number, number]; r: number; face: number; label: string; to: { room: RoomId | 'Z0'; pad: string }; pad: string; open?: (s: GameState) => boolean; shut?: string }
 export interface Socket { id: string; at: [number, number]; r: number; face: number; label: string }
 /** A place to catch when you fall past it (TR1): a walkable top, and the one direction (into it) it is caught from. */
 export interface Lip { id: string; top: Box2; dir: [number, number] }
@@ -54,8 +54,9 @@ export function faults(def: RoomDef, solids: readonly Box2[] = def.solids): stri
   if (!def.doors.length) bad('no way out');
   for (const p of def.pads) if (!discClear(def, solids, p.at[0], p.at[1], 0.4)) bad(`pad "${p.id}" is blocked`);
   const can = walkFrom(def, solids, entry.at);
-  for (const p of def.pads) if (!can(p.at[0], p.at[1])) bad(`pad "${p.id}" cannot be reached from "${def.entry}"`);
-  for (const d of def.doors) { if (!pad(d.pad)) bad(`door "${d.id}" has no pad "${d.pad}"`); if (!can(d.at[0], d.at[1], d.r)) bad(`door "${d.id}" cannot be reached`); }
+  const shut = (g?: string) => !!g && solids.some(b => (b as Solid).part === g);
+  for (const p of def.pads) if (!shut(p.behind) && !can(p.at[0], p.at[1])) bad(`pad "${p.id}" cannot be reached from "${def.entry}"`);
+  for (const d of def.doors) { if (!pad(d.pad)) bad(`door "${d.id}" has no pad "${d.pad}"`); if (!shut(d.behind) && !can(d.at[0], d.at[1], d.r)) bad(`door "${d.id}" cannot be reached`); }
   return out;
 }
 /** A room whose lasting ways out are all shut would hold the player: the door it was entered by is always usable from inside. */

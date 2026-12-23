@@ -149,12 +149,12 @@ export const Z5: RoomDef = /* @__PURE__ */ (() => ({
 // ───────────── Z6 · Hanging Row ─────────────
 export const Z6: RoomDef = /* @__PURE__ */ (() => ({
   id: 'Z6', name: 'Hanging Row', size: [48, 38], height: 6, entry: 'south',
-  pads: [{ id: 'south', at: [10, 16.2], yaw: N }, { id: 'hatch', at: [-8, 16.2], yaw: N }, { id: 'north', at: [0, -16.0], yaw: S }, { id: 'jack', at: [2.6, 14.2], yaw: N }],
+  pads: [{ id: 'south', at: [10, 16.2], yaw: N }, { id: 'hatch', at: [-8, 16.2], yaw: N }, { id: 'north', at: [0, -16.0], yaw: S, behind: 'bay' }, { id: 'jack', at: [2.6, 14.2], yaw: N }],
   doors: [
     { id: 'lg_z6_south', at: [10, 17.9], r: 1.3, face: S, label: 'Go back to the Wage Vault', to: { room: 'Z5', pad: 'alcove' }, pad: 'south' },
     { id: 'lg_z6_hatch', at: [-8, 17.9], r: 1.3, face: S, label: 'Go down through the hatch to Chalk Landing', to: { room: 'Z1', pad: 'stair' }, pad: 'hatch', open: s => !!fact(s, 'stairClear'), shut: 'The evacuation hatch is bolted until the stair is clear. It opens for everyone or for nobody.' },
-    { id: 'lg_z6_north', at: [0, -17.9], r: 1.3, face: N, label: 'Go on to the Governor', to: { room: 'Z7', pad: 'south' }, pad: 'north', open: s => !!fact(s, 'stairClear'), shut: 'A round door with no handle. The noise behind it is very even.' },
-    { id: 'lg_z6_ladder', at: [21.6, -16.6], r: 1.2, face: N, label: 'Climb down the retreat ladder to Chalk Landing', to: { room: 'Z1', pad: 'stair' }, pad: 'north', open: s => !!fact(s, 'stairClear'), shut: 'A ladder down, tied up out of the way. The knot is on this side. Clear the stair first, says the card, so there is somewhere to land.' },
+    { id: 'lg_z6_north', behind: 'bay', at: [0, -17.9], r: 1.3, face: N, label: 'Go on to the Governor', to: { room: 'Z7', pad: 'south' }, pad: 'north', open: s => !!fact(s, 'stairClear'), shut: 'A round door with no handle. The noise behind it is very even.' },
+    { id: 'lg_z6_ladder', behind: 'bay', at: [21.6, -16.6], r: 1.2, face: N, label: 'Climb down the retreat ladder to Chalk Landing', to: { room: 'Z1', pad: 'stair' }, pad: 'north', open: s => !!fact(s, 'stairClear'), shut: 'A ladder down, tied up out of the way. The knot is on this side. Clear the stair first, says the card, so there is somewhere to land.' },
   ],
   sockets: [
     sk('ors6', 3.4, 12.4, 1.2, N, 'Talk to Ors Flint'), sk('nessa6', 5.6, -5.8, 1.2, N, 'Talk to Nessa Wren'), sk('jack', 0, 12.5, 1.0, N, 'Pin the fourth rope to the stair'),
