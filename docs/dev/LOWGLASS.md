@@ -35,6 +35,7 @@ without the chapter opens such a save outside the mill and first keeps a copy un
 | `slice` | the kitchen to the landing and home, by key |
 | `chapter` | the landing to the cup, three times: quiet (no blow, no mana), night (nobody on shift, reloads), fight (every machine broken) |
 | `works` | falls, ice, cage, wind, Peal, both guards, side stories, rounds, calendar, hints, room sound, lost screen, no storage |
+| `whole` | Auto Play goes on from a save `playtest/bot-run.cjs` left at the end of a played Charter, through the whole chapter |
 | `autoplay` | Auto Play does the whole chapter by hand and stops at both permanent choices |
 | `screen` | 800×600, 960×540 and 1366×768 with the largest HUD: every prompt and panel seen, reached with Tab, pressed, closed |
 | `budget` | shapes per room, twenty round trips with nothing left behind, and random stumbling through every room |

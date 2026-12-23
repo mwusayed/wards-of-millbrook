@@ -67,6 +67,8 @@ const CHOICE = { mbx_m01: 'Keep it at home. File', mbx_m02: 'Publish the correct
     }
     out.result ??= 'wall-clock cap reached';
     out.end = await snap(p); out.endMain = await mainStage(); out.errors = errs; out.lessons = await ev(p, () => window.__autoplay.memory.lessons?.slice?.(-20));
+    // the save as play left it, for whoever carries on from here (lowglass/whole.cjs)
+    { const sv = await p.evaluate(() => { window.__game.saveTo('3'); return localStorage.getItem('wards-of-millbrook-slot-3'); }).catch(() => null); if (sv) fs.writeFileSync(path.join(OUT, 'final-save.json'), sv); }
     await p.screenshot({ path: path.join(OUT, 'bot-end.png'), timeout: 5000 }).catch(e => { out.captureError = e.message; });
     out.saved = await saveSlot1(p).catch(e => 'save failed: ' + e);
   } finally { out.wallMin = +((Date.now() - t0) / 60000).toFixed(1); fs.writeFileSync(path.join(OUT, 'bot-run.json'), JSON.stringify(out, null, 1)); await b.close(); console.log('RESULT', out.result); }

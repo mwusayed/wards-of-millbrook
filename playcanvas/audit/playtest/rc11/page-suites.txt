@@ -1,0 +1,48 @@
+== pages
+lifecycle:     at /home/claude/weight-of-rain/Game/playcanvas/tests/lowglass/lifecycle.cjs:29:166
+travel: 8 passed
+fork: 8 passed
+landing: 7 passed
+plate: 5 passed
+hound: 6 passed
+sockets: 7 passed
+slice:     at async /home/claude/weight-of-rain/Game/playcanvas/tests/lowglass/slice.cjs:56:144
+autoplay: 3 passed
+works: }
+screen: 4 passed
+budget: 3 passed
+absent: 1 passed
+finished
+== routes
+quiet exit 0, 47 s: 1 passed
+night exit 0, 53 s: 1 passed
+fight exit 0, 51 s: 1 passed
+finished
+== again
+lifecycle exit 1, 15 s:     at /home/claude/weight-of-rain/Game/playcanvas/tests/lowglass/lifecycle.cjs:39:244
+edges exit 0, 37 s: 3 passed
+slice exit 0, 95 s: 4 passed
+back exit 0, 22 s: end {"journal":2152,"map":532,"pack":705,"saved":true,"loaded":true,"keeps":11,"flags":77,"crowns":200,"tracked":null} []
+three-quiet exit 0, 54 s: 1 passed
+e244-chapter exit 0, 59 s: 1 passed
+e244-screen exit 0, 118 s: 2 passed
+finished
+lifecycle again exit 0: 8 passed
+== old
+mousesync exit 0, 185 s: all passed
+waystone exit 0, 33 s: all passed
+enemy-ai exit 0, 6 s: 6 passed, 0 failed
+polish exit 0, 69 s: all passed
+qol exit 0, 24 s: 5 passed, 0 failed
+urgency exit 0, 5 s: PASS urgency {"warn":"!! You need the privy (privy 6 m NE)","pts":10} errors []
+control exit 0, 70 s: 11 passed, 0 failed
+ui exit 0, 29 s: all passed
+modes exit 0, 47 s: 7 passed, 0 failed
+planners exit 0, 273 s: 9 passed, 0 failed
+life exit 0, 90 s: 11 passed, 0 failed
+habits exit 0, 6 s: PASS habits [{"kind":"hound","hour":11,"maxD":1.82,"rested":1,"lowered":true,"afterHit":{"state":"search","resting":false}},{"kind":"hound","hour":23,"maxD":5.0
+lights exit 0, 6 s: PASS windowGlow {"evening":{"lit":9,"homes":21,"agrees":true},"night":{"lit":1,"agrees":true}} errors []
+enemy-sense exit 0, 120 s: 8 passed, 0 failed
+enemy-nav exit 0, 154 s: all fixtures passed
+fixtures exit 0, 47 s: 5 passed, 0 failed
+finished
