@@ -23,6 +23,7 @@ loads too (`playcanvas/tests/fixtures.cjs`).
 | Candidate 8 | `7768e38`, built clean | 23 Dec | 0.9.12 | approved as the public build by the owner on 23 Dec; not uploaded (Chrome was not reachable), replaced by candidate 9 | not yet | `playcanvas/audit/evidence/rc8/` (game.js.gz 539,143 B, sha256 `836141cb…`): candidate 7 plus the "Debt cleared" line. Rerun on it: 581 headless checks, loader, ui, waystone, control, fixtures, one full Charter run |
 | Candidate 9 | `717ae6e`, built clean (`dirty: false`) | 23 Dec | 0.9.13 | not uploaded, replaced by candidate 10 | not yet | `playcanvas/audit/evidence/rc9/` (game.js.gz 542,763 B, sha256 `e21e39d9…`), [tests](TESTS.md#0913-candidate-23-december-2026) |
 | Candidate 10 | `3ec525e`, built clean (`dirty: false`) | 23 Dec | 0.9.14 | job #135195, https://playcanv.as/b/1d8c6b94 | **yes: the public build** at https://playcanv.as/p/C17x3tGW/ since 23 Dec 2026 | `playcanvas/audit/evidence/rc10/` (game.js.gz 543,797 B, sha256 `6aa9b3b4…`), [tests](TESTS.md#0914-candidate-23-december-2026) |
+| Candidate 11 (The Weight of Rain) | `9ac723b`, built clean (`dirty: false`) | 24 Dec | 0.10.0 | not uploaded yet | not yet | `playcanvas/audit/evidence/rc11/` (game.js.gz 670,141 B, sha256 `b8e15549…`), [tests](TESTS.md#0100-candidate-24-december-2026) |
 
 **Candidate 6 notes.** Asset 319178817's file was replaced in place with the 537,517 B bundle (served bytes checked against the
 hash, gzip magic present), with the loader unchanged since `a4fc6aa`. Checked locally before upload: it boots to the title and starts a

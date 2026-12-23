@@ -1,0 +1,15 @@
+old14 exit 0, 875 s
+seed 101 (game seed 8342): TRUE ENDING day 18, collapses 8, missed 0, page errors 0, 9.8 min
+seed 102 (game seed 68730): TRUE ENDING day 8, collapses 1, missed 0, page errors 0, 4.9 min
+seed 103 (game seed 285528): TRUE ENDING day 20, collapses 5, missed 0, page errors 0, 10.7 min
+seed 201 (game seed 888867): TRUE ENDING day 26, collapses 7, missed 0, page errors 0, 12.8 min
+seed 202 (game seed 392431): TRUE ENDING day 36, collapses 10, missed 0, page errors 0, 14.2 min
+seed 302 (game seed 582810): TRUE ENDING day 32, collapses 11, missed 0, page errors 0, 13.9 min
+lgon exit 0, 923 s
+seed 101 (game seed 56548): TRUE ENDING day 9, collapses 3, missed 0, page errors 0, 6 min
+seed 102 (game seed 3341): TRUE ENDING day 30, collapses 12, missed 0, page errors 0, 12.4 min
+seed 103 (game seed 142714): TRUE ENDING day 49, collapses 16, missed 0, page errors 0, 14.9 min
+seed 201 (game seed 976790): TRUE ENDING day 24, collapses 6, missed 0, page errors 0, 10.8 min
+seed 202 (game seed 666123): TRUE ENDING day 16, collapses 5, missed 0, page errors 0, 8 min
+seed 302 (game seed 640713): TRUE ENDING day 8, collapses 1, missed 0, page errors 0, 5.4 min
+finished

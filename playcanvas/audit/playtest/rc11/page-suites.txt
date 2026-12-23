@@ -46,3 +46,7 @@ enemy-sense exit 0, 120 s: 8 passed, 0 failed
 enemy-nav exit 0, 154 s: all fixtures passed
 fixtures exit 0, 47 s: 5 passed, 0 failed
 finished
+== charter, all routes (25-minute limit hit inside Q)
+charter exit 124, 1500 s: 535/536 checks passed
+finished
+== charter, route Q alone: 128/128

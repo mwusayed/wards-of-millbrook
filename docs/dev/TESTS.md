@@ -24,6 +24,27 @@
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
 
+## 0.10.0 candidate (24 December 2026)
+
+Commit `9ac723b`, built clean, `game.js.gz` 670,141 B, sha256 `b8e15549…` (`playcanvas/audit/evidence/rc11/`). The suites ran on a build of the same
+source: the two files are identical apart from the build label. Headless Chromium with a software renderer, so nothing here says how fast it is
+on a real machine. Records: `playcanvas/audit/playtest/rc11/`.
+
+- **Headless:** 68 programs, 731 checks, 0 failures; both type checks clean.
+- **The whole way, played by Auto Play:** the Charter M01–M12 (seed 601), then on from that save through one night and all ten new jobs to the
+  Cut (`playcanvas/tests/lowglass/whole.cjs`). No collapse in the chapter, nothing struck, no Charter decision changed.
+- **The chapter by key, three times:** no blow and no mana; at night with nobody on shift; every machine broken. One outlet each. Starts are labelled fixtures.
+- **The chapter's parts:** lifecycle 8, travel 8, fork 8, landing 7, plate 5, hound 6, sockets 7, slice 4, works 17, autoplay 3, screen 4, budget 3, absent.
+- **Random play:** about 300,000 steps in all seven rooms. It found one fault, now fixed: the cage could throw you out of the room.
+- **Older suites, with the chapter in:** mousesync, waystone, polish, ui, enemy-ai 6, enemy-sense 8, enemy-nav, qol 5, urgency, control 11, modes 7,
+  planners 9, life 11, habits, lights, fixtures 5. Charter routes 535 of 536: a 25-minute limit closed the browser inside route Q. Q alone: 128 of 128.
+- **Against 0.9.14, same six seeds, nothing else running:** new game to the true ending 6 of 6 on both. Mean 23.3 days and 42 collapses before, 22.7 and 43 now.
+- **Rolling back:** 0.9.14, rebuilt to the same hash as the public file, opens a save from the middle and from the end of the chapter and keeps its progress.
+- **On engine 2.24.4** (what PlayCanvas publishes with): the night route and the small-window check. On three.js's own renderer: the quiet route.
+- **Five checks were out of date, not broken:** they expected rooms that did not exist yet, a count without the new machines, or a picture before the
+  entry fade had gone. Each was read, corrected and run again.
+- **Not covered:** a person playing any of the chapter, a physical mouse, a real graphics card, and how anything sounds.
+
 ## 0.9.14 candidate (23 December 2026)
 
 Commit `3ec525e`, `game.js.gz` 543,797 B, sha256 `6aa9b3b4…` (`playcanvas/audit/evidence/rc10/`). 0.9.13 plus the Sync mouse button; the

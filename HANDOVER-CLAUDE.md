@@ -100,3 +100,12 @@ https://playcanv.as/b/1d8c6b94. The Editor's launcher shows the title at v0.9.14
 It was made the primary build the same day; https://playcanv.as/p/C17x3tGW/ serves app 1d8c6b94 (checked from outside the owner's network).
 On the owner's network playcanv.as gave ERR_CERT_AUTHORITY_INVALID for every link, old ones too; it opens normally from outside.
 Rollback: Editor > Builds & Publish > job #132888 (0.9.9, build 804814) > Set Primary Build. Delete nothing.
+
+## 24 December 2026: 0.10.0, The Weight of Rain is finished
+
+- Branch `weight-of-rain`. Candidate 11, commit `9ac723b`; bundle and hashes in `playcanvas/audit/evidence/rc11/`. What ran: `docs/dev/TESTS.md`.
+- The chapter is on in ordinary builds. `LOWGLASS=0 node playcanvas/build.mjs` leaves it out. Its page: `docs/dev/LOWGLASS.md`.
+- **To publish:** put `playcanvas/audit/evidence/rc11/game.js.gz` over asset 319178817 (the loader is unchanged), check the hash, publish as 0.10.0.
+- **Rollback:** Editor > Builds & Publish > job #135195 (0.9.14) > Set Primary Build. A save made in the chapter opens there. Delete nothing.
+- **Owner decisions:** the two hounds on the mill road, about 15 m from the siding; and the older ones listed above.
+- **Needs people or hardware:** P19, P25, T16 and T18.
