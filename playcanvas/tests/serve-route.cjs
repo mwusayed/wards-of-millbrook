@@ -20,8 +20,9 @@ async function serve(target, overrides = {}) {
     });
   }
 }
-/** BUNDLE=/path/game.js in the environment: serve that file as /playcanvas/dist/game.js (a candidate build). */
-const envOverrides = () => process.env.BUNDLE ? { '/playcanvas/dist/game.js': path.resolve(process.env.BUNDLE) } : {};
+/** BUNDLE=/path/game.js in the environment: serve that file as /playcanvas/dist/game.js (a candidate build).
+ *  ENGINE=/path/playcanvas.js: draw with that engine instead of the pinned one (PlayCanvas publishes with its own choice of version). */
+const envOverrides = () => ({ ...(process.env.BUNDLE ? { '/playcanvas/dist/game.js': path.resolve(process.env.BUNDLE) } : {}), ...(process.env.ENGINE ? { '/node_modules/playcanvas/build/playcanvas.js': path.resolve(process.env.ENGINE) } : {}) });
 /** Wrap a Playwright module so every page and context it opens is served this way (for the game's own suites). */
 function wrap(pw) {
   const launch = pw.chromium.launch.bind(pw.chromium);

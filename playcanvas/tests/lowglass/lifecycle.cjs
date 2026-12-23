@@ -36,7 +36,7 @@ const enter = (p, room, pad) => ev(p, ([r, d]) => window.__game.lowglass.enter(r
     // a blocked arrival, a missing pad and a room that is not built: the door does nothing and you keep the room you are in
     await ev(p, () => { window.__block = { minX: 2, maxX: 4, minZ: -1, maxZ: 1, h: 2 }; }); await ev(p, () => window.__game.lowglass.use(window.__game.world.interactables.find(i => i.id === 'lg_cell_back'))); await step(p, 1.2);
     let w = await world(p); assert.equal(w.room, 'Z2'); assert.match(w.trouble, /pad "far" is blocked/); assert.equal(w.owner, null); const why = [w.trouble];
-    await ev(p, () => { window.__block = null; }); for (const [r, d, re] of [['Z3', 'nowhere', /no pad "nowhere"/], ['Z5', 'x', /not built/]]) { assert.equal(await enter(p, r, d), false); w = await world(p); assert.equal(w.room, 'Z2'); assert.match(w.trouble, re); why.push(w.trouble); }
+    await ev(p, () => { window.__block = null; }); for (const [r, d, re] of [['Z3', 'nowhere', /no pad "nowhere"/], ['Z9', 'x', /not built/]]) { assert.equal(await enter(p, r, d), false); w = await world(p); assert.equal(w.room, 'Z2'); assert.match(w.trouble, re); why.push(w.trouble); }
     out.refused = why; ok('a blocked target, a missing pad and an unbuilt room are refused by name; the room you are in still works');
     // stale: a load while the door is closing behind you
     await ev(p, () => { const L = window.__game.lowglass; L.ctl.request(0, 'you', 'use', 'lg_cell_back'); window.__oldGen = L.ctl.generation; L.enter('Z3', 'near', 'TEST', 'test'); });
