@@ -293,7 +293,7 @@ export class Play {
   marks(): SketchMark[] {
     const L = this.L, l = L.stage.live!, s = L.h.s(), b = L.h.player, [x, z] = L.stage.local(b.pos), safe = l.def.pads.find(p => p.id === L.visit()?.safe.pad), out: SketchMark[] = [];
     if (safe) out.push({ x: safe.at[0], z: safe.at[1], label: '', shape: 'safe' });
-    for (const d of l.def.doors) { const open = !d.open || d.open(s), W = l.def.size[0] / 2 - 3; out.push({ x: d.at[0], z: d.at[1], shape: open ? 'door' : 'shut', label: `${DOOR[d.id] ?? d.label}${open ? '' : ' (shut)'}`, dy: d.at[1] < 0 ? -1 : d.at[1] > 6 ? 2 : -1.1, dx: Math.abs(d.at[0]) > W ? -Math.sign(d.at[0]) * -0.6 : 0, anchor: d.at[0] < -W ? 'start' : d.at[0] > W ? 'end' : 'middle' }); }
+    for (const d of l.def.doors) { const open = !d.open || d.open(s), W = l.def.size[0] / 2 - 3; out.push({ x: d.at[0], z: d.at[1], shape: open ? 'door' : 'shut', label: `${DOOR[d.id] ?? d.label}${open ? '' : ' (shut)'}`, dy: d.at[1] < 1.6 - l.def.size[1] / 2 + 0.6 ? 2.2 : d.at[1] < 0 ? -1 : d.at[1] > 6 ? 2 : -1.1, dx: Math.abs(d.at[0]) > W ? -Math.sign(d.at[0]) * -0.6 : 0, anchor: d.at[0] < -W ? 'start' : d.at[0] > W ? 'end' : 'middle' }); }
     for (const m of [...(WORKS[l.def.id] ?? []), ...this.loose(s)]) out.push({ x: m.at[0], z: m.at[1], shape: 'work', label: m.label, dy: m.dy ?? -1 });
     out.push({ x, z, label: '', shape: 'you', yaw: b.yaw }); return out;
   }

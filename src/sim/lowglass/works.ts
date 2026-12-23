@@ -46,6 +46,7 @@ export const Z2: RoomDef = /* @__PURE__ */ (() => ({
     at(12.35, 10.5, 0.12, 2.3, 2.6), at(14.65, 10.5, 0.12, 2.3, 2.6), at(13.5, 11.7, 2.42, 0.12, 2.6), at(-12.35, 10.5, 0.12, 2.3, 2.6), at(-14.65, 10.5, 0.12, 2.3, 2.6), at(-13.5, 11.7, 2.42, 0.12, 2.6), // the cage's two docks
     at(-1.5, -9.25, 0.25, 2.3, 2.2), at(1.5, -9.25, 0.25, 2.3, 2.2), // a niche under the catwalk, shut by a resin stop
     at(18.6, 11.2, 1.6, 0.6, 1.3),
+    box(-1.62, 1.62, -10.7, -10.4, 2.2), // the back of the niche: it is not to be stepped into off the catwalk
   ],
   cage: { name: 'the relief cage', docks: [[13.5, 10.5], [-13.5, 10.5]] },
   lines: [{ id: 'z2', name: 'the relief line', a: { at: [4, 11.2], y: 0, ring: [4.6, 2.5, 11.2] }, b: { at: [-3.6, 11.2], y: 0, ring: [-4.2, 2.5, 11.2] } }],

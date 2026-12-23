@@ -32,7 +32,7 @@ export const click = (m: HTMLElement, sel: string) => {
  *  previews (TalkOpt.preview) never: they change nothing. No policy for the Charter's decisions has been accepted, so
  *  the bot stops at each of them and leaves it to the player. */
 export const COMMIT_POLICY: Record<string, RegExp> = {};
-/** The Weight of Rain's jobs (preview builds only): the bot does not know those rooms or machines, and leaves the jobs to you. */
+/** The Weight of Rain's jobs are not planned here: works.ts has their own plan, above ground and below. */
 const CHAPTER = 'lg_';
 export function pressable(g: any, key: string, label = ''): boolean {
   const [kind, id, st, ti] = key.split(':'); if (id?.startsWith(CHAPTER)) return false; if (kind !== 'stage') return true;

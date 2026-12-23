@@ -1,7 +1,7 @@
 import { awakeHomes, chimneyLit } from './sim/envlife';
 import { TICK_S, MAX_CATCHUP_TICKS, ticksFor, TickQueue, type SavedQueue } from './sim/clock';
 import { gameplayRng, textRng, gameplaySeed, hashString } from './sim/rng';
-import { walkTop, mantleTop, STEP_UP } from './sim/climb';
+import { walkTop, mantleTop, landing, STEP_UP } from './sim/climb';
 import * as THREE from 'three';
 import * as G from './sim/state';
 import * as B from './sim/balance';
@@ -351,7 +351,7 @@ addEventListener('keydown', e => {
   if (rebinding) { e.preventDefault(); e.stopPropagation(); const f = rebinding; rebinding = null; f(e.code); return; }
   if (!started) return;
   if (e.code === 'Tab') e.preventDefault();
-  if (hud.modalOpen) { if (e.code === 'Escape') closeTopModal(); return; }
+  if (hud.modalOpen) { if (e.code === 'Escape') { escAt = performance.now(); closeTopModal(); } return; }
   keys.add(e.code);
   if (e.repeat) return;
   if (e.code === 'F3') { e.preventDefault(); cfg.showPerf = !cfg.showPerf; saveSettings(cfg); applySettings(); return; }
@@ -451,10 +451,12 @@ function applyLook() {
   player.yaw -= dx * sens; player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * sens * (cfg.invertY ? -1 : 1)));
   mouse.set(dx, dy);
 }
+/** When Esc last closed a panel: the browser may take the mouse back out of the same press, and that is not a call for the menu. */
+let escAt = -1e9;
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
   if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; }
-  if (started && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen) openMenu();
+  if (started && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600) openMenu();
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
@@ -1399,7 +1401,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   world, enemies, player, s: () => s, tick: () => simTick, now: () => now,
   fade: (text, ms, then) => simFade(text, ms, then),
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
-  letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
+  letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) A.hush?.(); },
   save: () => save(), sound: (n, k) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, k); },
   hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw' || a === 'brace') tpOverlay = { clip: a === 'brace' ? 'crossArms' : 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw', 'brace'].includes(vm.action)) vm.action = 'none'; },
   hurt: (amount, src, from) => hurtPlayer(amount, src, from ?? undefined), dodging: () => player.dodgeT > 0.1,
@@ -2653,8 +2655,8 @@ function update(dt: number) {
     const top = walkTop(world.colliders, player.pos.x, player.pos.z, player.pos.y + STEP_UP);
     if (top >= player.pos.y - 0.05) player.pos.y = top; else { player.onGround = false; player.vy = 0; }
   }
-  if (!own) { player.vy -= 15 * dt; player.pos.y += player.vy * dt; }
-  const floor = own ? -Infinity : walkTop(world.colliders, player.pos.x, player.pos.z, player.pos.y + 0.05);
+  const from = player.pos.y; if (!own) { player.vy -= 15 * dt; player.pos.y += player.vy * dt; }
+  const floor = own ? -Infinity : landing(world.colliders, player.pos.x, player.pos.z, player.pos.y, player.vy, from);
   if (player.pos.y <= floor) {
     if (!player.onGround) { const impact = -player.vy; if (impact > 4) sfx.land(); if (impact > 2) { player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; } }
     player.pos.y = floor; player.vy = 0; player.onGround = true;

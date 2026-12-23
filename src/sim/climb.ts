@@ -18,6 +18,11 @@ export function walkTop(boxes: Terrain, x: number, z: number, limit: number): nu
   return top;
 }
 
+/** The support a body comes down on this tick. Rising, only a top at its feet. Falling, any top it could have stepped onto from where
+ *  the tick began (`from`, the height `climbable` was asked about): a fall covers a hand's width or more a tick, and a body that
+ *  has drifted over a crate must never end up inside it. */
+export function landing(boxes: Terrain, x: number, z: number, y: number, vy: number, from: number): number { return walkTop(boxes, x, z, vy <= 0 ? from + STEP_UP + 0.05 : y + 0.05); }
+
 /** Whether a walker standing at height y ignores this box while moving (it is climbable). */
 export function climbable(b: Footprint, y: number, stepUp = STEP_UP): boolean {
   return b.h <= WALK_TOP_MAX && y + stepUp >= b.h - 0.05;

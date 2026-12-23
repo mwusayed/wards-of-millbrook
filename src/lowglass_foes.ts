@@ -66,7 +66,7 @@ export class Foes {
     const alive = L.h.s().hp > 0 && !L.ctl.owner, crew = this.list.filter(f => !f.still && f.h.up && f.kind !== 'keeper').map(f => ({ id: f.e.id, x: f.h.x, z: f.h.z, hp: f.h.hp, max: f.h.p.hp })); const noise = this.noise; this.noise = null;
     for (const f of [...this.list]) {
       if (f.still) continue; if (!f.h.up) { if (f.kind === 'keeper') continue; if (++f.gone > 240) this.drop(f.key); else if (f.gone > 180) f.m.root.position.y = -(f.gone - 180) * 0.012; continue; }
-      const w: Senses = { me: [me[0], b.pos.y, me[1]], alive, room: def, solids, safe, inside: !safe, noise, may: (k, i, sp) => this.slots.ask(f.e.id, k, now, i, sp), crew }, x0 = f.h.x, z0 = f.h.z, o = f.h.step(w), q = L.stage.point(f.h.x, f.h.z);
+      const w: Senses = { me: [me[0], b.pos.y, me[1]], alive, room: def, solids, safe, inside: !safe, noise, may: (k, i, sp) => this.slots.ask(f.e.id, k, now, i, sp), crew: crew.filter(c => c.id !== f.e.id) /* it mends others, never itself */ }, x0 = f.h.x, z0 = f.h.z, o = f.h.step(w), q = L.stage.point(f.h.x, f.h.z);
       f.spd = Math.hypot(f.h.x - x0, f.h.z - z0) * 30; f.e.pos.set(q.x, 0, q.z); f.e.yaw = f.h.yaw; f.e.hp = f.h.hp; f.e.state = STATE[f.h.mode]; f.e.slowUntil = f.h.slow > 0 ? L.h.now() + 0.1 : 0; this.does(f, o, q);
     }
     const g = this.gov; if (g) { g.safe = safe ? g.safe + 1 : 0; if (g.on) {

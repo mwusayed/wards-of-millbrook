@@ -25,6 +25,7 @@ import { PLANNERS } from './modes';
 import { coverage } from './explore';
 import { fortuneReport, setTarget, target } from './fortune';
 import { sideReport } from './sidestories';
+import { CHAPTER_BUILD, worksMenu, worksTick } from './works';
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 
 /** The plan the bot follows: the active mode's. */
@@ -61,7 +62,9 @@ function tick(dt: number) {
   if (!g.modalOpen()) bot.talkClicks = 0;
   // menus are answered every 0.45 s; a ledger shift that a mode switch is waiting on is worked faster, so the switch
   // lands within the 3 s target (D07) without walking out of the shift (which costs pay and attention)
+  if (CHAPTER_BUILD && g.modalOpen() && g.lowglass?.inside && !bot.driverOn) { releaseAll(); if (bot.bt > bot.menuAt + 0.45) { bot.menuAt = bot.bt; const why = worksMenu(g); if (why) stop(why); } return; }
   if (g.modalOpen()) { releaseAll(); if (bot.driverOn) return; if (bot.bt > bot.menuAt + (bot.requested && g.s.shift ? 0.1 : 0.45)) { bot.menuAt = bot.bt; handleMenu(g, planner()); } return; }
+  if (CHAPTER_BUILD && g.lowglass?.inside && !bot.driverOn) { const why = worksTick(g, dt); if (why) stop(why); return; }   // under the mill: its own rooms, its own plan
   const a = areaAt(P.pos.x, P.pos.z); if (a) bot.lastArea = a.id;
   if (a?.id === 'vale') { bot.fellHere = false; bot.retreating = ''; }
   if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'mill' || a.id === 'chapel' ? 8000 : 30000))) buildGrid(g, a);
@@ -265,6 +268,8 @@ W.__autoplay = {
   forget: (scope?: string) => { const ok = forget(scope); if (ok && scope === undefined) bot.mode = mem.mode; return ok; },
   /** TEST DRIVER (playtest harness): walk to a point (and use what is there, facing faceX/faceZ) with the bot's own
    *  movement and inputs; nothing else is planned while driverOn. Labelled in every run that uses it. */
+  /** The game takes the body for a moment (a door, a lift): let go of every key and forget the step in hand, and stay on. */
+  hush: () => { releaseInputs(); clearInFlight(); bot.nextThink = 0; },
   driver: (on: boolean) => { bot.driverOn = on; bot.driven = null; bot.drivenDone = ''; if (!on) { end(bot.task, 'cancelled', 'driver off'); bot.task = null; bot.path = []; releaseAll(); } },
   drive: (t: any) => { bot.drivenDone = ''; bot.driven = { label: t.label ?? 'Driven', x: t.x, z: t.z, near: t.near ?? 1, use: !!t.use, faceX: t.faceX, faceZ: t.faceZ, cd: t.cd ?? 'drive', cdFor: 0 }; bot.task = null; bot.path = []; },
   get drivenDone() { return bot.drivenDone; }, get driving() { return !!bot.driven; },

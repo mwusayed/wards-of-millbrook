@@ -24,7 +24,7 @@ exports.player = (K, o) => {
   H.warp = async (x, z) => { await ev(p, ([x, z]) => { const b = window.__game.player; b.pos.set(x, 0, z); b.vy = 0; b.onGround = true; }, [x, z]); await wait(3); };
   /** Through a door: walk to it, E, and be somewhere else. */
   H.door = async (x, z, id, yaw) => { await H.go(x, z); H.leaving = true; await K.use(id, yaw); await wait(45); track(await H.state()); H.leaving = false; };
-  H.close = async () => { await K.tap('Escape'); await p.waitForTimeout(120); await wait(2); assert.equal(await ev(p, () => window.__game.modalOpen()), false, 'the panel stayed open'); await wait(18); };
+  H.close = async () => { await K.tap('Escape'); await p.waitForTimeout(120); await wait(2); assert.equal(await ev(p, () => window.__game.modalOpen()), false, 'a panel stayed open: ' + (await K.panel())?.slice(0, 160)); await wait(18); };
   const facts = () => ev(p, () => { const g = window.__game; return { lg: Object.fromEntries(Object.entries(g.s.story.flags).filter(([k]) => k.startsWith('lg:'))), q: Object.fromEntries(Object.entries(g.s.quests).filter(([k]) => k.startsWith('lg_'))), crowns: g.s.crowns, room: g.lowglass.room }; });
   H.reload = async () => { const a = await facts(); await ev(p, () => window.__game.saveTo('3')); assert(await ev(p, () => window.__game.loadFrom('3'))); await wait(4); const c = await facts(); assert.deepEqual(c.lg, a.lg, 'a reload changed the chapter'); assert.deepEqual(c.q, a.q); assert.equal(c.crowns, a.crowns); assert.equal(c.room, a.room); H.reloads = (H.reloads ?? 0) + 1; };
   /** Use a thing and stay with it until it is done; begin again if you were knocked off. */
