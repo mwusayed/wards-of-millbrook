@@ -22,7 +22,7 @@ story about the town's wards, two ward-stones (the **Ember** and the **Censer**)
 ## Starting
 Open the game (locally, see the [build guide](../dev/BUILD.md); the public build is listed in [Versions](../dev/VERSIONS.md)).
 The title screen offers **New game** (with a difficulty), **Continue** (the autosave) and **Load game** (three slots).
-Click into the view to capture the mouse.
+Press **Sync mouse** (or click into the view) so the mouse turns it. In a preview that will not give up the mouse, the view follows the pointer and keeps turning at the edges; Esc frees it.
 
 ## Controls
 The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); every one of them can be changed in

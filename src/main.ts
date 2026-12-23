@@ -45,7 +45,7 @@ import { TownPlanner, type LifeCond } from './sim/routine';
 import { Reservations } from './sim/reserve';
 import { pickDoorEvent, DOOR_EVENTS } from './sim/events';
 import { openMap as showMap, type MapMark } from './ui/map';
-import { sheetFor } from './ui/layout';
+import { sheetFor, edgePush } from './ui/layout';
 import { ChimneySmoke } from './render/smoke';
 import * as R from './sim/reach';
 import * as RU from './ui/reach_ui';
@@ -386,7 +386,7 @@ addEventListener('blur', () => keys.clear());
 canvas.addEventListener('mousedown', e => {
   if (!started || hud.modalOpen) return;
   sfx.start();
-  if (document.pointerLockElement !== canvas) { lockPointer(); }
+  if (!mouseSynced()) { syncMouse(); return; }   // the click that syncs the mouse does not also fire
   if (e.button === 0) queuePress('attack');
   if (e.button === 2) queuePress('melee');
 });
@@ -398,20 +398,47 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 //  - OS mouse acceleration: we ask for raw (unadjusted) movement where supported.
 const look = { dx: 0, dy: 0, avg: 8, ignoreUntil: 0, lastX: 0, lastY: 0 };
 addEventListener('mousemove', e => {
+  const back = !sync.inside; sync.inside = true; sync.x = e.clientX; sync.y = e.clientY;
   if (!started || hud.modalOpen) return;
-  const locked = document.pointerLockElement === canvas;
-  if (!locked && !(e.buttons & 1)) return;
+  if (!mouseSynced() && !(e.buttons & 1)) return;
+  if (back) return;   // the pointer came back in somewhere else: that jump is not a look
   if (performance.now() < look.ignoreUntil) return;
   const mx = e.movementX, my = e.movementY, mag = Math.hypot(mx, my);
   if (mag > 400 || (mag > 120 && mag > look.avg * 12)) return; // spike: not a real hand movement
   look.avg = look.avg * 0.9 + Math.max(4, mag) * 0.1;
   look.dx += mx; look.dy += my;
 });
+/** Who steers the view. Normally the browser hands the mouse over (pointer lock). Where it refuses, as in the sandboxed
+ *  preview of a chat app, the "Sync mouse" button switches to `follow`: the view follows the cursor and keeps turning
+ *  while the cursor is held at a window edge. `ever`: a lock was granted once, so a refusal is only the browser's short
+ *  pause after Esc and the button simply asks again. */
+const sync = { follow: false, ever: false, byHand: false, focus: true, inside: false, x: 0, y: 0, cursor: '' };
+const mouseSynced = () => document.pointerLockElement === canvas || (sync.follow && sync.focus);
+function lockRefused() { if (sync.byHand && !sync.ever) { sync.follow = true; sync.byHand = false; } }
 function lockPointer() {
-  if (document.pointerLockElement === canvas) return;
+  if (cfg.mouseFollow) sync.follow = true;
+  if (sync.follow || document.pointerLockElement === canvas) return;
   look.ignoreUntil = performance.now() + 120; // the first events after locking are unreliable
-  const p: any = cfg.rawMouse ? (canvas as any).requestPointerLock?.({ unadjustedMovement: true }) : canvas.requestPointerLock?.();
-  p?.catch?.(() => { (canvas.requestPointerLock as any)?.()?.catch?.(() => {}); });
+  if (!canvas.requestPointerLock) { lockRefused(); return; }
+  const ask = (o?: object): any => { try { return (canvas.requestPointerLock as any)(o); } catch (e) { return Promise.reject(e); } };
+  const p = cfg.rawMouse ? ask({ unadjustedMovement: true }) : ask();
+  if (p?.catch) p.catch(() => { const q = ask(); q?.catch ? q.catch(lockRefused) : 0; }); else document.addEventListener('pointerlockerror', lockRefused, { once: true });
+}
+/** The button, or a click on the game while the mouse is loose. */
+function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
+  setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
+}
+hud.onSync = () => { sfx.start(); syncMouse(); };
+addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
+document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
+/** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
+function followLook(dt: number) {
+  const playing = started && !hud.modalOpen && !s.gameover && !introOpen, on = playing && sync.follow && mouseSynced();
+  hud.syncButton(playing && !mouseSynced() && !(window as any).__autoplay?.on);
+  const e = on && sync.inside ? edgePush(sync.x, sync.y, innerWidth, innerHeight) : { x: 0, y: 0 };
+  const cur = !on ? '' : e.x ? (e.x < 0 ? 'w-resize' : 'e-resize') : e.y ? (e.y < 0 ? 'n-resize' : 's-resize') : 'none';
+  if (cur !== sync.cursor) canvas.style.cursor = sync.cursor = cur;
+  if (e.x || e.y) { player.yaw -= e.x * Math.abs(e.x) * 2.6 * dt; player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - e.y * Math.abs(e.y) * 1.3 * dt * (cfg.invertY ? -1 : 1))); }
 }
 function applyLook() {
   let dx = look.dx, dy = look.dy; look.dx = look.dy = 0;
@@ -422,6 +449,7 @@ function applyLook() {
 }
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
+  if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; }
   if (started && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen) openMenu();
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
@@ -1725,6 +1753,7 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
       <div class="row2"><span>Invert look up/down</span>${sel('invertY', [['false', 'No'], ['true', 'Yes']])}</div>
       <div class="row2"><span>Raw mouse input (no OS acceleration)</span>${sel('rawMouse', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Steering (choose the second if the mouse does not turn the view)</span>${sel('mouseFollow', [['false', 'Capture the mouse'], ['true', 'Follow the cursor, turn at the edges']])}</div>
       <div class="row2"><span>Look smoothing</span>${sel('smoothing', [['0', 'Off (lowest latency)'], ['1', 'Light']])}</div></div>
       <div class="card settings"><h3>Sound and screen</h3>
       <div class="row2"><span>Master volume</span>${sel('volume', [['0', 'Off'], ['0.25', '25%'], ['0.5', '50%'], ['0.7', '70%'], ['1', '100%']])}</div>
@@ -1749,9 +1778,10 @@ function openSettings(back?: () => void) {
     root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => {
       const k = (el as HTMLSelectElement).dataset.k as keyof Settings, v = (el as HTMLSelectElement).value;
       (cfg as any)[k] = v === 'true' ? true : v === 'false' ? false : isNaN(Number(v)) ? v : Number(v);
+      if (k === 'mouseFollow') sync.follow = !!cfg.mouseFollow;
       saveSettings(cfg); applySettings(); sfx.ui();
     }));
-    root.querySelector('[data-reset]')!.addEventListener('click', () => { cfg = { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; saveSettings(cfg); applySettings(); render(root, close); });
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { cfg = { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; saveSettings(cfg); applySettings(); sync.follow = false; render(root, close); });
   };
   openModal('', render, () => { rebinding = null; back ? back() : relock(); });
 }
@@ -2082,7 +2112,7 @@ function openInventory() {
 }
 function openJournal() { P.openJournal(ui, 'quests'); }
 const K = (a: Action) => keyName(cfg.bindings[a]);
-const controlsHtml = () => `<div class="controls"><b>Mouse</b><span>Look (click the game to capture the mouse)</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
+const controlsHtml = () => `<div class="controls"><b>Mouse</b><span>Look. If it does not, press <b>Sync mouse</b> in the middle of the screen</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
 function openMenu() {
   if (hud.modalOpen || !started) return;
   openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
@@ -2142,6 +2172,8 @@ function slotMeta(id: SlotId): { day: number; time: string; crowns: number; debt
   const o = raw ? G.deserialize(raw) : null; if (!o) return null;
   return { day: G.day(o.s), time: G.clock(o.s), crowns: o.s.crowns, debt: o.s.debt, where: o.extra?.where ?? 'Millbrook', saved: o.extra?.savedAt ? new Date(o.extra.savedAt).toLocaleString() : '' };
 }
+/** Whether this page may keep anything (a sandboxed preview may not). */
+function canStore() { try { localStorage.setItem('wards-of-millbrook-probe', '1'); localStorage.removeItem('wards-of-millbrook-probe'); return true; } catch { return false; } }
 function hasSave() { return (['auto', '1', '2', '3'] as SlotId[]).some(id => slotMeta(id)); }
 function saveExtra(where: unknown) {
   return { pos: [player.pos.x, player.pos.z], yaw: player.yaw, view: player.view, slot: player.slot, holstered, where, savedAt: Date.now(), feed: feed.save(), p1: { tick: simTick, now, rng: gameplayRng.state, text: textRng.state, tq: tq.save(simTick), y: player.pos.y, vy: player.vy } };
@@ -2219,7 +2251,7 @@ function intro() {
         <button class="tbtn" id="thow">How to play</button>
         <button class="tbtn" id="tcred">Credits</button>
       </nav>
-      <p class="tver">v${VERSION} · The Charter of the Living · saves stay in this browser</p>
+      <p class="tver">v${VERSION} · The Charter of the Living · ${canStore() ? 'saves stay in this browser' : '<b style="color:#f3cf7a">this preview cannot keep saves: open the file in Chrome to save</b>'}</p>
     </div>
     <div class="tnews"><h3>New: the Charter of the Living</h3><p>The story goes on after the ending. Every village in the valley needs the wards kept, and nobody has agreed who keeps them. Hear the people who disagree, settle what you can, and put it in writing with them. Twelve chapters, the lives of the people you already know, and public work for anyone willing. Finish the main story and carry on from the same save.</p></div>`;
   document.body.appendChild(d); document.body.classList.add('titling');
@@ -2382,7 +2414,7 @@ function frameAt(ts: number, render: boolean) {
   perf.frame(raw);
   const dt = Math.min(0.1, raw / 1000);
   rnow += dt;
-  if (!playback) applyLook();
+  if (!playback) { applyLook(); followLook(dt); }
   let alpha = 1;
   if (started && !hud.modalOpen) {
     acc += raw / 1000; let n = 0;

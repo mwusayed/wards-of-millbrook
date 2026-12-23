@@ -99,7 +99,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 .armoury{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.rack{border:1px solid #4a3e2c;border-radius:6px;padding:10px;background:#1b1610}.rack.own{border-color:var(--accent)}.rack h4{margin:0 0 6px;color:var(--accent)}
 .stat{display:grid;grid-template-columns:64px 1fr;gap:6px;align-items:center;font-size:12px;margin:2px 0}.stat i{height:7px;background:#2b2418;border-radius:4px;overflow:hidden}.stat b{display:block;height:100%;background:var(--accent)}
 .modal:has(.invwrap),.modal:has(.armoury){width:min(1120px,96vw)}
-body.titling .hud,body.titling #feed{display:none!important}
+#sync{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);display:none;pointer-events:auto;cursor:pointer;text-align:center;padding:12px 26px;border-radius:8px;border:2px solid #f3cf7a;background:rgba(24,18,11,.92);color:#f6ead0;font:700 18px/1.3 system-ui;box-shadow:0 4px 22px rgba(0,0,0,.6)}
+#sync:hover{background:#4d3a1e}#sync small{display:block;font-size:12.5px;font-weight:500;color:#dccba6;margin-top:2px}
+body.titling #sync,body.titling .hud,body.titling #feed{display:none!important}
 .modal:has(.mapwrap){width:min(1240px,96vw);max-height:94vh;padding:14px 18px}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
 .maphead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 6px}.maphead .sub{margin:0}.maphead .tabs{margin:0 0 0 auto}.maphead .tabs .btn{padding:6px 11px;font-size:13px;margin:0}
@@ -172,12 +174,18 @@ export class Hud {
   /** Show the keys currently bound to the six slots. */
   slotKeys(keys: string[]) { this.slotNames.forEach((e, i) => (e.textContent = `${keys[i] ?? ''} · ${SLOTS[i][1].split(' · ')[1]}`)); }
   modalOpen = false;
+  /** The "Sync mouse" button: shown while the mouse is not steering the view. */
+  private syncBtn = document.createElement('button'); private syncOn = false;
+  onSync: () => void = () => {};
+  syncButton(show: boolean) { if (show !== this.syncOn) { this.syncOn = show; this.syncBtn.style.display = show ? 'block' : 'none'; } }
   constructor() {
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap'; document.head.appendChild(f);
     const mk = (id: string, cls = 'hud') => { const d = document.createElement('div'); d.id = id; d.className = cls; document.body.appendChild(d); this.el[id] = d; return d; };
     mk('needs', 'hud panel'); mk('vitals', 'hud panel'); mk('rightcol'); mk('clock', 'panel'); mk('quest', 'panel'); mk('contract', 'panel'); mk('compass'); mk('boss'); mk('target');
     for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel');
+    this.syncBtn.id = 'sync'; this.syncBtn.type = 'button'; this.syncBtn.innerHTML = 'Sync mouse<small>Click, and the mouse turns your view</small>';
+    this.syncBtn.addEventListener('click', () => { this.syncBtn.blur(); this.onSync(); }); document.body.appendChild(this.syncBtn);
     this.el.fade.style.zIndex = '15'; this.el.perf.style.display = 'none';
     const h = (tag: string, cls = '', parent?: HTMLElement, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent?.appendChild(e); return e; };
     // needs

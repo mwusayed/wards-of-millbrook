@@ -6,7 +6,7 @@ import * as B from '../src/sim/balance';
 import { Feed } from '../src/sim/feed';
 import { greet } from '../src/sim/dialogue';
 import { chimneyLit } from '../src/sim/envlife';
-import { hudLayout, edgeMark, sheetFor } from '../src/ui/layout';
+import { hudLayout, edgeMark, sheetFor, edgePush } from '../src/ui/layout';
 import * as W from '../src/sim/charter_work';
 let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
 
@@ -47,5 +47,9 @@ t('map: a quest marker off the sheet is held at the edge, one on it stays put', 
 t('map: it opens on the sheet you are standing on', () => {
   assert.equal(sheetFor(0, 0), 'town'); assert.equal(sheetFor(0, 60), 'local'); assert.equal(sheetFor(46, 121), 'local'); assert.equal(sheetFor(56, 4), 'reach');
   assert.equal(sheetFor(266, -30), 'reach'); assert.equal(sheetFor(-270, 10), 'west'); assert.equal(sheetFor(74, 330), 'coast');
+});
+t('follow-the-cursor look: still in the middle, turning at the edges, full at the very edge', () => {
+  assert.deepEqual(edgePush(500, 250, 1000, 500), { x: 0, y: 0 }); assert.deepEqual(edgePush(1000, 250, 1000, 500), { x: 1, y: 0 }); assert.deepEqual(edgePush(0, 0, 1000, 500), { x: -1, y: -1 });
+  const p = edgePush(940, 250, 1000, 500); assert.ok(p.x > 0.4 && p.x < 0.6); assert.equal(edgePush(1400, 250, 1000, 500).x, 1);
 });
 console.log(`${passed} passed`);

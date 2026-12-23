@@ -24,3 +24,9 @@ export function sheetFor(x: number, z: number): 'town' | 'local' | 'reach' | 'we
   if (z >= 14 && Math.abs(x) <= 64) return 'local';
   return x > 0 ? 'reach' : 'west';
 }
+/** Follow-the-cursor look (where the browser will not hand the mouse over): how hard the pointer pushes past an edge,
+ *  -1 (left / top) to 1 (right / bottom), 0 in the middle. The band is 12% of the width and 7% of the height. */
+export function edgePush(x: number, y: number, W: number, H: number): { x: number; y: number } {
+  const one = (v: number, size: number, band: number) => v < band ? -Math.min(1, (band - v) / band) : v > size - band ? Math.min(1, (v - size + band) / band) : 0;
+  return { x: one(x, W, W * 0.12), y: one(y, H, H * 0.07) };
+}

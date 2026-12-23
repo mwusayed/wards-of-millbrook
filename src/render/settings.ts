@@ -41,6 +41,8 @@ export interface Settings {
   smoothing: number;         // 0 = raw mouse, 1 = light smoothing (one-frame average)
   fpsCap: 0 | 30 | 60;       // 0 = uncapped (display refresh)
   showPerf: boolean;
+  /** Steer by following the cursor (it turns at the window's edges) instead of asking the browser for the mouse. */
+  mouseFollow: boolean;
   rawMouse: boolean;         // ask the browser for unaccelerated pointer-lock input
   volume: number;            // master, 0..1
   sfxVolume: number;         // 0..1
@@ -50,7 +52,7 @@ export interface Settings {
   camMotion: number; runToggle: boolean;
   bindings: Record<Action, string>;
 }
-export const DEFAULTS: Settings = { resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
+export const DEFAULTS: Settings = { resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';
 export function loadSettings(): Settings {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: { ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) } }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }

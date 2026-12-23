@@ -2,6 +2,12 @@
 
 ## Unreleased (development branch `playcanvas-port`)
 
+**0.9.14 (23 Dec 2026): a Sync mouse button.** Some pages, such as the preview in a chat app, do not let a game take the mouse, so
+the pointer moved but the view did not turn. A **Sync mouse** button now sits in the middle of the screen whenever the mouse is not steering.
+Where the browser allows it, the mouse is captured as before; where it does not, the view follows the pointer and keeps turning while the
+pointer is held at an edge. Esc frees the pointer. Settings → Mouse → Steering can choose this by hand. The click that syncs the mouse no
+longer fires the gun, and the title says so when a page cannot keep saves.
+
 **0.9.13 (23 Dec 2026), polish.**
 - **Nothing in the HUD covers anything else,** at any window size or HUD-size setting. The log used to hide the last spell slot in a
   laptop window, and the vitals ran under the hotbar in a small one. News, log, compass and bars are readable against a bright sky.
