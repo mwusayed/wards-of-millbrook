@@ -17,13 +17,14 @@ export interface Z1Look {
   dock: number;                   // 0 at the hoist … 1 on the dry bench
   lower: number; ret: number; grilleLever: number;   // levers, 0 … 1
   stamp: number;                  // the bench stamp risen
-  veya: 'line' | 'bunk'; face: THREE.Vector3 | null; talking: boolean;
+  veya: keyof typeof VEYA; face: THREE.Vector3 | null; talking: boolean;
   gates: number;                  // west grate and seed gate, 0 latched … 1 lifted
   hatch: number; board: number;   // the rest-day board turned
+  point: readonly [number, number, number] | null;   // a second hint's mark, over the part it means
   round: boolean;                 // the hound at its work behind the bars (after a peaceful close)
 }
-export const z1Look = (): Z1Look => ({ grille: 0, shoe: 0, weight: 2, drop: 0, dock: 0, lower: 0, ret: 0, grilleLever: 0, stamp: 0, veya: 'line', face: null, talking: false, gates: 0, hatch: 0, board: 0, round: false });
-export const VEYA = { line: { at: [6.3, -3.9] as [number, number], yaw: 0.9 }, bunk: { at: [9.0, -10.4] as [number, number], yaw: Math.PI } };
+export const z1Look = (): Z1Look => ({ grille: 0, shoe: 0, weight: 2, drop: 0, dock: 0, lower: 0, ret: 0, grilleLever: 0, stamp: 0, veya: 'line', face: null, talking: false, gates: 0, hatch: 0, board: 0, point: null, round: false });
+export const VEYA = { line: { at: [6.3, -3.9] as [number, number], yaw: 0.9 }, bunk: { at: [9.0, -10.4] as [number, number], yaw: Math.PI }, stair: { at: [1.25, -10.2] as [number, number], yaw: 2.5 } };
 export const VEYA_LOOK = { skin: 0xb98a63, shirt: 0xd8cdb4, pants: 0x4a4a44, coat: 0x7a8a86, boots: 0x3a2f26, hair: 0x5a4a42, hat: 'kerchief' as const, apron: 0xe6e0d0, scale: 0.97 };
 
 export function buildZ1(def: RoomDef, look: Z1Look): RoomView {
@@ -87,10 +88,12 @@ export function buildZ1(def: RoomDef, look: Z1Look): RoomView {
   for (const [x, y, z] of lights) k.box(LG.iron, x, y + 0.14, z, 0.2, 0.05, 0.2).box(LG.glow, x, y - 0.08, z, 0.13, 0.2, 0.13).box(LG.iron, x, y - 0.13, z, 0.2, 0.04, 0.2).bar(LG.iron, [x, y + 0.19, z], [x, H - 0.3, z], 0.015, 4);
   const still = k.build('lowglass:Z1:still'); root.add(still);
   // ── Veya, by her line in the day and by the bunks at night
-  const v = new Humanoid(VEYA_LOOK); { const b = new Kit(); b.box(LG.wood, 0, -0.5, 0, 0.03, 1.0, 0.03).box(LG.linen, 0, 0.48, 0, 0.08, 0.14, 0.05); v.handRSlot.add(b.build()); } root.add(v.root); parts.veya = v.root; let at: 'line' | 'bunk' | '' = '';
+  const v = new Humanoid(VEYA_LOOK); { const b = new Kit(); b.box(LG.wood, 0, -0.5, 0, 0.03, 1.0, 0.03).box(LG.linen, 0, 0.48, 0, 0.08, 0.14, 0.05); v.handRSlot.add(b.build()); } root.add(v.root); parts.veya = v.root; let at: keyof typeof VEYA | '' = '';
   const world = new THREE.Vector3(); let t0 = -1; const cur = { grille: look.grille, drop: look.drop, dock: look.dock, lower: 0, ret: 0, gl: 0, stamp: look.stamp, gates: look.gates, tilt: 0, board: look.board, shoeX: 0 };
   const ease = (a: number, b: number, dt: number, r: number) => { const d = b - a, s = dt * r; return Math.abs(d) <= s ? b : a + Math.sign(d) * s; };
+  const over = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), LG.glow); over.scale.y = 1.4; over.visible = false; root.add(over);
   return { root, parts, lights: lights.map(([x, y, z, color, intensity, dist]) => ({ x, y: y - 0.3, z, color, intensity, dist, flicker: 0.02 })), animate(t, dt) {
+    over.visible = !!look.point; if (look.point) { over.position.set(look.point[0], look.point[1] + Math.sin(t * 2) * 0.04, look.point[2]); over.rotation.y = t * 1.2; }
     if (t0 < 0) t0 = t; const L = look;
     cur.grille = ease(cur.grille, L.grille, dt, 5); parts.grille.position.y = 3.2 * (1 - cur.grille);
     cur.drop = ease(cur.drop, L.drop, dt, 0.9); cur.dock = ease(cur.dock, L.dock, dt, 0.75); cur.lower = ease(cur.lower, L.lower, dt, 5); cur.ret = ease(cur.ret, L.ret, dt, 5); cur.gl = ease(cur.gl, L.grilleLever, dt, 5); cur.stamp = ease(cur.stamp, L.stamp, dt, 2.5); cur.gates = ease(cur.gates, L.gates, dt, 0.8); cur.board = ease(cur.board, L.board, dt, 1.4);

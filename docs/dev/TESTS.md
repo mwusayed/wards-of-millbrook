@@ -16,6 +16,7 @@
 | Quality of life | `npm run test:qol`, `npx tsx tests/urgency.test.ts` | reach, recap, urgency |
 | Regions | `npm run test:regions` | regional homes and residents |
 | The Charter | `npm run test:charter` | all 60 Charter quests, the bot guard and the decision-stage rule |
+| The Weight of Rain | `npm run test:lowglass` | the unfinished chapter's rules; its page tests are in [LOWGLASS](LOWGLASS.md) |
 | Loader | `node playcanvas/tests/loader.cjs` | the published loader's gzip handling |
 | Browser suites | `node playcanvas/tests/<suite>.cjs` after `node playcanvas/build.mjs` | e.g. `control.cjs`, `modes.cjs`, `planners.cjs`, `legal-audit.cjs`, `week.cjs`, `life.cjs` |
 | Charter routes | `ROUTES=Q SHOTS=1 node playcanvas/tests/charter.cjs <outDir>` | routes A…Q, teleport-assisted, labelled |

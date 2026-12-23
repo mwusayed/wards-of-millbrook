@@ -19,6 +19,9 @@ import { EventLog } from './sim/lowglass/events';
 import { RoomStage, plainView, STAGE, type Builder } from './render/lowglass/room';
 import type { RoomDef, RoomId, Box2, Line } from './sim/lowglass/rooms';
 import * as P from './sim/lowglass/progress';
+import { registerQuests } from './sim/story';
+import { nameHits } from './sim/recap';
+import { LOWGLASS_QUESTS } from './sim/lowglass/quests';
 
 export interface Body { pos: THREE.Vector3; vy: number; yaw: number; pitch: number; onGround: boolean; view: 'first' | 'third'; lastCombat: number; dodgeT: number; action: unknown }
 export interface Host {
@@ -29,7 +32,7 @@ export interface Host {
   say(key: string, text: string, kind?: 'explore' | 'combat' | 'magic', prio?: 1 | 2 | 3, cooldown?: number): void;
   /** Let go of every held key and queued press, and put Auto Play down. */
   letGo(): void;
-  save(): void; sound(name: string): void;
+  save(): void; sound(name: string, n?: number): void;
   /** First-person hands: play an action for this many seconds, or let go (null). */
   hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | 'brace' | null, seconds?: number): void;
   /** The game's one path for a blow on you (dodge, ward, difficulty, collapse). */
@@ -43,6 +46,8 @@ export interface Host {
   /** Running over the ground (heard further than a walk). */
   running(): boolean;
   key(a: string): string; busy(): boolean; bot(): boolean;
+  /** Move the quests along now, with the game's own sound and line for it. */
+  story(): void;
   /** Open a panel the game's own way (Esc closes it); `mount` gets the panel and a function that closes it. */
   modal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void): void;
   landed(impact: number): void;
@@ -78,7 +83,7 @@ export class Lowglass {
   trouble: string | null = null;
   /** The chapter's places, machines and people (src/lowglass_play.ts). */
   readonly play: Play;
-  constructor(readonly h: Host) { this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); this.play = new Play(this); }
+  constructor(readonly h: Host) { nameHits('gauge_hound', 'leap from a gauge hound', 'leaps from a gauge hound'); registerQuests(LOWGLASS_QUESTS); this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); this.play = new Play(this); }
 
   get room(): RoomId | null { return this.stage.live?.def.id ?? null; }
   get inside() { return !!this.stage.live; }
@@ -142,7 +147,7 @@ export class Lowglass {
   // ───────────── every tick ─────────────
   tick(inp: Input) {
     const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
-    if (lost) { this.fork.cancel(); this.queued = null; } if (this.fork.open && this.h.bot()) this.putAway();
+    if (lost) { this.fork.cancel(); this.queued = null; } if (this.fork.open && this.h.bot()) this.putAway(); P.observe(this.h.s());
     if (this.queued && this.h.tick() >= this.queued.at) { const q = this.queued; this.queued = null; if (this.fork.open && this.fork.tech === q.id) this.cast(); }
     { const id = this.fork.casting; if (this.fork.due(this.h.tick())) { if (id === 'MX03') this.raise(); else this.land(); } }
     this.play.tick();
@@ -199,6 +204,9 @@ export class Lowglass {
   }
   putAway() { if (!this.fork.open) return; const back = this.fork.toggle(this.h.held()); this.h.hold(back); this.hud(); }
   get forkOut() { return this.fork.open; }
+  /** Where the way down is, in the world above. */
+  get wayIn(): THREE.Vector3 { const q = this.siding ?? { at: [0, 0] as [number, number] }; return this.way.set(q.at[0], 0, q.at[1]); }
+  private way = new THREE.Vector3();
   private place() { const q = this.siding, b = this.h.player.pos; return { siding: !this.inside && !!q && Math.hypot(b.x - q.at[0], b.z - q.at[1]) <= q.near }; }
   /** The eye and the look, in the metres of wherever you are: the room's own inside, the world's outside. */
   private aim(): Aim { const { eye, dir, from } = this.h.aim(), [ox, oz] = this.origin; return { eye: [eye.x - ox, eye.y, eye.z - oz], dir: [dir.x, dir.y, dir.z], hand: [from.x - ox, from.y, from.z - oz] }; }

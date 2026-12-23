@@ -15,6 +15,7 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
 ## For developers
 - [Build guide](dev/BUILD.md): from a fresh checkout to a playable browser build, the PlayCanvas side, releases and
   recovery, common errors.
+- [The Weight of Rain](dev/LOWGLASS.md): the unfinished chapter, how to switch it on, and where its code is
 - [Architecture](TDD.md) (budgets and structure) and the [design](DESIGN.md) with its per-system modules in [`gdd/`](gdd/README.md).
 - [Feature catalogue](reference/FEATURES.md): every system with its id, what the player sees, how it works from input to
   result, its save impact, its tests and its history.

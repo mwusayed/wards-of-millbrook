@@ -4,11 +4,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { M, MAT } from '../world';
-export const LG = {
+export const LG = /* @__PURE__ */ (() => ({
   chalk: M(0xded8c8), chalkShade: M(0xc6bfad), floor: M(0xb7b0a0), floorDark: M(0x9b9486), wet: M(0x6f7672, { roughness: 0.35 }), slate: M(0x4d565e), stripe: M(0xf6f2e6), joint: M(0x8b8475),
   red: M(0xa8321f), seed: M(0x5d7a4a), brass: MAT.brass, iron: MAT.iron, timber: MAT.timber, wood: MAT.wood, woodLight: MAT.woodLight, linen: MAT.linen, paper: MAT.paper, cloth: M(0x6b4a3a), blanket: M(0x44606e),
   glow: MAT.glow, dark: M(0x1c1b1a), rope: M(0xb59a68), ink: M(0x26221d), stampRed: M(0xb5402a), seepage: M(0x4f5f63, { roughness: 0.15, metalness: 0.1 }),
-} as const;
+} as const))();
 export class Kit {
   private by = new Map<THREE.Material, THREE.BufferGeometry[]>();
   /** A geometry of the material, with its centre at (x, y, z). */

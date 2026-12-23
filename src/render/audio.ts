@@ -94,6 +94,8 @@ export class Sfx {
   coin() { this.tone(2400, 2300, 0.15, 0.25, 'triangle'); setTimeout(() => this.tone(3100, 3000, 0.12, 0.3, 'triangle'), 90); }
   /** The rain fork: three wooden clicks, a rope drawn tight. */
   knocks(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => { this.noise(900 - i * 120, 6, 0.4, 0.05, 'bandpass', 0.002); this.tone(420 - i * 40, 300 - i * 30, 0.16, 0.07, 'triangle', 0.002); }, i * 170); }
+  /** A hanging bar struck: small and high, middle, large and low. */
+  bar(n: number) { const f = [0, 1320, 880, 587][n] ?? 700; this.tone(f, f * 0.995, 0.3, 1.1, 'triangle', 0.002); this.tone(f * 2.76, f * 2.7, 0.09, 0.5, 'sine', 0.002); }
   /** The brass plate: a double clang for a clean catch, one dull knock for a late one. */
   clang() { for (const d of [0, 90]) setTimeout(() => { this.tone(1180, 1150, 0.22, 0.5, 'triangle', 0.002); this.tone(2370, 2300, 0.1, 0.3, 'sine', 0.002); }, d); }
   dull() { this.noise(260, 2, 0.5, 0.12, 'lowpass', 0.002); this.tone(190, 120, 0.3, 0.16, 'triangle', 0.002); }

@@ -453,6 +453,8 @@ export const QUESTS: Quest[] = [
 QUESTS.push(...CHARTER_QUESTS);
 const QMAP = new Map(QUESTS.map(q => [q.id, q]));
 export const quest = (id: string) => QMAP.get(id)!;
+/** Add jobs that a build brings with it (The Weight of Rain, src/lowglass.ts). Ids already known are left alone. */
+export function registerQuests(list: Quest[]) { for (const q of list) if (!QMAP.has(q.id)) { QUESTS.push(q); QMAP.set(q.id, q); } }
 
 /** The audit: `how` 1 = hush money from Tolan, 2 = the Watch, 3 = Lira and Aldric. */
 export function resolveAudit(s: GameState, how: 1 | 2 | 3) {

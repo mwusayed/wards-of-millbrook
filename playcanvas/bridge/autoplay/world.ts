@@ -32,8 +32,10 @@ export const click = (m: HTMLElement, sel: string) => {
  *  previews (TalkOpt.preview) never: they change nothing. No policy for the Charter's decisions has been accepted, so
  *  the bot stops at each of them and leaves it to the player. */
 export const COMMIT_POLICY: Record<string, RegExp> = {};
+/** The Weight of Rain's jobs (preview builds only): the bot does not know those rooms or machines, and leaves the jobs to you. */
+const CHAPTER = 'lg_';
 export function pressable(g: any, key: string, label = ''): boolean {
-  const [kind, id, st, ti] = key.split(':'); if (kind !== 'stage') return true;
+  const [kind, id, st, ti] = key.split(':'); if (id?.startsWith(CHAPTER)) return false; if (kind !== 'stage') return true;
   const t = g.S.quest(id)?.stages?.[Number(st)]?.talks?.[Number(ti)];
   if (!t) return true;
   if (t.preview) return false;
@@ -46,7 +48,7 @@ export function pressable(g: any, key: string, label = ''): boolean {
 export function objectives(g: any) {
   const S = g.S, s = g.s, out: { id: string; kind: string; stage: number; text: string; where: string | null }[] = [];
   for (const q of S.QUESTS) {
-    const p = s.quests[q.id]; if (!p || p.state !== 'active') continue;
+    const p = s.quests[q.id]; if (!p || p.state !== 'active' || q.id.startsWith(CHAPTER)) continue;
     const st = q.stages[p.stage]; if (!st) continue;
     const text = typeof st.text === 'function' ? st.text(s) : st.text, where = typeof st.where === 'function' ? st.where(s) : (st.where ?? null);
     out.push({ id: q.id, kind: q.kind, stage: p.stage, text, where });

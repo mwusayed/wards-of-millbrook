@@ -7,7 +7,7 @@ import { nextStep, discClear, type Box2, type RoomDef } from './rooms';
 import { struck } from './combat';
 import type { P3 } from './travel';
 export interface Profile { id: string; name: string; hp: number; speed: number; vision: number; reach: number; damage: number; windup: number; recovery: number; radius: number; hear: number; leap: number; frost: number }
-export const H1: Profile = { ...THREAT_SPECS.find(t => t.id === 'H1')!, radius: 0.4, hear: 11, leap: 2, frost: 1.4 };
+export const H1: Profile = /* @__PURE__ */ (() => ({ ...THREAT_SPECS.find(t => t.id === 'H1')!, radius: 0.4, hear: 11, leap: 2, frost: 1.4 }))();
 /** Ticks: the pause when it notices you, how long its aim is fixed before it leaps, the leap itself, a flinch, how long until it
  *  can be thrown off again, looking into a noise, how long it follows without seeing you, and how long it then looks round. */
 export const T = { alert: 12, lock: 6, leap: 3, flinch: 12, steady: 60, look: 60, lost: 90, search: 120, down: 30, circle: 50 } as const;

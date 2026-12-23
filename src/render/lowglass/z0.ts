@@ -5,10 +5,10 @@ import * as THREE from 'three';
 import { Kit, LG } from './kit';
 import { makeFork } from './effects';
 import { Z0 } from '../../sim/lowglass/map';
-export interface Z0Look { show: boolean; cup: boolean; beat: number; fork: boolean; arch: number; pins: number; struck: 0 | 1 | 2 | 3; struckAt: number; next: 0 | 1 | 2 | 3; gauge: number }
-export const z0Look = (): Z0Look => ({ show: false, cup: true, beat: -1, fork: true, arch: 0, pins: 0, struck: 0, struckAt: -9, next: 0, gauge: 0 });
+export interface Z0Look { show: boolean; cup: boolean; beat: number; fork: boolean; arch: number; pins: number; struck: 0 | 1 | 2 | 3; struckAt: number; next: 0 | 1 | 2 | 3; gauge: number; /** a mark over the cup while its job is there to be taken */ mark: boolean; /** along the table, by how the last evening closed */ cupAt: number }
+export const z0Look = (): Z0Look => ({ show: false, cup: true, beat: -1, fork: true, arch: 0, pins: 0, struck: 0, struckAt: -9, next: 0, gauge: 0, mark: false, cupAt: -0.12 });
 /** Small, middle, large: the bars left to right as you face them, and the teeth each stands for. */
-export const BARS = [{ id: 1, x: Z0.knock_1.at[0], len: 0.34 }, { id: 2, x: Z0.knock_2.at[0], len: 0.52 }, { id: 3, x: Z0.knock_3.at[0], len: 0.72 }] as const;
+export const BARS = /* @__PURE__ */ (() => ([{ id: 1, x: Z0.knock_1.at[0], len: 0.34 }, { id: 2, x: Z0.knock_2.at[0], len: 0.52 }, { id: 3, x: Z0.knock_3.at[0], len: 0.72 }] as const))();
 /** `lamp` is the lantern over the siding: the mill's north wall never sees the sun. */
 export function buildZ0(scene: THREE.Scene, look: Z0Look, lamp: { on: boolean }): { root: THREE.Group; animate(t: number, dt: number): void } {
   const root = new THREE.Group(); root.name = 'lowglass:Z0'; root.visible = false; scene.add(root);
@@ -32,11 +32,12 @@ export function buildZ0(scene: THREE.Scene, look: Z0Look, lamp: { on: boolean })
   const bars = BARS.map(b => { const g = new THREE.Group(), k = new Kit().box(LG.brass, 0, -b.len - 0.18, 0, 0.1 + b.id * 0.02, b.len, 0.05).bar(LG.rope, [0, 0, 0], [0, -0.2, 0], 0.012).build(); g.add(k); g.position.set(b.x, 2.1, zw - 0.2); root.add(g); return g; });
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.25, 4), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); halo.visible = false; root.add(halo);
   const pins = [0, 1, 2].map(i => add(new Kit().box(LG.brass, 0, 0, 0, 0.09, 0.26, 0.07).box(LG.stripe, 0, 0.26, 0, 0.13, 0.05, 0.1), -43.0 + i * 0.4, 2.22, zw - 0.14));
+  const over = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), LG.glow); over.scale.y = 1.4; over.visible = false; root.add(over);
   let arch = 0; const up = [0, 0, 0];
   return { root, animate(t, dt) {
     root.visible = lamp.on = look.show; if (!look.show) return; const step = (a: number, b: number, r: number) => { const d = b - a; return Math.abs(d) <= dt * r ? b : a + Math.sign(d) * dt * r; };
     // the cup knocks one, three, two, rests, and starts again, unless someone is counting it out (look.beat)
-    const T = (t % 5.2), taps = [0, 0.9, 1.15, 1.4, 2.3, 2.55]; let hop = 0; for (const at of taps) { const u = (T - at) / 0.16; if (u > 0 && u < 1) hop = Math.sin(u * Math.PI); } cup.visible = look.cup; cup.position.y = 0.94 + hop * 0.022; cup.rotation.z = hop * 0.09;
+    const T = (t % 5.2), taps = [0, 0.9, 1.15, 1.4, 2.3, 2.55]; let hop = 0; for (const at of taps) { const u = (T - at) / 0.16; if (u > 0 && u < 1) hop = Math.sin(u * Math.PI); } cup.visible = look.cup; cup.position.x = cx + look.cupAt; over.visible = look.mark; over.position.set(cx, 2.12 + Math.sin(t * 2) * 0.04, -3.45); over.rotation.y = t * 1.2; cup.position.y = 0.94 + hop * 0.022; cup.rotation.z = hop * 0.09;
     fork.visible = look.fork; arch = step(arch, look.arch, 0.8); leaves[0].position.x = ax - arch * 1.12; leaves[1].position.x = ax + arch * 1.12; latch.position.y = 1.25 + Math.min(1, arch * 4) * 0.35; latch.visible = arch < 0.5;
     BARS.forEach((b, i) => { const u = t - look.struckAt; bars[i].rotation.x = look.struck === b.id && u < 1.2 ? Math.sin(u * 16) * 0.28 * Math.exp(-u * 3) : 0; }); pins.forEach((p, i) => { up[i] = step(up[i], look.pins > i ? 1 : 0, 6); p.position.y = 2.2 + up[i] * 0.2; });
     halo.visible = look.next > 0; if (look.next) { const b = BARS.find(q => q.id === look.next)!; halo.position.set(b.x, 1.55, zw - 0.32); halo.rotation.z = t * 0.8; }

@@ -25,7 +25,7 @@ const z1Sockets: Socket[] = [
   { id: 'lg_veya', at: [6.3, -2.6], r: 1.4, face: N, label: 'Talk to Veya Marr' }, { id: 'lg_pull', at: [6.2, 4.2], r: 1.0, face: N, label: 'Ring the desk pull' },
   { id: 'lg_stair', at: [0, -9.6], r: 1.3, face: N, label: 'Speak at the stair' }, { id: 'lg_plate_h1', at: [-2.7, -1.3], r: 0.7, face: E, label: 'Take a rubbing of the maker\'s mark' },
 ];
-export const Z1: RoomDef = {
+export const Z1: RoomDef = /* @__PURE__ */ (() => ({
   id: 'Z1', name: 'Chalk Landing', size: [36, 26], height: 5, entry: 'south',
   pads: [{ id: 'south', at: [0, 10.4], yaw: N }, { id: 'west', at: [-15.4, 0], yaw: E }, { id: 'east', at: [15.2, 0], yaw: W }, { id: 'stair', at: [0, -8.6], yaw: S }, { id: 'bunks', at: [9.4, -9.0], yaw: S }, { id: 'cradle', at: [-6, 6.4], yaw: N }],
   doors: [
@@ -54,14 +54,14 @@ export const Z1: RoomDef = {
     { id: 'z1_wall', at: [17.8, 1.2, 6.5], text: 'A hollow in the east wall, at a child\'s height.' },
   ],
   pipes: [], refuge: [{ minX: -4, maxX: 18, minZ: 6.6, maxZ: 13, h: 0 }],
-};
+}))();
 /** The boxes that stand in a room now. `grille`: the bars are down; `parcel`: the box is on its pallet. */
 export function solidsNow(def: RoomDef, now: { grille?: boolean; parcel?: boolean } = {}): Box2[] { return def.id === 'Z1' ? [...def.solids, ...(now.grille ? [Z1_GRILLE] : []), ...(now.parcel ? [Z1_PARCEL] : [])] : [...def.solids]; }
 
 // ───────────── Z0 · the places above ground ─────────────
 /** World metres. Each has its own spot clear of what was there: the hearth and first-aid table at home, the well's own
  *  water, the Spire's door and the map table, and the Old Mill's cellar door round the corner of the same building. */
-export const Z0 = {
+export const Z0 = /* @__PURE__ */ (() => ({
   cup: { at: [-31.2, -4.3], r: 1.0, face: S, label: 'Look at the cup on the wall table' },
   sill: { at: [-30.0, -4.1], r: 0.7, face: S, label: 'Feel under the window sill' },
   rope: { at: [-1.75, -1.15], r: 0.95, face: E, label: 'Hold the slip against the well rope' },
@@ -70,7 +70,7 @@ export const Z0 = {
   knock_2: { at: [-42.6, 60.15], r: 0.75, face: S, label: 'Tap the middle striker' },
   knock_3: { at: [-43.5, 60.15], r: 0.75, face: S, label: 'Tap the large striker' },
   arch: { at: [-45.6, 59.9], r: 1.3, face: S, label: 'Go down through the freight arch' },
-} as const satisfies Record<string, { at: readonly [number, number]; r: number; face: number; label: string }>;
+} as const satisfies Record<string, { at: readonly [number, number]; r: number; face: number; label: string }>))();
 export type Z0Spot = keyof typeof Z0;
 /** Where the freight arch lets you out, facing the road. */
 export const SIDING = { at: [-45.6, 58.9] as [number, number], yaw: N, near: 9 };

@@ -1399,7 +1399,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   fade: (text, ms, then) => simFade(text, ms, then),
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
   letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
-  save: () => save(), sound: n => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx); },
+  save: () => save(), sound: (n, k) => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx, k); },
   hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw' || a === 'brace') tpOverlay = { clip: a === 'brace' ? 'crossArms' : 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw', 'brace'].includes(vm.action)) vm.action = 'none'; },
   hurt: (amount, src, from) => hurtPlayer(amount, src, from ?? undefined), dodging: () => player.dodgeT > 0.1,
   held: () => ({ slot: player.slot, holstered }),
@@ -1408,6 +1408,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
   running: () => player.sprinting && player.moving && player.onGround,
   key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
+  story: () => storyTick(),
   modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
 }) : null;
@@ -2533,6 +2534,7 @@ function resolveWhere(w: string | null): THREE.Vector3 | null {
   if (!w) return null;
   if (w.startsWith('npc:')) { const t = folk.find(f => f.def.id === w.slice(4)); return t && t.present ? t.pos : null; }
   const p = world.places[w] ?? world.interactables.find(i => i.id === w)?.pos ?? null;
+  if (!p && lowglass && w.startsWith('lg_')) return lowglass.wayIn;   // something below: point at the siding
   // a place inside a dungeon: while you are outside it, point at its door instead (v0.8)
   if (p && p.z < -270 && !world.dungeon) {
     if (world.inBarrowArea(p)) return world.west.door;
@@ -2551,6 +2553,7 @@ function storyTick(quiet = false) {
   for (const t of folk) { t.present = presentNow(t.def.id); t.mark.visible = t.present && S.hasBusiness(s, t.def.id); }
   const tr = S.tracked(s); hud.quest(tr ? { title: tr.title, lines: tr.lines } : null);
   markTargets.length = 0;
+  if (world.dungeon === 'lowglass' && lowglass && tr?.where?.startsWith('lg_')) { const qp = world.interactables.find(i => i.id === tr.where && !i.hidden)?.pos; if (qp) markTargets.push({ pos: qp, kind: 'quest', label: 'quest' }); }
   if (!world.dungeon) {
     const qp = resolveWhere(tr?.where ?? null); if (qp) markTargets.push({ pos: qp, kind: 'quest', label: 'quest' });
     const c = s.active; if (c) { const done = c.progress >= c.count; const cp = done ? boardPlace(c) : c.kind !== 'sweep' ? world.places['cairn_' + c.site] : world.sites[c.site]; markTargets.push({ pos: cp, kind: 'job', label: done ? 'board' : 'notice' }); }
@@ -2819,8 +2822,9 @@ const camLook = new THREE.Euler(), camEye = new THREE.Vector3(), camHead = new T
 const compass = (dx: number, dz: number) => { const a = (Math.atan2(dx, -dz) * 180) / Math.PI; const dirs = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west']; return dirs[Math.round(((a + 360) % 360) / 45) % 8]; };
 function updateHud() {
   const c = s.active; let extra: any = { shield: player.shield };
-  if (c) { const p = c.kind !== 'sweep' ? world.interactables.find(i => i.id === `cairn_${c.site}`)!.pos : world.sites[c.site]; extra = { ...extra, site: SITES[c.site].name, siteDist: p.distanceTo(player.pos), siteDir: compass(p.x - player.pos.x, p.z - player.pos.z) }; }
-  hud.relief = { x: player.pos.x, z: player.pos.z, pts: reliefPts() };          // QoL 4: nearest privy, well, bed or basin
+  const from = lowglass?.inside ? lowglass.wayIn : player.pos;   // below, the world is reached by the siding
+  if (c) { const p = c.kind !== 'sweep' ? world.interactables.find(i => i.id === `cairn_${c.site}`)!.pos : world.sites[c.site]; extra = { ...extra, site: SITES[c.site].name, siteDist: p.distanceTo(from), siteDir: compass(p.x - from.x, p.z - from.z) }; }
+  hud.relief = { x: player.pos.x, z: player.pos.z, pts: lowglass?.inside ? [] : reliefPts() };          // QoL 4: nearest privy, well, bed or basin
   hud.update(s, player.slot, player.view, promptText(), extra); lowglass?.hud();
   // boss bar, or the health of whatever is under the crosshair
   const bossInfo = bossBar();

@@ -1,5 +1,6 @@
 // Builds the PlayCanvas bundle: the unchanged game (src/) with three.js's WebGLRenderer swapped for PCRenderer.
 //   node playcanvas/build.mjs        -> playcanvas/dist/game.js, game.js.gz, manifest.json   (OUT_DIR=… to build elsewhere)
+//   RENDERER=three node playcanvas/build.mjs the same page drawn by three.js's own renderer, as the Vite build is (for tests only)
 //   LOWGLASS=1 node playcanvas/build.mjs   the same with the unfinished chapter switched on (a preview, never the public build)
 import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -22,7 +23,7 @@ const plugin = { name: 'pcport', setup(b) {
   b.onResolve({ filter: /^three$/ }, a => a.importer.startsWith(BRIDGE) ? undefined : { path: path.join(BRIDGE, 'three-shim.ts') });
 } };
 await esbuild.build({ entryPoints: [path.join(BRIDGE, 'entry.ts')], bundle: true, format: 'iife', minify: true, target: 'es2020',
-  outfile: path.join(OUT, 'game.js'), plugins: [plugin], nodePaths: [path.join(ROOT, 'node_modules')], logLevel: 'warning',
+  outfile: path.join(OUT, 'game.js'), plugins: process.env.RENDERER === 'three' ? [] : [plugin], nodePaths: [path.join(ROOT, 'node_modules')], logLevel: 'warning',
   define: { 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.MODE': '"production"',
     // The Weight of Rain (src/sim/lowglass): the unfinished chapter is in the build only with LOWGLASS=1
     __WARDS_LOWGLASS__: process.env.LOWGLASS === '1' ? 'true' : 'false',
