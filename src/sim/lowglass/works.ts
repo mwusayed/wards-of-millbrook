@@ -68,7 +68,7 @@ export const Z3: RoomDef = /* @__PURE__ */ (() => ({
   sockets: [
     sk('nessa3', -10.5, 10.3, 1.4, S, 'Talk to Nessa Wren'), sk('card3', -12.6, 10.4, 0.8, S, 'Read Nessa\'s card'),
     sk('gutter', -8.6, 4.8, 0.75, N, 'Swing the gutter'), sk('supply', -7.1, 4.8, 0.75, N, 'Open the supply'), sk('drain', -5.6, 4.8, 0.75, N, 'Pull the hand drain'), sk('plank', -4.1, 4.8, 0.75, N, 'Crank out the plank'),
-    sk('heel_east', 13, -5.5, 1.1, N, 'Take a rubbing of the eastern heel'), sk('graft', 15.4, -6.6, 0.9, N, 'Take a graft from the root tray'), sk('seedtin', 16.6, 10.3, 0.8, N, 'Open the seed tin'),
+    sk('heel_east', 13, -5.5, 1.1, N, 'Take a rubbing of the eastern heel'), sk('graft', 15.4, -5.6, 0.9, N, 'Take a graft from the root tray'), sk('seedtin', 16.6, 10.3, 0.8, N, 'Open the seed tin'),
     sk('shade_1', 10.4, 10.3, 0.65, N, 'Shutter 1'), sk('shade_2', 11.7, 10.3, 0.65, N, 'Shutter 2'), sk('shade_4', 13.0, 10.3, 0.65, N, 'Shutter 4'), sk('tray', 14.4, 10.3, 0.7, N, 'Turn the tray and stamp the card'), sk('lamp3', 9.0, 10.3, 0.7, N, 'Light the hand lamp'),
     sk('cache3', 18.6, -15.4, 0.9, N, 'Look behind the cloudy pane'), sk('plate_h3', -13.4, 2.4, 0.8, W, 'Take a rubbing of the maker\'s mark'), sk('gauge3', -16.6, 12.6, 1.0, S, 'Read the relief gauge'), sk('pots', 18.6, 14.0, 1.0, S, 'Look at the numbered pots'),
   ],

@@ -81,6 +81,8 @@ export class Enemy {
   /** Measured ground speed and movement direction relative to facing (for the gait). */
   lastX = 0; lastZ = 0; spd = 0; moveDir = 0; lastHitBig = false;
   /** Driven by another controller (the boss): skipped by the normal AI loop. */
+  /** Its body for a shot is an upright drum of `def.radius` and `def.height` (the works' own machines), not the ordinary ball. */
+  hull = false;
   external = false; defOverride: EnemyDef | null = null; onDamage: ((amt: number, status?: 'burn' | 'slow', kind?: DamageKind) => void) | null = null;
   chargeDir = new THREE.Vector3(); chargeHit = false;
   /** P13: this enemy's navigation agent (made on first use, only for kinds navigation is on for); transient, never saved.
@@ -199,6 +201,13 @@ export interface CombatHooks {
 
 /** P13: enemy navigation. Null, or a kind not in `kinds`: the enemy moves exactly as before P13. */
 export interface EnemyNav { maps: AreaMaps; queue: RouteQueue; kinds: Set<EnemyKind> }
+/** Where a ray enters an upright drum standing at `at`, or null. */
+export function drum(o: THREE.Vector3, d: THREE.Vector3, at: THREE.Vector3, r: number, h: number): number | null {
+  const x = o.x - at.x, z = o.z - at.z, a = d.x * d.x + d.z * d.z; let t0 = 0, t1 = Infinity;
+  if (a < 1e-9) { if (x * x + z * z > r * r) return null; } else { const b = x * d.x + z * d.z, k = b * b - a * (x * x + z * z - r * r); if (k < 0) return null; const q = Math.sqrt(k); t0 = (-b - q) / a; t1 = (-b + q) / a; }
+  if (Math.abs(d.y) < 1e-9) { if (o.y < at.y || o.y > at.y + h) return null; } else { let u = (at.y - o.y) / d.y, v = (at.y + h - o.y) / d.y; if (u > v) [u, v] = [v, u]; t0 = Math.max(t0, u); t1 = Math.min(t1, v); }
+  return t1 < 0 || t0 > t1 ? null : Math.max(0, t0);
+}
 export class EnemyManager {
   list: Enemy[] = [];
   projectiles: Projectile[] = [];
@@ -336,6 +345,7 @@ export class EnemyManager {
     let best: { e: Enemy; dist: number } | null = null;
     for (const e of this.list) {
       if (!e.alive) continue;
+      if (e.hull) { const t = drum(o, d, e.pos, Math.max(0.42, e.def.radius), e.def.height + 0.1); if (t !== null && t < range && t < wall && (!best || t < best.dist)) best = { e, dist: t }; continue; }
       if (e.kind === 'wisp') { const c = e.center(), oc = c.clone().sub(o), tca = oc.dot(d); if (tca > 0 && tca < range && tca < wall && oc.lengthSq() - tca * tca < 0.4 * 0.4 && (!best || tca < best.dist)) best = { e, dist: tca }; continue; }
       const quad = e.kind === 'hound' || e.kind === 'wolf' || e.kind === 'boar' || e.kind === 'crab'; const sc = e.def.height / 1.9, c = e.center(), r = e.kind === 'crab' ? e.def.radius + 0.18 : e.kind === 'boar' ? 0.7 : quad ? 0.55 : 0.5;
       const oc = c.clone().sub(o), tca = oc.dot(d); if (tca < 0) continue;

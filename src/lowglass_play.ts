@@ -64,7 +64,7 @@ export class Play {
   noiseAt(p: { x: number; z: number }) { if (this.L.inside) this.noise = this.works.foes.noise = this.L.stage.local(p); }
   target(e: Enemy) { const f = this.foe; return f && f.e === e ? { name: f.h.p.name, hp: f.h.hp / f.h.p.hp } : this.works.foes.target(e); }
   private wake() {
-    const L = this.L, p = H1, h = new Threat(p, Z1_ROUND), g = new GaugeModel(), at = L.stage.point(h.x, h.z), e = new Enemy('hound', at, 'lg'); e.external = true; e.defOverride = { ...DEFS.hound, hp: p.hp, speed: p.speed, sight: p.vision, reach: p.reach, dmg: p.damage, radius: p.radius, height: 0.85 };
+    const L = this.L, p = H1, h = new Threat(p, Z1_ROUND), g = new GaugeModel(), at = L.stage.point(h.x, h.z), e = new Enemy('hound', at, 'lg'); e.external = e.hull = true; e.defOverride = { ...DEFS.hound, hp: p.hp, speed: p.speed, sight: p.vision, reach: p.reach, dmg: p.damage, radius: p.radius, height: 0.85 };
     e.hp = p.hp; e.root = g.root; e.pos.copy(at); e.prevX = at.x; e.prevZ = at.z; g.root.position.copy(at); L.h.world.scene.add(g.root); L.h.enemies.list.push(e); this.foe = { h, e, g, spd: 0, gone: 0 };
     e.onDamage = (amount, _status, kind) => { h.hurt(amount, kind); e.hp = h.hp; };
   }
@@ -132,7 +132,7 @@ export class Play {
   /** The quest box follows the job in hand, unless you have pinned another that is still going. */
   private follow(s: GameState) { const on = Object.keys(s.quests).filter(id => s.quests[id].state === 'active'); if (on.some(id => S.flag(s, 'track:' + id))) return; const job = on.find(id => id.startsWith('lg_')); if (job) S.track(s, job); }
   /** A step was taken: the journal moves, the game is saved. */
-  moved() { this.follow(this.L.h.s()); this.L.h.story(); this.L.h.save(); this.nextSync = 0; }
+  moved() { this.follow(this.L.h.s()); this.L.h.story(); this.follow(this.L.h.s()); this.L.h.save(); this.nextSync = 0; }
   private syncZ1(s: GameState, fresh: boolean) {
     const L = this.L, z = this.z1, h = (s.minutes % 1440) / 60, live = L.stage.live; if (fresh) { this.pu02 = pu02From(P.mechanism(s, 'PU02') ?? 0); z.grille = z.grilleLever = this.now(s).grille ? 1 : 0; }
     const lab = (id: string, t: string) => { const it = live?.its.find(i => i.id === id); if (it) it.label = t; }, c = this.pu02, down = c.at === 2 || c.moving?.to === 2;
