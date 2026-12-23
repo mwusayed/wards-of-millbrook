@@ -9,10 +9,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as S from '../../src/sim/story';
 import * as C from '../../src/sim/charter';
+import { LOWGLASS } from '../../src/sim/lowglass/switch';
+import { LOWGLASS_QUESTS } from '../../src/sim/lowglass/quests';
+import { jobs } from '../../src/sim/lowglass/jobs';
 import { DEFAULT_BINDINGS, ACTIONS, keyName } from '../../src/render/settings';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-C.CHARTER.enabled = true;
+C.CHARTER.enabled = true; LOWGLASS.enabled = true; S.registerQuests([...LOWGLASS_QUESTS, ...jobs()]);
 const problems: string[] = [], counts: Record<string, number> = {};
 const bump = (k: string, n = 1) => { counts[k] = (counts[k] ?? 0) + n; };
 

@@ -1,11 +1,22 @@
 # Changelog
 
-## Unreleased (development branch `playcanvas-port`)
+## Unreleased (development branch `weight-of-rain`)
 
-**In development, not in any public build: The Weight of Rain.** The first two jobs of a new chapter can be played from the kitchen to
-Chalk Landing, under the Old Mill, and home. It is switched off in ordinary builds. See docs/dev/LOWGLASS.md.
+**0.10.0 (24 Dec 2026): The Weight of Rain.** A new chapter. It opens in your kitchen the morning after the Charter closes.
+- **Ten main jobs and eight side stories** under the Old Mill: a brake hall, a glass orchard, a weather loft, a wage vault, a street of
+  hanging houses and the governor that turns the rain. They pay 82 crowns in all, once. Two permanent choices are shown in full and ask twice.
+- **The rain fork (B)** and six techniques: Sounding, Haul, Return Plate, Rime Rail, Crosswind and Peal. None is needed to finish.
+- **Twelve machines to work by hand,** each with three free hints on the room's sketch (M).
+- **Old machinery at work.** Eight kinds, and all of them can be stopped by their own levers without a blow.
+- **Afterwards:** a paid round and a brake watch, at most 11 crowns a day, and small events on a three-day calendar.
+- **Auto Play** knows the way in Story mode. It works every machine by hand, strikes nobody, and hands you both permanent choices.
 
-**Fixed on this branch, not yet in the public build: the title.** In windows taller than 700 pixels the K of *Millbrook* was cut off.
+**Fixed in the game around it (0.10.0).**
+- Falling fast onto the top of a crate or a wall could leave you inside it. You now land on it.
+- Esc closing a panel could open the pause menu a moment later.
+- **Tab** goes round the buttons of any open panel and stays in it, so every panel can be used without a mouse.
+- In a small window, or with a large HUD, spoken lines ran under the quest box. They now sit clear of it and of the prompt.
+- In windows taller than 700 pixels the K of *Millbrook* was cut off in the title.
 
 **0.9.14 (23 Dec 2026), the public build: a Sync mouse button.** Some pages, such as the preview in a chat app, do not let a game take the mouse, so
 the pointer moved but the view did not turn. A **Sync mouse** button now sits in the middle of the screen whenever the mouse is not steering.

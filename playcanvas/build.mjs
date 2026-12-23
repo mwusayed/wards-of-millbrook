@@ -1,7 +1,7 @@
 // Builds the PlayCanvas bundle: the unchanged game (src/) with three.js's WebGLRenderer swapped for PCRenderer.
 //   node playcanvas/build.mjs        -> playcanvas/dist/game.js, game.js.gz, manifest.json   (OUT_DIR=… to build elsewhere)
 //   RENDERER=three node playcanvas/build.mjs the same page drawn by three.js's own renderer, as the Vite build is (for tests only)
-//   LOWGLASS=1 node playcanvas/build.mjs   the same with the unfinished chapter switched on (a preview, never the public build)
+//   LOWGLASS=0 node playcanvas/build.mjs   the same without The Weight of Rain, as the game was up to 0.9.14
 import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -25,8 +25,8 @@ const plugin = { name: 'pcport', setup(b) {
 await esbuild.build({ entryPoints: [path.join(BRIDGE, 'entry.ts')], bundle: true, format: 'iife', minify: true, target: 'es2020',
   outfile: path.join(OUT, 'game.js'), plugins: process.env.RENDERER === 'three' ? [] : [plugin], nodePaths: [path.join(ROOT, 'node_modules')], logLevel: 'warning',
   define: { 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env.MODE': '"production"',
-    // The Weight of Rain (src/sim/lowglass): the unfinished chapter is in the build only with LOWGLASS=1
-    __WARDS_LOWGLASS__: process.env.LOWGLASS === '1' ? 'true' : 'false',
+    // The Weight of Rain (src/sim/lowglass): the chapter is in the build unless LOWGLASS=0, which leaves out every word of it
+    __WARDS_LOWGLASS__: process.env.LOWGLASS === '0' ? 'false' : 'true',
     // the build's identity, readable in the page as __autoplay.build (commit and clean/dirty only: same tree, same bytes)
     __WARDS_BUILD__: JSON.stringify({ commit: COMMIT ? COMMIT.slice(0, 12) : null, dirty: DIRTY, game: GAME }) } });
 
@@ -37,7 +37,7 @@ writeFileSync(path.join(OUT, 'game.js.gz'), gz);
 const sha = b => createHash('sha256').update(b).digest('hex');
 const pkg = n => JSON.parse(readFileSync(path.join(ROOT, 'node_modules', n, 'package.json'), 'utf8')).version;
 const manifest = {
-  built: new Date().toISOString(), commit: COMMIT, dirty: DIRTY, ...(process.env.LOWGLASS === '1' ? { preview: 'The Weight of Rain' } : {}),
+  built: new Date().toISOString(), commit: COMMIT, dirty: DIRTY, chapter: process.env.LOWGLASS === '0' ? null : 'The Weight of Rain',
   versions: { game: GAME, three: pkg('three'), playcanvas: pkg('playcanvas'), esbuild: esbuild.version, node: process.version },
   'game.js': { bytes: js.length, sha256: sha(js) }, 'game.js.gz': { bytes: gz.length, sha256: sha(gz) },
 };

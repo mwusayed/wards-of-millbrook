@@ -13,11 +13,14 @@ import path from 'node:path';
 import * as S from '../../src/sim/story';
 import * as C from '../../src/sim/charter';
 import { newGame } from '../../src/sim/state';
+import { LOWGLASS } from '../../src/sim/lowglass/switch';
+import { LOWGLASS_QUESTS } from '../../src/sim/lowglass/quests';
+import { jobs } from '../../src/sim/lowglass/jobs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const OUTD = path.join(ROOT, 'docs/reference/stories');
 fs.mkdirSync(OUTD, { recursive: true });
-C.CHARTER.enabled = true;
+C.CHARTER.enabled = true; LOWGLASS.enabled = true; S.registerQuests([...LOWGLASS_QUESTS, ...jobs()]);
 const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'narrative/design/Millbrook_Quest_Catalogue_v2.json'), 'utf8'));
 const CAT: Record<string, any> = Object.fromEntries((Array.isArray(cat) ? cat : cat.quests).map((q: any) => [q.id, q]));
 // FIXTURE (labelled): a free-play state, for stage texts that are functions of the save
@@ -34,12 +37,13 @@ function grepFiles(dir: string, re: RegExp, exts: string[]): string[] {
 }
 const ARCS: { file: string; title: string; test: (id: string) => boolean }[] = [
   { file: 'base-main.md', title: 'The main story (base game)', test: id => /^mq\d$/.test(id) },
-  { file: 'base-side.md', title: 'Side stories (base game: Millbrook, the Vale and the regions)', test: id => !id.startsWith('mbx_') && !/^mq\d$/.test(id) },
+  { file: 'base-side.md', title: 'Side stories (base game: Millbrook, the Vale and the regions)', test: id => !id.startsWith('mbx_') && !id.startsWith('lg_') && !/^mq\d$/.test(id) },
   { file: 'charter-main.md', title: 'The Charter of the Living: the main line (M01–M12)', test: id => /^mbx_m\d\d$/.test(id) },
   { file: 'charter-people.md', title: 'The Charter: companion and character stories (Tolan, Lira, Maren, Yara, Renn, Fenn)', test: id => /^mbx_(t|l|ma|ya|re|fe)\d\d$/.test(id) },
   { file: 'charter-village.md', title: 'The Charter: Millbrook lives (village standalones)', test: id => /^mbx_s\d\d$/.test(id) },
   { file: 'charter-regions.md', title: 'The Charter: the three regional dossiers (Ashford, Fernhollow, Gullhaven)', test: id => /^mbx_(e|w|co)\d\d$/.test(id) },
   { file: 'charter-work.md', title: 'The Charter: repeatable public work (K01–K04)', test: id => /^mbx_k\d\d$/.test(id) },
+  { file: 'weight-of-rain.md', title: 'The Weight of Rain: ten main jobs (LG01–LG10) and eight side stories (LS01–LS08)', test: id => id.startsWith('lg_') },
 ];
 const routeOf = (id: string) => { const r = fs.readFileSync(path.join(ROOT, 'playcanvas/tests/charter.cjs'), 'utf8'); const hits = new Set<string>(); for (const m of r.matchAll(/async function route([A-Z])\b[\s\S]*?\n}\n/g)) if (new RegExp(`['"]${id}['"]|${id}\\b`).test(m[0])) hits.add(m[1]); return [...hits]; };
 const index: any[] = [];

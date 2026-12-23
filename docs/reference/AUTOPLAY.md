@@ -28,7 +28,7 @@ collider present and removed.
 ## Modes
 | Mode | Goal | Planner |
 |---|---|---|
-| Story | the quest chain to the ending; after the ending, the Charter's main line (this pass) | `story.ts` |
+| Story | the quest chain to the ending; after the ending, the Charter's main line, then The Weight of Rain by hand and without a blow | `story.ts`, `works.ts` |
 | Side Stories | side quests in the Vale and Millbrook | `sidestories.ts` |
 | Fortune | coin and supplies (keeps the instalment aside) | `fortune.ts` |
 | Self-care | food, water, rest, wounds | `selfcare.ts` |

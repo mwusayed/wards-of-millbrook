@@ -1,6 +1,6 @@
 // The Weight of Rain: where the chapter meets the running game. Rules live in src/sim/lowglass (pure), shapes in
 // src/render/lowglass, panels in src/ui/lowglass.ts; main.ts owns the body, the clock and the save, and hands this module a
-// small Host. Created only when the development switch is on (src/sim/lowglass/switch.ts); otherwise main.ts holds null and
+// small Host. Created only when the chapter's switch is on (src/sim/lowglass/switch.ts); otherwise main.ts holds null and
 // every hook is a no-op.
 import * as THREE from 'three';
 import type { World, Interactable } from './render/world';

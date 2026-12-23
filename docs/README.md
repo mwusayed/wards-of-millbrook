@@ -8,14 +8,14 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
 ## For players
 - [Player guide](player/GUIDE.md): what the game is, the controls (read from the game's own bindings), the interface,
   travel, the body, combat, work and money, saving, and Auto Play.
-- [Walkthrough](player/WALKTHROUGH.md): a first session, the main story to each ending, and the Charter of the Living
-  after it, with the level of evidence for each route. **Spoilers** are marked.
+- [Walkthrough](player/WALKTHROUGH.md): a first session, the main story to each ending, the Charter of the Living and
+  The Weight of Rain after it, with the level of evidence for each route. **Spoilers** are marked.
 - [Quest lookup](reference/stories/): every quest, by arc (generated from the game data; **spoilers**).
 
 ## For developers
 - [Build guide](dev/BUILD.md): from a fresh checkout to a playable browser build, the PlayCanvas side, releases and
   recovery, common errors.
-- [The Weight of Rain](dev/LOWGLASS.md): the unfinished chapter, how to switch it on, and where its code is
+- [The Weight of Rain](dev/LOWGLASS.md): the chapter after the Charter, where its code is, its tests, and how to leave it out
 - [Architecture](TDD.md) (budgets and structure) and the [design](DESIGN.md) with its per-system modules in [`gdd/`](gdd/README.md).
 - [Feature catalogue](reference/FEATURES.md): every system with its id, what the player sees, how it works from input to
   result, its save impact, its tests and its history.

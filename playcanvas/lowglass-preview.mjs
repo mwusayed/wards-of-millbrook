@@ -1,4 +1,4 @@
-// The Weight of Rain as one HTML file to try: the chapter switched on, a save on the first morning it opens, and saves of its own.
+// The Weight of Rain as one HTML file to try: a save on the first morning it opens, and saves of its own.
 //   node playcanvas/lowglass-preview.mjs [out.html]
 // Every key this page keeps is stored under "weight-of-rain-preview/", so it can neither read nor change a real save, even when the
 // page is opened from the same place as the game. The game's own code is not changed for this: only the page around it.
@@ -18,7 +18,7 @@ const shim = `(() => { const P = 'weight-of-rain-preview/', seed = ${JSON.string
   else { const m = new Map(); own = { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); } }; Object.defineProperty(window, 'localStorage', { value: own, configurable: true }); }
   for (const k of Object.keys(seed)) if (own.getItem(k) === null) own.setItem(k, seed[k]);
   addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.id = 'preview-note'; d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;padding:7px 14px;background:#1b1712;color:#f1e6cf;font:14px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none';
-    d.textContent = 'Preview of an unfinished chapter, The Weight of Rain. Press Continue. The save is a sample, kept apart from yours.' + (kept ? '' : ' This page cannot keep saves: they last until you close it.');
+    d.textContent = 'A quick way into the new chapter, The Weight of Rain. Press Continue. The save is a sample, kept apart from yours.' + (kept ? '' : ' This page cannot keep saves: they last until you close it.');
     document.body.appendChild(d); const t = setInterval(() => { if (window.__game && !document.querySelector('#intro')) { d.remove(); clearInterval(t); } }, 300); }); })();`;
 let h = readFileSync(out, 'utf8'); const at = h.indexOf('<canvas id="pc">'); if (at < 0) throw new Error('the page has changed shape');
 h = h.slice(0, at) + `<script>${shim}</script>` + h.slice(at); h = h.replace(/<title>[^<]*<\/title>/, '<title>Wards of Millbrook: The Weight of Rain (preview)</title>'); writeFileSync(out, h);

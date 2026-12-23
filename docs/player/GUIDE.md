@@ -41,6 +41,9 @@ The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); 
 | Firebolt / Frost Shard / Stone Ward | 2 / 3 / 4 | | Map | M |
 | Mend / Spark | 5 / 6 | | Lantern | L |
 | Pause menu (save, load, settings) | Esc | | Auto Play on/off · next mode | ] · [ (Shift+[ goes back) |
+| Rain fork out / away (once you have it) | B | | Its techniques | 1 to 6 while it is out |
+
+With a panel open, **Tab** moves between its buttons, **Enter** presses one and **Esc** closes it.
 
 ## The screen and the menus
 - **HUD:** health and wounds, stamina, mana, the eight needs, the clock and day, crowns and the debt line, the tracked
@@ -82,7 +85,7 @@ before they strike; packs flank and call for help, and the hurt ones flee or tak
 The main story ends with Aldric Voss's verdict, which depends on where the two ward-stones went (`aldricVerdict` in
 `src/sim/story.ts`): both to the Tower, both to the Chapel, both kept in your staff, or one each. Paying the debt off
 in full also wins the house. Two missed instalments end the game. After the true ending you can **continue** into free
-play, where **The Charter of the Living** begins (see the [walkthrough](WALKTHROUGH.md)).
+play, where **The Charter of the Living** begins, and after it **The Weight of Rain** (see the [walkthrough](WALKTHROUGH.md)).
 
 ## Saving and loading
 The game autosaves (Continue on the title screen). **Esc → Save game** writes one of three slots; **Load game** (from the
@@ -91,7 +94,7 @@ the same save.
 
 ## Auto Play
 Press **]** to hand the game to Auto Play and **]** again to take it back (it lets go of every key at once). **[** cycles
-its mode: **Story** (the quest chain; after the ending, the Charter's main line), **Side Stories**, **Fortune** (coin and
+its mode: **Story** (the quest chain; after the ending, the Charter's main line and then The Weight of Rain), **Side Stories**, **Fortune** (coin and
 supplies), **Self-care** (food, water, rest, wounds) and **Explore**. It plays only through the same keys and buttons you
 use, and it never makes a final choice for you: when a story reaches one it walks to the person (or the place), says
 "Waiting for you: …" and waits. Make the choice yourself, then press **]** to hand back. How it decides:

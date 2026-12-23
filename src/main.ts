@@ -1398,7 +1398,7 @@ function openClosing() {
     root.querySelectorAll<HTMLElement>('[data-closing]').forEach(b => b.addEventListener('click', () => { const line = CQ.chooseClosing(s, Number(b.dataset.closing)); if (line) G.log(s, line, 'good'); S.updateQuests(s); charter.sync(s); save(); close(); }));
   });
 }
-/** The Weight of Rain (src/lowglass.ts): null unless this build has the unfinished chapter switched on. The condition is written
+/** The Weight of Rain (src/lowglass.ts): null when this build leaves the chapter out. The condition is written
  *  out here (as in sim/lowglass/switch.ts) so the bundler can fold it: an ordinary build leaves the chapter out altogether. */
 declare const __WARDS_LOWGLASS__: boolean | undefined;
 const forkTP = (typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? makeFork() : null) as THREE.Group;

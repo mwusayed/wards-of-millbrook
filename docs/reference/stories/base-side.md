@@ -120,7 +120,7 @@
      - talk options: cael: "Is this it?"
 - **On completion:** Harn Cael's cartridge belt: 12 revolver rounds and a tin of oil, forty years old and perfectly kept.
 - **Source:** [`src/main.ts`](../../../src/main.ts), [`src/sim/story.ts`](../../../src/sim/story.ts)
-- **Tests:** none name it directly
+- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/lowglass_crew.test.ts`](../../../tests/lowglass_crew.test.ts)
 - **Built in:** [`N00_BASELINE.md`](../../../narrative/N00_BASELINE.md), [`N01_STORY_REVIEW.md`](../../../narrative/N01_STORY_REVIEW.md), [`N04_TOLAN_LIRA.md`](../../../narrative/N04_TOLAN_LIRA.md), [`N05_CARE_PATROL.md`](../../../narrative/N05_CARE_PATROL.md), [`N06_FENN_AND_VILLAGE.md`](../../../narrative/N06_FENN_AND_VILLAGE.md), [`N07_REGIONAL_DOSSIERS.md`](../../../narrative/N07_REGIONAL_DOSSIERS.md), [`N08_INVESTIGATION.md`](../../../narrative/N08_INVESTIGATION.md), [`N09_FINALE.md`](../../../narrative/N09_FINALE.md), [`N10_REPEATABLE_WORK.md`](../../../narrative/N10_REPEATABLE_WORK.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="well"></a>
@@ -137,7 +137,7 @@
      - talk options: petch: "The well is clean."
 - **On completion:** +15 crowns from the square's collection plate. The well is sweet again.
 - **Source:** [`src/sim/story.ts`](../../../src/sim/story.ts)
-- **Tests:** [`tests/qol.test.ts`](../../../tests/qol.test.ts), [`tests/urgency.test.ts`](../../../tests/urgency.test.ts)
+- **Tests:** [`tests/lowglass_map.test.ts`](../../../tests/lowglass_map.test.ts), [`tests/qol.test.ts`](../../../tests/qol.test.ts), [`tests/urgency.test.ts`](../../../tests/urgency.test.ts)
 - **Built in:** [`N00_BASELINE.md`](../../../narrative/N00_BASELINE.md), [`N01_STORY_REVIEW.md`](../../../narrative/N01_STORY_REVIEW.md), [`N03_SLICE.md`](../../../narrative/N03_SLICE.md), [`N06_FENN_AND_VILLAGE.md`](../../../narrative/N06_FENN_AND_VILLAGE.md), [`N10_REPEATABLE_WORK.md`](../../../narrative/N10_REPEATABLE_WORK.md)
 
 <a id="coat"></a>

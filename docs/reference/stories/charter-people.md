@@ -342,7 +342,7 @@
 - **Design: failure and recovery:** The story is fictional care, not real medical advice. A missing sample can be replaced through the batch log.
 - **Research lenses (design references only):** R19, R04
 - **Source:** [`src/sim/charter_yara.ts`](../../../src/sim/charter_yara.ts)
-- **Tests:** [`tests/charter_yara.test.ts`](../../../tests/charter_yara.test.ts) · browser routes: `Y` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_order.test.ts`](../../../tests/charter_order.test.ts), [`tests/charter_yara.test.ts`](../../../tests/charter_yara.test.ts) · browser routes: `Y` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N05_CARE_PATROL.md`](../../../narrative/N05_CARE_PATROL.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-ya02"></a>

@@ -51,7 +51,7 @@ steps and rewards are in the [side-story records](../reference/stories/base-side
 Captain Renn's key (*The West Road*). The Saltway is closed by a rockfall in the **Salt Gap** until you set a blasting
 charge bought from **Dorran** (25 crowns) and stand well clear.
 
-## The Charter of the Living (after the ending; development branch)
+## The Charter of the Living (after the ending)
 It starts on its own in free play: **a receipt appears beside the cold stove** in your house. The main line runs M01 →
 M12. The regional dossiers and the character and village stories open along the way. Every **final** choice is shown
 in full before you make it, and asks twice.
@@ -85,6 +85,34 @@ The **played (browser)** continuous run (one save, every region and the hearing,
 main-story run are recorded in [test records](../dev/TESTS.md#playtest-pass-december-2026) with the exact point each
 reached.
 
+## The Weight of Rain (after the Charter)
+Close the Charter, sleep, and be at home between 06:00 and 20:00. **A tin cup knocks on the wall table in the kitchen.** Every step
+below can be done by hand: no mana, no fight, and nobody needs to be on shift. **M** in a room shows its sketch and three free hints.
+
+1. **A Quarter Inch of Thursday:** the cup → the spare well rope north-west of the well → the fork, from Lira or the shelf on the Spire's
+   south wall → the three bars at the mill siding: **one, three, two**. Two hounds live near that road; go armed.
+2. **Hands Off the Line:** both marks on the survey slab, then Veya. Hang the **3** shoe on the carrier, lower the parcel, send it along.
+3. **A Shift of Stone:** Ors's tag to the west windlass. Stay out of the ox's track: catwalk, lane or cage. Wind each pawl's wheel from
+   behind its shield. Rub the western heel.
+4. **Pears Under Glass:** swing the gutter **right**, open the supply, wait for the float, crank out the plank. Rub the eastern heel.
+5. **The Crooked Horizon:** seat both rubbings, turn the vane to **4**, mark it, ask Berrit. **Permanent:** name the office and seal the
+   names, or file the names with their answers.
+6. **The Day Missing from the Dial:** turn the wheel to **7**, pin it, draw the stop. Past the red line, wind the Rest Keeper's two releases
+   or fight it. Read Tebb's plate.
+7. **Leave the Stairs Standing:** the fourth rope to the jack first, then Bell west, Cobb middle, Reed east. Tell Ors.
+8. **Two Places for a Storm:** drain the cold bed twice and clamp it; work the warm bellows twice and clamp it. Read the post.
+9. **The Weight of Rain:** pull the chain. Stand behind the lit post, take its wheel and hold on: west, north, east. Then read the three costs.
+   **Permanent:** *Orchard* (the lifts stay, the old trees go), *Rota* (the trees stay, no cage at night) or *Cut* (the fast freight line goes,
+   and the town hears rain again). All three pay the same: nothing.
+10. **The Sound of a Roof:** see what changed, collect the account from Veya, sleep, look at the cup.
+
+**Side stories** open along the way: a brass shoe on the freight desk, the spare pull in the Brake Hall, Nessa's nursery (close **1 and 4**),
+the mirror bench, Veya's mother's account, the practice hammer, the wax cylinder on your window sill, and the spare key.
+**Afterwards** the landing's desk has a paid round (6 crowns) and Hanging Row a brake watch (5), once a day each.
+
+*Evidence:* **played by key (browser)**: jobs 1 and 2 from the kitchen (`slice`), then 3 to 10 three times over (`chapter`), and once by Auto Play.
+The starts are labelled fixtures. **Tested (node)** for all 288 combinations of earlier and later choices. Nobody has playtested it yet.
+
 ## Recovering from trouble
 - **Collapsed:** you wake at home the next morning, poorer and more stressed. Eat and sleep before going out again.
 - **Missed an instalment:** 15 is added; one more missed ends the game. Pay at the clerk's counter.
@@ -92,3 +120,4 @@ reached.
 - **A Charter job's window passed:** Brannic renegotiates it with no charge. **A finale retreat:** the shades settle,
   and every fault you fixed stays fixed.
 - **Auto Play stopped and is "waiting for you":** a final choice is yours. Talk to the person, choose, then press **]**.
+- **Fell or were beaten under the mill:** you wake at home. The room keeps every lever you moved, and what you broke stays broken.

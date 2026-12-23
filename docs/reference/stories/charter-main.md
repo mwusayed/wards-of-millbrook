@@ -39,7 +39,7 @@
 - **Design: failure and recovery:** If the receipt is lost or the house interior is unavailable, Tolan supplies a dated duplicate at his work anchor.
 - **Research lenses (design references only):** R07, R03
 - **Source:** [`src/sim/charter_quests.ts`](../../../src/sim/charter_quests.ts)
-- **Tests:** [`tests/charter.test.ts`](../../../tests/charter.test.ts), [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_helpers.ts`](../../../tests/charter_helpers.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `A`, `B`, `C`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter.test.ts`](../../../tests/charter.test.ts), [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_helpers.ts`](../../../tests/charter_helpers.ts), [`tests/charter_order.test.ts`](../../../tests/charter_order.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/lowglass_progress.test.ts`](../../../tests/lowglass_progress.test.ts) · browser routes: `A`, `B`, `C`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N00_BASELINE.md`](../../../narrative/N00_BASELINE.md), [`N02_ADAPTER.md`](../../../narrative/N02_ADAPTER.md), [`N03_SLICE.md`](../../../narrative/N03_SLICE.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m02"></a>
@@ -64,7 +64,7 @@
 - **Design: failure and recovery:** Refusing disclosure opens a second source: a dated gate entry. No private medical record is a mandatory collectible.
 - **Research lenses (design references only):** R19, R04
 - **Source:** [`src/sim/charter_quests.ts`](../../../src/sim/charter_quests.ts)
-- **Tests:** [`tests/charter.test.ts`](../../../tests/charter.test.ts), [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_helpers.ts`](../../../tests/charter_helpers.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `A`, `B`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter.test.ts`](../../../tests/charter.test.ts), [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_helpers.ts`](../../../tests/charter_helpers.ts), [`tests/charter_order.test.ts`](../../../tests/charter_order.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `A`, `B`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N02_ADAPTER.md`](../../../narrative/N02_ADAPTER.md), [`N03_SLICE.md`](../../../narrative/N03_SLICE.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m03"></a>
@@ -90,7 +90,7 @@
 - **Design: failure and recovery:** If Lira is unavailable, her public diagram and Tolan provide a slower demonstration. Do not reuse the base Old Mill boss as an accidental gate.
 - **Research lenses (design references only):** R06, R04
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m04"></a>
@@ -113,7 +113,7 @@
 - **Design: failure and recovery:** Declining to choose leaves a clearly marked holding arrangement and allows return. The shortage does not kill distant NPCs while the player is elsewhere.
 - **Research lenses (design references only):** R15, R33
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `E`, `X`, `K`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `E`, `X`, `K`, `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N07_REGIONAL_DOSSIERS.md`](../../../narrative/N07_REGIONAL_DOSSIERS.md), [`N08_INVESTIGATION.md`](../../../narrative/N08_INVESTIGATION.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m05"></a>
@@ -137,7 +137,7 @@
 - **Design: failure and recovery:** A failed timed isolation resets safely at the checkpoint; an accessible non-timed mode can perform the same ordered controls.
 - **Research lenses (design references only):** R23, R19
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_order.test.ts`](../../../tests/charter_order.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m06"></a>
@@ -163,7 +163,7 @@
 - **Design: failure and recovery:** The main line supplies a documented care-work example if no companion chain has been played. No optional quest is required.
 - **Research lenses (design references only):** R23, R04
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m07"></a>
@@ -183,7 +183,7 @@
 - **Design: failure and recovery:** Fallback inquiries are explicit main-quest objectives with reachable records, no fee barrier and no requirement to finish twelve regional cards.
 - **Research lenses (design references only):** R28, R29
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m08"></a>
@@ -208,7 +208,7 @@
 - **Design: failure and recovery:** An interrupted trial can restart on the next workday. Underlying world objects do not remain permanently disabled.
 - **Research lenses (design references only):** R15, R02
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_flow.ts`](../../../tests/charter_flow.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m09"></a>
@@ -229,13 +229,13 @@
   4. Decide what supporting testimony is made public, with Brannic (Brannic: the ledger desk in the Counting House, 08:00–17:00) — *where:* `npc:brannic` — **decision stage**
      - talk options: ? brannic: "What does public testimony mean, for the people involved?"; ? brannic: "And anonymised findings only?"; ? brannic: "Give me a moment."; ⚑ brannic: "Name the consenting firsthand witnesses; keep private reasons private. (final)"; ⚑ brannic: "Anonymised findings only. (final)"
 - **Final choices** (pressed twice; the bot never presses them): "Name the consenting firsthand witnesses; keep private reasons private. (final)" · "Anonymised findings only. (final)"
-- **On completion:** The hearing is done. Four policies are explained on the board, each with its costs, and the town can choose (M10).
+- **On completion:** The hearing is done. Four policies are explained on the board, each with its costs, and the town can choose.
 - **Design: the decision:** Choose what supporting testimony to make public. Declining to expose a private story still permits an anonymized factual finding.
 - **Design: aftermath:** The audience reacts to the actual claims, not a hidden approval score. Missing charter support opens a short public planning task within this quest.
 - **Design: failure and recovery:** If no willing companion attends, public records and designated speakers provide the required hearing. Dissent does not block completion.
 - **Research lenses (design references only):** R21, R04
 - **Source:** [`src/sim/charter_main.ts`](../../../src/sim/charter_main.ts)
-- **Tests:** [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_main.test.ts`](../../../tests/charter_main.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m10"></a>
@@ -259,7 +259,7 @@
 - **Design: failure and recovery:** The player may revise freely before activation. After activation, new saves retain the commitment; the UI must explain this before confirmation.
 - **Research lenses (design references only):** R25, R31
 - **Source:** [`src/sim/charter_finale.ts`](../../../src/sim/charter_finale.ts)
-- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-playtest-fixtures.ts`](../../../tests/fixtures/make-playtest-fixtures.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N09_FINALE.md`](../../../narrative/N09_FINALE.md), [`N10_REPEATABLE_WORK.md`](../../../narrative/N10_REPEATABLE_WORK.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m11"></a>
@@ -283,7 +283,7 @@
 - **Design: failure and recovery:** Defeat or retreat returns to a safe service checkpoint with progress rules shown. No need to repeat the entire hearing or repay the cleared base debt.
 - **Research lenses (design references only):** R26, R01
 - **Source:** [`src/sim/charter_finale.ts`](../../../src/sim/charter_finale.ts)
-- **Tests:** [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/charter_work.test.ts`](../../../tests/charter_work.test.ts), [`tests/fixtures/make-lowglass-fixtures.ts`](../../../tests/fixtures/make-lowglass-fixtures.ts), [`tests/lowglass_story.test.ts`](../../../tests/lowglass_story.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N09_FINALE.md`](../../../narrative/N09_FINALE.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
 
 <a id="mbx-m12"></a>
@@ -304,5 +304,5 @@
 - **Design: failure and recovery:** If a scene anchor is unavailable, the public board offers its letter version without inventing that an absent NPC attended.
 - **Research lenses (design references only):** R17, R03
 - **Source:** [`src/sim/charter_finale.ts`](../../../src/sim/charter_finale.ts)
-- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
+- **Tests:** [`tests/charter_bot.test.ts`](../../../tests/charter_bot.test.ts), [`tests/charter_finale.test.ts`](../../../tests/charter_finale.test.ts), [`tests/fixtures/make-lowglass-fixtures.ts`](../../../tests/fixtures/make-lowglass-fixtures.ts), [`tests/lowglass_story.test.ts`](../../../tests/lowglass_story.test.ts) · browser routes: `Q` in [`playcanvas/tests/charter.cjs`](../../../playcanvas/tests/charter.cjs)
 - **Built in:** [`N09_FINALE.md`](../../../narrative/N09_FINALE.md), [`N11_HANDOVER.md`](../../../narrative/N11_HANDOVER.md)
