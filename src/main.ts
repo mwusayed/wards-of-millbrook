@@ -48,6 +48,7 @@ import { openMap as showMap, type MapMark } from './ui/map';
 import { sheetFor, edgePush } from './ui/layout';
 import { ChimneySmoke } from './render/smoke';
 import { Lowglass, surveyStage } from './lowglass';
+import { makeFork } from './render/lowglass/effects';
 import * as R from './sim/reach';
 import * as RU from './ui/reach_ui';
 import { WardenEngine } from './render/mine';
@@ -361,7 +362,7 @@ addEventListener('keydown', e => {
 }, true);
 /** P1: a gameplay key press, run inside the tick that consumes it. */
 function pressAction(a: Press) {
-  if (lowglass?.holds) return;   // the chapter has the body (a door, a line, a cast)
+  if (lowglass?.press(a)) return;   // the chapter has the body (a door, a line), or its fork is out
   switch (a) {
     case 'attack': attack(); break;
     case 'interact': interact(); break;
@@ -501,7 +502,7 @@ function onCollapse() {
 let waystoneWake = -Infinity; const WAYSTONE_AGAIN_S = 60;
 function respawnHome() {
   const again = now - waystoneWake < WAYSTONE_AGAIN_S; if (!again) waystoneWake = now;
-  lowglass?.drop();   // out of the works; what you solved there stays solved
+  lowglass?.drop(); lowglass?.putAway();   // out of the works; what you solved there stays solved
   boss.reset();
   wraith.reset();
   if (gate.active) { gate.active = false; enemies.clearTag('gate'); S.setFlag(s, 'gateStarted', 0); G.rep(s, 'town', -2, false); G.log(s, 'They carried you back through the gate. The Watch held it without you, barely. Renn wants you again tomorrow night.', 'warn'); }
@@ -1390,16 +1391,22 @@ function openClosing() {
 /** The Weight of Rain (src/lowglass.ts): null unless this build has the unfinished chapter switched on. The condition is written
  *  out here (as in sim/lowglass/switch.ts) so the bundler can fold it: an ordinary build leaves the chapter out altogether. */
 declare const __WARDS_LOWGLASS__: boolean | undefined;
-const lowglass = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? new Lowglass({
+const forkTP = (typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? makeFork() : null) as THREE.Group;
+const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? new Lowglass({
   world, enemies, player, s: () => s, tick: () => simTick, now: () => now,
   fade: (text, ms, then) => simFade(text, ms, then),
   say: (key, text, kind = 'explore', prio = 2, cooldown = 0) => feed.push(s, key, text, kind, prio, cooldown),
   letGo: () => { keys.clear(); pendingPresses.length = 0; autoWalk = false; const A = (window as any).__autoplay; if (A?.on) { A.driver?.(false); A.stop?.(); feed.push(s, 'lgBot', 'Auto Play does not know these rooms yet. You have the controls.', 'explore', 3, 0); } },
   save: () => save(), sound: n => { const f = (sfx as any)[n]; if (typeof f === 'function') f.call(sfx); },
-  hands: (a, seconds = 0) => { if (a) vm.play(a, seconds); else if (vm.action === 'climb' || vm.action === 'crank' || vm.action === 'ride') vm.action = 'none'; },
+  hands: (a, seconds = 0) => { if (a) { vm.play(a, seconds); if (a === 'tap' || a === 'draw') tpOverlay = { clip: 'cast', t: 0, dur: seconds }; } else if (['climb', 'crank', 'ride', 'tap', 'draw'].includes(vm.action)) vm.action = 'none'; },
+  held: () => ({ slot: player.slot, holstered }),
+  hold: h => { player.reloading = 0; if (!h) { holstered = false; vm.setWeapon('fork'); return; } player.slot = h.slot as Slot; holstered = h.holstered; vm.setWeapon(holstered ? 'none' : player.slot === 'carbine' ? 'carbine' : 'staff'); },
+  aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
+  breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
+  key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
 }) : null;
-if (lowglass) for (const why of surveyStage(world)) console.error('lowglass: ' + why);
+if (lowglass) { for (const why of surveyStage(world)) console.error('lowglass: ' + why); vm.addFork(makeFork()); player.model.handRSlot.add(forkTP); forkTP.position.y = 0.05; }
 /** N04 (mbx_l02): watching the gauge for a full cycle, a stated length of time the player chooses or declines. */
 function openWatch() {
   const m = CQ.watchOffer(s).minutes;
@@ -2242,7 +2249,7 @@ function applyClock(p1: { tick?: number; now?: number; rng?: number; text?: numb
   prevPos.copy(player.pos);
 }
 function resetWorldState() {
-  lowglass?.drop(); tq.clear(); busyCollapse = false; waystoneWake = -Infinity; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
+  lowglass?.reset(); tq.clear(); busyCollapse = false; waystoneWake = -Infinity; hud.fadeHide(); enemies.nextId = 0; pendingPresses.length = 0; feed.load(undefined);
   for (const e of [...enemies.list]) enemies.remove(e);
   ambientDay = -1; player.action = null; player.shield = 0; player.reloading = 0;
   boss.reset(); if (s.flags.millCleared) { boss.dead = true; }
@@ -2479,6 +2486,7 @@ function drawFrame(dt: number, render: boolean) {
   for (const p of [...puffs]) { p.life -= dt; p.mesh.scale.multiplyScalar(1 + dt * 4); (p.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, p.life * 2.5); if (p.life <= 0) { world.scene.remove(p.mesh); (p.mesh.material as THREE.Material).dispose(); puffs.splice(puffs.indexOf(p), 1); } }
   healGlow = Math.max(0, healGlow - dt);
   if (world.showerDrops.visible) { const a = world.showerDrops.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 5; if (y < 0) y += 2.1; a.setY(i, y); } a.needsUpdate = true; }
+  lowglass?.draw(camera.getWorldQuaternion(smokeQ));
   hudT -= dt; feedT -= dt;
   if (hudT <= 0 && started) { hudT = 0.1; updateHud(); }
   if (feedT <= 0 && started && !s.gameover) { feedT = 1; hud.feed(feed.lines, s.minutes); }
@@ -2698,7 +2706,7 @@ function update(dt: number) {
   const hr = Math.floor(s.minutes / 60); if (hr !== lastSaveHour) { lastSaveHour = hr; save(); }
 }
 function updatePlayerVisual(dt: number) {
-  const m = player.model, act = player.action;
+  const m = player.model, act = player.action, forkOut = !!lowglass?.forkOut, inHand = forkOut ? 'fork' : player.slot;
   // which way the body faces: weapon drawn → toward the aim (and strafe); holstered → toward where you walk
   const movingWorldYaw = (() => { const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw); const dx = player.inX * cos + player.inZ * sin, dz = -player.inX * sin + player.inZ * cos; return Math.atan2(-dx, -dz); })();
   const freeLook = holstered && player.moving && !act && player.dodgeT <= 0;
@@ -2731,9 +2739,9 @@ function updatePlayerVisual(dt: number) {
     const tired = s.needs.fatigue > B.T.exhausted ? 1 : s.needs.fatigue > 60 ? 0.5 : 0;
     const legs = player.dodgeT > 0 ? clip('dodge', 0.32 - player.dodgeT) : !player.onGround ? airPose(player.vy, player.airT)
       : player.moving ? gaitPose(m.phase, player.speed, player.sprinting, { dir: localDir, tired, carry: carrying }) : stationaryPose(now, m.phase, turning ? Math.sign(yr) : 0, carrying);
-    const holdClip: ClipName = player.dodgeT > 0 ? 'dodge' : player.hitT > 0 ? 'hit' : act?.upper ? act.clip : tpOverlay ? tpOverlay.clip : holstered ? 'idle' : player.slot === 'carbine' ? 'aim' : 'staffIdle';
+    const holdClip: ClipName = player.dodgeT > 0 ? 'dodge' : player.hitT > 0 ? 'hit' : act?.upper ? act.clip : tpOverlay ? tpOverlay.clip : holstered ? 'idle' : inHand === 'carbine' ? 'aim' : 'staffIdle';
     const t = act?.upper ? act.t : tpOverlay ? tpOverlay.t : now;
-    const gunUp = player.slot === 'carbine' && !holstered && (holdClip === 'aim' || holdClip === 'shoot' || holdClip === 'reload');
+    const gunUp = inHand === 'carbine' && !holstered && (holdClip === 'aim' || holdClip === 'shoot' || holdClip === 'reload');
     const rifle = G.firearm(s) !== 'revolver';
     // firearm: a grip that follows where you look; lowered while sprinting
     const gk = holdClip === 'shoot' ? 'shoot' : holdClip === 'reload' ? 'reload' : player.sprinting ? 'low' : 'aim';
@@ -2747,9 +2755,9 @@ function updatePlayerVisual(dt: number) {
   const rifleOut = G.firearm(s) !== 'revolver';
   if (rifleOut && longTP.userData.k !== G.firearm(s)) { longTP.userData.k = G.firearm(s); showLong(longTP, G.firearm(s)); }
   { const slung = G.ownedGuns(s).filter(g => g !== 'revolver' && g !== G.firearm(s))[0]; if (backLong.userData.k !== slung) { backLong.userData.k = slung; if (slung) showLong(backLong, slung); } }
-  carbineTP.visible = !!(holding && !holstered && player.slot === 'carbine' && !rifleOut && act?.clip !== 'eat');
-  longTP.visible = !!(holding && !holstered && player.slot === 'carbine' && rifleOut && act?.clip !== 'eat');
-  staffTP.visible = !!(holding && !holstered && player.slot !== 'carbine');
+  carbineTP.visible = !!(holding && !holstered && inHand === 'carbine' && !rifleOut && act?.clip !== 'eat');
+  longTP.visible = !!(holding && !holstered && inHand === 'carbine' && rifleOut && act?.clip !== 'eat');
+  staffTP.visible = !!(holding && !holstered && inHand !== 'carbine' && !forkOut); if (forkTP) forkTP.visible = !!holding && forkOut;
   holsterGun.visible = !carbineTP.visible; backStaff.visible = !staffTP.visible; backLong.visible = !!backLong.userData.k;
   rodTP.visible = act?.clip === 'fish'; pickTP.visible = act?.clip === 'mine';
   const fp = player.view === 'first';
@@ -2808,7 +2816,7 @@ function updateHud() {
   const c = s.active; let extra: any = { shield: player.shield };
   if (c) { const p = c.kind !== 'sweep' ? world.interactables.find(i => i.id === `cairn_${c.site}`)!.pos : world.sites[c.site]; extra = { ...extra, site: SITES[c.site].name, siteDist: p.distanceTo(player.pos), siteDir: compass(p.x - player.pos.x, p.z - player.pos.z) }; }
   hud.relief = { x: player.pos.x, z: player.pos.z, pts: reliefPts() };          // QoL 4: nearest privy, well, bed or basin
-  hud.update(s, player.slot, player.view, promptText(), extra);
+  hud.update(s, player.slot, player.view, promptText(), extra); lowglass?.hud();
   // boss bar, or the health of whatever is under the crosshair
   const bossInfo = bossBar();
   hud.boss(bossInfo);

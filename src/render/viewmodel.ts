@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { makeRevolver, makeStaff, makeLoaf, makeCarbine, makeTool, ease } from './rig';
 
-export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride';
+export type FPAction = 'none' | 'shoot' | 'reload' | 'cast' | 'melee' | 'interact' | 'eat' | 'drink' | 'wash' | 'write' | 'fish' | 'reel' | 'mine' | 'inspect' | 'climb' | 'crank' | 'ride' | 'tap' | 'draw';
+type Held = 'carbine' | 'staff' | 'none' | 'fork';
 export type Firearm = 'revolver' | 'carbine' | 'scattergun' | 'longrifle';
 const skinM = new THREE.MeshStandardMaterial({ color: 0xd9a77a, roughness: 0.8, flatShading: true });
 const sleeveM = new THREE.MeshStandardMaterial({ color: 0x3d4f63, roughness: 0.9, flatShading: true });
@@ -30,7 +31,10 @@ export class Viewmodel {
   carbine = makeRevolver(); staff = makeStaff(); loaf = makeLoaf();
   long = new THREE.Group(); private longs = { carbine: makeCarbine('carbine'), scattergun: makeCarbine('scattergun'), longrifle: makeCarbine('longrifle') }; rod = makeTool('rod'); pick = makeTool('pick');
   firearm: Firearm = 'revolver';
-  weapon: 'carbine' | 'staff' | 'none' = 'carbine';
+  weapon: Held = 'carbine';
+  /** The rain fork (The Weight of Rain): given by main only in a build that has the chapter. */
+  fork: THREE.Group | null = null;
+  addFork(g: THREE.Group) { this.fork = g; this.right.add(g); g.position.set(0, 0.03, -0.05); g.rotation.x = -0.35; g.scale.setScalar(0.72); g.visible = false; g.traverse(o => { (o as THREE.Mesh).castShadow = false; o.renderOrder = 10; }); }
   action: FPAction = 'none'; t = 0; dur = 0;
   bobT = 0; sway = new THREE.Vector2(); spellColor = new THREE.Color(0xff7a2a);
   /** Visual camera kick (radians of pitch, roll) from recoil and hits; main adds it to the camera. */
@@ -43,7 +47,7 @@ export class Viewmodel {
   private camP = new Sp(16, 0.7); private camR = new Sp(14, 0.6);
   private landY = new Sp(13, 0.5); private hurtX = new Sp(16, 0.4); private hurtY = new Sp(16, 0.4);
   private sprintK = 0; private bobA = 0; private phase = 0; private onGround = true; private strafe = 0; private moveFwd = 0;
-  private raise = 1; private raiseTarget = 1; private shownWeapon: 'carbine' | 'staff' | 'none' = 'carbine'; private pendingWeapon: 'carbine' | 'staff' | 'none' | null = null;
+  private raise = 1; private raiseTarget = 1; private shownWeapon: Held = 'carbine'; private pendingWeapon: Held | null = null;
   private idleT = 0; private shells: { m: THREE.Mesh; v: THREE.Vector3; life: number }[] = []; private shellPool: THREE.Mesh[] = [];
   private ejected = false; private loaded = 0;
   /** v0.9.1: a cartridge held in the left hand while loading. */
@@ -79,7 +83,7 @@ export class Viewmodel {
   private longModel(): THREE.Group { return this.longs[this.firearm === 'revolver' ? 'carbine' : this.firearm]; }
   private get isLong() { return this.firearm !== 'revolver'; }
   /** Switch what is in hand; the old item is lowered out of view and the new one raised. */
-  setWeapon(w: 'carbine' | 'staff' | 'none', instant = false) {
+  setWeapon(w: Held, instant = false) {
     this.weapon = w;
     if (instant) { this.shownWeapon = w; this.raise = w === 'none' ? 0 : 1; this.raiseTarget = this.raise; this.pendingWeapon = null; this.applyVisible(); return; }
     if (w === this.shownWeapon && this.raiseTarget === 1) return;
@@ -89,7 +93,7 @@ export class Viewmodel {
   }
   private applyVisible() {
     const w = this.shownWeapon;
-    this.carbine.visible = w === 'carbine' && this.firearm === 'revolver'; this.long.visible = w === 'carbine' && this.isLong; this.staff.visible = w === 'staff';
+    this.carbine.visible = w === 'carbine' && this.firearm === 'revolver'; this.long.visible = w === 'carbine' && this.isLong; this.staff.visible = w === 'staff'; if (this.fork) this.fork.visible = w === 'fork';
   }
   play(a: FPAction, dur: number) {
     this.action = a; this.t = 0; this.dur = dur; this.idleT = 0; this.ejected = false; this.loaded = 0;
@@ -137,6 +141,7 @@ export class Viewmodel {
       L.position.set(0.05 + ox - sk * 0.06, -0.19 + oy - sk * 0.06, -0.55 + rz2 * 0.08 + sk * 0.12); L.rotation.set(0.35 - sk * 0.4, -0.2, 0.6 + sr);
     } else if (this.shownWeapon === 'none') { R.position.set(0.3 + ox, -0.42 + oy, -0.3); R.rotation.set(0.6, 0, sr); L.position.set(-0.3 + ox, -0.42 + oy, -0.3); L.rotation.set(0.6, 0, sr); }
     else { R.position.set(0.24 + ox - sk * 0.04, -0.24 + oy - sk * 0.05, -0.4); R.rotation.set(0.15 - sk * 0.3, sk * 0.3, 0.05 + sr); L.position.set(-0.24 + ox, -0.3 + oy - sk * 0.06, -0.45); L.rotation.set(0.1, 0.2, -0.1 + sr); }
+    if (this.shownWeapon === 'fork') { R.position.set(0.17 + ox - sk * 0.04, -0.2 + oy - sk * 0.05, -0.42); R.rotation.set(0.1 - sk * 0.3, sk * 0.3 - 0.12, 0.08 + sr); }
     this.loaf.visible = false; this.rod.visible = false; this.pick.visible = false;
     const k = this.dur > 0 ? Math.min(1, this.t / this.dur) : 1;
     const bell = Math.sin(k * Math.PI);
@@ -255,6 +260,16 @@ export class Viewmodel {
         L.position.set(0.05, -0.3 + up * 0.15, -0.3 + up * 0.08); L.rotation.set(0.3 + up * 0.8, 0, 0.5);
         break;
       }
+      case 'tap': { // Sounding: the fork drawn back, tapped on the open palm, held up while it rings
+        const back = ease.bell(k / 0.24) * (k < 0.24 ? 1 : 0), hit = ease.outCubic((k - 0.12) / 0.12) * (1 - ease.inOut((k - 0.7) / 0.3));
+        R.position.x += back * 0.05 - hit * 0.12; R.position.y += back * 0.02 + hit * 0.05; R.rotation.z += -back * 0.4 + hit * 0.35; L.position.set(-0.06, -0.16 + hit * 0.03, -0.44); L.rotation.set(0.9 * hit, 0, -0.5);
+        break;
+      }
+      case 'draw': { // Haul: the open hand closes on the line and draws it in
+        const out = ease.outCubic(k / 0.35), close = ease.inOut((k - 0.45) / 0.35);
+        L.position.set(-0.08, -0.12 + out * 0.04, -0.46 - out * 0.14 + close * 0.16); L.rotation.set(1.1 * out - 0.5 * close, 0, -0.2); R.position.y += out * 0.03; R.rotation.x -= out * 0.15;
+        break;
+      }
       case 'climb': { // the lip: both hands up onto the edge, then pressing down past you as you come over it
         this.carbine.visible = this.staff.visible = this.long.visible = false;
         const grab = ease.outCubic(k / 0.18), press = ease.inOut((k - 0.22) / 0.5), out = ease.inOut((k - 0.8) / 0.2);
@@ -283,7 +298,7 @@ export class Viewmodel {
         break;
       }
     }
-    if (this.action !== 'interact' && this.action !== 'write' && this.action !== 'wash' && this.action !== 'fish' && this.action !== 'reel' && this.action !== 'mine' && this.action !== 'climb' && this.action !== 'crank' && this.action !== 'ride') this.applyVisible();
+    if (this.action !== 'interact' && this.action !== 'write' && this.action !== 'wash' && this.action !== 'fish' && this.action !== 'reel' && this.action !== 'mine' && this.action !== 'climb' && this.action !== 'crank' && this.action !== 'ride') this.applyVisible(); else if (this.fork) this.fork.visible = false;
     if (this.action !== 'cast') { const cr = this.staff.getObjectByName('crystal') as THREE.Mesh; const m = cr.material as THREE.MeshStandardMaterial; m.emissive.setHex(0x3fa8ff); m.emissiveIntensity = 1.2 + Math.sin(this.bobT * 2) * 0.3; }
     // spent brass falls out of view
     for (const s of [...this.shells]) { s.life -= dt; s.v.y -= 2.4 * dt; s.m.position.addScaledVector(s.v, dt); s.m.rotation.x += dt * 14; s.m.rotation.z += dt * 9; if (s.life <= 0) { s.m.visible = false; this.shells.splice(this.shells.indexOf(s), 1); } }

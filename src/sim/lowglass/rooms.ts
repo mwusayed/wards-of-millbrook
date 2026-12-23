@@ -1,6 +1,7 @@
 // The Weight of Rain, B02: what a room is, and whether it is fit to walk into. Pure geometry in metres, local to the room: origin
 // at the floor's centre, north is -Z, east is +X. The render side (render/lowglass/room.ts) builds one room at a time from these.
 import type { GameState } from '../state';
+import type { Pipe, Seam } from './fork';
 export type RoomId = 'Z1' | 'Z2' | 'Z3' | 'Z4' | 'Z5' | 'Z6' | 'Z7';
 export interface Box2 { minX: number; maxX: number; minZ: number; maxZ: number; h: number }
 /** `part` names a box that can move or go (a gate); the others never change. */
@@ -14,7 +15,7 @@ export interface Lip { id: string; top: Box2; dir: [number, number] }
 /** A fixed hauling line (TR2) between two cleats: where you stand, how high, and the ring overhead. */
 export interface Cleat { at: [number, number]; y: number; ring: [number, number, number] }
 export interface Line { id: string; name: string; a: Cleat; b: Cleat }
-export interface RoomDef { lips?: Lip[]; lines?: Line[]; id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
+export interface RoomDef { lips?: Lip[]; lines?: Line[]; seams?: Seam[]; pipes?: Pipe[]; id: RoomId; name: string; size: [number, number]; height: number; entry: string; pads: Pad[]; doors: Door[]; sockets: Socket[]; solids: Solid[]; refuge: Box2[] }
 
 export const BODY_R = 0.35;
 const gap = (b: Box2, x: number, z: number) => Math.hypot(x - Math.max(b.minX, Math.min(x, b.maxX)), z - Math.max(b.minZ, Math.min(z, b.maxZ)));

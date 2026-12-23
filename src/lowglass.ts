@@ -10,6 +10,9 @@ import { MAT, M } from './render/world';
 import { Controller } from './sim/lowglass/controller';
 import { Travel, planLip, planLine, LIP, LINE, type Feet, type Ground, type Plan, type Out, type P3 } from './sim/lowglass/travel';
 import { travelPose } from './render/lowglass/presentation';
+import { ForkFx } from './render/lowglass/effects';
+import { BankStrip, type BankView } from './ui/lowglass';
+import { Fork, TECHS, tech, known, loaned, hasFork, techCost, soundRange, refuse, sounding, pickRing, SOUND, HAUL, type Aim, type Pipe, type Ring, type Seam, type TechId, type Why } from './sim/lowglass/fork';
 import { EventLog } from './sim/lowglass/events';
 import { RoomStage, plainView, STAGE, type Builder } from './render/lowglass/room';
 import type { RoomDef, RoomId, Box2, Line } from './sim/lowglass/rooms';
@@ -26,12 +29,21 @@ export interface Host {
   letGo(): void;
   save(): void; sound(name: string): void;
   /** First-person hands: play an action for this many seconds, or let go (null). */
-  hands(a: 'climb' | 'crank' | 'ride' | null, seconds?: number): void;
+  hands(a: 'climb' | 'crank' | 'ride' | 'tap' | 'draw' | null, seconds?: number): void;
+  /** What is in hand, and putting it back: the slot and whether it is holstered. Null takes the fork in hand instead. */
+  held(): { slot: string; holstered: boolean }; hold(h: { slot: string; holstered: boolean } | null): void;
+  /** Where you aim from (the simulation's own eye, never the drawn camera) and which way. The hand, for drawing only. */
+  aim(): { eye: THREE.Vector3; dir: THREE.Vector3; from: THREE.Vector3 }; hand(): THREE.Vector3;
+  /** Ticks before the staff or revolver could act again, and starting that breath. */
+  breath(): number; breathe(ticks: number): void;
+  key(a: string): string; busy(): boolean; bot(): boolean;
   landed(impact: number): void;
 }
 /** What the player is doing this tick, read from the replayable keys: jump held, any movement key held. */
 export interface Input { jump: boolean; move: boolean }
-const WHY: Record<string, string> = { tired: 'You are too winded to pull yourself up.', blocked: 'Something is in the way.', occupied: 'Someone is standing where you would land.', far: 'Stand by one end of the line.', line: 'This line is not fit to use.' };
+const WHY: Record<string, string> = { target: 'No ring there. Aim at a ring over a line.', body: 'Your body has nothing left to burn. Eat before you cast again.', tired: 'You are too winded to pull yourself up.', blocked: 'Something is in the way.', occupied: 'Someone is standing where you would land.', far: 'Stand by one end of the line.', line: 'This line is not fit to use.' };
+/** Things to sound outside the works (the mill siding), in world metres, and where the borrowed fork may be used. */
+export interface OutsideSite { at: [number, number]; near: number; seams: Seam[]; pipes: Pipe[] }
 /** A room the chapter can open: its plan, what stands in it now, and how to build it. */
 export interface RoomEntry { def: RoomDef; solids(s: GameState): Box2[]; build: Builder }
 
@@ -40,6 +52,10 @@ export class Lowglass {
   readonly events = new EventLog();
   readonly stage: RoomStage;
   readonly travel = new Travel();
+  readonly fork = new Fork(); readonly fx: ForkFx; private strip: BankStrip | null = null;
+  siding: OutsideSite | null = null;
+  /** Called when a sounding lands, with what it found, so a mechanism can answer it. */
+  onSound: ((found: Seam[]) => void) | null = null;
   private floor: P3 = [0, 0, 0]; private was: Input = { jump: false, move: false }; private lost = false; private pay: () => string | null = () => null; private onRide: ((o: Out) => void) | null = null;
   readonly rooms: Partial<Record<RoomId, RoomEntry>> = {};
   /** The builder for a room with no look of its own yet (labelled proxy boxes). */
@@ -51,7 +67,7 @@ export class Lowglass {
   private safe = '';
   /** The last thing that went wrong, for the diagnostic line and tests. Bounded to one, never saved. */
   trouble: string | null = null;
-  constructor(private h: Host) { this.stage = new RoomStage(h.world); }
+  constructor(private h: Host) { this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); }
 
   get room(): RoomId | null { return this.stage.live?.def.id ?? null; }
   get inside() { return !!this.stage.live; }
@@ -68,11 +84,11 @@ export class Lowglass {
     const gen = this.ctl.begin(); this.ctl.claim('door'); this.h.letGo();
     this.h.fade(text, 900, () => {
       if (this.ctl.generation !== gen) return;      // a load or a fall came first
-      this.from = out; this.place(p, pad); this.ctl.release('door'); this.h.save();
+      this.from = out; this.put(p, pad); this.ctl.release('door'); this.h.save();
     });
     return true;
   }
-  private place(p: Parameters<RoomStage['commit']>[0], pad: string) {
+  private put(p: Parameters<RoomStage['commit']>[0], pad: string) {
     this.clearThreats(); this.events.clear();
     this.stage.commit(p, this.ctl.generation); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
     this.stand(pad);
@@ -91,7 +107,9 @@ export class Lowglass {
     if (was && this.h.world.dungeon === 'lowglass') { this.h.world.setDungeon(null); this.h.enemies.nav?.maps.invalidate(); }
   }
   /** Something bigger takes over (a fall, a load, a door): every command, line and cast in hand is gone, and the body is free. */
-  interrupt() { this.ctl.begin(); this.travel.clear(); this.onRide = null; this.h.hands(null); }
+  interrupt() { this.ctl.begin(); this.travel.clear(); this.onRide = null; this.fork.cancel(); this.fx.clear(); this.h.hands(null); }
+  /** A load or a new game: out of the works, the fork away, nothing cooling. */
+  reset() { this.drop(); this.putAway(); this.fork.reset(); this.hud(); }
   /** A menu opened or the window lost focus: on the next tick, let go of anything that has not taken yet. */
   lose() { this.lost = true; }
   private clearThreats() { this.h.enemies.clearTag('lg'); }
@@ -107,12 +125,15 @@ export class Lowglass {
     if (r.kind !== 'visit') { this.trouble = r.kind === 'bad' ? 'saved visit: ' + r.why : 'saved visit: a newer version'; return; }
     const e = this.rooms[r.visit.safe.room as RoomId]!, s = this.h.s(); if (!P.eligible(s)) { this.trouble = 'saved visit: the chapter is closed'; return; }
     const p = this.stage.prepare(e.def, e.solids(s), r.visit.safe.pad, e.build); if (!p.ok) { this.trouble = p.why; return; }
-    this.ctl.begin(); this.from = { at: r.visit.outside, yaw: r.visit.yaw }; this.place(p, r.visit.safe.pad);
+    this.ctl.begin(); this.from = { at: r.visit.outside, yaw: r.visit.yaw }; this.put(p, r.visit.safe.pad);
   }
 
   // ───────────── every tick ─────────────
   tick(inp: Input) {
-    const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; if (!l) return; const b = this.h.player;
+    const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
+    if (lost) this.fork.cancel(); if (this.fork.open && this.h.bot()) this.putAway();
+    if (this.fork.due(this.h.tick())) this.land();
+    if (!l) return;
     this.events.sweep(this.h.tick());
     if (this.travel.plan) { this.ride(inp, was, lost); return; }
     if (this.holds) return;
@@ -146,6 +167,70 @@ export class Lowglass {
     if (o.end) { this.h.say('lgTravel', `${WHY[o.why ?? ''] ?? o.why} ${o.end === 'let go' ? 'You let go. Nothing spent.' : 'You are back on your feet.'}`, 'explore', 2, 0); if (o.end === 'let go' && p.kind === 'lip') b.onGround = false; else b.onGround = true; }
     if (o.done) { const then = this.onRide; this.free(!!o.end); then?.(o); }
   }
+  // ───────────── the fork ─────────────
+  /** A press the chapter wants. True: it is dealt with. */
+  press(a: string): boolean {
+    if (this.holds) return true;
+    if (a === 'forkBank') { this.bank(); return true; }
+    if (this.fork.casting) { if (a === 'dodge' || a === 'holster' || a.startsWith('slot')) { this.fork.cancel(); this.h.hands(null); } else if (a === 'attack' || a === 'melee' || a === 'reload') return true; }
+    if (!this.fork.open) return false;
+    const n = /^slot(\d)$/.exec(a); if (n) { const s = this.h.s(), at = this.place(), id = TECHS[+n[1] - 1]; if (this.fork.pick(s, +n[1], at)) this.h.sound('ui'); else this.h.say('lgLocked' + n[1], this.fork.why(s, id, at)!, 'magic', 2, 1); this.hud(); return true; }
+    if (a === 'attack') { this.cast(); return true; }
+    if (a === 'holster') { this.fork.toggle(this.h.held()); this.h.hold({ slot: this.h.held().slot, holstered: true }); this.hud(); return true; }
+    return a === 'reload';
+  }
+  private bank() {
+    const s = this.h.s(); if (this.h.busy()) return; if (!this.fork.open && !hasFork(s)) { this.h.say('lgNoFork', 'You have no fork to take out.', 'magic', 1, 3); return; }
+    const back = this.fork.toggle(this.h.held()); this.h.hold(back); this.h.hands(null); if (!known(s, this.fork.tech)) this.fork.tech = 'MX01'; this.h.sound('ui'); this.hud();
+  }
+  putAway() { if (!this.fork.open) return; const back = this.fork.toggle(this.h.held()); this.h.hold(back); this.hud(); }
+  get forkOut() { return this.fork.open; }
+  private place() { const q = this.siding, b = this.h.player.pos; return { siding: !this.inside && !!q && Math.hypot(b.x - q.at[0], b.z - q.at[1]) <= q.near }; }
+  /** The eye and the look, in the metres of wherever you are: the room's own inside, the world's outside. */
+  private aim(): Aim { const { eye, dir, from } = this.h.aim(), [ox, oz] = this.origin; return { eye: [eye.x - ox, eye.y, eye.z - oz], dir: [dir.x, dir.y, dir.z], hand: [from.x - ox, from.y, from.z - oz] }; }
+  private get origin(): [number, number] { return this.inside ? [STAGE.x, STAGE.z] : [0, 0]; }
+  private around(): Box2[] { if (this.stage.live) return [...this.stage.live.boxes.keys()]; const p = this.h.player.pos, R = 16; return this.h.world.colliders.filter(b => b.maxX > p.x - R && b.minX < p.x + R && b.maxZ > p.z - R && b.minZ < p.z + R); }
+  private rings(): Ring[] { return (this.stage.live?.def.lines ?? []).flatMap(l => [{ id: l.id + ':a', at: l.a.ring, line: l.id, end: 'a' as const }, { id: l.id + ':b', at: l.b.ring, line: l.id, end: 'b' as const }]); }
+  /** The line the reticle is on, planned from where you stand, or the first thing wrong with it. */
+  private haul(): { line: Line; why: Why | null } | null {
+    const hit = pickRing(this.aim(), this.rings(), this.around()); if (!hit) return null; const line = this.stage.live!.def.lines!.find(l => l.id === hit.ring.line)!;
+    if (!hit.clear) return { line, why: 'blocked' }; const f = this.feet(), end = hit.ring.end === 'a' ? line.a : line.b, p = planLine(f, line, 'cast', this.ground());
+    if (!p.ok) return { line, why: p.why as Why }; return { line, why: Math.hypot(p.plan.to[0] - end.at[0], p.plan.to[2] - end.at[1]) < 0.01 ? null : 'far' };
+  }
+  private refusal(id: TechId): Why | null { const h = id === 'MX02' ? this.haul() : null; return refuse(this.h.s(), id, { owned: !this.fork.why(this.h.s(), id, this.place()), target: id !== 'MX02' || !!h, line: h?.why ?? null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); }
+  private tell(id: TechId, w: Why) {
+    const s = this.h.s(), t = tech(id); this.h.sound('dry');
+    this.h.say('lgCast' + w, w === 'owned' ? this.fork.why(s, id, this.place())! : w === 'mana' ? `${t.name} takes ${techCost(s, id)} mana. You have ${Math.floor(s.mana)}.` : w === 'cooldown' ? `${t.name} is not ready (${(this.fork.readyIn(id, this.h.tick()) / 30).toFixed(1)} s).` : WHY[w] ?? w, 'magic', 2, 1);
+  }
+  private cast() {
+    const id = this.fork.tech; if (this.fork.casting || this.h.busy()) return; const w = this.refusal(id); if (w) { this.tell(id, w); return; }
+    if (id === 'MX02') { const line = this.haul()!.line, from = this.h.hand(), end = pickRing(this.aim(), this.rings(), this.around())!.ring.at; const why = this.line(line, 'cast', () => this.payFor(id, true)); if (why) { this.tell(id, why as Why); return; } this.h.hands('draw', LINE.cast / 30); this.h.sound('rope'); this.fx.taut(from, new THREE.Vector3(end[0] + STAGE.x, end[1], end[2] + STAGE.z), this.h.now() + (LINE.cast + LINE.ride) / 30); return; }
+    if (this.fork.begin(id, this.h.tick())) this.h.hands('tap', (tech(id).startup + 9) / 30);
+  }
+  /** Pay at the moment it lands. A reason: nothing is taken. */
+  private payFor(id: TechId, useful: boolean): string | null { const s = this.h.s(), w = refuse(s, id, { owned: !this.fork.why(s, id, this.place()), target: true, line: null, ready: Math.max(this.fork.readyIn(id, this.h.tick()), this.h.breath()) }); if (w) { this.tell(id, w); return w; } this.fork.pay(s, id, useful); this.fork.settled(id, this.h.tick()); this.h.breathe(9); return null; }
+  /** Sounding lands: what it reaches shows for five seconds. It opens nothing, wakes nobody and takes nothing. */
+  private land() {
+    const s = this.h.s(), a = this.aim(), l = this.stage.live, here = this.place().siding ? this.siding! : null, range = soundRange(s);
+    const found = sounding(a, l ? l.def.seams ?? [] : here?.seams ?? [], l ? l.def.pipes ?? [] : here?.pipes ?? [], this.around(), range);
+    const fresh = found.filter(q => !P.marked(s, q.id)), b = this.h.player.pos, foe = this.h.enemies.list.some(e => e.alive && Math.hypot(e.pos.x - b.x, e.pos.z - b.z) <= range);
+    if (this.payFor('MX01', fresh.length > 0 || foe)) return; for (const q of fresh) P.mark(s, q.id);
+    const [ox, oz] = this.origin; this.h.sound('knocks'); this.fx.sound(this.h.hand(), this.h.aim().dir, this.h.now(), range); this.fx.reveal(found.map(q => new THREE.Vector3(q.at[0] + ox, q.at[1], q.at[2] + oz)), this.h.now() + SOUND.show / 30);
+    const t = found.find(q => q.trace), first = found[0];
+    this.h.say('lgSound', t ? `Three clicks go out and something answers: ${t.trace!.join(', ')}. ${t.text}` : first ? `Three clicks. ${first.text}${found.length > 1 ? ` (${found.length} things answer)` : ''}` : 'Three clicks go out. Nothing here answers.', 'magic', 2, 0);
+    this.onSound?.(found);
+  }
+  /** The bank in the hotbar's place, with a line about what the reticle is on. */
+  hud() {
+    if (!this.fork.open) { this.strip?.show(null); return; } const s = this.h.s(), at = this.place(), tk = this.h.tick(), id = this.fork.tech; let hint = '', bad = false;
+    const own = this.fork.why(s, id, at); if (own) { hint = own; bad = true; }
+    else if (id === 'MX02') { const h = this.haul(); if (!h) hint = 'Haul: aim at the ring over the far end of a line'; else { const w = h.why ?? (this.refusal('MX02') as Why | null); hint = w ? `${h.line.name}: ${w === 'mana' ? `needs ${techCost(s, 'MX02')} mana` : w === 'cooldown' ? 'getting your breath back' : (WHY[w] ?? w)}` : `${h.line.name}: clear. Click to haul yourself across`; bad = !!w; } }
+    else if (id === 'MX01') hint = loaned(s) ? 'Sounding: point the borrowed fork at the siding and click' : 'Sounding: click, and what is hollow answers';
+    const v: BankView = { title: loaned(s) ? 'Borrowed fork' : 'Rain fork', away: `${this.h.key('forkBank')}: put away`, hint: this.holds ? '' : hint, bad, cast: this.fork.progress(tk), slots: TECHS.map((t, i) => { const why = this.fork.why(s, t, at), k = known(s, t) || (loaned(s) && t === 'MX01'), cd = this.fork.readyIn(t, tk); return { key: this.h.key('slot' + (i + 1)), name: tech(t).name, sub: k ? `${techCost(s, t)} mana\n${tech(t).kcal} kcal` : `with ${tech(t).unlock}`, sel: t === id, off: !!why || s.mana < techCost(s, t), locked: !k, cool: Math.min(1, cd / tech(t).cooldown) }; }) };
+    (this.strip ??= new BankStrip()).show(v);
+  }
+  /** Each drawn frame. */
+  draw(view: THREE.Quaternion) { if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }
   private free(hands = true) { this.travel.clear(); this.onRide = null; this.ctl.release('travel'); if (hands) this.h.hands(null); }
   /** The third-person body while the chapter moves it. */
   pose() { return travelPose(this.travel, this.h.now()); }

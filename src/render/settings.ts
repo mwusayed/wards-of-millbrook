@@ -1,8 +1,9 @@
 // Graphics, audio and control settings, stored per browser. Applied without reloading the page.
+import { LOWGLASS } from '../sim/lowglass/switch';
 export type Action =
   | 'forward' | 'back' | 'left' | 'right' | 'jump' | 'sprint' | 'dodge' | 'interact' | 'reload' | 'melee' | 'holster' | 'view'
   | 'quickEat' | 'inventory' | 'journal' | 'map' | 'lantern' | 'slot1' | 'slot2' | 'slot3' | 'slot4' | 'slot5' | 'slot6'
-  | 'turnLeft' | 'turnRight' | 'lookUp' | 'lookDown' | 'autoWalk';
+  | 'turnLeft' | 'turnRight' | 'lookUp' | 'lookDown' | 'autoWalk' | 'forkBank';
 export const ACTIONS: { id: Action; label: string }[] = [
   { id: 'forward', label: 'Move forward' }, { id: 'back', label: 'Move back' }, { id: 'left', label: 'Step left' }, { id: 'right', label: 'Step right' },
   { id: 'autoWalk', label: 'Auto-walk (on / off)' },
@@ -14,12 +15,21 @@ export const ACTIONS: { id: Action; label: string }[] = [
   { id: 'inventory', label: 'Pack' }, { id: 'journal', label: 'Journal' }, { id: 'map', label: 'Map' }, { id: 'lantern', label: 'Lantern' },
   { id: 'slot1', label: 'Revolver' }, { id: 'slot2', label: 'Firebolt' }, { id: 'slot3', label: 'Frost Shard' }, { id: 'slot4', label: 'Stone Ward' }, { id: 'slot5', label: 'Mend' }, { id: 'slot6', label: 'Spark' },
 ];
-export const DEFAULT_BINDINGS: Record<Action, string> = {
+/** The Weight of Rain's one new key. Listed last, and only in a build that has the chapter, so an ordinary build keeps its list. */
+if (LOWGLASS.enabled) ACTIONS.push({ id: 'forkBank', label: 'Rain fork (out / away)' });
+export const DEFAULT_BINDINGS = {
   forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', dodge: 'KeyC', interact: 'KeyE', reload: 'KeyR', melee: 'KeyF',
   holster: 'KeyH', view: 'KeyV', quickEat: 'KeyQ', inventory: 'Tab', journal: 'KeyJ', map: 'KeyM', lantern: 'KeyL',
   slot1: 'Digit1', slot2: 'Digit2', slot3: 'Digit3', slot4: 'Digit4', slot5: 'Digit5', slot6: 'Digit6',
   turnLeft: 'ArrowLeft', turnRight: 'ArrowRight', lookUp: 'ArrowUp', lookDown: 'ArrowDown', autoWalk: 'KeyX',
-};
+  ...(LOWGLASS.enabled ? { forkBank: 'KeyB' } : {}),
+} as Record<Action, string>;
+/** A key someone already gave to another action is left with it: a new action takes the first free one of these instead. */
+const SPARE = ['KeyB', 'KeyG', 'KeyN', 'KeyT', 'KeyY', 'KeyU', 'KeyO', 'KeyP', 'KeyK', 'KeyZ'];
+export function withNewKeys(b: Record<string, string>, had: Record<string, string>): Record<Action, string> {
+  if (!LOWGLASS.enabled || had.forkBank) return b as Record<Action, string>;
+  const used = new Set(Object.entries(b).filter(([k]) => k !== 'forkBank').map(([, v]) => v)); return { ...b, forkBank: SPARE.find(k => !used.has(k)) ?? 'KeyB' } as Record<Action, string>;
+}
 /** Human name for a KeyboardEvent.code. */
 export function keyName(code: string): string {
   if (!code) return '—';
@@ -55,6 +65,6 @@ export interface Settings {
 export const DEFAULTS: Settings = { resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';
 export function loadSettings(): Settings {
-  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: { ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) } }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }
+  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: withNewKeys({ ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) }, o.bindings ?? {}) }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }
 }
 export function saveSettings(s: Settings) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } }

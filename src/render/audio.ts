@@ -92,6 +92,9 @@ export class Sfx {
   eat() { for (let i = 0; i < 4; i++) setTimeout(() => this.noise(2500 + Math.random() * 1500, 2, 0.15, 0.05), i * 260); }
   water() { for (let i = 0; i < 6; i++) setTimeout(() => this.tone(600 + Math.random() * 600, 300, 0.06, 0.12, 'sine'), i * 90); }
   coin() { this.tone(2400, 2300, 0.15, 0.25, 'triangle'); setTimeout(() => this.tone(3100, 3000, 0.12, 0.3, 'triangle'), 90); }
+  /** The rain fork: three wooden clicks, a rope drawn tight. */
+  knocks(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => { this.noise(900 - i * 120, 6, 0.4, 0.05, 'bandpass', 0.002); this.tone(420 - i * 40, 300 - i * 30, 0.16, 0.07, 'triangle', 0.002); }, i * 170); }
+  rope() { this.noise(700, 5, 0.3, 0.3, 'bandpass', 0.05); setTimeout(() => this.noise(1100, 7, 0.22, 0.16, 'bandpass', 0.02), 200); }
   ui() { this.tone(900, 800, 0.08, 0.05, 'triangle'); }
   scribble() { for (let i = 0; i < 5; i++) setTimeout(() => this.noise(4000, 3, 0.07, 0.07), i * 120); }
   good() { this.tone(660, 660, 0.12, 0.15, 'triangle'); setTimeout(() => this.tone(990, 990, 0.12, 0.2, 'triangle'), 110); }

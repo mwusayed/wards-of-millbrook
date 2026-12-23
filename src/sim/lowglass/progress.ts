@@ -7,6 +7,7 @@
 //   lg:paid:<job>          the day a job's grant was applied (fact, crowns and receipt are one transaction)
 //   lg:mechanism:<PUxx>    a mechanism's settled state: a small enum or a legal bit mask
 //   lg:account|margin|outlet  a permanent choice (1…)
+//   lg:mark:<name>         the day something was first found or read
 //   lg:m12seen             only when a finished Charter carries no date: the day it was first seen here
 // Days are stored as max(1, day), so day 0 still reads as set. Every number is checked when it is read: anything not finite,
 // not whole or out of range reads as null ("cannot be trusted"), never as a guess.
@@ -73,6 +74,9 @@ export function setMechanism(s: GameState, id: string, v: number) {
 // ───────────── steps, facts and the one grant ─────────────
 export const fact = (s: GameState, name: string): number => read(s, 'fact:' + name) ?? 0;
 export const paid = (s: GameState, id: string): number => read(s, 'paid:' + id) ?? 0;
+/** Something found once and kept (a seam sounded, a mark read): true the first time only. */
+export function mark(s: GameState, id: string): boolean { const k = 'mark:' + id; if (read(s, k)) return false; put(s, k, stamp(s)); return true; }
+export const marked = (s: GameState, id: string): number => read(s, 'mark:' + id) ?? 0;
 export const stepDay = (s: GameState, id: string, n: number): number => read(s, `step:${id}:${n}`) ?? 0;
 const metBy = (s: GameState, r: string) => r === 'M12' ? !!finale(s) : !!fact(s, spec(r)?.fact ?? '');
 /** The first requirement of a job that is not met yet, or null. */

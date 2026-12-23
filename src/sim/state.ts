@@ -709,6 +709,13 @@ export function regenMana(s: GameState, dt: number) {
   s.mana += gain;
   s.needs.hydration = clampNeed('hydration', s.needs.hydration - gain * ml);
 }
+/** What any cast takes from you: mana (already worked out), food (less with a sweet tooth, never below nothing) and a lesson. */
+export function spendCast(s: GameState, mana: number, kcal: number, xp: number) {
+  s.mana -= mana;
+  s.needs.calories = clampNeed('calories', s.needs.calories - kcal * (buffActive(s, 'sweetTooth') ? 0.75 : 1));
+  if (xp > 0) addXp(s, 'spellcraft', xp);
+  count(s, 'casts'); s.recent.lastCastMin = s.minutes;
+}
 export type CastResult = { ok: true; heal?: number } | { ok: false; why: 'cooldown' | 'mana' | 'body' };
 /** Cast a spell: pays mana and calories, starts its cooldown. Heal restores health up to max (wounds still cap it). */
 export function castSpell(s: GameState, id: SpellId): CastResult {
@@ -718,12 +725,8 @@ export function castSpell(s: GameState, id: SpellId): CastResult {
   const cost = manaCost(s, id);
   if (s.mana < cost) return { ok: false, why: 'mana' };
   if (s.needs.calories <= 0) { log(s, 'Your body has nothing left to burn. Eat before you cast again.', 'warn'); return { ok: false, why: 'body' }; }
-  const kcal = sp.kcal * (buffActive(s, 'sweetTooth') ? 0.75 : 1);
-  s.mana -= cost;
-  s.needs.calories = clampNeed('calories', s.needs.calories - kcal);
-  addXp(s, 'spellcraft', id === 'heal' ? 4 : 3); count(s, 'casts');
+  spendCast(s, cost, sp.kcal, id === 'heal' ? 4 : 3);
   s.spellReadyAt[id] = s.rt + sp.cooldown;
-  s.recent.lastCastMin = s.minutes;
   if (id === 'heal') {
     const starving = s.needs.calories < B.T.starving;
     const amt = B.HEAL_AMOUNT * (starving ? B.HEAL_STARVING_MULT : 1) * (1 + 0.03 * level(s, 'medicine'));
@@ -913,7 +916,9 @@ export function removeTrait(s: GameState, t: TraitId) { s.traits = s.traits.filt
 /** Add to a lifetime tally and return the new value. Keys starting "today:" reset each morning. */
 export function count(s: GameState, key: string, by = 1): number { return (s.counters[key] = (s.counters[key] ?? 0) + by); }
 export const tally = (s: GameState, key: string) => s.counters[key] ?? 0;
-export function manaCost(s: GameState, id: SpellId): number { return Math.round(B.SPELLS[id].mana * (1 - 0.02 * level(s, 'spellcraft')) * (id === 'spark' && s.charm === 'charmCopper' ? 0.75 : 1) * 10) / 10; }
+export function manaCost(s: GameState, id: SpellId): number { return manaFor(s, B.SPELLS[id].mana, id === 'spark' && s.charm === 'charmCopper' ? 0.75 : 1); }
+/** What a nominal mana price comes to with your spellcraft (2% off a level), to a tenth. Shared with the rain fork (sim/lowglass/fork.ts). */
+export function manaFor(s: GameState, nominal: number, k = 1): number { return Math.round(nominal * (1 - 0.02 * level(s, 'spellcraft')) * k * 10) / 10; }
 /** Multiplier on spell damage from skill and traits. */
 export function spellPower(s: GameState): number { return (1 + 0.03 * level(s, 'spellcraft')) * (hasTrait(s, 'wardTouched') ? 1.15 : 1); }
 export function revolverDamage(s: GameState, target?: string, silver = false): number {
