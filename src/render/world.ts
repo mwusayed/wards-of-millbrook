@@ -687,8 +687,8 @@ export class World {
   /** v0.8: King Orm's second phase: the chamber goes nearly black. */
   barrowDark = false;
   dungeonAtmosphere() {
-    this.sun.intensity = 0.05; this.hemi.intensity = this.dungeon === 'chapel' ? 0.42 : this.dungeon === 'mine' ? 0.34 : this.dungeon === 'barrow' ? (this.barrowDark ? 0.08 : 0.34) : this.dungeon === 'seacave' ? 0.36 : this.dungeon === 'lowglass' ? 0.62 : 0.38;
-    const c = this.dungeon === 'chapel' ? [0.02, 0.04, 0.045] : this.dungeon === 'mine' ? [0.03, 0.026, 0.02] : this.dungeon === 'barrow' ? [0.012, 0.014, 0.018] : this.dungeon === 'seacave' ? [0.012, 0.026, 0.03] : this.dungeon === 'lowglass' ? [0.075, 0.08, 0.082] : [0.02, 0.025, 0.035];
+    this.sun.intensity = 0.05; this.hemi.intensity = this.dungeon === 'chapel' ? 0.42 : this.dungeon === 'mine' ? 0.34 : this.dungeon === 'barrow' ? (this.barrowDark ? 0.08 : 0.34) : this.dungeon === 'seacave' ? 0.36 : this.dungeon === 'lowglass' ? 0.85 : 0.38;
+    const c = this.dungeon === 'chapel' ? [0.02, 0.04, 0.045] : this.dungeon === 'mine' ? [0.03, 0.026, 0.02] : this.dungeon === 'barrow' ? [0.012, 0.014, 0.018] : this.dungeon === 'seacave' ? [0.012, 0.026, 0.03] : this.dungeon === 'lowglass' ? [0.1, 0.108, 0.112] : [0.02, 0.025, 0.035];
     (this.scene.background as THREE.Color).setRGB(c[0], c[1], c[2]); (this.scene.fog as THREE.Fog).color.setRGB(c[0], c[1], c[2]);
   }
   /** Sort everything the builders put in the scene into region groups (by where it is), so whole areas

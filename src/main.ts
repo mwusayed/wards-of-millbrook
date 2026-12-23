@@ -910,6 +910,7 @@ function travelBlock(): string {
 }
 function openMap() {
   if (busy()) return;
+  if (lowglass?.inside) { lowglass.play.sketch(); return; }
   if (world.dungeon) { feed.push(s, 'noMap', 'No map of this place. Find your own way.', 'explore', 1, 5); return; }
   const marks: MapMark[] = [];
   marks.push({ x: world.places.home.x - 6, z: world.places.home.z, label: 'Home', color: '#bfe39e', shape: 'square' });
@@ -1404,6 +1405,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
   key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
+  modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
 }) : null;
 if (lowglass) { for (const why of surveyStage(world)) console.error('lowglass: ' + why); vm.addFork(makeFork()); player.model.handRSlot.add(forkTP); forkTP.position.y = 0.05; }
@@ -2486,7 +2488,7 @@ function drawFrame(dt: number, render: boolean) {
   for (const p of [...puffs]) { p.life -= dt; p.mesh.scale.multiplyScalar(1 + dt * 4); (p.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, p.life * 2.5); if (p.life <= 0) { world.scene.remove(p.mesh); (p.mesh.material as THREE.Material).dispose(); puffs.splice(puffs.indexOf(p), 1); } }
   healGlow = Math.max(0, healGlow - dt);
   if (world.showerDrops.visible) { const a = world.showerDrops.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 5; if (y < 0) y += 2.1; a.setY(i, y); } a.needsUpdate = true; }
-  lowglass?.draw(camera.getWorldQuaternion(smokeQ));
+  lowglass?.draw(camera.getWorldQuaternion(smokeQ), dt);
   hudT -= dt; feedT -= dt;
   if (hudT <= 0 && started) { hudT = 0.1; updateHud(); }
   if (feedT <= 0 && started && !s.gameover) { feedT = 1; hud.feed(feed.lines, s.minutes); }

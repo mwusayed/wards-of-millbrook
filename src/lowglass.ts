@@ -12,6 +12,7 @@ import { Travel, planLip, planLine, LIP, LINE, type Feet, type Ground, type Plan
 import { travelPose } from './render/lowglass/presentation';
 import { ForkFx } from './render/lowglass/effects';
 import { BankStrip, type BankView } from './ui/lowglass';
+import { Play } from './lowglass_play';
 import { Fork, TECHS, tech, known, loaned, hasFork, techCost, soundRange, refuse, sounding, pickRing, SOUND, HAUL, type Aim, type Pipe, type Ring, type Seam, type TechId, type Why } from './sim/lowglass/fork';
 import { EventLog } from './sim/lowglass/events';
 import { RoomStage, plainView, STAGE, type Builder } from './render/lowglass/room';
@@ -37,6 +38,8 @@ export interface Host {
   /** Ticks before the staff or revolver could act again, and starting that breath. */
   breath(): number; breathe(ticks: number): void;
   key(a: string): string; busy(): boolean; bot(): boolean;
+  /** Open a panel the game's own way (Esc closes it); `mount` gets the panel and a function that closes it. */
+  modal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void): void;
   landed(impact: number): void;
 }
 /** What the player is doing this tick, read from the replayable keys: jump held, any movement key held. */
@@ -67,7 +70,9 @@ export class Lowglass {
   private safe = '';
   /** The last thing that went wrong, for the diagnostic line and tests. Bounded to one, never saved. */
   trouble: string | null = null;
-  constructor(private h: Host) { this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); }
+  /** The chapter's places, machines and people (src/lowglass_play.ts). */
+  readonly play: Play;
+  constructor(readonly h: Host) { this.stage = new RoomStage(h.world); this.fx = new ForkFx(h.world.scene); this.play = new Play(this); }
 
   get room(): RoomId | null { return this.stage.live?.def.id ?? null; }
   get inside() { return !!this.stage.live; }
@@ -90,7 +95,7 @@ export class Lowglass {
   }
   private put(p: Parameters<RoomStage['commit']>[0], pad: string) {
     this.clearThreats(); this.events.clear();
-    this.stage.commit(p, this.ctl.generation); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
+    this.stage.commit(p, this.ctl.generation); this.play.entered(); this.h.world.setDungeon('lowglass'); this.h.world.roomName = p.def.name; this.h.world.roomCeiling = p.def.height; this.h.enemies.nav?.maps.invalidate();
     this.stand(pad);
   }
   private stand(pad: string) { const a = this.stage.live!.def.pads.find(q => q.id === pad)!, b = this.h.player; b.pos.copy(this.stage.point(...a.at)); b.vy = 0; b.onGround = true; b.yaw = a.yaw; b.pitch = 0; this.safe = pad; }
@@ -133,6 +138,7 @@ export class Lowglass {
     const l = this.stage.live, was = this.was; this.was = inp; const lost = this.lost; this.lost = false; const b = this.h.player;
     if (lost) this.fork.cancel(); if (this.fork.open && this.h.bot()) this.putAway();
     if (this.fork.due(this.h.tick())) this.land();
+    this.play.tick();
     if (!l) return;
     this.events.sweep(this.h.tick());
     if (this.travel.plan) { this.ride(inp, was, lost); return; }
@@ -230,7 +236,7 @@ export class Lowglass {
     (this.strip ??= new BankStrip()).show(v);
   }
   /** Each drawn frame. */
-  draw(view: THREE.Quaternion) { if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }
+  draw(view: THREE.Quaternion, dt: number) { this.play.draw(this.h.now(), dt); if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }
   private free(hands = true) { this.travel.clear(); this.onRide = null; this.ctl.release('travel'); if (hands) this.h.hands(null); }
   /** The third-person body while the chapter moves it. */
   pose() { return travelPose(this.travel, this.h.now()); }
@@ -238,9 +244,9 @@ export class Lowglass {
   use(it: Interactable): boolean {
     const l = this.stage.live, m = /^lg_line_(.+)_[ab]$/.exec(it.id), ln = m && l?.def.lines?.find(q => q.id === m[1]);
     if (ln) { const why = this.line(ln, 'crank'); if (why) this.h.say('lgLine', WHY[why] ?? why, 'explore', 2, 1); return true; }
-    const d = l?.def.doors.find(q => q.id === it.id); if (!d) return false;
-    if (d.open && !d.open(this.h.s())) { this.h.say('lgShut', d.shut ?? 'It does not move.', 'explore', 2, 3); return true; }
-    if (d.to.room === 'Z0') this.leave('You climb back toward the daylight…'); else this.enter(d.to.room, d.to.pad, 'You go through…');
+    const d = l?.def.doors.find(q => q.id === it.id); if (!d) return this.play.use(it.id);
+    if (d.open && !d.open(this.h.s())) { this.h.say('lgShut', d.shut ?? 'It does not move.', 'explore', 2, 3); this.h.sound('dry'); return true; }
+    if (d.to.room === 'Z0') this.leave('You climb back toward the daylight…'); else if (!this.rooms[d.to.room]) this.h.say('lgLater', `It is unlatched now. What lies beyond is still being built, and is not in this version.`, 'explore', 3, 2); else this.enter(d.to.room, d.to.pad, 'You go through…');
     return true;
   }
 }
