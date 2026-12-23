@@ -1,5 +1,5 @@
 // One HTML file with the engine, the game and the fonts inside: open it in a desktop browser, no server needed.
-//   node playcanvas/build.mjs && node playcanvas/standalone.mjs [out.html]
+//   node playcanvas/build.mjs && node playcanvas/standalone.mjs [out.html]        (BUNDLE=… for another build)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 const fonts = existsSync('playcanvas/local/fonts.css') ? readFileSync('playcanvas/local/fonts.css', 'utf8') : '';
@@ -10,4 +10,4 @@ writeFileSync(process.argv[2] ?? 'Millbrook.html', `<!doctype html><html lang="e
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#000}${fonts}</style></head><body><canvas id="pc"></canvas>
 <script>${safe(readFileSync('node_modules/playcanvas/build/' + engine, 'utf8'))}</script>
 <script>${boot}</script>
-<script>${safe(readFileSync('playcanvas/dist/game.js', 'utf8'))}</script></body></html>`);
+<script>${safe(readFileSync(process.env.BUNDLE ?? 'playcanvas/dist/game.js', 'utf8'))}</script></body></html>`);
