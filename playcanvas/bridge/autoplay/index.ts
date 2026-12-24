@@ -211,7 +211,7 @@ function start() {
   releaseInputs(); clearInFlight();
   bot.on = true; bot.task = null; bot.pending = null; bot.path = []; lines.length = 0; bot.cooldown = {}; bot.nextThink = 0; bot.wanderTo = null; bot.lastCollapses = -1; bot.stageSeen = {};
   hand.paused = false; hand.fight = false; hand.why = ''; reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
-  say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lessons)` : 'Auto play on'); ui(true, 'Looking around…'); keepSession(true);
+  say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lesson${mem.lessons.length === 1 ? '' : 's'})` : 'Auto play on'); ui(true, 'Looking around…'); keepSession(true);
 }
 /** The body goes back to the player, and Auto Play waits with its mode, journey and errand. Everything it held is let go now. */
 function handOver(why: string, fight = false) {

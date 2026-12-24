@@ -1,7 +1,7 @@
 // Wards of Millbrook on the desktop: one window round the released game. The page inside is the one-file build (playcanvas/standalone.mjs)
 // and knows nothing of this; desktop/page.js adds a Quit button to it. No internet: every request that is not the game's own page is refused.
 const { app, BrowserWindow, Menu, dialog, protocol, session, screen } = require('electron'); const fs = require('fs'), path = require('path');
-app.setName('Wards of Millbrook'); if (process.env.MILLBROOK_DATA) app.setPath('userData', process.env.MILLBROOK_DATA);   // a test keeps its own saves
+app.setName('Wards of Millbrook'); if (process.env.MILLBROOK_DATA) { app.setPath('userData', process.env.MILLBROOK_DATA); app.setPath('downloads', path.join(process.env.MILLBROOK_DATA, 'Downloads')); }   // a test keeps its own saves and files
 app.commandLine.appendSwitch('force_high_performance_gpu');   // on a laptop with two graphics chips, the stronger one
 for (const q of ['disable-background-networking', 'disable-component-update', 'disable-domain-reliability', 'no-pings']) app.commandLine.appendSwitch(q);   // the browser inside has nothing to fetch either
 protocol.registerSchemesAsPrivileged([{ scheme: 'millbrook', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);   // a home of its own, so saves stay when the folder is moved
@@ -18,7 +18,9 @@ else {
     protocol.handle('millbrook', q => new URL(q.url).pathname === '/' ? new Response(fs.readFileSync(path.join(__dirname, 'game.html')), { headers: { 'content-type': 'text/html; charset=utf-8' } }) : new Response('', { status: 404 }));
     const ses = session.defaultSession; ses.setSpellCheckerLanguages([]); ses.setSpellCheckerEnabled(false);   // or it goes looking for a dictionary
     ses.webRequest.onBeforeRequest((d, go) => go({ cancel: !/^(millbrook|blob|data|devtools):/.test(d.url) }));
-    ses.setPermissionRequestHandler((_w, what, go) => go(what === 'pointerLock' || what === 'fullscreen')); open();
+    ses.setPermissionRequestHandler((_w, what, go) => go(what === 'pointerLock' || what === 'fullscreen'));
+    // "Save to a file" goes to Downloads, as the game says it does, and never over a file that is there
+    ses.on('will-download', (_e, item) => { const dir = app.getPath('downloads'), f = path.parse(item.getFilename()); let to = path.join(dir, f.base); try { fs.mkdirSync(dir, { recursive: true }); } catch { /* it will say so itself */ } for (let n = 2; fs.existsSync(to); n++) to = path.join(dir, `${f.name} (${n})${f.ext}`); item.setSavePath(to); }); open();
   });
 }
 function open() {
@@ -32,7 +34,7 @@ function open() {
   w.on('render-process-gone', async (_e, d) => { if (leaving || d.reason === 'clean-exit') return; const { response } = await dialog.showMessageBox(win, { type: 'error', title: 'Wards of Millbrook', message: 'The game stopped.', detail: `Windows says: ${d.reason}. Your saves are safe; the last autosave is at most one game hour old.`, buttons: ['Start again', 'Quit'], defaultId: 0, cancelId: 1, noLink: true }); if (response === 0) w.reload(); else { leaving = true; win.destroy(); } });
   win.on('close', e => { if (leaving) return; e.preventDefault(); quit(); }); win.loadURL(HOME);
 }
-/** Closing the window in the middle of a day asks first. The game itself saves once every game hour and never when its window goes. */
+/** Closing the window in the middle of a day asks first. The game itself saves once every game hour, after a sleep or a shift, and when the window is minimised; not when it closes. */
 let asking = false;
 async function quit() {
   if (asking) return; asking = true;

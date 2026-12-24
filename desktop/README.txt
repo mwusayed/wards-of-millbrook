@@ -11,12 +11,16 @@ KEYS
 F11 or Alt+Enter   full screen on and off
 Esc                pause menu, with Save, Load, Settings and Quit
 All other keys are listed in the pause menu and under "How to play".
+A game controller: connect it and press a button. Its buttons are listed in Settings.
 
 SAVES
 The game keeps its saves on this computer, apart from any you made in a web browser:
 %APPDATA%\Wards of Millbrook
-You can move or replace the game's folder without losing them. Closing the window in the
-middle of a day asks whether to save first.
+You can move or replace the game's folder without losing them. The game saves by itself every
+game hour, after a sleep or a shift, and when you minimise the window. Closing the window in
+the middle of a day asks whether to save first.
+To carry saves to or from a web browser or a phone: Load game, then "Save to a file". The file
+goes to your Downloads folder. "Bring in a file" reads it on the other side.
 
 THE NEW CHAPTER, THE WEIGHT OF RAIN
 It opens in your kitchen the morning after the Charter of the Living is finished,
