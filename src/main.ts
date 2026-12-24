@@ -452,7 +452,7 @@ function lockPointer() {
 function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
   setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
 }
-hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active && !pad.active ? '(More, then Holster)' : `(${called('holster')} to holster)`); hud.useKey = () => pad.active ? 'X □' : keyName(cfg.bindings.interact); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
+hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active && !pad.active ? '(More, then Holster)' : `(${called('holster')} to holster)`); hud.useKey = () => pad.active ? 'X □' : keyName(cfg.bindings.interact); hud.onUse = e => touch.words(e); hud.onX = () => { escAt = performance.now(); closeTopModal(); };
 addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
 document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
 /** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
@@ -1934,7 +1934,7 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Clearer edges (solid panels, bright outlines)</span>${sel('contrast', [['false', 'Off'], ['true', 'On']])}</div>
       <div class="row2"><span>Camera motion (head bob, shake, recoil kick)</span>${sel('camMotion', [['1', 'Full'], ['0.5', 'Reduced'], ['0', 'None']])}</div>
       <div class="row2"><span>Run</span>${sel('runToggle', [['false', 'Hold the run key'], ['true', 'Press to toggle']])}</div>${typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? `
-      <div class="row2"><span>Peal (rain fork, 6)</span>${sel('fullPeal', [['false', 'Click short, hold for the full note'], ['true', 'A click rings the full note']])}</div>` : ''}</div>
+      <div class="row2"><span>Peal (rain fork, 6)</span>${sel('fullPeal', [['false', 'Click short, hold for full'], ['true', 'A click rings the full note']])}</div>` : ''}</div>
       <div class="card settings"><h3>Keys</h3><p style="color:var(--muted)">Click a key, then press the new one. Esc cancels. If the key is in use, the two actions swap.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 18px">${ACTIONS.map(a => `<div class="row2" style="padding:3px 0"><span>${a.label}</span><button class="btn" style="min-width:92px" data-bind="${a.id}">${bindingNow === a.id ? 'Press a key…' : keyName(cfg.bindings[a.id])}</button></div>`).join('')}</div>
       <p><button class="btn" data-keys>Reset keys</button></p></div>

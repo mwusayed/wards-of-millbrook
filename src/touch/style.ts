@@ -31,7 +31,7 @@ body.tringing #feed,body.tringing #lghint,body.tringing #prompt{visibility:hidde
 #touch.botted>.tpad:not(.t-menu):not(.t-auto):not(.t-map):not(.t-journal):not(.t-pack):not(.t-more),#touch.botted .tstick{opacity:.28}
 .tarrange{position:absolute;display:none;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:70vw;padding:12px 16px;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:rgba(20,16,12,.94);border:1px solid #e9b65c;border-radius:10px;color:#f6ead0;font:600 15px system-ui}.arranging .tarrange{display:flex}
 .arranging .tpad{opacity:1!important;border-style:dashed}.arranging .t-menu,.arranging .t-more,.arranging .t-pack,.arranging .t-journal,.arranging .t-map,.arranging .t-auto{opacity:.25!important}.tarrange b{flex-basis:100%;text-align:center}
-.tturn{position:absolute;display:none;left:50%;top:44%;transform:translateX(-50%);padding:9px 14px;border-radius:20px;border:1px solid rgba(232,190,110,.6);background:rgba(20,16,12,.92);color:#f6ead0;font:600 14px system-ui;white-space:nowrap}.tturn.open{display:block}
+.tturn{position:absolute;display:none;left:50%;top:44%;transform:translateX(-50%);padding:9px 14px;border-radius:20px;border:1px solid rgba(232,190,110,.6);background:rgba(20,16,12,.92);color:#f6ead0;font:600 14px system-ui;white-space:nowrap}.tturn.open{display:block}body.upright .tturn{top:auto;bottom:calc(var(--sb,0px) + min(40vh,304px) + 52px)}
 
 /* ───────────── the HUD, for thumbs: status up top, nothing under a hand ───────────── */
 body.touch #weapons,body.touch #lgbank,body.touch #log,body.touch #mode,body.touch #sync{display:none!important}
@@ -40,7 +40,7 @@ body.touch #vitals .vbar{margin:2px 0;height:15px}body.touch #vitals .vbar span{
 body.touch #vitals .vbar:nth-child(4){display:none}body.touch.loaded #vitals .vbar:nth-child(4){display:block}
 body.touch #needs{z-index:7;left:calc(var(--sl,0px) + 6px);top:calc(var(--vh,62px) + var(--st,0px) + 10px);width:186px;padding:4px 7px;pointer-events:auto;touch-action:manipulation;cursor:pointer}
 body.touch #needs .title{display:flex;justify-content:space-between;align-items:center;margin:0;min-height:20px;font-size:12px;letter-spacing:.06em}body.touch #needs .title::after{content:"all well ▾";font:600 12px system-ui;letter-spacing:0;text-transform:none;color:var(--muted)}
-body.touch #needs:has(.strained,.critical) .title::after{content:"▾"}body.touch #needs.open .title::after{content:"▴"}
+body.touch #needs:has(.strained,.critical) .title::after{content:"▾"}body.touch #needs:not(.open) .title[data-more]::after{content:"+" attr(data-more) " ▾"}body.touch #needs.open .title::after{content:"▴"}body.touch #needs:not(.open) .need.later{display:none}
 body.touch #needs .need{font-size:12.5px;grid-template-columns:62px 1fr 56px}body.touch #needs .need .v{font-size:12px}body.touch #needs:not(.open) .need.optimal,body.touch #needs:not(.open) .tip,body.touch #needs .tip{display:none}
 body.touch #rightcol{top:calc(var(--st,0px) + 52px);right:calc(var(--sr,0px) + 6px);width:196px;gap:4px;pointer-events:none}
 body.touch #clock{padding:3px 8px;background:none;border:0;text-shadow:0 1px 2px #000,0 0 5px #000}body.touch #clock .big{font-size:15px}body.touch #clock .row{display:none}body.touch #clock .row:nth-child(2){display:block;font-size:12.5px;color:var(--ink)}
@@ -49,12 +49,15 @@ body.touch #tquest{display:block}
 #tquest{display:none;left:calc(var(--sl,0px) + 6px);top:calc(var(--nh,100px) + var(--st,0px) + 4px);width:186px;padding:4px 7px;font-size:12.5px;line-height:1.25;pointer-events:none;color:var(--ink);text-shadow:0 1px 2px #000;transform-origin:top left;transform:scale(var(--hud,1))}#tquest b{display:block;color:var(--accent);font-size:12.5px}#tquest:empty{display:none!important}
 #tquest span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 body.touch #compass{background:linear-gradient(rgba(12,10,7,.3),transparent);top:calc(var(--st,0px) + 50px);width:min(300px,calc(100vw - 420px));margin-left:0;transform:translateX(-50%)}
-body.touch #warn{top:calc(var(--st,0px) + 102px);font-size:13px;width:min(320px,60vw)}
-body.touch #target{top:calc(var(--st,0px) + 122px);font-size:13px}body.touch #boss{top:calc(var(--st,0px) + 104px);width:min(320px,44vw)}body.touch #boss .bname{font-size:14px}
-body.touch #feed{left:50%!important;top:calc(var(--st,0px) + 138px)!important;transform:translateX(-50%)!important;width:min(380px,calc(100vw - 466px - 2*max(var(--sl,0px),var(--sr,0px))))!important;min-width:210px;text-align:center!important}body.touch #feed p{margin:2px auto!important;font-size:14px;line-height:1.25}
-body.touch #prompt{left:var(--ux,50%);top:auto;bottom:calc(var(--sb,0px) + 14px);transform:translateX(-50%);max-width:var(--uw,220px);width:max-content;white-space:normal;text-align:center;font-size:15px;line-height:1.2;padding:9px 13px;border-radius:10px;background:rgba(24,18,11,.82);border:1px solid #f3cf7a;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:7}body.touch #prompt:empty{display:none}body.touch #prompt kbd{display:none}
+/* what comes and goes (a boss's bar, a target, a warning, the news) is one column, so none of it can cover another: in the middle when the
+   phone lies down, beside the vitals when it stands up. hud.ts measures the room (--cl, --cw) and drops the older news when there is too little (.one) */
+#tcol{display:none}body.touch #tcol{display:flex;flex-direction:column;align-items:center;gap:4px;position:fixed;z-index:5;pointer-events:none;overflow:hidden;left:var(--cl,230px);width:var(--cw,300px);top:calc(var(--st,0px) + 100px);max-height:calc(100vh - var(--st,0px) - var(--sb,0px) - 100px - 84px)}
+body.touch #tcol>.hud{position:static!important;transform:none!important;width:auto!important;max-width:100%;contain:none;flex:none}body.touch #tcol #warn{font-size:13px;line-height:1.25;text-align:center}body.touch #tcol #warn:empty{display:none}
+body.touch #tcol #boss{width:100%!important}body.touch #boss .bname{font-size:14px}body.touch #boss .bnote:empty{display:none}body.touch #tcol #target{width:min(200px,100%)!important;font-size:13px}body.touch #tcol #boss:not([style*="none"])~#target{display:none!important}
+body.touch #tcol #feed{width:100%!important;text-align:center!important}body.touch #feed p{margin:2px auto!important;font-size:14px;line-height:1.25}body.touch #tcol.one #feed p~p,body.touch #tcol.one .bnote{display:none}
+body.touch #prompt{left:var(--ux,50%);top:auto;bottom:calc(var(--sb,0px) + 14px);transform:translateX(-50%);max-width:var(--uw,220px);width:max-content;white-space:normal;text-align:center;font-size:15px;line-height:1.2;padding:9px 13px;border-radius:10px;background:rgba(24,18,11,.82);border:1px solid #f3cf7a;pointer-events:auto;touch-action:none;cursor:pointer;z-index:7}body.touch #prompt:empty{display:none}body.touch #prompt kbd{display:none}
 body.touch #lghint{top:auto;bottom:calc(var(--sb,0px) + 66px);left:var(--ux,50%);max-width:max(200px,var(--uw,220px));font-size:14px}
-body.touch #buffs{left:calc(var(--sl,0px) + 200px);top:calc(var(--st,0px) + 8px);bottom:auto;font-size:12.5px;max-width:calc(100vw - 500px)}
+body.touch #tcol #buffs{position:fixed!important;width:auto!important}body.touch.upright #tcol #buffs{position:static!important}body.touch #buffs{left:calc(var(--sl,0px) + 200px);top:calc(var(--st,0px) + 8px);bottom:auto;font-size:12.5px;max-width:calc(100vw - 500px)}
 body.touch #perf{bottom:auto;top:calc(var(--st,0px) + 190px)}
 /* the left hand: everything changes sides */
 body.touch.lefty #vitals,body.touch.lefty #needs,body.touch.lefty #tquest{left:auto;right:calc(var(--sr,0px) + 6px);transform-origin:top right}body.touch.lefty #rightcol{right:auto;left:calc(var(--sl,0px) + 6px);transform-origin:top left}body.touch.lefty #clock{text-align:left}body.touch.lefty #buffs{left:auto;right:calc(var(--sr,0px) + 200px)}
@@ -62,9 +65,10 @@ body.touch.lefty #vitals,body.touch.lefty #needs,body.touch.lefty #tquest{left:a
 body.touch.upright #compass{top:calc(var(--st,0px) + 50px);width:min(340px,calc(100vw - 24px))}
 body.touch.upright #vitals{top:calc(var(--st,0px) + 104px);width:158px}body.touch.upright #needs{top:calc(var(--vh,62px) + var(--st,0px) + 108px);width:158px}body.touch.upright #tquest{top:calc(var(--nh,100px) + var(--st,0px) + 102px);width:158px}
 body.touch.upright #rightcol{top:calc(var(--st,0px) + 102px);width:150px}
-body.touch.upright #warn{top:calc(var(--st,0px) + 250px);width:88vw}body.touch.upright #target{top:calc(var(--st,0px) + 272px)}body.touch.upright #boss{top:calc(var(--st,0px) + 150px);width:calc(100vw - 190px);left:auto;right:8px;transform:none}body.touch.upright #feed{top:calc(var(--st,0px) + max(272px,var(--qb,170px) + 108px))!important;width:88vw!important}
-body.touch.upright #buffs{left:auto;right:calc(var(--sr,0px) + 8px);top:calc(var(--st,0px) + 152px);max-width:150px;text-align:right}
-body.touch.upright #prompt{left:var(--ux);bottom:calc(var(--sb,0px) + min(40vh,336px));left:50%;max-width:86vw}body.touch.upright #lghint{left:50%;bottom:calc(var(--sb,0px) + min(40vh,336px) + 54px);max-width:88vw}
+body.touch.upright #tcol{align-items:flex-end;top:calc(var(--st,0px) + 150px);max-height:min(calc(100vh - var(--st,0px) - var(--sb,0px) - 150px - min(40vh,304px) - 62px),calc(var(--ptop,400px) - var(--st,0px) - 158px))}body.touch.upright #tcol #warn{text-align:right}body.touch.upright #tcol #feed p{margin:2px 0 2px auto!important;font-size:13px}
+body.touch.upright.lefty #tcol{align-items:flex-start}body.touch.upright.lefty #tcol #warn{text-align:left}body.touch.upright.lefty #tcol #feed p{margin:2px auto 2px 0!important}
+body.touch.upright #buffs{position:static;width:auto;max-width:100%}
+body.touch.upright #prompt{left:var(--ux);bottom:calc(var(--sb,0px) + min(40vh,304px));left:50%;max-width:86vw}body.touch.upright #lghint{left:50%;bottom:calc(var(--sb,0px) + min(40vh,304px) + 54px);max-width:88vw}
 
 /* ───────────── panels, for fingers ───────────── */
 .mx{display:none}
@@ -86,7 +90,7 @@ body.touch .modal-wrap:has(.mapwrap,.invwrap,.armoury) .mx{right:calc(var(--sr,0
 body.touch .modal-wrap{align-items:flex-start}body.touch.small .mapwrap,body.touch.small .invwrap{gap:10px}
 body.touch.upright .mapwrap,body.touch.upright .invwrap{grid-template-columns:minmax(0,1fr)}body.touch.upright .mapside{height:auto!important}
 body.touch.small:not(.upright) .invwrap{grid-template-columns:minmax(0,1fr) minmax(0,212px);grid-template-areas:'mid see' 'mid arms'}body.touch.small:not(.upright) .invmid{grid-area:mid}body.touch.small:not(.upright) .invcol{grid-area:arms}body.touch.small:not(.upright) .invcol.detail{grid-area:see}body.touch.small .invmid .tabs .btn{padding:6px 8px;font-size:13px;margin:0}body.touch.small .detail .big{font-size:30px;float:left;margin-right:10px}body.touch.upright .invcol.detail{order:-1}body.touch.upright .invmid{order:-2}body.touch.small:not(.upright) .mapwrap{grid-template-columns:minmax(0,1fr) 230px}
-body.touch .invwrap>*{min-width:0}body.touch .igrid{max-width:100%}body.touch .accts{grid-template-columns:1fr 1fr}body.touch.upright .controls{grid-template-columns:1fr}
+body.touch .invwrap>*{min-width:0}body.touch .igrid{max-width:100%}body.touch .accts{grid-template-columns:1fr 1fr}body.touch.upright .accts{grid-template-columns:1fr}body.touch .modal .accts select{max-width:100%}body.touch.upright .modal .row2:has(>select){flex-wrap:wrap}body.touch.upright .modal .row2:has(>select)>span{flex:1 1 44%;min-width:0}body.touch.upright .modal .row2>select{max-width:100%;margin-left:auto}body.touch.upright .controls{grid-template-columns:1fr}
 /* the title */
 body.touch #intro .tside{padding:calc(var(--st,0px) + 3vh) 0 calc(var(--sb,0px) + 8px) calc(var(--sl,0px) + 5vw);touch-action:pan-y;overscroll-behavior:contain}body.touch #intro .tbtn{min-height:44px}body.touch.small:not(.upright) #intro h1{font-size:34px;margin-bottom:8px}body.touch.small:not(.upright) #intro h1 span{display:inline}body.touch.small:not(.upright) #intro h1 small{display:inline;margin:0 8px}body.touch.small:not(.upright) #intro .kicker{display:none}body.touch.small:not(.upright) #intro .tmenu{display:grid;grid-template-columns:1fr 1fr;max-width:none}body.touch.small:not(.upright) #intro .tside{width:min(560px,96vw)}
 body.touch.small #intro .tnews{display:none}

@@ -184,10 +184,13 @@ export class Hud {
   onSync: () => void = () => {};
   /** Touch: the prompt was tapped; the ✕ of the top panel was tapped (the same as Esc). */
   /** A key named in a line, as the player has it now (bound elsewhere, or a button). */
-  words: (t: string) => string = t => t; /** what the Use button is called on the thing in your hands */ useKey: () => string = () => 'E'; onUse: () => void = () => {}; onX: () => void = () => {};
+  words: (t: string) => string = t => t; /** what the Use button is called on the thing in your hands */ useKey: () => string = () => 'E'; onUse: (e: PointerEvent) => void = () => {}; onX: () => void = () => {};
   private touch = false;
   /** Touch controls came or went: the HUD is laid out for thumbs or for a desk. */
-  byTouch(on: boolean) { this.touch = on; this.laid = ''; this.el.needs.classList.remove('open'); this.layout(); }
+  /** By touch, what comes and goes stands in one column (touch/style.ts, #tcol); otherwise each has its own place on the page. */
+  private col = document.createElement('div'); private marks: [HTMLElement, Comment][] = [];
+  private column(on: boolean) { if (on === !!this.marks.length) return; if (on) { this.col.id = 'tcol'; document.body.appendChild(this.col); for (const k of ['boss', 'target', 'warn', 'buffs', 'feed']) { const e = this.el[k], m = document.createComment(k); e.before(m); this.col.appendChild(e); this.marks.push([e, m]); } } else { for (const [e, m] of this.marks) { m.replaceWith(e); } this.marks = []; } }
+  byTouch(on: boolean) { this.touch = on; this.column(on); if (on) document.body.classList.remove('feedaside'); this.laid = ''; this.el.needs.classList.remove('open'); this.layout(); }
   syncButton(show: boolean) { if (show !== this.syncOn) { this.syncOn = show; this.syncBtn.style.display = show ? 'block' : 'none'; } }
   constructor() {
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -196,7 +199,8 @@ export class Hud {
     mk('needs', 'hud panel'); mk('vitals', 'hud panel'); mk('rightcol'); mk('clock', 'panel'); mk('quest', 'panel'); mk('contract', 'panel'); mk('compass'); mk('boss'); mk('target');
     for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel'); mk('tquest');
     // by touch: the words of the prompt are a button too, and the needs open and close
-    this.el.prompt.addEventListener('pointerdown', e => { if (this.touch && this.el.prompt.textContent) { e.preventDefault(); this.onUse(); } }); this.el.needs.addEventListener('click', () => { if (this.touch) { this.el.needs.classList.toggle('open'); this.laid = ''; this.layout(); } });
+    this.el.prompt.addEventListener('pointerdown', e => { if (this.touch && this.el.prompt.textContent) { e.preventDefault(); this.onUse(e); } }); for (const t of ['touchstart', 'touchmove']) this.el.prompt.addEventListener(t, e => { if (this.touch && e.cancelable) e.preventDefault(); }, { passive: false });   // or the browser takes a swipe for a scroll, and eats the next tap
+    this.el.needs.addEventListener('click', () => { if (this.touch) { this.el.needs.classList.toggle('open'); this.laid = ''; this.layout(); } });
     this.syncBtn.id = 'sync'; this.syncBtn.type = 'button'; this.syncBtn.innerHTML = 'Sync mouse<small>Click, and the mouse turns your view</small>';
     this.syncBtn.addEventListener('click', () => { this.syncBtn.blur(); this.onSync(); }); document.body.appendChild(this.syncBtn);
     // Window changes and late font loads must not wait for ten HUD ticks.
@@ -204,7 +208,7 @@ export class Hud {
     if (typeof ResizeObserver !== 'undefined') {
       const sizes = new ResizeObserver(() => this.layout());
       sizes.observe(this.el.weapons);
-      sizes.observe(this.el.vitals); sizes.observe(this.el.rightcol);
+      sizes.observe(this.el.vitals); sizes.observe(this.el.rightcol); sizes.observe(this.el.needs); sizes.observe(this.el.tquest); for (const k of ['boss', 'target', 'warn', 'feed']) sizes.observe(this.el[k]);
     }
     this.el.fade.style.zIndex = '15'; this.el.perf.style.display = 'none';
     const h = (tag: string, cls = '', parent?: HTMLElement, text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent?.appendChild(e); return e; };
@@ -244,9 +248,12 @@ export class Hud {
   private show(e: HTMLElement, on: boolean) { this.put(e, 'd', on ? '' : 'none', x => (e.style.display = x)); }
   update(s: GameState, slot: Slot, view: 'first' | 'third', prompt: string | null, extra: { site?: string; siteDist?: number; siteDir?: string; shield: number; holstered?: boolean }) {
     if ((this.laidTick = (this.laidTick + 1) % 10) === 0) this.layout();   // about once a second: the gun's name and fonts change the bar's width
+    // on a phone the closed box lists the few that matter most; a tap opens the rest
+    const room = this.touch ? (innerHeight < 400 ? 2 : innerHeight < 500 ? 3 : innerHeight < 700 ? 2 : 5) : 99, bad = this.touch ? B.NEED_KEYS.filter(k => B.needBand(k, s.needs[k]) !== 'optimal').sort((a, b) => +(B.needBand(b, s.needs[b]) === 'critical') - +(B.needBand(a, s.needs[a]) === 'critical')) : [], later = new Set(bad.slice(room));
+    this.put(this.el.needs, 'more', String(later.size), v => { const t = this.el.needs.firstElementChild as HTMLElement; if (v === '0') delete t.dataset.more; else t.dataset.more = v; });
     for (const k of B.NEED_KEYS) {
       const info = B.NEED_INFO[k], v = s.needs[k], n = this.need[k];
-      this.cls(n.row, 'need ' + B.needBand(k, v)); this.width(n.bar, (v / info.max) * 100);
+      this.cls(n.row, 'need ' + B.needBand(k, v) + (later.has(k) ? ' later' : '')); this.width(n.bar, (v / info.max) * 100);
       this.text(n.v, info.unit === 'kcal' || info.unit === 'ml' ? `${Math.round(v)} ${info.unit}` : `${Math.round(v)}${info.unit === '%' ? '%' : ''}`);
     }
     const mh = G.maxHp(s), mm = B.manaMax(s.needs), regen = B.manaRegenFactor(s.needs.hydration);
@@ -295,7 +302,7 @@ export class Hud {
     // place that relieves it (privy, well, bed, basin), with its distance and compass direction
     const NAME: Record<string, string> = { bladder: 'You need the privy', bowel: 'You need the privy', hydration: 'Dehydrated: mana will not refill',
       calories: 'Starving: spells weaker', fatigue: 'Exhausted', hygiene: 'Filthy' };
-    const w = urgentNeeds(s.needs).map((u, i) => {
+    const said = new Set<string>(), w = urgentNeeds(s.needs).filter(u => !said.has(NAME[u.need]) && !!said.add(NAME[u.need])).slice(0, this.touch ? 2 : 9).map((u, i) => {
       let txt = `${u.level === 2 ? '!! ' : '! '}${NAME[u.need]}`;
       const r = i === 0 && this.relief ? nearestRelief(u.relief, this.relief.x, this.relief.z, this.relief.pts) : null;
       if (r && r.d > 3) txt += ` (${u.relief} ${Math.round(r.d)} m ${bearingWord(this.relief!.x, this.relief!.z, r.x, r.z)})`;
@@ -348,11 +355,15 @@ export class Hud {
   }
   setScale(k: number) { document.documentElement.style.setProperty('--hud', String(k)); this.scale = k; this.layout(); }
   private compW = COMP_W;
-  private scale = 1; private laid = ''; private laidTick = 9;
+  private scale = 1; private laid = ''; private laidTick = 9; private colKey = '';
   /** Place the hotbar, vitals and log so none covers another (layout.ts). Cheap: it writes only when something changed. */
   layout() {
     this.compW = this.el.compass?.offsetWidth || COMP_W;
     if (this.touch) {
+      { const css = getComputedStyle(document.documentElement), n = (k: string) => parseFloat(css.getPropertyValue(k)) || 0, W = innerWidth, up = innerHeight >= W, left = document.body.classList.contains('lefty'), panel = (up ? 158 : 186) * this.scale + 12;
+        const a = (left ? (up ? n('--sl') + 8 : n('--pads')) : n('--sl') + panel) + (up || left ? 0 : 4), b = W - ((left ? n('--sr') + panel : up ? n('--sr') + 8 : n('--pads')) + (up ? 0 : 4)), half = Math.min(W / 2 - a, b - W / 2), mid = !up && half >= 115, wide = Math.min(380, mid ? half * 2 : b - a);
+        const cl = Math.round(mid ? W / 2 - wide / 2 : up ? (left ? a : b - wide) : (a + b) / 2 - wide / 2), k = cl + '|' + Math.round(wide); if (k !== this.colKey) { this.colKey = k; const st = document.documentElement.style; st.setProperty('--cl', cl + 'px'); st.setProperty('--cw', Math.round(wide) + 'px'); }
+        this.col.classList.remove('one'); this.col.classList.toggle('one', this.col.scrollHeight > this.col.clientHeight + 1); }
       const vh = Math.round(this.el.vitals.offsetHeight * this.scale), nh = Math.round(vh + 6 + this.el.needs.offsetHeight * this.scale), qb = Math.round(nh + 4 + this.el.tquest.offsetHeight * this.scale), key = `t${vh}|${nh}|${qb}`; if (key === this.laid || !vh) return; this.laid = key;
       const st = document.documentElement.style; st.setProperty('--vh', vh + 'px'); st.setProperty('--nh', nh + 'px'); st.setProperty('--qb', qb + 'px'); return;
     }

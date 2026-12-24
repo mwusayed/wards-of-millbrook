@@ -29,7 +29,7 @@ async function phone(b, { size = [844, 390], dpr = 2, save = FIX.free, settings 
     move: async (id, x, y) => { on.set(id, [x, y]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pts() }); },
     /** one finger lifts (the event names the one that goes; the others stay down) */
     up: async id => { const q = on.get(id); on.delete(id); if (q) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: on.size ? [{ id, x: q[0], y: q[1] }] : [] }); },
-    cancel: async () => { on.clear(); await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); },
+    cancel: async () => { on.clear(); await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); await p.waitForTimeout(60); },   // the browser answers before the page has had the event
     tap: async (x, y, n = 2) => { await K.down(9, x, y); await K.ticks(n); await K.up(9); await K.ticks(1); },
     /** the middle of a button, by its name */
     at: async id => { const r = await ev(id => { const e = document.querySelector(`#touch [data-pad="${id}"]`); if (!e || !e.offsetWidth) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, id); if (!r) throw new Error('no button ' + id + ' on the screen'); return r; },

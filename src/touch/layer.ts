@@ -83,7 +83,8 @@ export class TouchLayer {
     const use = this.pads.get('use')!.at, st = document.documentElement.style; st.setProperty('--sl', this.safe.l + 'px'); st.setProperty('--st', this.safe.t + 'px'); st.setProperty('--sr', this.safe.r + 'px'); st.setProperty('--sb', this.safe.b + 'px');
     // the words for Use stand between the stick and the buttons
     const a = hand === 'left' ? Math.max(...this.cluster().map(p => p.x + p.w / 2)) + 8 : this.zone.x + this.zone.w * 0.62, b = hand === 'left' ? this.zone.x + this.zone.w * 0.38 : Math.min(...this.cluster().filter(p => Math.abs(p.y - use.y) < 90).map(p => p.x - p.w / 2)) - 8;
-    st.setProperty('--ux', Math.round((a + b) / 2) + 'px'); st.setProperty('--uw', Math.round(Math.max(120, b - a)) + 'px');
+    st.setProperty('--pads', Math.round(hand === 'left' ? Math.max(...this.cluster().filter(p => p.y < H - 90).map(p => p.x + p.w / 2)) : W - Math.min(...this.cluster().filter(p => p.y < H - 90).map(p => p.x - p.w / 2))) + 'px');   // how far in the buttons reach, above the lowest row
+    st.setProperty('--ptop', Math.round(Math.min(...this.cluster().map(p => p.y - p.h / 2))) + 'px'); st.setProperty('--ux', Math.round((a + b) / 2) + 'px'); st.setProperty('--uw', Math.round(Math.max(120, b - a)) + 'px');
   }
   private cluster() { return MOVABLE.map(id => this.pads.get(id)!.at); }
   private rest() { this.stickTo(this.zone.rest.x, this.zone.rest.y, 0, 0, 0); this.base.classList.remove('live'); }
@@ -104,9 +105,13 @@ export class TouchLayer {
     if (inZone && near && this.f.down(e.pointerId, { kind: 'stick' }, cfg.touchStick === 'fixed' ? z.rest.x : x, cfg.touchStick === 'fixed' ? z.rest.y : y)) { if (cfg.touchStick === 'fixed') this.f.move(e.pointerId, x, y); this.base.classList.add('live'); this.showStick(); return; }
     if (this.f.down(e.pointerId, { kind: 'look' }, x, y)) this.flick = 0;
   }
+  /** A finger on the words of the prompt. A tap is Use; a swipe that happens to start there turns the view, like anywhere else. */
+  words(e: PointerEvent) { if (!this.active || this.arrangeOn) return; this.h.wake(); this.said = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), far: false }; if (this.f.down(e.pointerId, { kind: 'look' }, e.clientX, e.clientY)) this.flick = 0; }
+  private said: { id: number; x: number; y: number; at: number; far: boolean } | null = null;
   private showStick() { const a = this.f.stickAt(); if (!a) return; const dx = a.x - a.ox, dy = a.y - a.oy, p = stick(dx, dy, this.zone.R, this.h.cfg().touchDead); this.stickTo(a.ox, a.oy, dx, dy, p.push); this.base.classList.toggle('run', this.running(p)); this.base.classList.toggle('keep', p.push >= RUN_PUSH && -p.y > 0.7); this.base.classList.toggle('kept', p.push >= LOCK_PUSH && -p.y > 0.7); }
   private running(p: { x: number; y: number; push: number }) { return wantsRun(p) || (this.h.cfg().touchRun === 'always' && p.push >= 0.9 && -p.y > 0.5); }
   private move(e: PointerEvent) {
+    const w = this.said; if (w?.id === e.pointerId && !w.far) { w.far = Math.hypot(e.clientX - w.x, e.clientY - w.y) > 12; if (!w.far) return; }   // a finger is never quite still
     const m = this.f.move(e.pointerId, e.clientX, e.clientY); if (!m) return;
     if (m.kind === 'stick') { this.f.drag(this.zone.R * (LOCK_PUSH + 0.5)); this.showStick(); return; }
     if (m.kind === 'look') { this.turn(m.dx, m.dy, 1); return; }
@@ -120,6 +125,7 @@ export class TouchLayer {
   }
   private lift(e: PointerEvent, clean: boolean) {
     if (clean && this.active) this.h.wake();   // some phones let sound start only as the finger lifts
+    const w = this.said; if (w?.id === e.pointerId) { this.said = null; if (clean && this.active && !w.far && performance.now() - w.at < 700) { this.buzz(); if (this.v?.auto?.on && !this.v.auto.paused) this.h.takeOver(); this.h.verb('interact'); } }
     const a = this.f.stickAt(), job = this.f.up(e.pointerId); if (!job) return; if (job.kind === 'stick') { if (clean && a) { const p = stick(a.x - a.ox, a.y - a.oy, this.zone.R, this.h.cfg().touchDead); if (p.push >= LOCK_PUSH && -p.y > 0.7 && !this.v?.walking) this.h.verb('autoWalk'); } this.rest(); this.base.classList.remove('run', 'keep', 'kept'); this.ledgeT = 0; return; }
     if (job.kind === 'pad') { this.root.querySelectorAll(`[data-pad="${job.id}"]`).forEach(q => q.classList.remove('down')); if (this.arranging === job.id) { this.arranging = null; this.keepPad(job.id); return; } this.release(job.id, clean && this.stillOn(job, e)); }
   }
@@ -127,7 +133,7 @@ export class TouchLayer {
   private stillOn(job: Job & { kind: 'pad' }, e: PointerEvent) { const r = this.root.querySelector(`[data-pad="${job.id}"]`)?.getBoundingClientRect(); return !!r && e.clientX > r.left - 14 && e.clientX < r.right + 14 && e.clientY > r.top - 14 && e.clientY < r.bottom + 14; }
   /** Nothing stays held: a call, another app, a panel, a turn of the phone. */
   letGo() {
-    const pads = this.f.clear(); for (const id of pads) if (id === 'attack' || id === 'jump') this.release(id, false); this.fire.on = false; this.arranging = null; this.closeRing();
+    const pads = this.f.clear(); for (const id of pads) if (id === 'attack' || id === 'jump') this.release(id, false); this.fire.on = false; this.arranging = null; this.said = null; this.closeRing();
     this.root.querySelectorAll('.down').forEach(q => q.classList.remove('down')); this.base.classList.remove('run', 'keep', 'kept'); this.rest();
   }
   // ───────────── buttons ─────────────
