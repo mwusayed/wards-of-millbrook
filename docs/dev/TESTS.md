@@ -17,6 +17,9 @@
 | Regions | `npm run test:regions` | regional homes and residents |
 | The Charter | `npm run test:charter` | all 60 Charter quests, the bot guard and the decision-stage rule |
 | The Weight of Rain | `npm run test:lowglass` | the chapter's rules; its page tests are listed in [LOWGLASS](LOWGLASS.md) |
+| Phones, by rule | `npm run test:mobile` | the stick, aiming help and lock-on, Auto Play's hand-overs, controllers, save files, qualities |
+| Phones, by page | `node playcanvas/tests/mobile/<name>.cjs` with `BUNDLE=…` | an emulated phone with real touch events: `fingers`, `panels` (14 sizes), `auto`, `chapter`, `pad` (simulated controller), `quality`, `merged`, `same`, `app` (needs `APP=<pwa folder>`) |
+| Panels closing | `node playcanvas/tests/closing.cjs` | every way out of a panel tells the panel |
 | Loader | `node playcanvas/tests/loader.cjs` | the published loader's gzip handling |
 | Browser suites | `node playcanvas/tests/<suite>.cjs` after `node playcanvas/build.mjs` | e.g. `control.cjs`, `modes.cjs`, `planners.cjs`, `legal-audit.cjs`, `week.cjs`, `life.cjs` |
 | Charter routes | `ROUTES=Q SHOTS=1 node playcanvas/tests/charter.cjs <outDir>` | routes A…Q, teleport-assisted, labelled |

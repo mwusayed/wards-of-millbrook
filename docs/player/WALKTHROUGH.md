@@ -9,6 +9,9 @@
 - **tested (node):** the rules played step by step in headless tests.
 - **read:** checked by reading the quest data only.
 
+**On a phone,** where this page says a key: E is **Use**, Q is More, then Eat, M is the map button, B is More, then Rain fork, and the number keys are the **Weapons**
+ring. More: [Playing on a phone or tablet](MOBILE.md).
+
 ## A first session (about one game day)
 1. **Wake at home.** Eat at the hearth and drink at the cistern; wash at the basin. *(mq0 stages 0–1)*
 2. **Walk into the square.** The Counting House is on its south side, with the contract board and the market around it.
@@ -111,7 +114,8 @@ the mirror bench, Veya's mother's account, the practice hammer, the wax cylinder
 **Afterwards** the landing's desk has a paid round (6 crowns) and Hanging Row a brake watch (5), once a day each.
 
 *Evidence:* **played by key (browser)**: jobs 1 and 2 from the kitchen (`slice`), then 3 to 10 three times over (`chapter`), and once by Auto Play.
-The starts are labelled fixtures. **Tested (node)** for all 288 combinations of earlier and later choices. Nobody has playtested it yet.
+The starts are labelled fixtures. **Tested (node)** for all 288 combinations of earlier and later choices. By touch, in an
+emulated phone, only the fork, its ring, a held Peal, a door, the sketch and the way in were tried (`playcanvas/tests/mobile/chapter.cjs`); the machines use the same Use button. Nobody has playtested it yet.
 
 ## Recovering from trouble
 - **Collapsed:** you wake at home the next morning, poorer and more stressed. Eat and sleep before going out again.
@@ -119,5 +123,6 @@ The starts are labelled fixtures. **Tested (node)** for all 288 combinations of 
 - **Died in a dungeon:** you restart at the last waystone you lit.
 - **A Charter job's window passed:** Brannic renegotiates it with no charge. **A finale retreat:** the shades settle,
   and every fault you fixed stays fixed.
-- **Auto Play stopped and is "waiting for you":** a final choice is yours. Talk to the person, choose, then press **]**.
+- **Auto Play stopped and is "waiting for you":** a final choice is yours. Talk to the person, choose, then press **]** or tap Carry on. From 0.11.0
+  that includes who gets the Ember and the Censer.
 - **Fell or were beaten under the mill:** you wake at home. The room keeps every lever you moved, and what you broke stays broken.

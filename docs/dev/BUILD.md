@@ -73,6 +73,13 @@ inside. It opens from disk; its saves are separate from the hosted game's.
 | A harness can't find the game | the page didn't finish booting within its timeout (SwiftShader is slow) | rerun; harnesses wait up to 120 s |
 | `tsc` errors only in `playcanvas/` | the bridge has its own config | `npx tsc -p playcanvas/tsconfig.check.json --noEmit` |
 
+## The installable game
+`BUNDLE=<game.js> node playcanvas/pwa.mjs <outdir>` makes a folder for any static https host: the page, the game, the engine, icons, a manifest and a service worker
+(`playcanvas/pwa/`). Every path in it is relative. `READ-ME-FIRST.txt` in the folder is for whoever puts it online.
+- **Kept as one version.** The cache is named after the version and the files' hash, and is used only when every file matches. A dropped or half-finished download leaves the old one in use.
+- **Updates wait** until the player asks, or until the next start with no other copy open. Saves are never touched.
+- **Try it:** `python3 -m http.server` in the folder; localhost counts as secure. `APP=<outdir> BUNDLE=<game.js> node playcanvas/tests/mobile/app.cjs` tests it.
+
 ## The Windows program
 `BUNDLE=<released game.js> TOOLS=<folder with @electron/packager and @electron/fuses> node desktop/build.mjs <outdir>` makes a folder with
 `Wards of Millbrook.exe` in it, ready to zip. It is the one-file page in a window of its own (Electron 45.8.2): no internet, its own saves in

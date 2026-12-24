@@ -18,7 +18,9 @@ Project-wide requirements, then per-screen notes. Status: **met**, **partial** o
 | A10 | Graphics scale down for weak machines (resolution, shadows, effects, view distance) | met | Settings |
 | A11 | Readable contrast: light text on dark panels, at least 4.5:1 | met | HUD and panel styles |
 | A12 | No flashing faster than 3 times a second | partial | Lightning and the Engine's sparks flash briefly; reduced by A7 |
-| A13 | Gamepad support | not yet | — |
+| A13 | Gamepad support | met in 0.11.0 (simulated controller only) | `src/input/pad.ts` |
+| A15 | The whole game by touch, with either hand, buttons that can be moved and resized | met in 0.11.0 (emulated phone only) | Settings → Touch |
+| A16 | Text size and high contrast | met in 0.11.0 | Settings |
 | A14 | Subtitles | n/a | No voiced lines; all speech is written |
 
 ## 2. Screens
@@ -37,6 +39,7 @@ Project-wide requirements, then per-screen notes. Status: **met**, **partial** o
 
 ## 3. Interaction rules
 
+- By touch, the same words sit beside the Use button, and tapping either does it.
 - One key (E) does every "use, talk, take"; the prompt names the thing and the action.
 - Anything that costs money says the cost before you commit.
 - Anything that cannot be done right now says why (closed, too heavy, not enough crowns, enemies near).

@@ -34,7 +34,21 @@ collider present and removed.
 | Self-care | food, water, rest, wounds | `selfcare.ts` |
 | Explore | seeing the Vale and the town | `explore.ts` |
 
+## By hand (0.11.0)
+The strip over the game and its window do by touch or mouse what **]** and **[** do by key (`hand.ts`, `sheet.ts`).
+- **Three states.** Off; playing; and *paused*, when you have the body and it keeps its mode, journey and errand. Touching the stick or a deed button,
+  or pushing a controller's stick, goes from playing to paused at once: every key is let go and a conversation it opened is closed.
+- **Walk me to…** a quest, home or a known place (`walkTo`). It stops there and hands back.
+- **Errands.** *Look after me* plays Self-care until nothing is wanting; *Earn the instalment* plays Fortune until the money is there. Then the earlier mode returns.
+- **Fights: give them to me.** It lets go when a fight starts and carries on after four quiet seconds.
+- **Out of sight.** Browsers stop a hidden page, so it lets go, the game is saved, and nothing happens until you are back. It then says how long it was and carries on, or
+  waits, as you chose. If the page was thrown away, the title offers to carry on. It never starts by itself.
+- **Options** are in `wards-autoplay-options`, the note of where it was in `wards-autoplay-session`. Neither is part of a save.
+
 ## Final choices are the player's
+- **The ward-stones and Fenn's lure** (0.11.0). Story and Side Stories used to settle these two by themselves. They now stop and say so, and go on with the
+  day meanwhile. *Let Story choose this one* settles it once; the option *Let Story choose the ward-stones* settles it always. The older test bots
+  set that option (`playcanvas/tests/serve-route.cjs`), because nobody is there to answer.
 - **The guard.** `world.ts#pressable` refuses every `TalkOpt.commit` and preview unless `COMMIT_POLICY` (empty) names
   it; `tests/charter_bot.test.ts` holds that line.
 - **Decision stages** (this pass). On a stage that only a commitment ends (`Stage.decision`), the bot presses each

@@ -43,6 +43,8 @@ The defaults below are read from `src/render/settings.ts` (`DEFAULT_BINDINGS`); 
 | Pause menu (save, load, settings) | Esc | | Auto Play on/off · next mode | ] · [ (Shift+[ goes back) |
 | Rain fork out / away (once you have it) | B | | Its techniques | 1 to 6 while it is out |
 
+**On a phone or tablet,** and with a **game controller**, the controls are in [Playing on a phone or tablet](MOBILE.md).
+
 With a panel open, **Tab** moves between its buttons, **Enter** presses one and **Esc** closes it.
 
 ## The screen and the menus
@@ -89,7 +91,7 @@ play, where **The Charter of the Living** begins, and after it **The Weight of R
 
 ## Saving and loading
 The game autosaves (Continue on the title screen). **Esc → Save game** writes one of three slots; **Load game** (from the
-title or Esc) restores one. Saves stay in your browser's storage under `wards-of-millbrook-save-v1`; the Charter uses
+title or Esc) restores one. *Save to a file* on the same page puts all of them in one file, and *Bring in a file* reads it on another device or browser. Saves stay in your browser's storage under `wards-of-millbrook-save-v1`; the Charter uses
 the same save.
 
 ## Auto Play
@@ -97,5 +99,5 @@ Press **]** to hand the game to Auto Play and **]** again to take it back (it le
 its mode: **Story** (the quest chain; after the ending, the Charter's main line and then The Weight of Rain), **Side Stories**, **Fortune** (coin and
 supplies), **Self-care** (food, water, rest, wounds) and **Explore**. It plays only through the same keys and buttons you
 use, and it never makes a final choice for you: when a story reaches one it walks to the person (or the place), says
-"Waiting for you: …" and waits. Make the choice yourself, then press **]** to hand back. How it decides:
+"Waiting for you: …" and waits. Make the choice yourself, then press **]** to hand back. From 0.11.0 the ▷ strip does the same with a mouse or a finger, and can walk you to a place or see to your needs and then stop. How it decides:
 [Auto Play reference](../reference/AUTOPLAY.md).

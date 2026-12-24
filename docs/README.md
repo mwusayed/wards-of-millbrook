@@ -8,6 +8,7 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
 ## For players
 - [Player guide](player/GUIDE.md): what the game is, the controls (read from the game's own bindings), the interface,
   travel, the body, combat, work and money, saving, and Auto Play.
+- [Playing on a phone or tablet](player/MOBILE.md): opening and installing it, the touch controls, Auto Play, game controllers, saves.
 - [Walkthrough](player/WALKTHROUGH.md): a first session, the main story to each ending, the Charter of the Living and
   The Weight of Rain after it, with the level of evidence for each route. **Spoilers** are marked.
 - [Quest lookup](reference/stories/): every quest, by arc (generated from the game data; **spoilers**).
@@ -27,6 +28,8 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
   the test driver.
 - [Test records](dev/TESTS.md): every suite and harness, how to run it, and the latest results.
 - [Requirement matrix](dev/REQUIREMENTS.md): every P, N and Charter id, where it lives, what ran, and what is left.
+- Mobile: [what was researched and why it is built this way](dev/MOBILE-RESEARCH.md), [compatibility](qa/MOBILE-COMPATIBILITY.md),
+  [performance](qa/PERFORMANCE.md), and the [audit](qa/AUDIT-0.11.0.md) it started from.
 - [Versions](dev/VERSIONS.md): the public build, the development branch and each tested candidate.
 - [Changelog](CHANGELOG.md) (newest first, with an Unreleased section) and [decision records](ADR.md).
 
