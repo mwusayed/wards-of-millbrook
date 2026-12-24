@@ -11,7 +11,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   const b = await launch();
   const q = await newPage(b, { viewport: { width: 1272, height: 540 } }); await q.addInitScript(([k, s]) => localStorage.setItem(k, s), [KEY, JSON.stringify(FIX.free)]);
   await q.goto(URL); await q.waitForFunction(() => window.__game && document.querySelector('#go'), null, { timeout: 120000 }); await wait(q, 1500);
-  ok('title: no arm or gun over the town', await ev(q, () => window.__game.viewModel?.visible) === false); ok('title: announces the Charter', /Charter of the Living/.test(await ev(q, () => document.querySelector('.tnews').textContent)));
+  ok('title: no arm or gun over the town', await ev(q, () => window.__game.viewModel?.visible) === false); ok('title: announces the newest chapter and the one before it', await ev(q, () => /^New: The Weight of Rain/.test(document.querySelector('.tnews').textContent) && /Charter of the Living/.test(document.querySelector('.tnews').textContent) && /The Weight of Rain/.test(document.querySelector('.tver').textContent)));
   // the word is 6.03 times its size wide in Cinzel, which this sandbox cannot load: the column must hold that much
   for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [960, 540], [800, 600], [600, 900]]) { await q.setViewportSize({ width: w, height: h }); await wait(q, 200); const t = await ev(q, () => { const h = document.querySelector('#intro h1'); return [h.clientWidth, parseFloat(getComputedStyle(h).fontSize)]; }); ok(`title ${w}x${h}: room for the whole of "Millbrook"`, t[0] >= t[1] * 6.1, t.join(' px, ')); }
   await q.close();

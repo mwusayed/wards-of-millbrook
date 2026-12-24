@@ -2,6 +2,8 @@
 
 ## Unreleased (development branch `weight-of-rain`)
 
+**0.10.1 (24 Dec 2026).** The title screen announces The Weight of Rain. Nothing else changed.
+
 **0.10.0 (24 Dec 2026): The Weight of Rain.** A new chapter. It opens in your kitchen the morning after the Charter closes.
 - **Ten main jobs and eight side stories** under the Old Mill: a brake hall, a glass orchard, a weather loft, a wage vault, a street of
   hanging houses and the governor that turns the rain. They pay 82 crowns in all, once. Two permanent choices are shown in full and ask twice.
