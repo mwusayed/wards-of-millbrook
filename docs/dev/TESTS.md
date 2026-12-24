@@ -24,6 +24,15 @@
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
 
+## 0.10.1 candidate (24 December 2026)
+
+Commit `b8065d4`, `game.js.gz` 670,118 B, sha256 `4d3c7126…` (`playcanvas/audit/evidence/rc12/`). Compared piece by piece with 0.10.0, it differs in four places: the
+build label, the title's footer, and the heading and text of the title's news card. So 0.10.0's results below stand for it. Run again on it:
+the 68 headless programs, the polish suite, and the quiet route of the chapter, the last two on engine 2.24.4.
+
+On the owner's Chrome, with an Intel Iris Xe, 0.10.0 and then 0.10.1 booted to the title on PlayCanvas's launch page: right commit, chapter in,
+existing save offered, no console errors. The published links open from outside; the owner's network still refuses playcanv.as's certificate. No game was started there, so its frame rate is still unmeasured.
+
 ## 0.10.0 candidate (24 December 2026)
 
 Commit `9ac723b`, built clean, `game.js.gz` 670,141 B, sha256 `b8e15549…` (`playcanvas/audit/evidence/rc11/`). The suites ran on a build of the same

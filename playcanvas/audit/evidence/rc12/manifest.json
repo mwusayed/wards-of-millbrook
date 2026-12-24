@@ -1,0 +1,21 @@
+{
+  "built": "2026-12-24T05:15:53.358Z",
+  "commit": "b8065d4e35c9a9be4b5901b466e77a027fedbf78",
+  "dirty": false,
+  "chapter": "The Weight of Rain",
+  "versions": {
+    "game": "0.10.1",
+    "three": "0.170.0",
+    "playcanvas": "2.24.3",
+    "esbuild": "0.23.1",
+    "node": "v22.23.5"
+  },
+  "game.js": {
+    "bytes": 2014810,
+    "sha256": "cfa4e09291f5bfcb1b9d92ae48a1cd8b33d2cd2b8ea7bc69939e13339f8dfb6d"
+  },
+  "game.js.gz": {
+    "bytes": 670118,
+    "sha256": "4d3c712643da9728115b7354e0b541745bad834b86d70da100515e9fa147436f"
+  }
+}

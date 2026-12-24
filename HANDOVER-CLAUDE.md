@@ -105,7 +105,8 @@ Rollback: Editor > Builds & Publish > job #132888 (0.9.9, build 804814) > Set Pr
 
 - Branch `weight-of-rain`. Candidate 11, commit `9ac723b`; bundle and hashes in `playcanvas/audit/evidence/rc11/`. What ran: `docs/dev/TESTS.md`.
 - The chapter is on in ordinary builds. `LOWGLASS=0 node playcanvas/build.mjs` leaves it out. Its page: `docs/dev/LOWGLASS.md`.
-- **To publish:** put `playcanvas/audit/evidence/rc11/game.js.gz` over asset 319178817 (the loader is unchanged), check the hash, publish as 0.10.0.
+- **Published, not primary:** 0.10.1, job #136170, https://playcanv.as/b/8cfe3d82 (0.10.0 was job #136158; 0.10.1 only corrects the title card). The Editor's
+  asset 319178817 holds the 0.10.1 bundle. **To make it public:** Builds & Publish > #136170 > Set Primary Build, when the owner says so.
 - **Rollback:** Editor > Builds & Publish > job #135195 (0.9.14) > Set Primary Build. A save made in the chapter opens there. Delete nothing.
 - **Owner decisions:** the two hounds on the mill road, about 15 m from the siding; and the older ones listed above.
 - **Needs people or hardware:** P19, P25, T16 and T18.
