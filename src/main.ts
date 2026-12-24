@@ -18,6 +18,9 @@ import { Sfx } from './render/audio';
 import { Hud, SPELL_COST, escapeHtml, type Slot } from './ui/hud';
 import { PerfMonitor } from './render/perf';
 import { loadSettings, saveSettings, DEFAULTS, DEFAULT_BINDINGS, ACTIONS, keyName, type Settings, type Action } from './render/settings';
+import { TouchLayer, type TouchView, type SlotView } from './touch/layer';
+import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, keepStorage } from './touch/device';
+import { nudgeAim, slowNear, pickTarget, lockTurn, fovFor, type Target } from './touch/logic';
 import { Patriarch } from './render/boss';
 import { Feed, EVENTS, type FeedCtx } from './sim/feed';
 import { greet, remember, consequence } from './sim/dialogue';
@@ -94,13 +97,14 @@ function applySettings(first = false) {
   const size = cfg.shadows === 'high' ? 2048 : 1024;
   if (world.sun.shadow.mapSize.x !== size) { world.sun.shadow.mapSize.set(size, size); world.sun.shadow.map?.dispose(); (world.sun.shadow as any).map = null; }
   world.sun.castShadow = wantShadows;
-  camera.fov = cfg.fov; camera.far = cfg.viewDist; camera.updateProjectionMatrix();
+  camera.fov = baseFov(); camera.far = cfg.viewDist; camera.updateProjectionMatrix();
   world.fogFar = Math.min(150, cfg.viewDist * 0.6) * (cfg.effects === 'low' ? 0.8 : 1);
   world.setDetail(cfg.effects === 'high');
   sfx.setVolume(cfg.volume, cfg.sfxVolume); hud.setScale(cfg.hudScale); music?.setVolume(cfg.musicVolume);
   hud.hint = `${keyName(cfg.bindings.view)} view · ${keyName(cfg.bindings.journal)} journal · ${keyName(cfg.bindings.map)} map · ${keyName(cfg.bindings.inventory)} pack · ${keyName(cfg.bindings.autoWalk)} auto-walk · Esc menu`;
   hud.slotKeys([cfg.bindings.slot1, cfg.bindings.slot2, cfg.bindings.slot3, cfg.bindings.slot4, cfg.bindings.slot5, cfg.bindings.slot6].map(keyName));
   if (cfg.showPerf !== perfShown) { perf.toggle(); perfShown = cfg.showPerf; }
+  document.body.classList.toggle('contrast', cfg.contrast); document.documentElement.style.setProperty('--txt', String(cfg.textSize)); touch.settle();
   resize();
   if (!first) renderer.compile(world.scene, camera);
 }
@@ -316,7 +320,9 @@ let simTick = 0;
 const tq = new TickQueue();
 type Press = Action | 'attack';
 /** One tick of input: held keys, look direction, and the action presses since the last tick. */
-interface InputFrame { k: string[]; yaw: number; pitch: number; p: Press[] }
+interface InputFrame { k: string[]; yaw: number; pitch: number; p: Press[]; /** a thumb on the touch stick: right, back (each -1..1) and whether to run. Absent on a keyboard. */ m?: [number, number, 0 | 1] }
+/** This tick's push from the touch stick, if there is one. */
+let thumb: [number, number, 0 | 1] | null = null;
 let pendingPresses: Press[] = [];
 let recorder: InputFrame[] | null = null;
 let playback: { frames: InputFrame[]; i: number } | null = null;
@@ -405,7 +411,7 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 //  - some Chrome builds report one huge movementX right after pointer lock or when the cursor would
 //    have hit the screen edge (the "snap-back"); a delta far larger than the recent ones is dropped;
 //  - OS mouse acceleration: we ask for raw (unadjusted) movement where supported.
-const look = { dx: 0, dy: 0, avg: 8, ignoreUntil: 0, lastX: 0, lastY: 0 };
+const look = { dx: 0, dy: 0, avg: 8, ignoreUntil: 0, lastX: 0, lastY: 0, /** a thumb's turn, already in radians, and its pixels for the sway of the hands */ left: 0, up: 0, px: 0, py: 0 };
 addEventListener('mousemove', e => {
   const back = !sync.inside; sync.inside = true; sync.x = e.clientX; sync.y = e.clientY;
   if (!started || hud.modalOpen) return;
@@ -425,6 +431,7 @@ const sync = { follow: false, ever: false, byHand: false, focus: true, inside: f
 const mouseSynced = () => document.pointerLockElement === canvas || (sync.follow && sync.focus);
 function lockRefused() { if (sync.byHand && !sync.ever) { sync.follow = true; sync.byHand = false; } }
 function lockPointer() {
+  if (touch.active) return;   // a thumb needs no pointer to be handed over
   if (cfg.mouseFollow) sync.follow = true;
   if (sync.follow || document.pointerLockElement === canvas) return;
   look.ignoreUntil = performance.now() + 120; // the first events after locking are unreliable
@@ -437,13 +444,13 @@ function lockPointer() {
 function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
   setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
 }
-hud.onSync = () => { sfx.start(); syncMouse(); };
+hud.onSync = () => { sfx.start(); syncMouse(); }; hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
 addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
 document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
 /** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
 function followLook(dt: number) {
   const playing = started && !hud.modalOpen && !s.gameover && !introOpen, on = playing && sync.follow && mouseSynced();
-  hud.syncButton(playing && !mouseSynced() && !(window as any).__autoplay?.on);
+  hud.syncButton(playing && !touch.active && !mouseSynced() && !(window as any).__autoplay?.on);
   const e = on && sync.inside ? edgePush(sync.x, sync.y, innerWidth, innerHeight) : { x: 0, y: 0 };
   const cur = !on ? '' : e.x ? (e.x < 0 ? 'w-resize' : 'e-resize') : e.y ? (e.y < 0 ? 'n-resize' : 's-resize') : 'none';
   if (cur !== sync.cursor) canvas.style.cursor = sync.cursor = cur;
@@ -454,6 +461,7 @@ function applyLook() {
   if (cfg.smoothing > 0) { dx = (dx + look.lastX) * 0.5; dy = (dy + look.lastY) * 0.5; look.lastX = dx; look.lastY = dy; }
   const sens = 0.0022 * cfg.sens;
   player.yaw -= dx * sens; player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - dy * sens * (cfg.invertY ? -1 : 1)));
+  if (look.left || look.up) { player.yaw += look.left; player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch + look.up)); dx += look.px; dy += look.py; look.left = look.up = look.px = look.py = 0; }
   mouse.set(dx, dy);
 }
 /** When Esc last closed a panel: the browser may take the mouse back out of the same press, and that is not a call for the menu. */
@@ -461,10 +469,79 @@ let escAt = -1e9;
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
   if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; }
-  if (started && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600) openMenu();
+  if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600) openMenu();
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; if (touch?.active) camera.fov = player.fovNow = baseFov(); camera.updateProjectionMatrix(); }
+/** The field of view you chose. By touch the screen may be very wide or taller than it is wide, so it is kept to a width you can read. */
+function baseFov() { return touch?.active ? fovFor(innerWidth / Math.max(1, innerHeight), cfg.fov) : cfg.fov; }
+
+// ---------------- touch (src/touch) ----------------
+fitScreen();
+const TECH_ICON = ['sound', 'haul', 'ward', 'frost', 'wind', 'bell'];
+/** What you have locked the view on to (an enemy's id), and how long it has been out of sight. */
+let lockId = 0, lockLost = 0, levelView = false;
+/** Mend and back again: what to take up when the cast is done, and when. */
+let afterMend: { back: Press; at: number } | null = null;
+/** Bodies that aiming help may know about: alive, within range, and in plain sight. */
+function targets(range: number): Target[] {
+  const o = aimEye(), out: Target[] = [];
+  for (const e of enemies.list) { if (!e.alive || Math.hypot(e.pos.x - o.x, e.pos.z - o.z) > range) continue; const c = e.center(), to = c.clone().sub(o), d = to.length(); if (rayBoxes(world.colliders, o, to.normalize(), d) >= d - 0.6) out.push({ id: e.id, x: c.x, y: c.y, z: c.z, r: Math.max(0.35, e.def.radius) }); }
+  return out;
+}
+const armed = () => !holstered && !lowglass?.forkOut;
+function touchView(): TouchView {
+  const out = !!lowglass?.forkOut, gun = player.slot === 'carbine', gd = B.GUNS[G.firearm(s)], r = G.gunRounds(s), mendCost = G.manaCost(s, 'heal'), A = (window as any).__autoplay;
+  const slots: SlotView[] = out ? lowglass!.shownBank.map((t, i) => ({ n: i + 1, name: t.name, icon: TECH_ICON[i], sub: t.sub, sel: t.sel, off: t.off, locked: t.locked, cool: t.cool }))
+    : (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'] as Slot[]).map((id, i): SlotView => id === 'carbine' ? { n: 1, name: gd.short, icon: 'revolver', sub: `${r.mag}/${r.spare}`, sel: gun && !holstered, off: r.mag + r.spare === 0, locked: false, cool: 0 }
+      : { n: i + 1, name: { firebolt: 'Firebolt', frost: 'Frost', ward: 'Ward', heal: 'Mend', spark: 'Spark' }[id as 'spark'], icon: id, sub: `${Math.ceil(G.manaCost(s, id))} mana\n${B.SPELLS[id].kcal} kcal`, sel: player.slot === id && !holstered, off: s.mana < G.manaCost(s, id) || s.needs.calories <= 0, locked: false, cool: Math.ceil(G.spellReadyIn(s, id)) })
+      .filter(v => v.icon !== 'spark' || s.story.sparkLearned);
+  return {
+    playing: started && !introOpen && !hud.modalOpen && !s.gameover, prompt: started ? promptText() : null, holstered: holstered && !out, fishing: !!fishing, fork: out ? 'out' : lowglass?.hasFork ? 'away' : 'none', walking: autoWalk,
+    gun: gun && !out ? { mag: r.mag, max: gd.mag, spare: r.spare, reloading: player.reloading > 0 } : null, slots,
+    mend: { useful: !out && s.hp < G.maxHp(s) - 4, off: s.mana < mendCost || s.needs.calories <= 0 || G.spellReadyIn(s, 'heal') > 0 },
+    foes: enemies.list.some(e => e.alive && Math.hypot(e.pos.x - player.pos.x, e.pos.z - player.pos.z) < 30), locked: !!lockId,
+    lantern: !s.gear.lantern ? 'none' : player.lantern ? 'on' : 'off', loaf: s.inventory.bread ?? 0, view: player.view, auto: A ? { on: !!A.on, paused: !!A.paused } : null,
+  };
+}
+const touch: TouchLayer = new TouchLayer({
+  cfg: () => cfg, keep: () => saveSettings(cfg), view: touchView, verb: v => queuePress(v),
+  hold: (a, on) => { if (a === 'charge') { if (on && lowglass?.forkOut) keys.add('Mouse0'); else keys.delete('Mouse0'); return; } if (on) keys.add(cfg.bindings[a]); else keys.delete(cfg.bindings[a]); },
+  look: (left, up, px, py) => { if (hud.modalOpen) return; look.left += left; look.up += up; look.px += px; look.py += py; levelView = false; },
+  open: what => { sfx.start(); if (what === 'menu') openMenu(); else if (what === 'pack') openInventory(); else if (what === 'journal') openJournal(); else if (what === 'map') openMap(); else (window as any).__autoplay?.sheet?.(); },
+  friction: () => cfg.touchAssist && armed() ? slowNear(player.yaw, player.pitch, aimEye(), targets(30), cfg.touchAssist > 1 ? 0.55 : 0.35) : 1,
+  nudge: () => { if (!cfg.touchAssist || !armed() || lockId) return; const a = nudgeAim(player.yaw, player.pitch, aimEye(), targets(40), cfg.touchAssist > 1 ? 0.17 : 0.09); if (a) { player.yaw = a.yaw; player.pitch = Math.max(-1.45, Math.min(1.45, a.pitch)); } },
+  lock: how => { const T = targets(28), t = how === 'toggle' ? (lockId ? null : pickTarget(player.yaw, aimEye(), T, 28)) : pickTarget(player.yaw, aimEye(), T, 28, lockId, how); lockId = t?.id ?? 0; lockLost = 0; },
+  recentre: () => { levelView = true; },
+  mend: () => { if (busy() || lowglass?.forkOut || afterMend) return; const back: Press = holstered ? 'holster' : (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1 >= 1 ? ('slot' + (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1)) as Press : 'slot1'); queuePress('slot5'); queuePress('attack'); if (back !== 'slot5') afterMend = { back, at: rnow + 0.6 }; },
+  ledge: () => player.onGround && !busy() && player.pos.distanceToSquared(prevPos) < 0.0009 && mantleTop(world.colliders, player.pos.x, player.pos.z, player.pos.y) > 0,
+  wake: () => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); }, takeOver: () => (window as any).__autoplay?.takeOver?.(),
+  changed: m => { hud.byTouch(m === 'touch'); if (m === 'touch' && document.pointerLockElement) document.exitPointerLock?.(); hud.syncButton(false); player.fovNow = baseFov(); resize(); },
+});
+/** Each frame, before the tick reads the look: the locked view, the view going level, and the hands after a quick Mend. */
+function touchFrame(dt: number) {
+  touch.frame(dt); if (!touch.active && !lockId) return;
+  if (lockId) {
+    const e = enemies.list.find(q => q.id === lockId && q.alive); if (!e || !armed() || !started || s.gameover) lockId = 0;
+    else { const t = targets(34).find(q => q.id === lockId); lockLost = t ? 0 : lockLost + dt; if (lockLost > 1.5) lockId = 0; else if (t && !hud.modalOpen) { const a = lockTurn(player.yaw, player.pitch, aimEye(), t, dt); player.yaw = a.yaw; player.pitch = Math.max(-1.45, Math.min(1.45, a.pitch)); } }
+  }
+  if (levelView) { player.pitch += -player.pitch * Math.min(1, dt * 10); if (Math.abs(player.pitch) < 0.01) { player.pitch = 0; levelView = false; } }
+  if (afterMend && rnow >= afterMend.at) { const b = afterMend.back; afterMend = null; if (player.slot === 'heal' && !holstered) queuePress(b); }
+}
+const awake = new Awake(() => started && !s.gameover && (cfg.awake === 'play' || (cfg.awake === 'auto' && !!(window as any).__autoplay?.on && !(window as any).__autoplay?.paused)));
+const install = new Install();
+/** Play begins by touch: fill the screen and lie down, where the browser has that. An installed game already fills it. */
+function goFull() { if (touch.active && cfg.touchFull && !isFull() && (canFull() || standalone())) void enterFull(cfg.touchLying); }
+document.addEventListener('fullscreenchange', () => { if (!isFull() && touch.active && started && !hud.modalOpen && !s.gameover && !introOpen && !touch.isArranging) openMenu(); });
+/** Whether a save made now would be a true one: not while a fall, a door or an ending is under way. */
+const steady = () => started && !introOpen && !s.gameover && !busyCollapse && !lowglass?.holds;
+/** The page is going out of sight. On a phone this may be the last thing the browser ever tells us, so the game is saved now; and what
+ *  was a fight is a paused fight when you come back. (With Auto Play on, its own part of this is in playcanvas/bridge/autoplay.) */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return; if (steady()) save();
+  if (touch.active && started && !introOpen && !hud.modalOpen && !s.gameover && !(window as any).__autoplay?.on) openMenu();
+});
+setInterval(() => awake.settle(), 1000);
 resize();
 
 // ---------------- helpers ----------------
@@ -713,7 +790,7 @@ function updatePickups(dt: number) {
 function dodge() {
   if (busy() || s.gameover || player.dodgeCd > 0 || !player.onGround) return;
   if (s.stamina < 14 || s.staminaLocked) { feed.push(s, 'noDodge', 'Too winded to dodge.', 'combat', 1, 4); return; }
-  let mx = 0, mz = 0; if (down('forward')) mz -= 1; if (down('back')) mz += 1; if (down('left')) mx -= 1; if (down('right')) mx += 1;
+  let mx = 0, mz = 0; if (thumb) { mx = thumb[0]; mz = thumb[1]; } else { if (down('forward')) mz -= 1; if (down('back')) mz += 1; if (down('left')) mx -= 1; if (down('right')) mx += 1; }
   if (!mx && !mz) mz = 1;
   const l = Math.hypot(mx, mz), sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
   player.dodgeX = (mx / l) * cos + (mz / l) * sin; player.dodgeZ = -(mx / l) * sin + (mz / l) * cos;
@@ -906,7 +983,7 @@ function discoverPlaces() {
   if (world.dungeon) return;
   for (const site of ['mill_road', 'raider_camp', 'whisper_stones'] as SiteId[]) {
     const id = 'cairn_' + site; if (s.discovered.includes(id)) continue;
-    if (player.pos.distanceTo(world.places[id]) < 14) { s.discovered.push(id); sfx.pickup(); feed.push(s, 'found' + id, `Found: the cairn at ${SITES[site].name}. You can walk back here from the map (${keyName(cfg.bindings.map)}).`, 'explore', 2, 0); }
+    if (player.pos.distanceTo(world.places[id]) < 14) { s.discovered.push(id); sfx.pickup(); feed.push(s, 'found' + id, `Found: the cairn at ${SITES[site].name}. You can walk back here from the map${touch.active ? '' : ` (${keyName(cfg.bindings.map)})`}.`, 'explore', 2, 0); }
   }
 }
 function travelBlock(): string {
@@ -1415,7 +1492,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
   running: () => player.sprinting && player.moving && player.onGround, fullPeal: () => cfg.fullPeal,
-  key: a => keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
+  key: a => touch.active ? { forkBank: 'More, Rain fork', attack: 'Attack', interact: 'Use' }[a] ?? keyName(cfg.bindings[a as Action]) : keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
   story: () => storyTick(),
   modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },
@@ -1788,6 +1865,25 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
       <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30']])}</div>
       <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
+      <div class="card settings"><h3>Touch</h3>
+      <div class="row2"><span>Controls shown</span>${sel('touchMode', [['auto', 'What I last used'], ['touch', 'Always touch'], ['mouse', 'Always mouse and keyboard']])}</div>
+      <div class="row2"><span>Buttons for</span>${sel('touchHand', [['right', 'the right thumb'], ['left', 'the left thumb']])}</div>
+      <div class="row2"><span>Button size</span>${sel('touchSize', [['0.85', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
+      <div class="row2"><span>How solid the buttons look</span>${sel('touchAlpha', [['0.45', 'Faint'], ['0.65', 'Light'], ['0.8', 'Normal'], ['1', 'Solid']])}</div>
+      <div class="row2"><span>Names under the buttons</span>${sel('touchLabels', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Move stick</span>${sel('touchStick', [['float', 'Appears under the thumb'], ['fixed', 'Stays in one place']])}</div>
+      <div class="row2"><span>Dead zone (raise it if you drift)</span>${sel('touchDead', [['0.1', 'Small'], ['0.18', 'Normal'], ['0.28', 'Large']])}</div>
+      <div class="row2"><span>Run</span>${sel('touchRun', [['push', 'Push the stick past its ring'], ['always', 'Whenever the stick is at its edge']])}</div>
+      <div class="row2"><span>Turning speed</span>${sel('touchSens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
+      <div class="row2"><span>Turning speed while your thumb is on Attack</span>${sel('touchAimSens', [['0.35', 'Slow'], ['0.6', 'Normal'], ['1', 'The same']])}</div>
+      <div class="row2"><span>Aiming help</span>${sel('touchAssist', [['0', 'Off'], ['1', 'Light'], ['2', 'Strong']])}</div>
+      <div class="row2"><span>Lock-on button (swipe to change target)</span>${sel('touchLock', [['true', 'Show it'], ['false', 'Hide it']])}</div>
+      <div class="row2"><span>Holding Attack keeps a gun firing</span>${sel('touchHoldFire', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Climb a ledge by walking into it</span>${sel('touchClimb', [['false', 'Off'], ['true', 'On']])}</div>
+      <div class="row2"><span>A tick of vibration on each press</span>${sel('touchBuzz', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Fill the screen when play begins</span>${sel('touchFull', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Hold the full screen sideways</span>${sel('touchLying', [['true', 'On'], ['false', 'Off: turn as I turn']])}</div>
+      <p><button class="btn" data-arrange ${started ? '' : 'disabled'}>Move the buttons</button>${started ? '' : ' <small>Once you are playing</small>'}</p></div>
       <div class="card settings"><h3>Mouse</h3>
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
       <div class="row2"><span>Invert look up/down</span>${sel('invertY', [['false', 'No'], ['true', 'Yes']])}</div>
@@ -1799,6 +1895,9 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Sound effects</span>${sel('sfxVolume', [['0', 'Off'], ['0.5', '50%'], ['0.75', '75%'], ['1', '100%']])}</div>
       <div class="row2"><span>Music and ambience</span>${sel('musicVolume', [['0', 'Off'], ['0.3', '30%'], ['0.6', '60%'], ['1', '100%']])}</div>
       <div class="row2"><span>HUD size</span>${sel('hudScale', [['0.85', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
+      <div class="row2"><span>Text size in panels</span>${sel('textSize', [['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
+      <div class="row2"><span>Keep the screen on${awake.able ? '' : ' (this browser cannot)'}</span>${sel('awake', [['auto', 'While Auto Play plays'], ['play', 'Whenever I play'], ['off', 'Never']])}</div>
+      <div class="row2"><span>Clearer edges (solid panels, bright outlines)</span>${sel('contrast', [['false', 'Off'], ['true', 'On']])}</div>
       <div class="row2"><span>Camera motion (head bob, shake, recoil kick)</span>${sel('camMotion', [['1', 'Full'], ['0.5', 'Reduced'], ['0', 'None']])}</div>
       <div class="row2"><span>Run</span>${sel('runToggle', [['false', 'Hold the run key'], ['true', 'Press to toggle']])}</div>${typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? `
       <div class="row2"><span>Peal (rain fork, 6)</span>${sel('fullPeal', [['false', 'Click short, hold for the full note'], ['true', 'A click rings the full note']])}</div>` : ''}</div>
@@ -1814,6 +1913,7 @@ function openSettings(back?: () => void) {
         render(root, close);
       };
     }));
+    root.querySelector('[data-arrange]')?.addEventListener('click', () => { close(); while (hud.modalOpen) closeTopModal(); if (!touch.active) { cfg.touchMode = 'touch'; saveSettings(cfg); touch.settle(); } touch.startArranging(); });
     root.querySelector('[data-keys]')!.addEventListener('click', () => { cfg.bindings = { ...DEFAULT_BINDINGS }; saveSettings(cfg); applySettings(); render(root, close); });
     root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => {
       const k = (el as HTMLSelectElement).dataset.k as keyof Settings, v = (el as HTMLSelectElement).value;
@@ -2153,15 +2253,18 @@ function openInventory() {
 }
 function openJournal() { P.openJournal(ui, 'quests'); }
 const K = (a: Action) => keyName(cfg.bindings[a]);
-const controlsHtml = () => `<div class="controls"><b>Mouse</b><span>Look. If it does not, press <b>Sync mouse</b> in the middle of the screen</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
+/** The same help, for thumbs. */
+const touchHtml = () => { const L = cfg.touchHand === 'left', a = L ? 'Right' : 'Left', b = L ? 'left' : 'right'; return `<div class="controls"><b>${a} thumb</b><span>Put it down and push: a little to walk slowly, past the ring to run. Push up to the walking figure and let go, and you keep walking</span><b>Swipe</b><span>Look round, anywhere there is no button</span><b>Use</b><span>Talk, take, open: when it lights up, or tap the words beside it</span><b>Attack</b><span>Draw, fire or cast. Keep the thumb down to aim with it</span><b>Weapons</b><span>Slide to one and let go, or tap it and then tap one: ${G.firearm(s) === 'revolver' ? 'revolver' : 'gun'}, Firebolt, Frost, Ward, Mend${s.story.sparkLearned ? ', Spark' : ''}</span><b>Dodge, Jump, Strike, Reload</b><span>Dodge goes the way you are pushing</span><b>Mend</b><span>Shows when you are hurt: one tap heals, and your weapon comes back</span><b>Lock on</b><span>Shows when something is near. Swipe to change target</span><b>Along the top ${b}</b><span>Pause, more, pack, journal, map and Auto Play. Under More: eat, lantern, holster, first or third person</span></div><p class="small">Settings, Touch: left hand, size, aiming help, and moving any button.</p>`; };
+const controlsHtml = () => touch.active ? touchHtml() : `<div class="controls"><b>Mouse</b><span>Look. If it does not, press <b>Sync mouse</b> in the middle of the screen</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
 function openMenu() {
   if (hud.modalOpen || !started) return;
   openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
-    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button></p>
+    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button>${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
     <div class="card"><h3>Controls</h3>${controlsHtml()}</div>`, (root, close) => {
     root.querySelector('[data-save]')!.addEventListener('click', () => { close(); openSlots('save'); });
     root.querySelector('[data-load]')!.addEventListener('click', () => { close(); openSlots('load'); });
     root.querySelector('[data-settings]')!.addEventListener('click', () => { close(); openSettings(); });
+    root.querySelector('[data-full]')?.addEventListener('click', () => { close(); if (isFull()) void leaveFull(); else void enterFull(cfg.touchLying); });
     const nb = root.querySelector('[data-new]') as HTMLButtonElement;
     nb.addEventListener('click', () => { close(); chooseDifficulty(d => { newGame(d); relock(); }, () => openMenu()); });
   }, relock);
@@ -2305,7 +2408,7 @@ function intro() {
     </div>
     <div class="tnews">${typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? '<h3>New: The Weight of Rain</h3><p>The morning after the Charter closes, a tin cup knocks in your kitchen. Something under the Old Mill is still weighing the rain against one missing day of work. Ten jobs, eight side stories, a fork that listens, and a choice about who carries the weight. It follows the Charter of the Living, on the same save.</p>' : '<h3>New: the Charter of the Living</h3><p>The story goes on after the ending. Every village in the valley needs the wards kept, and nobody has agreed who keeps them. Hear the people who disagree, settle what you can, and put it in writing with them. Twelve chapters, the lives of the people you already know, and public work for anyone willing. Finish the main story and carry on from the same save.</p>'}</div>`;
   document.body.appendChild(d); document.body.classList.add('titling');
-  const enter = () => { d.remove(); document.body.classList.remove('titling'); introOpen = false; started = true; paused = false; vm.root.visible = true; lockPointer(); };
+  const enter = () => { d.remove(); document.body.classList.remove('titling'); introOpen = false; started = true; paused = false; vm.root.visible = true; lockPointer(); goFull(); touch.suggestTurn(); if (touch.active) void keepStorage(); };
   const begin = (fresh: boolean) => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); if (!fresh && auto && load()) { enter(); return; } chooseDifficulty(dd => { newGame(dd); enter(); }); };
   d.querySelector('#go')!.addEventListener('click', () => begin(false));
   d.querySelector('#fresh')?.addEventListener('click', () => begin(true));
@@ -2350,7 +2453,7 @@ function prewarm() {
   for (const o of hidden) o.visible = false;
 }
 prewarm();
-intro();
+intro(); touch.settle();
 
 // ---------------- loop ----------------
 // One loop only (guarded). dt comes from the rAF timestamp, which is aligned to the display's vsync,
@@ -2361,15 +2464,16 @@ let hudT = 0, footT = 0, feedT = 0, gameoverShown = false, lastTs = -1, loopStar
 function sampleInput(): InputFrame | null {
   if (playback) { const f = playback.frames[playback.i++]; if (f) return f; playback = null; if (holdAfterPlayback) return null; }
   else if (holdAfterPlayback) return null;
-  return { k: [...keys].sort(), yaw: player.yaw, pitch: player.pitch, p: pendingPresses.splice(0) };
+  const m = touch.push(); return { k: [...keys].sort(), yaw: player.yaw, pitch: player.pitch, p: pendingPresses.splice(0), ...(m ? { m } : {}) };
 }
 /** P1: one authoritative 1/30 s step. The only place gameplay time moves, in play, tests and replays.
  *  Returns false (and changes nothing) while the game is paused: not started, or a menu is open. */
 function stepSim(inp: InputFrame): boolean {
   if (!started || hud.modalOpen) return false;
   simTick++;
-  if (recorder) recorder.push({ k: inp.k.slice(), yaw: inp.yaw, pitch: inp.pitch, p: inp.p.slice() });
+  if (recorder) recorder.push({ k: inp.k.slice(), yaw: inp.yaw, pitch: inp.pitch, p: inp.p.slice(), ...(inp.m ? { m: [...inp.m] } : {}) });
   keys.clear(); for (const k of inp.k) keys.add(k); // the frame's keys are authoritative (live play samples the same set)
+  thumb = inp.m ?? null;
   player.yaw = inp.yaw; player.pitch = inp.pitch;
   prevPos.copy(player.pos); for (const e of enemies.list) { e.prevX = e.pos.x; e.prevZ = e.pos.z; }
   const d: string[] = [];
@@ -2388,6 +2492,7 @@ function stepSim(inp: InputFrame): boolean {
   // the game-over screen is a pause the simulation decides, on the tick the game ends (not when a frame happens to notice)
   if (s.gameover && !gameoverShown && !hud.modalOpen) { gameoverShown = true; d.push('gameover:' + s.gameover); showGameover(); }
   if (decisionLog && d.length) decisionLog.push({ t: simTick, d });
+  touch.ticked();   // after the tick has used its keys: a tap shorter than a tick was seen once, and is let go now
   onTick?.();
   return true;
 }
@@ -2464,7 +2569,7 @@ function frameAt(ts: number, render: boolean) {
   perf.frame(raw);
   const dt = Math.min(0.1, raw / 1000);
   rnow += dt;
-  if (!playback) { applyLook(); followLook(dt); }
+  if (!playback) { applyLook(); followLook(dt); touchFrame(dt); }
   let alpha = 1;
   if (started && !hud.modalOpen) {
     acc += raw / 1000; let n = 0;
@@ -2618,12 +2723,13 @@ function update(dt: number) {
     if (down('turnLeft')) player.yaw += dt * 2; if (down('turnRight')) player.yaw -= dt * 2;
     if (down('lookUp')) player.pitch = Math.min(1.45, player.pitch + dt * 1.5); if (down('lookDown')) player.pitch = Math.max(-1.45, player.pitch - dt * 1.5);
     // QoL auto-walk: walks forward until you press forward or back again, or something takes over (a menu, a collapse)
-    if (down('forward') || down('back')) autoWalk = false;
+    if (thumb) { mx = thumb[0]; mz = thumb[1]; }
+    if (down('forward') || down('back') || (thumb && Math.abs(thumb[1]) > 0.3)) autoWalk = false;
     if (autoWalk && mz === 0) mz = -1;
   }
   player.moving = mx !== 0 || mz !== 0; player.inX = mx; player.inZ = mz;
   const runHeld = down('sprint'); if (cfg.runToggle) { if (runHeld && !runWasDown) runLatched = !runLatched; if (!player.moving) runLatched = false; } runWasDown = runHeld;
-  const wantSprint = cfg.runToggle ? runLatched : runHeld;
+  const wantSprint = thumb && !locked ? thumb[2] === 1 : cfg.runToggle ? runLatched : runHeld;
   const load = G.loadState(s);
   player.sprinting = player.moving && wantSprint && !s.staminaLocked && mz < 0 && !s.carryingCrate && !coast.carryingBell(s) && load.canSprint;
   if (player.moving) { stepSoundT -= dt; if (stepSoundT <= 1e-9) { stepSoundT += B.SOUND_STEP_S; enemySounds.emit(player.sprinting ? 'run' : 'walk', 'player', player.pos.x, player.pos.z, now); } } else stepSoundT = 0;
@@ -2633,6 +2739,7 @@ function update(dt: number) {
   if (s.needs.bladder > 375) speed *= 0.9;
   if (player.wading) speed *= wadeK;
   if (now < slowUntil) speed *= 0.6;                                    // the Wreck-Mother's brine spray
+  if (thumb && player.moving) speed *= 0.35 + 0.65 * Math.min(1, Math.hypot(mx, mz));   // a light push walks slowly; a full one is the keyboard's walk
   if (player.moving) {
     const l = Math.hypot(mx, mz); mx /= l; mz /= l;
     const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
@@ -2713,7 +2820,7 @@ function update(dt: number) {
   // the Barrow of King Orm
   updateCoast(dt);
   if (world.dungeon === 'barrow') barrowTick(dt);
-  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick({ jump: down('jump'), move: down('forward') || down('back') || down('left') || down('right'), hold: keys.has('Mouse0') });
+  updateFishing(dt); reachEvents(); westEvents(); lowglass?.tick({ jump: down('jump'), move: !!thumb || down('forward') || down('back') || down('left') || down('right'), hold: keys.has('Mouse0') });
   const fordWade = !world.dungeon && !s.gear.waders && !s.gear.seaboots && (world.inFord(player.pos) || world.inMarsh(player.pos));
   player.wading = player.wading || fordWade || coastWading;
   wadeK = coastWading && !fordWade && world.dungeon !== 'chapel' ? coastWadeK : 0.62;
@@ -2784,7 +2891,7 @@ function updatePlayerVisual(dt: number) {
   // camera springs: landing dip, hurt shake (trauma²), sprint FOV
   { const w = 12, z = 0.5; player.dipV += (-(w * w) * player.dipY - 2 * z * w * player.dipV) * dt; player.dipY += player.dipV * dt; if (player.dipY < -0.25) player.dipY = -0.25; }
   player.trauma = Math.max(0, player.trauma - dt * 1.4);
-  const fovWant = cfg.fov + (player.sprinting && player.speed > 5 ? 6 : 0) - (player.wading ? 2 : 0);
+  const fovWant = baseFov() + (player.sprinting && player.speed > 5 ? 6 : 0) - (player.wading ? 2 : 0);
   if (Math.abs(player.fovNow - fovWant) > 0.05) { player.fovNow += (fovWant - player.fovNow) * Math.min(1, dt * 5); camera.fov = player.fovNow; camera.updateProjectionMatrix(); }
   shieldMesh.visible = player.shield > 0; shieldMesh.position.copy(player.pos).setY(1.0); (shieldMesh.material as THREE.MeshBasicMaterial).opacity = 0.08 + 0.08 * Math.sin(now * 6) + (fp ? 0 : 0.06);
   // camera. Both views are computed from the same head point, and V blends between them over ~0.2 s
@@ -2896,6 +3003,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   saveTo, loadFrom, slotMeta, newGame, openSlots, boss, wraith, gate, feed, openSettings,
   /** TEST HOOK (labelled, QoL): the HUD, so a fixture can redraw the centre lines without the render loop. */
   hud,
+  /** The touch controls (src/touch), for tests and the diagnostic line: read-only state, and what is held down. */
+  touch: { get state() { return touch.state; }, held: () => [...keys], get lock() { return lockId; }, targets: (range = 40) => targets(range) },
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,
   /** Run the simulation at full speed without rendering (tests on slow machines). */
   /** CPU cost of one game frame without the GPU (update + visuals + HUD), for before/after measurement. */

@@ -220,6 +220,8 @@ export class Lowglass {
   }
   putAway() { if (!this.fork.open) return; const back = this.fork.toggle(this.h.held()); this.h.hold(back); this.hud(); }
   get forkOut() { return this.fork.open; }
+  /** What the strip last showed, for the touch buttons; and whether there is a fork to take out (your own, or a borrowed one). */
+  shownBank: BankView['slots'] = []; get hasFork() { const s = this.h.s(); return hasFork(s) || loaned(s); }
   /** Where the way down is, in the world above. */
   get wayIn(): THREE.Vector3 { const q = this.siding ?? { at: [0, 0] as [number, number] }; return this.way.set(q.at[0], 0, q.at[1]); }
   private way = new THREE.Vector3();
@@ -311,7 +313,7 @@ export class Lowglass {
     else if (id === 'MX06') hint = this.charge >= 0 ? (this.h.tick() - this.charge < PEAL.cap ? 'Peal: let go to strike, or hold for the full note' : '') : 'Peal: click for a short note, hold for the full one';
     else if (id === 'MX01') hint = loaned(s) ? 'Sounding: point the borrowed fork at the siding and click' : 'Sounding: click, and what is hollow answers';
     const v: BankView = { title: loaned(s) ? 'Borrowed fork' : 'Rain fork', away: `${this.h.key('forkBank')}: put away`, hint: this.holds ? '' : hint, bad, cast: this.charge >= 0 ? Math.min(1, (tk - this.charge) / PEAL.cap) : this.fork.progress(tk), slots: TECHS.map((t, i) => { const why = this.fork.why(s, t, at), k = known(s, t) || (loaned(s) && t === 'MX01'), cd = this.fork.readyIn(t, tk); return { key: this.h.key('slot' + (i + 1)), name: tech(t).name, sub: k ? `${techCost(s, t)} mana\n${tech(t).kcal} kcal` : `with ${tech(t).unlock}`, sel: t === id, off: !!why || s.mana < techCost(s, t), locked: !k, cool: Math.min(1, cd / tech(t).cooldown) }; }) };
-    (this.strip ??= new BankStrip()).show(v);
+    this.shownBank = v.slots; (this.strip ??= new BankStrip()).show(v);
   }
   /** Each drawn frame. */
   draw(view: THREE.Quaternion, dt: number) { this.fx.plate(this.h.player.pos, this.plateYaw, this.plate.state(this.h.tick()), dt); this.play.draw(this.h.now(), dt); if (this.travel.plan?.how === 'cast') this.fx.hold(this.h.hand()); this.fx.update(this.h.now(), view); }

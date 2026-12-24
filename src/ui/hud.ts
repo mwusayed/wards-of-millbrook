@@ -182,13 +182,20 @@ export class Hud {
   /** The "Sync mouse" button: shown while the mouse is not steering the view. */
   private syncBtn = document.createElement('button'); private syncOn = false;
   onSync: () => void = () => {};
+  /** Touch: the prompt was tapped; the ✕ of the top panel was tapped (the same as Esc). */
+  onUse: () => void = () => {}; onX: () => void = () => {};
+  private touch = false;
+  /** Touch controls came or went: the HUD is laid out for thumbs or for a desk. */
+  byTouch(on: boolean) { this.touch = on; this.laid = ''; this.el.needs.classList.remove('open'); this.layout(); }
   syncButton(show: boolean) { if (show !== this.syncOn) { this.syncOn = show; this.syncBtn.style.display = show ? 'block' : 'none'; } }
   constructor() {
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     if (!document.documentElement.hasAttribute('data-local-fonts')) { const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap'; document.head.appendChild(f); }
     const mk = (id: string, cls = 'hud') => { const d = document.createElement('div'); d.id = id; d.className = cls; document.body.appendChild(d); this.el[id] = d; return d; };
     mk('needs', 'hud panel'); mk('vitals', 'hud panel'); mk('rightcol'); mk('clock', 'panel'); mk('quest', 'panel'); mk('contract', 'panel'); mk('compass'); mk('boss'); mk('target');
-    for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel');
+    for (const k of ['clock', 'quest', 'contract']) this.el.rightcol.appendChild(this.el[k]); mk('weapons'); mk('log'); mk('cross'); mk('prompt'); mk('vignette'); mk('hitarc'); mk('fade'); mk('mode'); mk('warn'); mk('feed'); mk('buffs'); mk('perf', 'hud panel'); mk('tquest');
+    // by touch: the words of the prompt are a button too, and the needs open and close
+    this.el.prompt.addEventListener('pointerdown', e => { if (this.touch && this.el.prompt.textContent) { e.preventDefault(); this.onUse(); } }); this.el.needs.addEventListener('click', () => { if (this.touch) { this.el.needs.classList.toggle('open'); this.laid = ''; this.layout(); } });
     this.syncBtn.id = 'sync'; this.syncBtn.type = 'button'; this.syncBtn.innerHTML = 'Sync mouse<small>Click, and the mouse turns your view</small>';
     this.syncBtn.addEventListener('click', () => { this.syncBtn.blur(); this.onSync(); }); document.body.appendChild(this.syncBtn);
     // Window changes and late font loads must not wait for ten HUD ticks.
@@ -243,21 +250,24 @@ export class Hud {
     }
     const mh = G.maxHp(s), mm = B.manaMax(s.needs), regen = B.manaRegenFactor(s.needs.hydration);
     this.width(this.vb.hp.fill, Math.max(0, s.hp)); this.width(this.vb.hp.cap!, 100 - mh);
-    this.text(this.vb.hp.text, `Health ${Math.max(0, Math.round(s.hp))} / ${mh}${s.wounds.length ? ` · ${s.wounds.length} wound${s.wounds.length > 1 ? 's' : ''} (bandage to lift the cap)` : ''}${extra.shield > 0 ? ` · ward ${Math.round(extra.shield)}` : ''}`);
+    if (this.touch) this.text(this.vb.hp.text, `Health ${Math.max(0, Math.round(s.hp))}/${mh}${extra.shield > 0 ? ` · ward ${Math.round(extra.shield)}` : s.wounds.length ? ` · ${s.wounds.length} wound${s.wounds.length > 1 ? 's' : ''}` : ''}`);
+    else this.text(this.vb.hp.text, `Health ${Math.max(0, Math.round(s.hp))} / ${mh}${s.wounds.length ? ` · ${s.wounds.length} wound${s.wounds.length > 1 ? 's' : ''} (bandage to lift the cap)` : ''}${extra.shield > 0 ? ` · ward ${Math.round(extra.shield)}` : ''}`);
     this.width(this.vb.mana.fill, (s.mana / 120) * 100); this.put(this.vb.mana.mark!, 'l', (mm / 120 * 100).toFixed(1), x => (this.vb.mana.mark!.style.left = x + '%'));
-    this.text(this.vb.mana.text, `Mana ${Math.round(s.mana)} / ${Math.round(mm)}${s.mana < mm - 0.5 ? regen === 0 ? ' · too dry to refill' : regen < 0.7 ? ' · refilling slowly (thirsty)' : ' · refilling (drinks water)' : ''}`);
+    if (this.touch) this.text(this.vb.mana.text, `Mana ${Math.round(s.mana)}/${Math.round(mm)}${s.mana < mm - 0.5 && regen < 0.7 ? regen === 0 ? ' · too dry' : ' · thirsty' : ''}`);
+    else this.text(this.vb.mana.text, `Mana ${Math.round(s.mana)} / ${Math.round(mm)}${s.mana < mm - 0.5 ? regen === 0 ? ' · too dry to refill' : regen < 0.7 ? ' · refilling slowly (thirsty)' : ' · refilling (drinks water)' : ''}`);
     this.width(this.vb.stam.fill, s.stamina); this.put(this.vb.stam.fill, 'bg', s.staminaLocked ? 'bad' : 'stam', x => (this.vb.stam.fill.style.background = `var(--${x})`));
     const ld = G.loadState(s);
     this.text(this.vb.stam.text, `Stamina ${Math.round(s.stamina)}${s.staminaLocked ? ' · winded' : ''}`);
     this.width(this.vb.load.fill, Math.min(100, ld.frac / B.LOAD_CRUSHING * 100)); this.put(this.vb.load.fill, 'bg', ld.band, x => (this.vb.load.fill.style.background = x === 'light' ? 'var(--load)' : x === 'heavy' ? 'var(--warn)' : 'var(--bad)'));
-    this.text(this.vb.load.text, `Pack ${ld.kg.toFixed(1)} / ${ld.cap} kg${ld.band === 'heavy' ? ' · heavy: slower stamina' : ld.band === 'over' ? ' · overloaded: no sprint' : ld.band === 'crushing' ? ' · crushing load' : ''}`);
+    if (this.touch) this.text(this.vb.load.text, `Pack ${ld.kg.toFixed(0)}/${ld.cap} kg · ${ld.band === 'heavy' ? 'heavy' : ld.band === 'over' ? 'cannot run' : 'crushing'}`);
+    else this.text(this.vb.load.text, `Pack ${ld.kg.toFixed(1)} / ${ld.cap} kg${ld.band === 'heavy' ? ' · heavy: slower stamina' : ld.band === 'over' ? ' · overloaded: no sprint' : ld.band === 'crushing' ? ' · crushing load' : ''}`);
     const left = G.instalmentLeft(s);
     this.text(this.clockEls.big, `Day ${G.day(s)} · ${G.clock(s)}`);
-    this.text(this.clockEls.purse, `${s.crowns} crowns in your purse${s.savings ? ` · ${s.savings} saved` : ''}`);
+    this.text(this.clockEls.purse, this.touch ? `${s.crowns} crowns${s.debt > 0 && left > 0 && s.nextDueDay - G.day(s) <= 1 ? ` · ${left} due ${s.nextDueDay <= G.day(s) ? 'today' : 'tomorrow'}` : ''}` : `${s.crowns} crowns in your purse${s.savings ? ` · ${s.savings} saved` : ''}`);
     const owes = s.debt > 0;
     this.text(this.clockEls.debt, owes ? `Debt to Aldric Voss: ${s.debt}` : 'Debt cleared');
     this.text(this.clockEls.due, !owes ? '' : `${left > 0 ? `${left} more due by end of day ${s.nextDueDay}` : `Paid up until day ${s.nextDueDay}`}${s.missed ? ` · ${s.missed} missed` : ''}`);
-    const c = s.active; this.show(this.el.contract, !!c);
+    const c = s.active; this.show(this.el.contract, !!c); if (this.touch) { document.body.classList.toggle('loaded', ld.band !== 'light'); this.tline = c ? `${c.title}: ${c.progress >= c.count ? 'back to the board' : c.kind === 'recovery' || c.kind === 'courier' ? extra.site ?? '' : `${c.progress}/${c.count}`}${c.progress < c.count && extra.siteDist !== undefined ? ` · ${Math.round(extra.siteDist / 5) * 5} m` : ''}` : ''; this.goal(); }
     if (c) {
       const done = c.progress >= c.count;
       this.text(this.contractEls.title, c.title);
@@ -278,7 +288,7 @@ export class Hud {
       this.lastLogLen = s.log.length;
       this.el.log.innerHTML = s.log.slice(-6).map(l => `<p class="${l.kind}"><span class="t">${l.time}</span>${escapeHtml(l.text)}</p>`).join('');
     }
-    this.put(this.el.prompt, 'p', prompt ?? '', x => (this.el.prompt.innerHTML = x ? `<kbd>E</kbd>${escapeHtml(x)}` : ''));
+    this.put(this.el.prompt, 'p', (this.touch ? '\u200a' : '') + (prompt ?? ''), () => (this.el.prompt.innerHTML = prompt ? `${this.touch ? '' : '<kbd>E</kbd>'}${escapeHtml(prompt)}` : ''));
     this.text(this.el.mode, `${view === 'first' ? 'First person' : 'Third person'} · ${this.hint}`);
     // QoL 4: each urgent need with its severity (one or two marks), the worst first; the worst also points to the nearest
     // place that relieves it (privy, well, bed, basin), with its distance and compass direction
@@ -305,20 +315,23 @@ export class Hud {
       this.put(e, 'op', l ? l.opacity.toFixed(2) : '0', x => (e.style.opacity = x));
     });
   }
+  private tline = ''; private tq: { title: string; lines: string[] } | null = null; private tgoal = '';
+  /** By touch: the quest (and the notice you took) in a few lines under the needs. */
+  private goal() { const q = this.tq, h = (q ? `<b>${escapeHtml(q.title)}</b><span>${escapeHtml(q.lines.find(Boolean) ?? '')}</span>` : '') + (this.tline ? `<b>${escapeHtml(this.tline)}</b>` : ''); if (h !== this.tgoal) { this.tgoal = h; this.el.tquest.innerHTML = h; } }
   /** Quest tracker under the clock. */
   quest(q: { title: string; lines: string[] } | null) {
-    this.show(this.el.quest, !!q); if (!q) return;
+    this.tq = q; this.goal(); this.show(this.el.quest, !!q); if (!q) return;
     this.text(this.questEls.title, q.title);
     this.questEls.lines.forEach((e, i) => { this.text(e, q.lines[i] ?? ''); this.show(e, !!q.lines[i]); });
   }
   /** Compass: heading in degrees clockwise from north; markers are bearings to things worth walking to. */
   compass(heading: number, marks: { bearing: number; kind: string; label: string }[]) {
-    this.compStrip.style.transform = `translate3d(${(COMP_W / 2 - (heading + 360) * PX_DEG).toFixed(1)}px,0,0)`;
+    this.compStrip.style.transform = `translate3d(${(this.compW / 2 - (heading + 360) * PX_DEG).toFixed(1)}px,0,0)`;
     this.compMarks.forEach((m, i) => {
       const k = marks[i]; this.show(m.root, !!k); if (!k) return;
       let rel = k.bearing - heading; while (rel > 180) rel -= 360; while (rel < -180) rel += 360;
-      const lim = COMP_W / 2 / PX_DEG - 4, cl = Math.max(-lim, Math.min(lim, rel));
-      m.root.style.transform = `translate3d(${(COMP_W / 2 + cl * PX_DEG).toFixed(1)}px,0,0)`;
+      const lim = this.compW / 2 / PX_DEG - (this.touch ? 17 : 4), cl = Math.max(-lim, Math.min(lim, rel));
+      m.root.style.transform = `translate3d(${(this.compW / 2 + cl * PX_DEG).toFixed(1)}px,0,0)`;
       this.cls(m.root, 'mark ' + k.kind + (Math.abs(rel) > lim ? ' edge' : '') + (i % 2 ? ' alt' : ''));
       this.text(m.label, k.label);
     });
@@ -333,9 +346,15 @@ export class Hud {
     this.text(this.targetEls.name, t.name); this.width(this.targetEls.hp, Math.max(0, t.hp) * 100);
   }
   setScale(k: number) { document.documentElement.style.setProperty('--hud', String(k)); this.scale = k; this.layout(); }
+  private compW = COMP_W;
   private scale = 1; private laid = ''; private laidTick = 9;
   /** Place the hotbar, vitals and log so none covers another (layout.ts). Cheap: it writes only when something changed. */
   layout() {
+    this.compW = this.el.compass?.offsetWidth || COMP_W;
+    if (this.touch) {
+      const vh = Math.round(this.el.vitals.offsetHeight * this.scale), nh = Math.round(vh + 6 + this.el.needs.offsetHeight * this.scale), key = `t${vh}|${nh}`; if (key === this.laid || !vh) return; this.laid = key;
+      const st = document.documentElement.style; st.setProperty('--vh', vh + 'px'); st.setProperty('--nh', nh + 'px'); return;
+    }
     const bar = this.el.weapons; if (!bar?.offsetWidth) return;
     const L = hudLayout(innerWidth, this.scale, bar.offsetWidth, bar.offsetHeight), vtop = Math.round(12 + L.vitalsLift + this.el.vitals.offsetHeight * this.scale), F = feedPlace(innerWidth, innerHeight, this.scale, 12 + this.el.rightcol.offsetHeight * this.scale), key = `${L.barLeft}|${L.vitalsLift}|${L.logLift}|${vtop}|${F.left}|${F.top}|${F.width}`;
     if (key === this.laid) return; this.laid = key;
@@ -361,6 +380,7 @@ export class Hud {
     const wrap = document.createElement('div'); wrap.className = 'modal-wrap';
     wrap.innerHTML = `<div class="modal">${html}</div>`; document.body.appendChild(wrap);
     const close = () => { wrap.remove(); this.modalOpen = document.querySelector('.modal-wrap') !== null; };
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'mx'; x.setAttribute('aria-label', 'Close'); x.textContent = '✕'; x.addEventListener('click', () => this.onX()); wrap.appendChild(x);   // shown by touch only: there is no Esc
     onMount?.(wrap.querySelector('.modal') as HTMLElement, close);
     return close;
   }

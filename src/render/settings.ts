@@ -60,9 +60,20 @@ export interface Settings {
   hudScale: number;          // 0.85 .. 1.3
   /** v0.8 accessibility (UX A7, A8): scale for head bob, shake and recoil kick (0 = none); run by toggling Shift. */
   camMotion: number; runToggle: boolean; /** The Weight of Rain: a click of Peal rings to the full without holding */ fullPeal: boolean;
+  /** Touch controls (src/touch): which controls to show, and how. `auto` follows what you last used. Buttons you moved are kept as a
+   *  share of the screen, one arrangement for each way up. */
+  touchMode: 'auto' | 'touch' | 'mouse'; touchHand: 'right' | 'left'; touchSize: number; touchAlpha: number; touchLabels: boolean; touchBuzz: boolean;
+  touchStick: 'float' | 'fixed'; touchDead: number; touchRun: 'push' | 'always'; touchSens: number; /** how much slower the view turns under the attack button */ touchAimSens: number;
+  /** 0 off, 1 light, 2 strong */ touchAssist: number; touchLock: boolean; touchHoldFire: boolean; /** walking into a ledge climbs it */ touchClimb: boolean;
+  touchMoved: { land?: Record<string, [number, number]>; port?: Record<string, [number, number]> };
+  /** Take the whole screen when you start playing by touch, where the browser has that; and hold it sideways. */ touchFull: boolean; touchLying: boolean;
+  /** Keep the screen on: while Auto Play is playing, whenever you are, or never. */ awake: 'auto' | 'play' | 'off';
+  /** Text size in panels, and stronger edges round what you must see. */ textSize: number; contrast: boolean;
   bindings: Record<Action, string>;
 }
-export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false, bindings: { ...DEFAULT_BINDINGS } };
+export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false,
+  touchMode: 'auto', touchHand: 'right', touchSize: 1, touchAlpha: 0.8, touchLabels: true, touchBuzz: true, touchStick: 'float', touchDead: 0.18, touchRun: 'push', touchSens: 1, touchAimSens: 0.6, touchAssist: 1, touchLock: true, touchHoldFire: true, touchClimb: false, touchMoved: {}, touchFull: true, touchLying: true, awake: 'auto', textSize: 1, contrast: false,
+  bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';
 export function loadSettings(): Settings {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: withNewKeys({ ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) }, o.bindings ?? {}) }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }
