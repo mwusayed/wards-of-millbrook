@@ -42,14 +42,16 @@ export function keyName(code: string): string {
 
 export interface Settings {
   resScale: number;          // 0.5 .. 1.5 × devicePixelRatio-capped base
-  shadows: 'off' | 'low' | 'high';
+  /** The sharpest the screen's own dots are followed (a phone may have three to a pixel); then lowered further while frames are slow. */
+  dprCap: number; dynRes: boolean;
+  shadows: 'off' | 'near' | 'low' | 'high';   // near: one map, close by
   effects: 'low' | 'high';   // grass, particles, tracers, fog distance
   viewDist: number;          // camera far plane, metres
   fov: number;
   sens: number;              // mouse sensitivity multiplier
   invertY: boolean;
   smoothing: number;         // 0 = raw mouse, 1 = light smoothing (one-frame average)
-  fpsCap: 0 | 30 | 60;       // 0 = uncapped (display refresh)
+  fpsCap: 0 | 20 | 30 | 60;  // 0 = uncapped (display refresh)
   showPerf: boolean;
   /** Steer by following the cursor (it turns at the window's edges) instead of asking the browser for the mouse. */
   mouseFollow: boolean;
@@ -71,11 +73,13 @@ export interface Settings {
   /** Text size in panels, and stronger edges round what you must see. */ textSize: number; contrast: boolean;
   bindings: Record<Action, string>;
 }
-export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false,
+export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, dprCap: 1.5, dynRes: false, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false,
   touchMode: 'auto', touchHand: 'right', touchSize: 1, touchAlpha: 0.8, touchLabels: true, touchBuzz: true, touchStick: 'float', touchDead: 0.18, touchRun: 'push', touchSens: 1, touchAimSens: 0.6, touchAssist: 1, touchLock: true, touchHoldFire: true, touchClimb: false, touchMoved: {}, touchFull: true, touchLying: true, awake: 'auto', textSize: 1, contrast: false,
   bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';
 export function loadSettings(): Settings {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...DEFAULTS, ...o, bindings: withNewKeys({ ...DEFAULT_BINDINGS, ...(o.bindings ?? {}) }, o.bindings ?? {}) }; } catch { return { ...DEFAULTS, bindings: { ...DEFAULT_BINDINGS } }; }
 }
+/** No settings kept here yet: a device seen for the first time. */
+export const firstTime = () => { try { return localStorage.getItem(KEY) === null; } catch { return false; } };
 export function saveSettings(s: Settings) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } }

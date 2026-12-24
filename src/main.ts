@@ -17,10 +17,11 @@ import { Viewmodel, type FPAction } from './render/viewmodel';
 import { Sfx } from './render/audio';
 import { Hud, SPELL_COST, escapeHtml, type Slot } from './ui/hud';
 import { PerfMonitor } from './render/perf';
-import { loadSettings, saveSettings, DEFAULTS, DEFAULT_BINDINGS, ACTIONS, keyName, type Settings, type Action } from './render/settings';
+import { loadSettings, saveSettings, firstTime, DEFAULTS, DEFAULT_BINDINGS, ACTIONS, keyName, type Settings, type Action } from './render/settings';
 import { TouchLayer, type TouchView, type SlotView } from './touch/layer';
 import { app, appCard, mountApp, lookStorage } from './ui/app';
 import { takeOut, bringIn, askFile, type SaveDesk } from './ui/savefile';
+import { Pace, PRESETS, presetOf, firstGuess, lower, type PresetId } from './render/pace';
 import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, keepStorage } from './touch/device';
 import { nudgeAim, slowNear, pickTarget, lockTurn, fovFor, type Target } from './touch/logic';
 import { Patriarch } from './render/boss';
@@ -78,6 +79,7 @@ renderer.shadowMap.enabled = cfg.shadows !== 'off'; renderer.shadowMap.type = TH
 renderer.shadowMap.autoUpdate = true;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 400);
+if ((window as any).__watchMerge) World.watchMerged = [];   // tests only: see World.watchMerged
 const world = new World();
 // QoL 4: the places that relieve an urgent need, by kind (interactable ids privy*, well*, bed*, basin*)
 let reliefCache: { kind: string; x: number; z: number }[] | null = null;
@@ -92,11 +94,14 @@ const perf = new PerfMonitor();
 const feed = new Feed();
 /** Apply graphics settings without reloading. Only a shadows on/off change recompiles shaders, and we do it once, here. */
 let music: Music | null = null;
+/** The resolution that follows the frame rate, when that is on. */
+const pace = new Pace();
+function sharpness() { if (!cfg.dynRes) pace.reset(); renderer.setPixelRatio(Math.min(devicePixelRatio, cfg.dprCap) * cfg.resScale * pace.scale); }
 function applySettings(first = false) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5) * cfg.resScale);
+  sharpness();
   const wantShadows = cfg.shadows !== 'off';
   if (renderer.shadowMap.enabled !== wantShadows) { renderer.shadowMap.enabled = wantShadows; world.scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) (Array.isArray(m) ? m : [m]).forEach(x => (x.needsUpdate = true)); }); }
-  const size = cfg.shadows === 'high' ? 2048 : 1024;
+  const size = cfg.shadows === 'high' ? 2048 : 1024; world.sun.userData.near = cfg.shadows === 'near';
   if (world.sun.shadow.mapSize.x !== size) { world.sun.shadow.mapSize.set(size, size); world.sun.shadow.map?.dispose(); (world.sun.shadow as any).map = null; }
   world.sun.castShadow = wantShadows;
   camera.fov = baseFov(); camera.far = cfg.viewDist; camera.updateProjectionMatrix();
@@ -1883,12 +1888,15 @@ function openSettings(back?: () => void) {
       <p><button class="btn" data-arrange ${started ? '' : 'disabled'}>Move the buttons</button>${started ? '' : ' <small>Once you are playing</small>'}</p></div>`;
     root.innerHTML = `<h2>Settings</h2><p class="sub">Applied immediately and stored in this browser. Current: ${st.fps ? `${st.fps.toFixed(0)} fps, 1% low ${st.low1.toFixed(0)}` : touch.active ? 'turn on the performance overlay below to measure' : 'open F3 to measure'}.</p>${touch.active ? touchCard : ''}
       <div class="card settings"><h3>Graphics</h3>
+      <div class="row2"><span><b>Quality</b></span><select data-preset>${presetOf(cfg) ? '' : '<option value="" selected>My own</option>'}${(Object.keys(PRESETS) as PresetId[]).map(k => `<option value="${k}" ${presetOf(cfg) === k ? 'selected' : ''}>${PRESETS[k].name}</option>`).join('')}</select></div>
       <div class="row2"><span>Resolution scale</span>${sel('resScale', [['0.5', '50%'], ['0.67', '67%'], ['0.8', '80%'], ['1', '100%'], ['1.25', '125%']])}</div>
-      <div class="row2"><span>Shadows</span>${sel('shadows', [['off', 'Off (fastest)'], ['low', 'Low · 1024'], ['high', 'High · 2048']])}</div>
+      <div class="row2"><span>Sharpest picture (dots of the screen used per point)</span>${sel('dprCap', [['1', '1'], ['1.25', '1.25'], ['1.5', '1.5'], ['2', '2'], ['3', '3']])}</div>
+      <div class="row2"><span>Lower the resolution while frames are slow</span>${sel('dynRes', [['true', 'On'], ['false', 'Off']])}</div>
+      <div class="row2"><span>Shadows</span>${sel('shadows', [['off', 'Off (fastest)'], ['near', 'Near you only'], ['low', 'Low · 1024'], ['high', 'High · 2048']])}</div>
       <div class="row2"><span>Effects and clutter (grass, particles)</span>${sel('effects', [['low', 'Low'], ['high', 'High']])}</div>
       <div class="row2"><span>View distance</span>${sel('viewDist', [['120', 'Short'], ['200', 'Medium'], ['260', 'Far'], ['400', 'Maximum']])}</div>
       <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
-      <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30']])}</div>
+      <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30'], ['20', '20 (saves the battery)']])}</div>
       <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
       ${touch.active ? '' : touchCard}<div class="card settings"><h3>Mouse</h3>
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
@@ -1922,6 +1930,7 @@ function openSettings(back?: () => void) {
     }));
     mountApp(root, install, () => { if (steady()) save(); }, () => { if (root.isConnected) render(root, close); });
     root.querySelector('[data-arrange]')?.addEventListener('click', () => { close(); while (hud.modalOpen) closeTopModal(); if (!touch.active) { cfg.touchMode = 'touch'; saveSettings(cfg); touch.settle(); } touch.startArranging(); });
+    root.querySelector('[data-preset]')!.addEventListener('change', e => { const q = (e.target as HTMLSelectElement).value as PresetId; if (!PRESETS[q]) return; Object.assign(cfg, PRESETS[q].set); pace.reset(); saveSettings(cfg); applySettings(); sfx.ui(); render(root, close); });
     root.querySelector('[data-keys]')!.addEventListener('click', () => { cfg.bindings = { ...DEFAULT_BINDINGS }; saveSettings(cfg); applySettings(); render(root, close); });
     root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => {
       const k = (el as HTMLSelectElement).dataset.k as keyof Settings, v = (el as HTMLSelectElement).value;
@@ -2475,6 +2484,7 @@ function prewarm() {
   enemies.clearTag('prewarm'); for (const p of [...enemies.projectiles]) world.scene.remove(p.mesh); enemies.projectiles.length = 0; void temps;
   for (const o of hidden) o.visible = false;
 }
+touch.settle(); if (firstTime()) { const n = navigator as any, q = firstGuess({ touch: touch.active, memory: n.deviceMemory, cores: n.hardwareConcurrency }); if (q) { Object.assign(cfg, PRESETS[q].set); saveSettings(cfg); } }
 prewarm();
 intro(); touch.settle();
 
@@ -2578,6 +2588,9 @@ function simHooks() {
     acc: () => acc,
   };
 }
+let panelTs = -1e9;
+/** Even the lowest resolution was slow for a while: go to the next lighter quality, keep it, and say so. Only from a named quality; what you set by hand stays. */
+function lighten() { pace.reset(); const p = presetOf(cfg), q = p && lower(p); if (!q) return; Object.assign(cfg, PRESETS[q].set); saveSettings(cfg); applySettings(); feed.push(s, 'lighter', `The picture was made lighter so that it runs smoothly (${PRESETS[q].name.toLowerCase()}). Settings, Graphics.`, 'explore', 2, 0); }
 function frame(ts: number) {
   requestAnimationFrame(frame);
   if (externalClock) return;
@@ -2588,8 +2601,11 @@ function frameAt(ts: number, render: boolean) {
   if (lastTs < 0) { lastTs = ts; return; }
   let raw = Math.max(0, ts - lastTs); // a clock that steps backwards runs no ticks
   if (cfg.fpsCap) { capAcc += raw; const need = 1000 / cfg.fpsCap - 1.5; if (capAcc < need) { lastTs = ts; return; } raw = capAcc; capAcc = 0; }
+  // behind an open panel nothing moves: a phone draws it a few times a second and stays cool
+  if (touch.active && hud.modalOpen && !introOpen) { if (ts - panelTs < 120 && ts >= panelTs) { lastTs = ts; return; } panelTs = ts; }
   lastTs = ts;
   perf.frame(raw);
+  if (cfg.dynRes && started && !hud.modalOpen && !document.hidden) { if (pace.frame(raw, cfg.fpsCap ? 1000 / cfg.fpsCap : 1000 / 60)) sharpness(); if (pace.tooSlow) lighten(); }
   const dt = Math.min(0.1, raw / 1000);
   rnow += dt;
   if (!playback) { applyLook(); followLook(dt); touchFrame(dt); }
@@ -3028,7 +3044,9 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   saveTo, loadFrom, slotMeta, newGame, openSlots, boss, wraith, gate, feed, openSettings,
   /** TEST HOOK (labelled, QoL): the HUD, so a fixture can redraw the centre lines without the render loop. */
   hud,
-  steady: () => steady(), openMenu: () => openMenu(), install,
+  /** TEST HOOK (labelled): merged-away meshes that game code has touched since the world was built. */
+  mergedTouched: () => (World.watchMerged ?? []).filter(q => World.stamp(q.m, q.colour) !== q.was).map(q => `${q.m.name || q.m.geometry.type} ${q.was} → ${World.stamp(q.m, q.colour)}`), mergedCount: () => (World.watchMerged ?? []).length,
+  pace, preset: () => presetOf(cfg), applySettings: () => applySettings(), steady: () => steady(), openMenu: () => openMenu(), install,
   /** The touch controls (src/touch), for tests and the diagnostic line: read-only state, and what is held down. */
   touch: { get state() { return touch.state; }, held: () => [...keys], get lock() { return lockId; }, targets: (range = 40) => targets(range) },
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,

@@ -103,7 +103,8 @@ export const CHARTER_SPOTS: Record<CQ.CharterProp, { at: [number, number]; label
 export interface CharterStage { its: Interactable[]; objects: Record<string, THREE.Object3D>; sync(s: GameState): void }
 
 export function buildCharter(w: World): CharterStage {
-  const root = new THREE.Group(); root.name = 'charter'; w.scene.add(root);
+  // `root` holds the props and is never drawn; `shown` is what is showing now, a few meshes in place of some hundred (0.11.0)
+  const root = new THREE.Group(); root.name = 'charter'; root.visible = false; w.scene.add(root); const shown = new THREE.Group(); shown.name = 'charter-shown'; w.scene.add(shown); let stale = true;
   const objects: Record<string, THREE.Object3D> = {};
   const box = (name: string, x: number, y: number, z: number, sx: number, sy: number, sz: number, mat: THREE.Material, ry = 0) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(x, y, z); m.rotation.y = ry; m.name = name;
@@ -339,7 +340,7 @@ export function buildCharter(w: World): CharterStage {
   const its = (Object.keys(CHARTER_SPOTS) as (keyof typeof CHARTER_SPOTS)[]).map(id => {
     const p = CHARTER_SPOTS[id], it = w.interact(id, p.at[0], p.at[1], p.label, 'interact', p.r, p.face); it.hidden = true; return it;
   });
-  const show = (name: string, v: boolean) => { const o = objects[name]; if (o && o.visible !== v) o.visible = v; };
+  const show = (name: string, v: boolean) => { const o = objects[name]; if (o && o.visible !== v) { o.visible = v; stale = true; } };
   return {
     its, objects,
     sync(s: GameState) {
@@ -407,6 +408,7 @@ export function buildCharter(w: World): CharterStage {
       show('mbx_m_homenotice', pr.mbx_m_home);
       for (const n of ['mbx_k_gate', 'mbx_k_mud', 'mbx_k_stack', 'mbx_k_sack', 'mbx_k_horse', 'mbx_k_horseleg', 'mbx_k_horselegB']) show(n, pr.mbx_k_site);
       show('mbx_lookout', open); show('mbx_wicket', open); show('mbx_wicket_band0.4', open); show('mbx_wicket_band1.3', open); show('mbx_wicket_sign', d('mbx_re03') === 1); show('mbx_wicket_bell', d('mbx_re03') === 2);
+      if (stale) { stale = false; w.batch(Object.values(objects), shown); }
     },
   };
 }

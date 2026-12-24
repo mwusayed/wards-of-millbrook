@@ -84,7 +84,7 @@ export class PCRenderer {
     try { sc.toneMapping = pc.TONEMAP_ACES2; } catch { }
     try { if (this.camEnt.camera.toneMapping !== undefined) { this.camEnt.camera.toneMapping = pc.TONEMAP_ACES2; this.camEnt.camera.gammaCorrection = pc.GAMMA_SRGB; } } catch { }
   }
-  setPixelRatio(r: number) { this.device.maxPixelRatio = r; }
+  setPixelRatio(r: number) { if (this.device.maxPixelRatio === r) return; this.device.maxPixelRatio = r; this.app.resizeCanvas?.(); }
   getPixelRatio() { return this.device.maxPixelRatio; }
   setSize(_w: number, _h: number, _style?: boolean) { /* PlayCanvas fills the window itself */ }
   getSize(v: THREE.Vector2) { return v.set(innerWidth, innerHeight); }
@@ -278,6 +278,7 @@ export class PCRenderer {
       ent.light.intensity = pcIntensity(l.intensity / Math.PI);
       const cs = !!l.castShadow && this.shadowMap.enabled; if (ent.light.castShadows !== cs) ent.light.castShadows = cs;
       const res = L.shadow?.mapSize?.x ?? 2048; if (ent.light.shadowResolution !== res) ent.light.shadowResolution = res;
+      const near = !!l.userData.near, casc = near ? 1 : 2; if (ent.light.numCascades !== casc) { ent.light.numCascades = casc; ent.light.shadowDistance = near ? 34 : 64; }   // "near": one map instead of two, for phones
     } else {
       ent.light.range = L.distance > 0 ? L.distance : 30;
       ent.light.intensity = pcIntensity(l.intensity * pointK(L.decay ?? 2) / Math.PI);
@@ -351,8 +352,9 @@ export class PCRenderer {
       if (this.frame - e.seen > 600 && !o.parent) { e.ent.destroy(); if (e.instVb) e.instVb.destroy(); this.entries.delete(o); }
     }
     for (const [l, e] of this.lights) { const on = e.seen === this.frame; if (e.ent.enabled !== on) e.ent.enabled = on; if (!on && !l.parent) { e.ent.destroy(); this.lights.delete(l); } }
-    this.app.render();
-    // the game's performance overlay (F3) reads these: PlayCanvas's own counts for the last drawn frame
-    this.info.render.calls = this.app.stats.drawCalls?.total ?? calls; this.info.render.triangles = this.app.stats.frame?.triangles ?? 0; this.info.render.frame = this.frame;
+    // the game's performance overlay (F3) reads these: PlayCanvas's own count for this very frame (its public total is of everything
+    // since its last tick, which is none or several of ours: that was the draw count of zero seen now and then before 0.11.0)
+    const before = this.device._drawCallsPerFrame; this.app.render(); const after = this.device._drawCallsPerFrame;
+    this.info.render.calls = Number.isFinite(after) && Number.isFinite(before) ? after - before : this.app.stats.drawCalls?.total ?? calls; this.info.render.triangles = this.app.stats.frame?.triangles ?? 0; this.info.render.frame = this.frame;
   }
 }

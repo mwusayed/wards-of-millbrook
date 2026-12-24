@@ -11,13 +11,14 @@ const SIZES = [[360, 640], [375, 667], [390, 844], [412, 915], [430, 932], [768,
 const ALL = SIZES.flatMap(([w, h]) => [[h, w], [w, h]]);
 const notch = (w, h) => Math.max(w, h) < 800 || Math.min(w, h) > 600 ? null : w > h ? { left: 47, right: 47, top: 0, bottom: 21 } : { left: 0, right: 0, top: 47, bottom: 34 };
 
-async function phone(b, { size = [844, 390], dpr = 2, save = FIX.free, settings = null, seed = 910, live = false, start = true, safe = undefined, url = route.URL, ctxOpts = {}, auto = false } = {}) {
+async function phone(b, { size = [844, 390], dpr = 2, save = FIX.free, settings = null, seed = 910, live = false, start = true, safe = undefined, url = route.URL, ctxOpts = {}, watch = false } = {}) {
   const ctx = await b.newContext({ viewport: { width: size[0], height: size[1] }, deviceScaleFactor: dpr, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', ...ctxOpts });
   await route.serve(ctx, route.envOverrides()); const p = await ctx.newPage(), errs = [], warns = []; p.on('pageerror', e => errs.push(String(e).slice(0, 300))); p.on('console', m => { if (m.type() === 'error') warns.push(m.text().slice(0, 200)); });
   await p.addInitScript(([sd, save, set, key, skey]) => {
     let a = sd >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     try { if (!sessionStorage.getItem('pt-loaded')) { if (save) localStorage.setItem(key, save); if (set) localStorage.setItem(skey, set); sessionStorage.setItem('pt-loaded', '1'); } } catch { }
   }, [seed, save ? JSON.stringify(save) : null, settings ? JSON.stringify({ touchFull: false, ...settings }) : JSON.stringify({ touchFull: false }), KEY, SKEY]);
+  if (watch) await p.addInitScript(() => { window.__watchMerge = true; });
   const cdp = await ctx.newCDPSession(p); const s = safe === undefined ? notch(...size) : safe; let insets = !!s;
   if (s) try { await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: s }); } catch { insets = false; }
   await p.goto(url); await p.waitForFunction(() => window.__game && window.__game.S && document.querySelector('#go'), null, { timeout: 120000 });

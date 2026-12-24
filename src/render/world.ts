@@ -111,7 +111,7 @@ export class World {
   millDarkness: THREE.Mesh[] = [];
   instMeshes: THREE.InstancedMesh[] = [];
   /** Effects setting: low hides grass tufts and other small clutter. */
-  setDetail(high: boolean) { for (const m of this.instMeshes) if (/grass|tuft|flower/.test(m.name)) m.visible = high; }
+  setDetail(high: boolean) { for (const m of this.instMeshes) if (/grass|tuft|flower/.test(m.name)) { m.userData.off = !high; m.visible = high; } }
   lanternMeshes: THREE.Mesh[] = [];
   /** P18: each home's window panes (homes.ts), lit while someone is awake at home (main.ts), never merged. */
   homeWindows = new Map<string, THREE.Mesh[]>();
@@ -715,7 +715,45 @@ export class World {
   /** Static batching: inside each region cell, meshes that share a material and never move or change are
    *  merged into one mesh. Anything the game animates, hides or swaps (lamps, fires, runes, roofs, nodes,
    *  gates, valves, water, animals, boats) is left alone. Cuts draw calls in towns by more than half. */
-  mergeStats = { merged: 0, removed: 0 };
+  mergeStats = { merged: 0, removed: 0, tinted: 0 };
+  /** For tests (set before the world is built): every mesh that was merged away, as it was. Game code that still moves, hides or
+   *  repaints one of them would be painting a thing nobody sees: tests/merge.test.ts and the page tests look for that. */
+  static watchMerged: { m: THREE.Mesh; was: string; colour: boolean }[] | null = null;
+  static stamp = (m: THREE.Mesh, colour: boolean) => JSON.stringify([m.visible, m.position.toArray(), m.quaternion.toArray(), m.scale.toArray(), (m.material as THREE.Material).uuid, colour ? (m.material as THREE.MeshStandardMaterial).color?.getHex() : 0, m.parent === null]);   // merged by material, a repaint still shows; merged by colour, it does not
+  /** The one material for everything of this plain kind, whatever its colours. */
+  private tint(key: string, like: THREE.MeshStandardMaterial) { let mat = this.tints.get(key); if (!mat) { mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: like.roughness, metalness: like.metalness, side: like.side, flatShading: like.flatShading, fog: like.fog }); mat.name = 'tint:' + key; this.tints.set(key, mat); } return mat; }
+  /** A mesh's corners, moved by `at` and painted in its own colour. */
+  private painted(m: THREE.Mesh, at: THREE.Matrix4): THREE.BufferGeometry {
+    const src = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(), n = src.attributes.position.count, c = (m.material as THREE.MeshStandardMaterial).color, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', src.attributes.position); g.setAttribute('normal', src.attributes.normal); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.applyMatrix4(at);
+    if (at.determinant() < 0) for (const k of ['position', 'normal', 'color']) { const a = g.attributes[k] as THREE.BufferAttribute; for (let i = 0; i < n; i += 3) for (let j = 0; j < 3; j++) { const t = a.getComponent(i + 1, j); a.setComponent(i + 1, j, a.getComponent(i + 2, j)); a.setComponent(i + 2, j, t); } }   // mirrored: keep the faces outward
+    return g;
+  }
+  /** Things that stand still but come and go one by one with the story (the Charter's props): what is showing now, drawn as a few
+   *  meshes, one lot for each 60 m square. Called again whenever something came or went; the props themselves are never drawn. */
+  batch(props: THREE.Object3D[], into: THREE.Group) {
+    for (const o of [...into.children]) { into.remove(o); if (o.userData.own) (o as THREE.Mesh).geometry.dispose(); }
+    const by = new Map<string, THREE.Mesh[]>();
+    for (const p of props) { if (!p.visible) continue; p.updateWorldMatrix(true, true); p.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || !m.visible) return; const q = Array.isArray(m.material) || m.geometry.attributes.color || !m.geometry.attributes.normal ? null : this.plain(m.material); const e = m.matrixWorld.elements;
+      if (!q) { const c = new THREE.Mesh(m.geometry, m.material); c.applyMatrix4(m.matrixWorld); c.castShadow = m.castShadow; c.receiveShadow = m.receiveShadow; c.renderOrder = m.renderOrder; c.name = m.name; into.add(c); return; }
+      const k = `${q}|${m.castShadow ? 1 : 0}${m.receiveShadow ? 1 : 0}@${Math.floor(e[12] / 60)},${Math.floor(e[14] / 60)}`; (by.get(k) ?? by.set(k, []).get(k)!).push(m); }); }
+    for (const [k, list] of by) { const geos = list.map(m => this.painted(m, m.matrixWorld)), mg = mergeGeometries(geos, false); geos.forEach(g => g.dispose()); if (!mg) continue; mg.computeBoundingSphere(); const sig = k.slice(0, k.indexOf('@')), mm = new THREE.Mesh(mg, this.tint(sig.slice(0, sig.lastIndexOf('|')), list[0].material as THREE.MeshStandardMaterial)); mm.castShadow = list[0].castShadow; mm.receiveShadow = list[0].receiveShadow; mm.name = 'props:' + k; mm.userData.own = true; into.add(mm); }
+    into.updateMatrixWorld(true);
+  }
+  /** Something that is moved or hidden only as a whole (a roof, a gate leaf, a bush you can pick): its plain parts become one. */
+  private tintWhole(g: THREE.Object3D) {
+    g.updateWorldMatrix(true, true); const inv = g.matrixWorld.clone().invert(), by = new Map<string, THREE.Mesh[]>();
+    g.traverse(o => { const m = o as THREE.Mesh; if (o === g || !m.isMesh || m.children.length || (m as any).isSkinnedMesh || (m as any).isInstancedMesh || !m.visible || Array.isArray(m.material) || m.name || m.geometry.attributes.color || !m.geometry.attributes.normal) return; const p = this.plain(m.material); if (!p) return; const k = `${p}|${m.castShadow ? 1 : 0}${m.receiveShadow ? 1 : 0}`; (by.get(k) ?? by.set(k, []).get(k)!).push(m); });
+    for (const [k, list] of by) { if (list.length < 2) continue; const geos = list.map(m => this.painted(m, inv.clone().multiply(m.matrixWorld))), mg = mergeGeometries(geos, false); geos.forEach(q => q.dispose()); if (!mg) continue; mg.computeBoundingSphere(); const mm = new THREE.Mesh(mg, this.tint(k.slice(0, k.lastIndexOf('|')), list[0].material as THREE.MeshStandardMaterial)); mm.castShadow = list[0].castShadow; mm.receiveShadow = list[0].receiveShadow; for (const m of list) { m.parent?.remove(m); World.watchMerged?.push({ m, was: World.stamp(m, true), colour: true }); } g.add(mm); this.mergeStats.tinted += list.length; }
+  }
+  private tints = new Map<string, THREE.MeshStandardMaterial>();
+  /** A flat colour and nothing else: no picture, no glow, no see-through. Such a material can be painted on to the corners of a merged
+   *  mesh, so that walls, beams and barrels of any colour are drawn together. Returns what must still match, or null. */
+  private plain(m: THREE.Material): string | null {
+    const s = m as THREE.MeshStandardMaterial; if (!s.isMeshStandardMaterial || s.type !== 'MeshStandardMaterial' || m === this.winLit || m === this.winDark) return null;
+    if (s.map || s.normalMap || s.roughnessMap || s.metalnessMap || s.emissiveMap || s.alphaMap || s.aoMap || s.bumpMap || s.vertexColors || s.transparent || s.opacity < 1 || s.alphaTest > 0 || s.wireframe || s.polygonOffset || !s.visible || !s.depthWrite || !s.depthTest || s.blending !== THREE.NormalBlending) return null;
+    if (s.emissiveIntensity > 0 && s.emissive.r + s.emissive.g + s.emissive.b > 0) return null; return `${s.roughness}|${s.metalness}|${s.side}|${s.flatShading ? 1 : 0}|${s.fog ? 1 : 0}`;
+  }
   private mergeStatic() {
     const keep = new Set<THREE.Object3D>();
     const mark = (o?: THREE.Object3D | null) => { if (o) o.traverse(c => keep.add(c)); };
@@ -730,6 +768,8 @@ export class World {
     const sc = this.seacave; if (sc) mark(sc.flood);
     for (const h of Object.values(this.homes)) h.dynamic.forEach(mark);
     this.scene.updateMatrixWorld(true);
+    this.nodes.forEach(n => this.tintWhole(n.mesh)); this.buildings.forEach(b => this.tintWhole(b.roof)); wr?.gate.leaves.forEach(l => this.tintWhole(l));
+    for (const m of this.instMeshes) { m.computeBoundingBox(); m.userData.box = m.boundingBox!.clone().applyMatrix4(m.matrixWorld); }
     for (const r of this.regionGroups) {
       const buckets = new Map<string, THREE.Mesh[]>();
       // v0.8: meshes inside wholly static groups (stalls, huts, hulls, barrows) are candidates too
@@ -752,8 +792,22 @@ export class World {
         if (!mg) continue;
         mg.computeBoundingSphere();
         const mm = new THREE.Mesh(mg, list[0].material); mm.castShadow = list[0].castShadow; mm.receiveShadow = list[0].receiveShadow; mm.name = 'merged:' + r.id;
-        for (const m of list) m.parent?.remove(m);
+        for (const m of list) { m.parent?.remove(m); World.watchMerged?.push({ m, was: World.stamp(m, false), colour: false }); }
         r.g.add(mm); this.mergeStats.merged++; this.mergeStats.removed += list.length;
+      }
+      // second pass (0.11.0, for phones, where every separate thing drawn costs): what is left in one plain colour each, together
+      const plains = new Map<string, THREE.Mesh[]>();
+      const left: THREE.Mesh[] = []; for (const o of r.g.children) if ((o as THREE.Mesh).isMesh && !o.children.length) left.push(o as THREE.Mesh); else if (!(o as THREE.Mesh).isMesh && o.children.length && staticGroup(o)) o.traverse(c => { if ((c as THREE.Mesh).isMesh && !c.children.length) left.push(c as THREE.Mesh); });
+      for (const m of left) {
+        if ((m as any).isInstancedMesh || (m as any).isSkinnedMesh || keep.has(m) || m.children.length || !m.visible || Array.isArray(m.material) || m.renderOrder || m.userData.alive) continue; const g = m.geometry as THREE.BufferGeometry; if (!g.attributes.position || !g.attributes.normal || g.attributes.color || g.attributes.skinIndex || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length) continue;
+        const p = this.plain(m.material); if (!p) continue; const sig = `${p}|${m.castShadow ? 1 : 0}${m.receiveShadow ? 1 : 0}`; let list = plains.get(sig); if (!list) plains.set(sig, list = []); list.push(m);
+      }
+      for (const [sig, list] of plains) {
+        if (list.length < 2) continue;
+        const geos = list.map(m => this.painted(m, m.matrixWorld));
+        const mg = mergeGeometries(geos, false); geos.forEach(g => g.dispose()); if (!mg) continue; mg.computeBoundingSphere();
+        const mat = this.tint(sig.slice(0, sig.lastIndexOf('|')), list[0].material as THREE.MeshStandardMaterial);
+        const mm = new THREE.Mesh(mg, mat); mm.castShadow = list[0].castShadow; mm.receiveShadow = list[0].receiveShadow; mm.name = 'tinted:' + r.id; for (const m of list) { m.parent?.remove(m); World.watchMerged?.push({ m, was: World.stamp(m, true), colour: true }); } r.g.add(mm); this.mergeStats.tinted += list.length;
       }
     }
   }
@@ -766,6 +820,8 @@ export class World {
       const dx = Math.max(r.minX - p.x, 0, p.x - r.maxX), dz = Math.max(r.minZ - p.z, 0, p.z - r.maxZ);
       r.g.visible = Math.hypot(dx, dz) < reach;
     }
+    // the scattered sets (trees, reeds, rocks) span regions: one whose nearest copy is past the fog is not drawn
+    for (const m of this.instMeshes) { const b = m.userData.box as THREE.Box3 | undefined; if (b) m.visible = !m.userData.off && Math.hypot(Math.max(b.min.x - p.x, 0, p.x - b.max.x), Math.max(b.min.z - p.z, 0, p.z - b.max.z)) < reach; }
   }
   /** Move the pooled lights to the lamps nearest the player. Call once a frame. */
   updateLights(dt: number, p: THREE.Vector3, t: number) { this.lights.update(dt, p, (this.dungeon ?? 'out') as LightZone, this.dungeon ? 1 : this.night, t); }
