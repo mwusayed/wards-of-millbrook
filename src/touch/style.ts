@@ -23,9 +23,11 @@ body.nolabels #touch .tpad:not(.tsq):not(.tr):not(.t-wheel) .tl{display:none}
 .tdrawer{position:absolute;display:none;grid-template-columns:repeat(4,62px);gap:8px;padding:10px;border-radius:12px;background:rgba(20,16,12,.93);border:1px solid rgba(232,190,110,.5);top:calc(var(--st,0px) + 52px);right:calc(var(--sr,0px) + 6px);z-index:3}
 body.lefty .tdrawer{right:auto;left:calc(var(--sl,0px) + 6px)}.tdrawer.open{display:grid}
 .tdrawer .tpad{position:relative;width:62px;height:58px;opacity:1;font-size:11.5px}.tdrawer .tl{white-space:normal;text-align:center;line-height:1}
-.tring{position:absolute;inset:0;pointer-events:none;z-index:4}.tring .tpad{pointer-events:auto;opacity:1;background:rgba(24,18,11,.92)}.tring .tr.sel{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a inset}.tring .tr.off{color:#b9ad94}.tring .tr.locked{border-style:dashed;opacity:.7}.tring .tr.over{background:#6a4d1e;border-color:#ffe6a8;transform:scale(1.1)}
+.tring{position:absolute;inset:0;pointer-events:none;z-index:4}.tring .tpad{pointer-events:auto;opacity:1;background:rgba(24,18,11,.92)}.tring .tr.sel{border-color:#ffd27a;box-shadow:0 0 0 2px #ffd27a inset}.tring .tr.off{color:#b9ad94}.tring .tr.locked{border-style:dashed;opacity:.7}.tring .tr.over{background:#6a4d1e;border-color:#ffe6a8;transform:scale(1.1)}.tring .tl{white-space:normal;text-align:center;line-height:1;overflow:visible}
+/* while the ring is open it has the thumb's side to itself */
+body.tringing #feed,body.tringing #lghint,body.tringing #prompt{visibility:hidden}
 .tmid{position:absolute;transform:translate(-50%,-50%);width:72px;text-align:center;font:600 12px/1.15 "Alegreya Sans",system-ui,sans-serif;color:#f6ead0;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:pre-line}
-#touch.ringing>.tpad:not(.t-wheel){opacity:.18}
+#touch.ringing>.tpad:not(.t-wheel){opacity:.18}#touch.ringing>.t-wheel .ti,#touch.ringing>.t-wheel .tl{visibility:hidden}
 #touch.botted>.tpad:not(.t-menu):not(.t-auto):not(.t-map):not(.t-journal):not(.t-pack):not(.t-more),#touch.botted .tstick{opacity:.28}
 .tarrange{position:absolute;display:none;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:70vw;padding:12px 16px;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:rgba(20,16,12,.94);border:1px solid #e9b65c;border-radius:10px;color:#f6ead0;font:600 15px system-ui}.arranging .tarrange{display:flex}
 .arranging .tpad{opacity:1!important;border-style:dashed}.arranging .t-menu,.arranging .t-more,.arranging .t-pack,.arranging .t-journal,.arranging .t-map,.arranging .t-auto{opacity:.25!important}.tarrange b{flex-basis:100%;text-align:center}
@@ -49,7 +51,7 @@ body.touch #tquest{display:block}
 body.touch #compass{background:linear-gradient(rgba(12,10,7,.3),transparent);top:calc(var(--st,0px) + 50px);width:min(300px,calc(100vw - 420px));margin-left:0;transform:translateX(-50%)}
 body.touch #warn{top:calc(var(--st,0px) + 102px);font-size:13px;width:min(320px,60vw)}
 body.touch #target{top:calc(var(--st,0px) + 122px);font-size:13px}body.touch #boss{top:calc(var(--st,0px) + 104px);width:min(320px,44vw)}body.touch #boss .bname{font-size:14px}
-body.touch #feed{left:50%!important;top:calc(var(--st,0px) + 138px)!important;transform:translateX(-50%)!important;width:min(380px,calc(100vw - 410px - 2*max(var(--sl,0px),var(--sr,0px))))!important;text-align:center!important}body.touch #feed p{margin:2px auto!important;font-size:14px;line-height:1.25}
+body.touch #feed{left:50%!important;top:calc(var(--st,0px) + 138px)!important;transform:translateX(-50%)!important;width:min(380px,calc(100vw - 466px - 2*max(var(--sl,0px),var(--sr,0px))))!important;min-width:210px;text-align:center!important}body.touch #feed p{margin:2px auto!important;font-size:14px;line-height:1.25}
 body.touch #prompt{left:var(--ux,50%);top:auto;bottom:calc(var(--sb,0px) + 14px);transform:translateX(-50%);max-width:var(--uw,220px);width:max-content;white-space:normal;text-align:center;font-size:15px;line-height:1.2;padding:9px 13px;border-radius:10px;background:rgba(24,18,11,.82);border:1px solid #f3cf7a;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:7}body.touch #prompt:empty{display:none}body.touch #prompt kbd{display:none}
 body.touch #lghint{top:auto;bottom:calc(var(--sb,0px) + 66px);left:var(--ux,50%);max-width:max(200px,var(--uw,220px));font-size:14px}
 body.touch #buffs{left:calc(var(--sl,0px) + 200px);top:calc(var(--st,0px) + 8px);bottom:auto;font-size:12.5px;max-width:calc(100vw - 500px)}

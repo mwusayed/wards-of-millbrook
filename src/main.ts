@@ -23,6 +23,7 @@ import { app, appCard, mountApp, lookStorage } from './ui/app';
 import { takeOut, bringIn, askFile, type SaveDesk } from './ui/savefile';
 import { Pace, PRESETS, presetOf, firstGuess, lower, type PresetId } from './render/pace';
 import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, keepStorage } from './touch/device';
+import { GamePad, PAD } from './input/pad';
 import { nudgeAim, slowNear, pickTarget, lockTurn, fovFor, type Target } from './touch/logic';
 import { Patriarch } from './render/boss';
 import { Feed, EVENTS, type FeedCtx } from './sim/feed';
@@ -451,7 +452,7 @@ function lockPointer() {
 function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
   setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
 }
-hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active ? '(More, then Holster)' : `(${keyName(cfg.bindings.holster)} to holster)`); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
+hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active ? '(More, then Holster)' : `(${keyName(cfg.bindings.holster)} to holster)`); hud.useKey = () => pad.active ? 'X □' : keyName(cfg.bindings.interact); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
 addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
 document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
 /** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
@@ -511,6 +512,8 @@ function touchView(): TouchView {
     lantern: !s.gear.lantern ? 'none' : player.lantern ? 'on' : 'off', loaf: s.inventory.bread ?? 0, view: player.view, auto: A ? { on: !!A.on, paused: !!A.paused } : null,
   };
 }
+/** Mend in one press: take it up, cast it, and go back to what was in hand. */
+function quickMend() { if (busy() || lowglass?.forkOut || afterMend) return; const back: Press = holstered ? 'holster' : (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1 >= 1 ? ('slot' + (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1)) as Press : 'slot1'); queuePress('slot5'); queuePress('attack'); if (back !== 'slot5') afterMend = { back, at: rnow + 0.6 }; }
 const touch: TouchLayer = new TouchLayer({
   cfg: () => cfg, keep: () => saveSettings(cfg), view: touchView, verb: v => queuePress(v),
   hold: (a, on) => { if (a === 'charge') { if (on && lowglass?.forkOut) keys.add('Mouse0'); else keys.delete('Mouse0'); return; } if (on) keys.add(cfg.bindings[a]); else keys.delete(cfg.bindings[a]); },
@@ -520,14 +523,24 @@ const touch: TouchLayer = new TouchLayer({
   nudge: () => { if (!cfg.touchAssist || !armed() || lockId) return; const a = nudgeAim(player.yaw, player.pitch, aimEye(), targets(40), cfg.touchAssist > 1 ? 0.17 : 0.09); if (a) { player.yaw = a.yaw; player.pitch = Math.max(-1.45, Math.min(1.45, a.pitch)); } },
   lock: how => { const T = targets(28), t = how === 'toggle' ? (lockId ? null : pickTarget(player.yaw, aimEye(), T, 28)) : pickTarget(player.yaw, aimEye(), T, 28, lockId, how); lockId = t?.id ?? 0; lockLost = 0; },
   recentre: () => { levelView = true; },
-  mend: () => { if (busy() || lowglass?.forkOut || afterMend) return; const back: Press = holstered ? 'holster' : (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1 >= 1 ? ('slot' + (['carbine', 'firebolt', 'frost', 'ward', 'heal', 'spark'].indexOf(player.slot) + 1)) as Press : 'slot1'); queuePress('slot5'); queuePress('attack'); if (back !== 'slot5') afterMend = { back, at: rnow + 0.6 }; },
+  mend: () => quickMend(),
   ledge: () => player.onGround && !busy() && player.pos.distanceToSquared(prevPos) < 0.0009 && mantleTop(world.colliders, player.pos.x, player.pos.z, player.pos.y) > 0,
   wake: () => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); }, takeOver: () => (window as any).__autoplay?.takeOver?.(),
   changed: m => { hud.byTouch(m === 'touch'); if (m === 'touch' && document.pointerLockElement) document.exitPointerLock?.(); hud.syncButton(false); player.fovNow = baseFov(); resize(); },
 });
+/** A game controller: the same verbs and the same stick as a thumb (src/input/pad.ts). */
+const pad = new GamePad({
+  playing: () => started && !introOpen && !hud.modalOpen && !s.gameover, fork: () => !!lowglass?.forkOut, speed: () => cfg.touchSens * (armed() && cfg.touchAssist ? slowNear(player.yaw, player.pitch, aimEye(), targets(30), cfg.touchAssist > 1 ? 0.55 : 0.35) : 1),
+  verb: v => { if (v === 'inventory') openInventory(); else if (v === 'map') openMap(); else queuePress(v); },
+  hold: (a, on) => { const k = a === 'charge' ? 'Mouse0' : cfg.bindings.jump; if (on) keys.add(k); else keys.delete(k); },
+  look: (left, up) => { look.left += left; look.up += cfg.invertY ? -up : up; levelView = false; }, menu: () => { sfx.start(); openMenu(); }, back: () => { escAt = performance.now(); closeTopModal(); },
+  step: by => { const L = touchView().slots, i = L.findIndex(q => q.sel), n = L.length; for (let k = 1; k <= n; k++) { const q = L[(((i < 0 ? 0 : i) + by * k) % n + n) % n]; if (!q.locked) { queuePress(('slot' + q.n) as Press); return; } } },
+  lock: () => { const t = lockId ? null : pickTarget(player.yaw, aimEye(), targets(28), 28); lockId = t?.id ?? 0; lockLost = 0; }, mend: () => quickMend(),
+  used: () => { sfx.start(); }, deed: () => (window as any).__autoplay?.takeOver?.(),
+});
 /** Each frame, before the tick reads the look: the locked view, the view going level, and the hands after a quick Mend. */
 function touchFrame(dt: number) {
-  touch.frame(dt); if (!touch.active && !lockId) return;
+  touch.frame(dt); pad.frame(dt); if (!touch.active && !lockId && !pad.active) return;
   if (lockId) {
     const e = enemies.list.find(q => q.id === lockId && q.alive); if (!e || !armed() || !started || s.gameover) lockId = 0;
     else { const t = targets(34).find(q => q.id === lockId); lockLost = t ? 0 : lockLost + dt; if (lockLost > 1.5) lockId = 0; else if (t && !hud.modalOpen) { const a = lockTurn(player.yaw, player.pitch, aimEye(), t, dt); player.yaw = a.yaw; player.pitch = Math.max(-1.45, Math.min(1.45, a.pitch)); } }
@@ -1898,7 +1911,8 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
       <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30'], ['20', '20 (saves the battery)']])}</div>
       <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
-      ${touch.active ? '' : touchCard}<div class="card settings"><h3>Mouse</h3>
+      ${touch.active ? '' : touchCard}<div class="card settings"><h3>Game controller</h3><p><small>${pad.active ? 'In use. Turning speed and aiming help are the two on the Touch card.' : 'Connect one by cable or Bluetooth and press a button on it. It works beside the keyboard, the mouse and your thumbs.'}</small></p>${padHtml()}</div>
+      <div class="card settings"><h3>Mouse</h3>
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
       <div class="row2"><span>Invert look up/down</span>${sel('invertY', [['false', 'No'], ['true', 'Yes']])}</div>
       <div class="row2"><span>Raw mouse input (no OS acceleration)</span>${sel('rawMouse', [['true', 'On'], ['false', 'Off']])}</div>
@@ -2270,6 +2284,8 @@ function openInventory() {
 }
 function openJournal() { P.openJournal(ui, 'quests'); }
 const K = (a: Action) => keyName(cfg.bindings[a]);
+/** The same help, for a game controller. */
+const padHtml = () => `<div class="controls"><b>Left stick</b><span>Walk; push it all the way to run</span><b>Right stick</b><span>Look; scrolls a panel</span>${[7, 6, 5, 4, 2, 0, 1, 3, 12, 13, 14, 15, 8, 9, 10, 11].map(i => `<b>${PAD[i].name}</b><span>${PAD[i].does}</span>`).join('')}</div><p><small>In a panel, the D-pad or left stick moves the highlight; left and right change a list or a slider.</small></p>`;
 /** The same help, for thumbs. */
 const touchHtml = () => { const L = cfg.touchHand === 'left', a = L ? 'Right' : 'Left', b = L ? 'left' : 'right'; return `<div class="controls"><b>${a} thumb</b><span>Put it down and push: a little to walk slowly, past the ring to run. Push up to the walking figure and let go, and you keep walking</span><b>Swipe</b><span>Look round, anywhere there is no button</span><b>Use</b><span>Talk, take, open: when it lights up, or tap the words beside it</span><b>Attack</b><span>Draw, fire or cast. Keep the thumb down to aim with it</span><b>Weapons</b><span>Slide to one and let go, or tap it and then tap one: ${G.firearm(s) === 'revolver' ? 'revolver' : 'gun'}, Firebolt, Frost, Ward, Mend${s.story.sparkLearned ? ', Spark' : ''}</span><b>Dodge, Jump, Strike, Reload</b><span>Dodge goes the way you are pushing</span><b>Mend</b><span>Shows when you are hurt: one tap heals, and your weapon comes back</span><b>Lock on</b><span>Shows when something is near. Swipe to change target</span><b>Along the top ${b}</b><span>Pause, more, pack, journal, map and Auto Play. Under More: eat, lantern, holster, first or third person</span></div><p class="small">Settings, Touch: left hand, size, aiming help, and moving any button.</p>`; };
 const controlsHtml = () => touch.active ? touchHtml() : `<div class="controls"><b>Mouse</b><span>Look. If it does not, press <b>Sync mouse</b> in the middle of the screen</span><b>${K('forward')} ${K('left')} ${K('back')} ${K('right')}</b><span>Move · ${K('sprint')} to run · ${K('jump')} to jump · ${K('dodge')} to dodge</span><b>Left click</b><span>Fire the revolver or cast the selected spell</span><b>Right click / ${K('melee')}</b><span>Melee strike</span><b>${K('slot1')} ${K('slot2')} ${K('slot3')} ${K('slot4')} ${K('slot5')} ${K('slot6')}</b><span>Revolver · Firebolt · Frost Shard · Stone Ward · Mend · Spark (once learned)</span><b>${K('holster')}</b><span>Holster or draw your weapon</span><b>${K('reload')}</b><span>Reload</span><b>${K('interact')}</b><span>Use, talk, take</span><b>${K('view')}</b><span>First / third person</span><b>${K('lantern')}</b><span>Lantern, once you own one</span><b>${K('quickEat')}</b><span>Eat a loaf from your pack</span><b>${K('inventory')}</b><span>Pack, wounds, record</span><b>${K('journal')} · ${K('map')}</b><span>Journal and quests · map</span><b>F3</b><span>Performance overlay</span><b>Esc</b><span>Menu, save, settings and key bindings</span></div>`;
@@ -2277,7 +2293,7 @@ function openMenu() {
   if (hud.modalOpen || !started) return;
   openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
     <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> ${app()?.next ? '<button class="btn primary" data-update>New version: save and restart</button> ' : ''}<button class="btn" data-settings>Settings</button>${(window as any).__autoplay ? '<button class="btn" data-auto>Auto Play</button>' : ''}${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
-    <div class="card"><h3>Controls</h3>${controlsHtml()}</div>`, (root, close) => {
+    <div class="card"><h3>Controls</h3>${pad.active ? padHtml() : controlsHtml()}</div>`, (root, close) => {
     root.querySelector('[data-save]')!.addEventListener('click', () => { close(); openSlots('save'); });
     root.querySelector('[data-load]')!.addEventListener('click', () => { close(); openSlots('load'); });
     root.querySelector('[data-settings]')!.addEventListener('click', () => { close(); openSettings(); });
@@ -2497,7 +2513,8 @@ let hudT = 0, footT = 0, feedT = 0, gameoverShown = false, lastTs = -1, loopStar
 function sampleInput(): InputFrame | null {
   if (playback) { const f = playback.frames[playback.i++]; if (f) return f; playback = null; if (holdAfterPlayback) return null; }
   else if (holdAfterPlayback) return null;
-  const m = touch.push(); return { k: [...keys].sort(), yaw: player.yaw, pitch: player.pitch, p: pendingPresses.splice(0), ...(m ? { m } : {}) };
+  const A = (window as any).__autoplay, m = A?.on && !A.paused ? null : touch.push() ?? pad.push();   // told not to give way, Auto Play is not shoved about by a resting thumb
+  return { k: [...keys].sort(), yaw: player.yaw, pitch: player.pitch, p: pendingPresses.splice(0), ...(m ? { m } : {}) };
 }
 /** P1: one authoritative 1/30 s step. The only place gameplay time moves, in play, tests and replays.
  *  Returns false (and changes nothing) while the game is paused: not started, or a menu is open. */
@@ -2602,7 +2619,7 @@ function frameAt(ts: number, render: boolean) {
   let raw = Math.max(0, ts - lastTs); // a clock that steps backwards runs no ticks
   if (cfg.fpsCap) { capAcc += raw; const need = 1000 / cfg.fpsCap - 1.5; if (capAcc < need) { lastTs = ts; return; } raw = capAcc; capAcc = 0; }
   // behind an open panel nothing moves: a phone draws it a few times a second and stays cool
-  if (touch.active && hud.modalOpen && !introOpen) { if (ts - panelTs < 120 && ts >= panelTs) { lastTs = ts; return; } panelTs = ts; }
+  if (touch.active && hud.modalOpen && !introOpen) { if (ts - panelTs < 120 && ts >= panelTs) { lastTs = ts; touchFrame(Math.min(0.1, raw / 1000)); return; } panelTs = ts; }
   lastTs = ts;
   perf.frame(raw);
   if (cfg.dynRes && started && !hud.modalOpen && !document.hidden) { if (pace.frame(raw, cfg.fpsCap ? 1000 / cfg.fpsCap : 1000 / 60)) sharpness(); if (pace.tooSlow) lighten(); }
@@ -2926,6 +2943,7 @@ function updatePlayerVisual(dt: number) {
   const fp = player.view === 'first';
   if (vm.firearm !== G.firearm(s)) vm.setFirearm(G.firearm(s));
   vm.feel(m.phase, player.onGround, player.sprinting, player.inX, -player.inZ);
+  vm.root.position.y = touch?.active && camera.aspect < 0.8 ? -0.11 : 0;   // a phone held upright shows more below: the arms would fill it
   vm.update(dt, player.speed, mouse); mouse.multiplyScalar(0.5);
   // camera springs: landing dip, hurt shake (trauma²), sprint FOV
   { const w = 12, z = 0.5; player.dipV += (-(w * w) * player.dipY - 2 * z * w * player.dipV) * dt; player.dipY += player.dipV * dt; if (player.dipY < -0.25) player.dipY = -0.25; }

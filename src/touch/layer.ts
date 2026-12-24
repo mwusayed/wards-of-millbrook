@@ -156,14 +156,14 @@ export class TouchLayer {
   }
   // the ring of weapons, spells or the fork's techniques
   private openRing() {
-    const v = this.v, w = this.pads.get('wheel')!.at; if (!v) return; const list = v.slots; this.ringAt = ringLayout(w.x, w.y, Math.max(3, list.length), innerWidth, innerHeight, this.safe); this.ringOver = -1; this.ringOpen = true; this.root.classList.add('ringing');
+    const v = this.v, w = this.pads.get('wheel')!.at; if (!v) return; const list = v.slots; this.ringAt = ringLayout(w.x, w.y, Math.max(3, list.length), innerWidth, innerHeight, this.safe); this.ringOver = -1; this.ringOpen = true; this.root.classList.add('ringing'); document.body.classList.add('tringing');
     this.ring.innerHTML = list.map((s, i) => { const p = this.ringAt[i]; return `<button type="button" class="tpad tr${s.sel ? ' sel' : ''}${s.off ? ' off' : ''}${s.locked ? ' locked' : ''}" data-pad="r:${i}" aria-label="${s.name}${s.sub ? ', ' + s.sub : ''}" style="left:${p.x - p.w / 2}px;top:${p.y - p.h / 2}px;width:${p.w}px;height:${p.h}px"><span class="ti">${icon(s.icon, 24)}</span><span class="tl">${s.name}</span></button>`; }).join('') + `<div class="tmid" style="left:${this.mid().x}px;top:${this.mid().y}px"></div>`; this.name();
   }
   private mid() { const n = this.ringAt.length; return { x: this.ringAt.reduce((q, p) => q + p.x, 0) / n, y: this.ringAt.reduce((q, p) => q + p.y, 0) / n }; }
   private name() { const s = this.v?.slots[this.ringOver] ?? this.v?.slots.find(q => q.sel), m = this.ring.querySelector('.tmid'); if (m && s) m.textContent = s.sub; }
   private over(x: number, y: number) { const i = this.ringAt.findIndex((p, i) => i < (this.v?.slots.length ?? 0) && Math.hypot(p.x - x, p.y - y) < p.w / 2 + 6); if (i === this.ringOver) return; this.ringOver = i; this.ring.querySelectorAll('.tr').forEach((e, k) => e.classList.toggle('over', k === i)); this.name(); if (i >= 0) this.buzz(5); }
   private pick(i: number) { const s = this.v?.slots[i]; this.closeRing(); if (s) this.h.verb(('slot' + s.n) as Verb); }
-  private closeRing() { if (!this.ringOpen) return; this.ringOpen = false; this.ringOver = -1; this.root.classList.remove('ringing'); this.ring.innerHTML = ''; }
+  private closeRing() { if (!this.ringOpen) return; this.ringOpen = false; this.ringOver = -1; this.root.classList.remove('ringing'), document.body.classList.remove('tringing'); this.ring.innerHTML = ''; }
   // ───────────── moving the buttons ─────────────
   startArranging() { this.letGo(); this.arrangeOn = true; this.root.classList.add('arranging'); this.painted = ''; }
   get isArranging() { return this.arrangeOn; }

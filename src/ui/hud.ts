@@ -184,7 +184,7 @@ export class Hud {
   onSync: () => void = () => {};
   /** Touch: the prompt was tapped; the ✕ of the top panel was tapped (the same as Esc). */
   /** A key named in a line, as the player has it now (bound elsewhere, or a button). */
-  words: (t: string) => string = t => t; onUse: () => void = () => {}; onX: () => void = () => {};
+  words: (t: string) => string = t => t; /** what the Use button is called on the thing in your hands */ useKey: () => string = () => 'E'; onUse: () => void = () => {}; onX: () => void = () => {};
   private touch = false;
   /** Touch controls came or went: the HUD is laid out for thumbs or for a desk. */
   byTouch(on: boolean) { this.touch = on; this.laid = ''; this.el.needs.classList.remove('open'); this.layout(); }
@@ -289,7 +289,7 @@ export class Hud {
       this.lastLogLen = s.log.length;
       this.el.log.innerHTML = s.log.slice(-6).map(l => `<p class="${l.kind}"><span class="t">${l.time}</span>${escapeHtml(l.text)}</p>`).join('');
     }
-    this.put(this.el.prompt, 'p', (this.touch ? '\u200a' : '') + (prompt ?? ''), () => (this.el.prompt.innerHTML = prompt ? `${this.touch ? '' : '<kbd>E</kbd>'}${escapeHtml(prompt)}` : ''));
+    const k = this.touch ? '' : this.useKey(); this.put(this.el.prompt, 'p', (this.touch ? '\u200a' : k + ' ') + (prompt ?? ''), () => (this.el.prompt.innerHTML = prompt ? `${k ? `<kbd>${escapeHtml(k)}</kbd>` : ''}${escapeHtml(prompt)}` : ''));
     this.text(this.el.mode, `${view === 'first' ? 'First person' : 'Third person'} · ${this.hint}`);
     // QoL 4: each urgent need with its severity (one or two marks), the worst first; the worst also points to the nearest
     // place that relieves it (privy, well, bed, basin), with its distance and compass direction
