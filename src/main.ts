@@ -452,7 +452,7 @@ function lockPointer() {
 function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
   setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
 }
-hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active ? '(More, then Holster)' : `(${keyName(cfg.bindings.holster)} to holster)`); hud.useKey = () => pad.active ? 'X □' : keyName(cfg.bindings.interact); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
+hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active && !pad.active ? '(More, then Holster)' : `(${called('holster')} to holster)`); hud.useKey = () => pad.active ? 'X □' : keyName(cfg.bindings.interact); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
 addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
 document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
 /** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
@@ -528,6 +528,12 @@ const touch: TouchLayer = new TouchLayer({
   wake: () => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); }, takeOver: () => (window as any).__autoplay?.takeOver?.(),
   changed: m => { hud.byTouch(m === 'touch'); if (m === 'touch' && document.pointerLockElement) document.exitPointerLock?.(); hud.syncButton(false); player.fovNow = baseFov(); resize(); },
 });
+/** What a deed is called on whatever is in your hands: a button's name by touch, the controller's own, or the key you have bound. */
+function called(a: Press): string {
+  if (touch.active && !pad.active) return ({ forkBank: 'More, Rain fork', attack: 'Attack', interact: 'Use', map: 'the map button', inventory: 'the pack button', journal: 'the journal button', lantern: 'More, Lantern', holster: 'More, Holster', jump: 'Jump', dodge: 'Dodge' } as Partial<Record<Press, string>>)[a] ?? a;
+  if (pad.active) return ({ forkBank: 'D-pad right', attack: 'Right trigger', interact: 'X or □', map: 'View', inventory: 'D-pad down', lantern: 'Left stick, pressed', holster: 'D-pad left', jump: 'A or ✕', dodge: 'B or ○' } as Partial<Record<Press, string>>)[a] ?? a;
+  return a === 'attack' ? 'Left mouse' : keyName(cfg.bindings[a]);
+}
 /** A game controller: the same verbs and the same stick as a thumb (src/input/pad.ts). */
 const pad = new GamePad({
   playing: () => started && !introOpen && !hud.modalOpen && !s.gameover, fork: () => !!lowglass?.forkOut, speed: () => cfg.touchSens * (armed() && cfg.touchAssist ? slowNear(player.yaw, player.pitch, aimEye(), targets(30), cfg.touchAssist > 1 ? 0.55 : 0.35) : 1),
@@ -1007,7 +1013,7 @@ function discoverPlaces() {
   if (world.dungeon) return;
   for (const site of ['mill_road', 'raider_camp', 'whisper_stones'] as SiteId[]) {
     const id = 'cairn_' + site; if (s.discovered.includes(id)) continue;
-    if (player.pos.distanceTo(world.places[id]) < 14) { s.discovered.push(id); sfx.pickup(); feed.push(s, 'found' + id, `Found: the cairn at ${SITES[site].name}. You can walk back here from the map${touch.active ? '' : ` (${keyName(cfg.bindings.map)})`}.`, 'explore', 2, 0); }
+    if (player.pos.distanceTo(world.places[id]) < 14) { s.discovered.push(id); sfx.pickup(); feed.push(s, 'found' + id, `Found: the cairn at ${SITES[site].name}. You can walk back here from the map${touch.active ? '' : ` (${called('map')})`}.`, 'explore', 2, 0); }
   }
 }
 function travelBlock(): string {
@@ -1516,7 +1522,7 @@ const lowglass: Lowglass | null = typeof __WARDS_LOWGLASS__ !== 'undefined' && _
   aim: () => ({ eye: aimEye(), dir: forward(), from: player.pos.clone().setY(player.pos.y + 1.4) }), hand: () => lowglass?.forkOut && player.view === 'third' ? forkTP.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : lowglass?.forkOut ? vm.fork!.getObjectByName('tip')!.getWorldPosition(new THREE.Vector3()) : simHand(),
   breath: () => Math.ceil(player.castCd * 30 - 1e-6), breathe: ticks => { player.castCd = Math.max(player.castCd, ticks / 30); },
   running: () => player.sprinting && player.moving && player.onGround, fullPeal: () => cfg.fullPeal,
-  key: a => touch.active ? { forkBank: 'More, Rain fork', attack: 'Attack', interact: 'Use' }[a] ?? keyName(cfg.bindings[a as Action]) : keyName(cfg.bindings[a as Action]), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
+  key: a => called(a as Press), busy: () => busy(), bot: () => !!(window as any).__autoplay?.on,
   story: () => storyTick(),
   modal: (html, mount, onClose) => openModal(html, mount, () => { onClose?.(); relock(); }),
   landed: impact => { sfx.land(); player.model.land(impact); vm.land(impact); player.dipV -= impact * 0.06; },

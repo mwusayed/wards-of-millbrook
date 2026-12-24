@@ -23,6 +23,8 @@ export function sketchSvg(size: readonly [number, number], solids: readonly { mi
   return `<svg viewBox="${k(-W / 2 - P)} ${k(-D / 2 - P)} ${k(W + 2 * P)} ${k(D + 2 * P)}" role="img" aria-label="Sketch of the room" style="display:block;width:100%;height:auto;max-height:62vh;background:#efe3c4;border-radius:6px"><rect x="${k(-W / 2)}" y="${k(-D / 2)}" width="${k(W)}" height="${k(D)}" fill="#f8f0d8" stroke="#3a2c18" stroke-width=".35"/>${refuge.map(b => box(b, 'fill="#dfe9cf"')).join('')}${solids.map(b => box(b, `fill="${b.h > 1.2 ? '#9a8a6a' : '#cbbb93'}" stroke="#6b5a3a" stroke-width=".08"`)).join('')}${marks.map(mark).join('')}<text x="${k(W / 2)}" y="${k(-D / 2 - 0.9)}" text-anchor="end" font-size="1.1" fill="#2a1f10" font-family="Alegreya Sans, sans-serif">north ↑</text></svg>`;
 }
 /** The same line for a thumb: there is nothing to click, and the button is called Cast. */
+/** And for a game controller, whose trigger casts. */
+export const byPad = (t: string) => t.replace(/\bClick\b/g, 'Pull the right trigger').replace(/\bclick\b/g, 'pull the right trigger');
 export const byThumb = (t: string) => t.replace(/\bClick\b/g, 'Tap Cast').replace(/\bclick\b/g, 'tap Cast').replace(/and tap Cast just before/, 'and tap Cast just before');
 const el = (tag: string, cls: string, parent?: HTMLElement) => { const e = document.createElement(tag); if (cls) e.className = cls; parent?.appendChild(e); return e; };
 
@@ -38,7 +40,7 @@ export class BankStrip {
     if (!v) { if (this.shown) { this.shown = false; this.was = ''; this.root.style.display = this.hint.style.display = 'none'; this.bar(true); } return; }
     if (!this.shown) { this.shown = true; this.root.style.display = 'flex'; this.bar(false); }
     const key = JSON.stringify(v); if (key === this.was) { this.fit(); return; } this.was = key;
-    this.title.textContent = v.title; this.away.textContent = v.away; this.hint.textContent = document.body.classList.contains('touch') ? byThumb(v.hint) : v.hint; this.hint.style.display = v.hint ? 'block' : 'none'; this.hint.classList.toggle('bad', v.bad);
+    this.title.textContent = v.title; this.away.textContent = v.away; this.hint.textContent = document.body.classList.contains('padded') ? byPad(v.hint) : document.body.classList.contains('touch') ? byThumb(v.hint) : v.hint; this.hint.style.display = v.hint ? 'block' : 'none'; this.hint.classList.toggle('bad', v.bad);
     v.slots.forEach((s, i) => { const e = this.slots[i]; e.name.textContent = `${s.key} · ${s.name}`; e.sub.textContent = s.sub; e.root.className = `slot${s.sel ? ' sel' : ''}${s.off ? ' off' : ''}${s.locked ? ' locked' : ''}`; e.cool.style.width = `${Math.round(s.cool * 100)}%`; e.cast.style.width = s.sel ? `${Math.round(v.cast * 100)}%` : '0'; });
     this.fit();
   }

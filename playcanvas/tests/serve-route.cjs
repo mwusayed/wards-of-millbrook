@@ -7,7 +7,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const ORIGINS = { 'wards.test': ROOT, 'orig.test': path.join(ROOT, 'dist') };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.cjs': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.gz': 'application/gzip', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain' };
 
-async function serve(target, overrides = {}) {
+/** What Auto Play may decide for itself. Since 0.11.0 it stops and leaves the ward-stones and Fenn's lure to the player ('ask'). The older
+ *  bots play whole stories with nobody there, so they are given the option the player can also turn on: 'story'. It is the ordinary saved
+ *  option, set before the page opens; a page that has its own keeps it. */
+async function serve(target, overrides = {}, choices = 'story') {
+  if (choices === 'story') await target.addInitScript(() => { try { const k = 'wards-autoplay-options'; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ choices: 'story' })); } catch { /* no storage: the game's own default */ } });
   for (const [host, root] of Object.entries(ORIGINS)) {
     await target.route(`http://${host}/**`, async r => {
       const u = new URL(r.request().url()), p = decodeURIComponent(u.pathname);
