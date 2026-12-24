@@ -183,7 +183,8 @@ export class Hud {
   private syncBtn = document.createElement('button'); private syncOn = false;
   onSync: () => void = () => {};
   /** Touch: the prompt was tapped; the ✕ of the top panel was tapped (the same as Esc). */
-  onUse: () => void = () => {}; onX: () => void = () => {};
+  /** A key named in a line, as the player has it now (bound elsewhere, or a button). */
+  words: (t: string) => string = t => t; onUse: () => void = () => {}; onX: () => void = () => {};
   private touch = false;
   /** Touch controls came or went: the HUD is laid out for thumbs or for a desk. */
   byTouch(on: boolean) { this.touch = on; this.laid = ''; this.el.needs.classList.remove('open'); this.layout(); }
@@ -310,7 +311,7 @@ export class Hud {
     const shown = feedVisible(lines, nowMin);
     this.feedEls.forEach((e, i) => {
       const l = shown[i];
-      this.text(e, l ? l.text : '');
+      this.text(e, l ? this.words(l.text) : '');
       this.put(e, 'col', l ? FEED_COL[l.kind] ?? '#efe6d2' : '', x => (e.style.color = x));
       this.put(e, 'op', l ? l.opacity.toFixed(2) : '0', x => (e.style.opacity = x));
     });

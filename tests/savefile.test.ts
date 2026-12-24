@@ -1,0 +1,14 @@
+// Taking saves out of one browser and into another (0.11.0). Run: node --import tsx tests/savefile.test.ts
+import assert from 'node:assert/strict';
+import * as G from '../src/sim/state';
+import { packSaves, readSaves, saveFileName, FORMAT } from '../src/sim/savefile';
+let passed = 0; const t = (name: string, fn: () => void) => { try { fn(); passed++; console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e); process.exitCode = 1; } };
+const s = G.newGame(4242); s.crowns = 77; const one = G.serialize(s, { where: 'Millbrook', savedAt: 5 }); const s2 = G.newGame(7); s2.crowns = 12; const two = G.serialize(s2, { where: 'the Old Mill' });
+t('every slot comes back exactly as it was, character for character', () => { const f = packSaves({ auto: one, '2': two }, '0.11.0', 1000), r = readSaves(f); assert.equal(r.ok, true); if (r.ok) { assert.deepEqual(r.saves.map(q => q.id), ['auto', '2']); assert.equal(r.saves[0].raw, one); assert.equal(r.saves[1].raw, two); assert.equal(r.saves[0].crowns, 77); assert.equal(r.saves[1].where, 'the Old Mill'); assert.equal(r.damaged, 0); } });
+t('a slot with nothing in it is not in the file', () => { const o = JSON.parse(packSaves({ auto: one, '1': null, '3': '' }, '0.11.0', 1)); assert.deepEqual(Object.keys(o.slots), ['auto']); assert.equal(o.format, FORMAT); });
+t('one bare save, as a player might have copied it, is read too', () => { const r = readSaves(one); assert.ok(r.ok && r.saves.length === 1 && r.saves[0].id === 'auto' && r.saves[0].raw === one); });
+t('a file that was changed or cut short on the way is caught by its checksum', () => { const f = JSON.parse(packSaves({ auto: one, '1': two }, '0.11.0', 1)); f.slots.auto.raw = f.slots.auto.raw.replace('77', '99'); const r = readSaves(JSON.stringify(f)); assert.ok(r.ok); if (r.ok) { assert.deepEqual(r.saves.map(q => q.id), ['1']); assert.equal(r.damaged, 1); } const cut = readSaves(packSaves({ auto: one }, '0.11.0', 1).slice(0, 400)); assert.equal(cut.ok, false); });
+t('something that is not a save says so, and never throws', () => { for (const x of ['', 'hello', '{}', '[]', 'null', '{"format":"other"}', JSON.stringify({ format: FORMAT, v: 99, slots: {} }), JSON.stringify({ format: FORMAT, v: 1, slots: { auto: 5, '9': { raw: one, sum: 1 }, __proto__: null } })]) { const r = readSaves(x); assert.equal(r.ok, false, x.slice(0, 40)); if (!r.ok) assert.ok(r.why.length > 10); } });
+t('a save from a newer game is refused with its reason, not loaded wrongly', () => { const o = JSON.parse(one); const k = 'version' in o ? 'version' : 'v'; if (k in o) o[k] = 999; else o.s.version = 999; const r = readSaves(JSON.stringify(o)); assert.equal(r.ok, false); });
+t('the file is named for the day it was made', () => assert.equal(saveFileName(new Date(2026, 11, 4, 9, 5)), 'wards-of-millbrook-saves-2026-12-04.json'));
+console.log(`${passed} passed`);

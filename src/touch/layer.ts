@@ -119,6 +119,7 @@ export class TouchLayer {
     const s = TURN * cfg.touchSens * k * this.h.friction(); this.h.look(-dx * s, -dy * s * (cfg.invertY ? -1 : 1), dx, dy);
   }
   private lift(e: PointerEvent, clean: boolean) {
+    if (clean && this.active) this.h.wake();   // some phones let sound start only as the finger lifts
     const a = this.f.stickAt(), job = this.f.up(e.pointerId); if (!job) return; if (job.kind === 'stick') { if (clean && a) { const p = stick(a.x - a.ox, a.y - a.oy, this.zone.R, this.h.cfg().touchDead); if (p.push >= LOCK_PUSH && -p.y > 0.7 && !this.v?.walking) this.h.verb('autoWalk'); } this.rest(); this.base.classList.remove('run', 'keep', 'kept'); this.ledgeT = 0; return; }
     if (job.kind === 'pad') { this.root.querySelectorAll(`[data-pad="${job.id}"]`).forEach(q => q.classList.remove('down')); if (this.arranging === job.id) { this.arranging = null; this.keepPad(job.id); return; } this.release(job.id, clean && this.stillOn(job, e)); }
   }

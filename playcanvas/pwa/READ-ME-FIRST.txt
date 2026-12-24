@@ -1,0 +1,30 @@
+WARDS OF MILLBROOK, THE INSTALLABLE GAME
+
+What this is
+  A folder with the whole game in it. Put it on any web host that serves https and open index.html there. Nothing else is
+  needed: no account, no server program, no database. Saves stay in the player's own browser.
+
+Put it online
+  Any static host will do. The files may sit in a sub-folder: every path in them is relative.
+  Keep the folder whole and upload all of it each time. The game checks that every file belongs to the same version, so a half
+  finished upload is refused and players go on with the version they have.
+
+Try it on your own computer
+  In this folder:   python3 -m http.server 8080
+  Then open         http://localhost:8080/
+  (Opening index.html by double-clicking does not work: browsers do not keep a game that comes from file://.)
+
+On an Android phone
+  Open the address in Chrome. In the game: Settings, Install. Or in Chrome's menu: Add to Home screen, Install.
+
+On an iPhone or iPad
+  Open the address in Safari. Tap Share, then Add to Home Screen, and open the game from its new icon. This is also the only way
+  it can fill the whole screen on an iPhone. The icon keeps its own saves, apart from Safari's: to bring yours over, use Load
+  game, "Save to a file" in Safari, and then "Bring in a file" in the installed game.
+
+New versions
+  The game looks for one when it is opened and when you come back to it. When one is ready it says so, and changes over only
+  when you ask ("Save and restart"), or by itself the next time it is opened with no other copy open. Saves are never touched.
+
+Removing it
+  Remove the icon as you would any app. On most phones that also removes its saves: make a save file first if you want them.

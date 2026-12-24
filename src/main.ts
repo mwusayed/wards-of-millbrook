@@ -19,6 +19,8 @@ import { Hud, SPELL_COST, escapeHtml, type Slot } from './ui/hud';
 import { PerfMonitor } from './render/perf';
 import { loadSettings, saveSettings, DEFAULTS, DEFAULT_BINDINGS, ACTIONS, keyName, type Settings, type Action } from './render/settings';
 import { TouchLayer, type TouchView, type SlotView } from './touch/layer';
+import { app, appCard, mountApp, lookStorage } from './ui/app';
+import { takeOut, bringIn, askFile, type SaveDesk } from './ui/savefile';
 import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, keepStorage } from './touch/device';
 import { nudgeAim, slowNear, pickTarget, lockTurn, fovFor, type Target } from './touch/logic';
 import { Patriarch } from './render/boss';
@@ -444,7 +446,7 @@ function lockPointer() {
 function syncMouse() { window.focus(); sync.focus = true; sync.byHand = true; look.dx = look.dy = 0; lockPointer();
   setTimeout(() => { if (document.pointerLockElement !== canvas) lockRefused(); }, 700);   // some frames never answer the request
 }
-hud.onSync = () => { sfx.start(); syncMouse(); }; hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
+hud.onSync = () => { sfx.start(); syncMouse(); }; hud.words = t => t.replace('(H to holster)', touch.active ? '(More, then Holster)' : `(${keyName(cfg.bindings.holster)} to holster)`); hud.onUse = () => { sfx.start(); queuePress('interact'); }; hud.onX = () => { escAt = performance.now(); closeTopModal(); };
 addEventListener('blur', () => { sync.focus = false; }); addEventListener('focus', () => { sync.focus = true; });
 document.documentElement.addEventListener('mouseleave', () => { sync.inside = false; });
 /** Each frame: the button, the cursor over the game, and the turn while the cursor is held at an edge. */
@@ -529,7 +531,10 @@ function touchFrame(dt: number) {
   if (afterMend && rnow >= afterMend.at) { const b = afterMend.back; afterMend = null; if (player.slot === 'heal' && !holstered) queuePress(b); }
 }
 const awake = new Awake(() => started && !s.gameover && (cfg.awake === 'play' || (cfg.awake === 'auto' && !!(window as any).__autoplay?.on && !(window as any).__autoplay?.paused)));
-const install = new Install();
+const install = new Install(); void lookStorage();
+/** A new version is waiting (the installable page says so): once in the world, and on the title and the pause menu until it is taken. */
+let newsTold = false;
+addEventListener('wardsapp', () => { if (!app()?.next) return; if (introOpen) { const n = document.querySelector('#intro .tver'); if (n && !document.querySelector('#tupdate')) { const b = document.createElement('button'); b.id = 'tupdate'; b.className = 'tbtn'; b.innerHTML = 'New version ready<small>Tap to change over</small>'; b.addEventListener('click', () => { b.disabled = true; app()?.use?.(); }); document.querySelector('#intro .tmenu')?.appendChild(b); } } else if (!newsTold) { newsTold = true; feed.push(s, 'newVersion', 'A new version of the game is ready. It waits in Settings until you want it.', 'explore', 2, 0); } });
 /** Play begins by touch: fill the screen and lie down, where the browser has that. An installed game already fills it. */
 function goFull() { if (touch.active && cfg.touchFull && !isFull() && (canFull() || standalone())) void enterFull(cfg.touchLying); }
 document.addEventListener('fullscreenchange', () => { if (!isFull() && touch.active && started && !hud.modalOpen && !s.gameover && !introOpen && !touch.isArranging) openMenu(); });
@@ -538,6 +543,7 @@ const steady = () => started && !introOpen && !s.gameover && !busyCollapse && !l
 /** The page is going out of sight. On a phone this may be the last thing the browser ever tells us, so the game is saved now; and what
  *  was a fight is a paused fight when you come back. (With Auto Play on, its own part of this is in playcanvas/bridge/autoplay.) */
 document.addEventListener('visibilitychange', () => {
+  if (sfx.ctx) void (document.hidden ? sfx.ctx.suspend() : sfx.ctx.resume())?.catch?.(() => { /* the next tap starts it */ });   // no music from a page nobody can see
   if (!document.hidden) return; if (steady()) save();
   if (touch.active && started && !introOpen && !hud.modalOpen && !s.gameover && !(window as any).__autoplay?.on) openMenu();
 });
@@ -1904,6 +1910,7 @@ function openSettings(back?: () => void) {
       <div class="card settings"><h3>Keys</h3><p style="color:var(--muted)">Click a key, then press the new one. Esc cancels. If the key is in use, the two actions swap.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 18px">${ACTIONS.map(a => `<div class="row2" style="padding:3px 0"><span>${a.label}</span><button class="btn" style="min-width:92px" data-bind="${a.id}">${bindingNow === a.id ? 'Press a key…' : keyName(cfg.bindings[a.id])}</button></div>`).join('')}</div>
       <p><button class="btn" data-keys>Reset keys</button></p></div>
+      ${appCard(install)}
       <p><button class="btn" data-reset>Restore all defaults</button> <button class="btn primary" data-close>Done</button></p>`;
     root.querySelectorAll('[data-bind]').forEach(b => b.addEventListener('click', () => {
       const act = (b as HTMLElement).dataset.bind as Action; bindingNow = act; render(root, close);
@@ -1913,6 +1920,7 @@ function openSettings(back?: () => void) {
         render(root, close);
       };
     }));
+    mountApp(root, install, () => { if (steady()) save(); }, () => { if (root.isConnected) render(root, close); });
     root.querySelector('[data-arrange]')?.addEventListener('click', () => { close(); while (hud.modalOpen) closeTopModal(); if (!touch.active) { cfg.touchMode = 'touch'; saveSettings(cfg); touch.settle(); } touch.startArranging(); });
     root.querySelector('[data-keys]')!.addEventListener('click', () => { cfg.bindings = { ...DEFAULT_BINDINGS }; saveSettings(cfg); applySettings(); render(root, close); });
     root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => {
@@ -1932,17 +1940,17 @@ const modalClosers: (() => void)[] = [];
 function openModal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void) {
   lowglass?.lose();
   document.exitPointerLock?.();
-  let closeFn: () => void = () => {};
-  closeFn = hud.modal(html, (root, close) => {
+  let closeFn: () => void = () => {}, over = false;
+  hud.modal(html, (root, close) => {
     let done = false;
-    const c = () => { if (done) return; done = true; close(); const i = modalClosers.indexOf(closeFn); if (i >= 0) modalClosers.splice(i, 1); onClose?.(); };
+    const c = () => { if (done) return; done = over = true; close(); const i = modalClosers.indexOf(closeFn); if (i >= 0) modalClosers.splice(i, 1); onClose?.(); };
     closeFn = c;
     // v0.9.4: delegated, so any [data-close] button works whenever it was rendered (a menu's re-render used to drop it)
     root.addEventListener('click', e => { if ((e.target as HTMLElement).closest?.('[data-close]')) { sfx.ui(); c(); } });
     mount?.(root, c);
     const wrap = root.parentElement; wrap?.addEventListener('mousedown', e => { if (e.target === wrap && root.querySelector('[data-close]')) c(); });
   });
-  modalClosers.push(closeFn);
+  if (!over) modalClosers.push(closeFn);   // the whole of it, not just taking the panel down: Esc must finish what Close finishes (a shift at the ledger, a save)
 }
 function closeTopModal() { const c = modalClosers[modalClosers.length - 1]; if (c) c(); }
 function relock() { if (started && !hud.modalOpen) lockPointer(); }
@@ -2259,11 +2267,12 @@ const controlsHtml = () => touch.active ? touchHtml() : `<div class="controls"><
 function openMenu() {
   if (hud.modalOpen || !started) return;
   openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
-    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button>${(window as any).__autoplay ? '<button class="btn" data-auto>Auto Play</button>' : ''}${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
+    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> ${app()?.next ? '<button class="btn primary" data-update>New version: save and restart</button> ' : ''}<button class="btn" data-settings>Settings</button>${(window as any).__autoplay ? '<button class="btn" data-auto>Auto Play</button>' : ''}${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
     <div class="card"><h3>Controls</h3>${controlsHtml()}</div>`, (root, close) => {
     root.querySelector('[data-save]')!.addEventListener('click', () => { close(); openSlots('save'); });
     root.querySelector('[data-load]')!.addEventListener('click', () => { close(); openSlots('load'); });
     root.querySelector('[data-settings]')!.addEventListener('click', () => { close(); openSettings(); });
+    root.querySelector('[data-update]')?.addEventListener('click', e => { (e.target as HTMLButtonElement).disabled = true; if (steady()) save(); app()?.use?.(); });
     root.querySelector('[data-auto]')?.addEventListener('click', () => { close(); (window as any).__autoplay.sheet(); });
     root.querySelector('[data-full]')?.addEventListener('click', () => { close(); if (isFull()) void leaveFull(); else void enterFull(cfg.touchLying); });
     const nb = root.querySelector('[data-new]') as HTMLButtonElement;
@@ -2276,16 +2285,18 @@ function openSlots(mode: 'save' | 'load', onDone?: (loaded: boolean) => void) {
     const rows = (mode === 'load' ? (['auto', '1', '2', '3'] as SlotId[]) : (['1', '2', '3'] as SlotId[])).map(id => {
       const m = slotMeta(id);
       const label = id === 'auto' ? 'Autosave' : `Slot ${id}`;
-      const desc = m ? `Day ${m.day}, ${m.time} · ${m.crowns} crowns · ${m.debt > 0 ? 'debt ' + m.debt : 'debt cleared'} · ${m.where}<br><small style="color:var(--muted)">Saved ${m.saved}</small>` : '<span style="color:var(--muted)">Empty</span>';
+      const desc = m ? `Day ${m.day}, ${m.time} · ${m.crowns} crowns · ${m.debt > 0 ? 'debt ' + m.debt : 'debt cleared'} · ${escapeHtml(String(m.where))}<br><small style="color:var(--muted)">Saved ${m.saved}</small>` : '<span style="color:var(--muted)">Empty</span>';
       const btn = mode === 'save' ? `<button class="btn ${m ? '' : 'primary'}" data-slot="${id}">${m ? 'Overwrite' : 'Save here'}</button>` : `<button class="btn primary" data-slot="${id}" ${m ? '' : 'disabled'}>Load</button>`;
       return `<div class="row2"><div><b>${label}</b><br>${desc}</div>${btn}${mode === 'save' && m ? '' : ''}</div>`;
     }).join('');
-    root.innerHTML = `<h2>${mode === 'save' ? 'Save game' : 'Load game'}</h2><p class="sub">${mode === 'save' ? 'Pick a slot. Slots stay until you overwrite them, even if you start a new game.' : 'Go back to any saved point. The game also autosaves every in-game hour, after sleeping and after shifts.'}</p>${rows}<p id="slotmsg" style="color:var(--muted)"></p><p><button class="btn" data-back>Back</button></p>`;
+    root.innerHTML = `<h2>${mode === 'save' ? 'Save game' : 'Load game'}</h2><p class="sub">${mode === 'save' ? 'Pick a slot. Slots stay until you overwrite them, even if you start a new game.' : 'Go back to any saved point. The game also autosaves every in-game hour, after sleeping and after shifts.'}</p>${rows}<p id="slotmsg" role="status" style="color:var(--muted)"></p><div class="row2"><div><b>To another browser or phone</b><br><small style="color:var(--muted)">Every browser keeps its own saves, and so does an installed game. A file carries them across, and is worth keeping as a copy.</small></div><div><button class="btn" data-out>Save to a file</button> <button class="btn" data-in>Bring in a file</button></div></div><p><button class="btn" data-back>Back</button></p>`;
+    root.querySelector('[data-out]')!.addEventListener('click', () => { void takeOut(saveDesk()).then(m => { const e = root.querySelector('#slotmsg'); if (e) e.textContent = m; }); });
+    root.querySelector('[data-in]')!.addEventListener('click', () => { void askFile().then(t => { if (t !== null) bringIn(saveDesk(), t, () => { if (root.isConnected) render(root, close); }); }); });
     root.querySelector('[data-back]')!.addEventListener('click', () => { sfx.ui(); close(); onDone ? onDone(false) : (started && openMenu()); });
     root.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => {
       const id = (b as HTMLElement).dataset.slot as SlotId, el = b as HTMLButtonElement;
       if (mode === 'save') {
-        if (slotMeta(id) && !el.dataset.confirm) { el.dataset.confirm = '1'; el.textContent = 'Click again to overwrite'; return; }
+        if (slotMeta(id) && !el.dataset.confirm) { el.dataset.confirm = '1'; el.textContent = 'Press again to overwrite'; return; }
         if (saveTo(id)) { sfx.coin(); render(root, close); (root.querySelector('#slotmsg') as HTMLElement).textContent = `Saved to slot ${id}.`; }
         else (root.querySelector('#slotmsg') as HTMLElement).textContent = 'This browser is blocking storage, so the game cannot be saved here.';
       } else if (loadFrom(id)) { sfx.good(); close(); if (onDone) onDone(true); }
@@ -2293,6 +2304,17 @@ function openSlots(mode: 'save' | 'load', onDone?: (loaded: boolean) => void) {
   };
   openModal('', render, started ? relock : undefined);
 }
+/** What the save-file buttons may do. A slot about to be replaced is copied aside first; the running game's autosave is never a target. */
+const saveDesk = (): SaveDesk => ({
+  version: VERSION, share: touch.active, playing: started,
+  read: id => { try { return localStorage.getItem(slotKey(id)); } catch { return null; } },
+  write: (id, raw) => { try { localStorage.setItem(slotKey(id), raw); return localStorage.getItem(slotKey(id)) === raw; } catch { return false; } },
+  keepOld: id => { try { const was = localStorage.getItem(slotKey(id)); if (was) localStorage.setItem(`wards-of-millbrook-before-import-${id}`, was); } catch { /* no room for a copy */ } },
+  describe: id => { const m = slotMeta(id); return m ? `day ${m.day}, ${m.time}, ${m.crowns} crowns` : null; },
+  open: (html, mount, onClose) => openModal(html, mount, onClose), changed: () => { if (introOpen) titleAgain(); },
+});
+/** The title once more, from what is saved now (a save was brought in). */
+function titleAgain() { document.querySelector('#intro')?.remove(); intro(); }
 function showGameover() {
   const fail = s.gameover === 'debt';
   if (!fail) S.setFlag(s, 'endingShown', s.story.wardsDone ? 2 : 1);
@@ -2400,7 +2422,7 @@ function intro() {
       <nav class="tmenu">
         ${auto ? `<button class="tbtn primary" id="go">Continue<small>Day ${auto.day}, ${auto.time}</small></button>` : '<button class="tbtn primary" id="go">New game<small>Aunt Ysolde\'s house is waiting</small></button>'}
         ${auto ? '<button class="tbtn" id="fresh">New game</button>' : ''}
-        <button class="tbtn" id="loadslot" ${hasSave() ? '' : 'disabled'}>Load game</button>
+        <button class="tbtn" id="loadslot" ${canStore() ? '' : 'disabled'}>${hasSave() ? 'Load game' : 'Bring in a save'}</button>
         <button class="tbtn" id="tsettings">Settings</button>
         <button class="tbtn" id="thow">How to play</button>
         <button class="tbtn" id="tcred">Credits</button>
@@ -2409,7 +2431,7 @@ function intro() {
     </div>
     <div class="tnews">${typeof __WARDS_LOWGLASS__ !== 'undefined' && __WARDS_LOWGLASS__ ? '<h3>New: The Weight of Rain</h3><p>The morning after the Charter closes, a tin cup knocks in your kitchen. Something under the Old Mill is still weighing the rain against one missing day of work. Ten jobs, eight side stories, a fork that listens, and a choice about who carries the weight. It follows the Charter of the Living, on the same save.</p>' : '<h3>New: the Charter of the Living</h3><p>The story goes on after the ending. Every village in the valley needs the wards kept, and nobody has agreed who keeps them. Hear the people who disagree, settle what you can, and put it in writing with them. Twelve chapters, the lives of the people you already know, and public work for anyone willing. Finish the main story and carry on from the same save.</p>'}</div>`;
   document.body.appendChild(d); document.body.classList.add('titling');
-  const enter = () => { d.remove(); document.body.classList.remove('titling'); introOpen = false; started = true; paused = false; vm.root.visible = true; lockPointer(); goFull(); touch.suggestTurn(); if (touch.active) void keepStorage(); };
+  const enter = () => { document.querySelector('#intro')?.remove(); document.body.classList.remove('titling'); introOpen = false; started = true; paused = false; vm.root.visible = true; lockPointer(); goFull(); touch.suggestTurn(); if (touch.active) void keepStorage(); };
   const begin = (fresh: boolean) => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); if (!fresh && auto && load()) { enter(); return; } chooseDifficulty(dd => { newGame(dd); enter(); }); };
   d.querySelector('#go')!.addEventListener('click', () => begin(false));
   d.querySelector('#fresh')?.addEventListener('click', () => begin(true));
@@ -3006,6 +3028,7 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   saveTo, loadFrom, slotMeta, newGame, openSlots, boss, wraith, gate, feed, openSettings,
   /** TEST HOOK (labelled, QoL): the HUD, so a fixture can redraw the centre lines without the render loop. */
   hud,
+  steady: () => steady(), openMenu: () => openMenu(), install,
   /** The touch controls (src/touch), for tests and the diagnostic line: read-only state, and what is held down. */
   touch: { get state() { return touch.state; }, held: () => [...keys], get lock() { return lockId; }, targets: (range = 40) => targets(range) },
   faceBoss: () => { const d = boss.e.pos.clone().setY(2).sub(player.pos.clone().setY(1.62)); player.yaw = Math.atan2(-d.x, -d.z); player.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)); }, toggleHolster, holstered: () => holstered, vm, renderer, openBoard,

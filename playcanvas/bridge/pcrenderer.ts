@@ -3,6 +3,7 @@
 // (meshes, instanced meshes, points, lines, sprites, lights, fog, sky, camera) into PlayCanvas entities, and
 // PlayCanvas draws them. Geometry and materials are converted once and cached; transforms and the few material
 // values the game animates (colour, emissive, opacity) are copied each frame only when they change.
+import { watchGraphics } from './lost';
 import * as THREE from 'three';
 declare const pc: any;
 
@@ -54,7 +55,7 @@ export class PCRenderer {
   private quad: any = null;
 
   constructor(opts: { canvas?: HTMLCanvasElement } = {}) {
-    this.app = pc.Application.getApplication(); this.device = this.app.graphicsDevice;
+    this.app = pc.Application.getApplication(); this.device = this.app.graphicsDevice; watchGraphics(this.device);
     const c = opts.canvas ?? document.createElement('canvas');
     // The game's own canvas stays on top, transparent: it keeps receiving the mouse and pointer lock, as before.
     c.style.cssText += ';position:fixed;inset:0;width:100%;height:100%;background:transparent;z-index:1';

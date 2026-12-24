@@ -26,7 +26,7 @@ export class Sfx {
   out!: GainNode;
   private rainGain: GainNode | null = null;
   start() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume()?.catch(() => { /* the next tap tries again */ }); return; }   // a phone call leaves it "interrupted", not "suspended"
     try {
       this.ctx = new AudioContext();
       this.out = this.ctx.createGain(); this.out.gain.value = this.volume; this.out.connect(this.ctx.destination);
