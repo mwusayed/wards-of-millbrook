@@ -39,7 +39,8 @@ declare const __WARDS_BUILD__: { commit: string | null; dirty: boolean; game: st
 const BUILD = typeof __WARDS_BUILD__ !== 'undefined' ? __WARDS_BUILD__ : null;
 
 function tick(dt: number) {
-  const g = W.__game; if (!g) return; if (!bot.on) { if (hand.paused && hand.fight) untilCalm(g, dt); return; }
+  const g = W.__game; if (!g || g.touch?.state.arranging) return;   // the touch buttons are being moved: the world waits, and so does this
+  if (!bot.on) { if (hand.paused && hand.fight) untilCalm(g, dt); return; }
   bot.bt += dt;
   flushTaps();                                                       // key-ups of earlier taps that are due
   const s = g.s, P = g.player;

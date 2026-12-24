@@ -22,7 +22,7 @@ import { TouchLayer, type TouchView, type SlotView } from './touch/layer';
 import { app, appCard, mountApp, lookStorage } from './ui/app';
 import { takeOut, bringIn, askFile, type SaveDesk } from './ui/savefile';
 import { Pace, PRESETS, presetOf, firstGuess, lower, type PresetId } from './render/pace';
-import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, keepStorage } from './touch/device';
+import { fitScreen, Awake, Install, enterFull, leaveFull, isFull, canFull, standalone, isApple, hasTouch, keepStorage } from './touch/device';
 import { GamePad, PAD } from './input/pad';
 import { nudgeAim, slowNear, pickTarget, lockTurn, fovFor, type Target } from './touch/logic';
 import { Patriarch } from './render/boss';
@@ -371,6 +371,7 @@ addEventListener('keydown', e => {
   if (!started) return;
   if (e.code === 'Tab') { e.preventDefault(); if (hud.modalOpen) tabRound(e.shiftKey); }
   if (hud.modalOpen) { if (e.code === 'Escape') { escAt = performance.now(); closeTopModal(); } return; }
+  if (touch.isArranging) { if (e.code === 'Escape') touch.arranged(); return; }   // the world waits while the touch buttons are moved
   keys.add(e.code);
   if (e.repeat) return;
   if (e.code === 'F3') { e.preventDefault(); cfg.showPerf = !cfg.showPerf; saveSettings(cfg); applySettings(); return; }
@@ -479,7 +480,7 @@ let letGoAt = -1e9;
 function letMouseGo() { if (document.pointerLockElement) { letGoAt = performance.now(); document.exitPointerLock?.(); } }
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
-  if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; }
+  if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; if (hud.modalOpen) letMouseGo(); }   // granted late, after another panel had opened: it would sit behind the panel and nothing could be clicked
   if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600 && performance.now() - letGoAt > 600) openMenu();
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
@@ -539,13 +540,13 @@ function called(a: Press): string {
 }
 /** A game controller: the same verbs and the same stick as a thumb (src/input/pad.ts). */
 const pad = new GamePad({
-  playing: () => started && !introOpen && !hud.modalOpen && !s.gameover, fork: () => !!lowglass?.forkOut, speed: () => cfg.touchSens * (armed() && cfg.touchAssist ? slowNear(player.yaw, player.pitch, aimEye(), targets(30), cfg.touchAssist > 1 ? 0.55 : 0.35) : 1),
+  playing: () => started && !introOpen && !hud.modalOpen && !s.gameover && !touch.isArranging, fork: () => !!lowglass?.forkOut, speed: () => cfg.touchSens * (armed() && cfg.touchAssist ? slowNear(player.yaw, player.pitch, aimEye(), targets(30), cfg.touchAssist > 1 ? 0.55 : 0.35) : 1),
   verb: v => { if (v === 'inventory') openInventory(); else if (v === 'map') openMap(); else queuePress(v); },
   hold: (a, on) => { const k = a === 'charge' ? 'Mouse0' : cfg.bindings.jump; if (on) keys.add(k); else keys.delete(k); },
   look: (left, up) => { look.left += left; look.up += cfg.invertY ? -up : up; levelView = false; }, menu: () => { sfx.start(); openMenu(); }, back: () => { escAt = performance.now(); closeTopModal(); },
   step: by => { const L = touchView().slots, i = L.findIndex(q => q.sel), n = L.length; for (let k = 1; k <= n; k++) { const q = L[(((i < 0 ? 0 : i) + by * k) % n + n) % n]; if (!q.locked) { queuePress(('slot' + q.n) as Press); return; } } },
   lock: () => { const t = lockId ? null : pickTarget(player.yaw, aimEye(), targets(28), 28); lockId = t?.id ?? 0; lockLost = 0; }, mend: () => quickMend(),
-  used: () => { sfx.start(); }, deed: () => (window as any).__autoplay?.takeOver?.(),
+  used: () => { sfx.start(); padNews(); }, deed: () => (window as any).__autoplay?.takeOver?.(),
 });
 /** Each frame, before the tick reads the look: the locked view, the view going level, and the hands after a quick Mend. */
 function touchFrame(dt: number) {
@@ -1889,6 +1890,7 @@ function openSettings(back?: () => void) {
   const render = (root: HTMLElement, close: () => void) => {
     const sel = (k: keyof Settings, opts: [string, string][]) => `<select data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(cfg[k]) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
     const st = perf.stats();
+    const speed = `<div class="row2"><span>Turning speed</span>${sel('touchSens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>`, aim = `<div class="row2"><span>Aiming help</span>${sel('touchAssist', [['0', 'Off'], ['1', 'Light'], ['2', 'Strong']])}</div>`;   // a thumb's and a controller's alike
     const touchCard = `<div class="card settings"><h3>Touch</h3>
       <div class="row2"><span>Controls shown</span>${sel('touchMode', [['auto', 'What I last used'], ['touch', 'Always touch'], ['mouse', 'Always mouse and keyboard']])}</div>
       <div class="row2"><span>Buttons for</span>${sel('touchHand', [['right', 'the right thumb'], ['left', 'the left thumb']])}</div>
@@ -1898,9 +1900,9 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Move stick</span>${sel('touchStick', [['float', 'Appears under the thumb'], ['fixed', 'Stays in one place']])}</div>
       <div class="row2"><span>Dead zone (raise it if you drift)</span>${sel('touchDead', [['0.1', 'Small'], ['0.18', 'Normal'], ['0.28', 'Large']])}</div>
       <div class="row2"><span>Run</span>${sel('touchRun', [['push', 'Push the stick past its ring'], ['always', 'Whenever the stick is at its edge']])}</div>
-      <div class="row2"><span>Turning speed</span>${sel('touchSens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
+      ${speed}
       <div class="row2"><span>Turning speed while your thumb is on Attack</span>${sel('touchAimSens', [['0.35', 'Slow'], ['0.6', 'Normal'], ['1', 'The same']])}</div>
-      <div class="row2"><span>Aiming help</span>${sel('touchAssist', [['0', 'Off'], ['1', 'Light'], ['2', 'Strong']])}</div>
+      ${aim}
       <div class="row2"><span>Lock-on button (swipe to change target)</span>${sel('touchLock', [['true', 'Show it'], ['false', 'Hide it']])}</div>
       <div class="row2"><span>Holding Attack keeps a gun firing</span>${sel('touchHoldFire', [['true', 'On'], ['false', 'Off']])}</div>
       <div class="row2"><span>Climb a ledge by walking into it</span>${sel('touchClimb', [['false', 'Off'], ['true', 'On']])}</div>
@@ -1920,7 +1922,7 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
       <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30'], ['20', '20 (saves the battery)']])}</div>
       <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
-      ${touch.active ? '' : touchCard}<div class="card settings"><h3>Game controller</h3><p><small>${pad.active ? 'In use. Turning speed and aiming help are the two on the Touch card.' : 'Connect one by cable or Bluetooth and press a button on it. It works beside the keyboard, the mouse and your thumbs.'}</small></p>${padHtml()}</div>
+      ${!touch.active && hasTouch() ? touchCard : ''}<div class="card settings"><h3>Game controller</h3><p><small data-padsays>${padSays()}</small></p>${touch.active || hasTouch() ? '' : speed + aim}<details ${pad.active ? 'open' : ''}><summary>What each button does</summary>${padHtml()}</details></div>
       <div class="card settings"><h3>Mouse</h3>
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
       <div class="row2"><span>Invert look up/down</span>${sel('invertY', [['false', 'No'], ['true', 'Yes']])}</div>
@@ -2294,6 +2296,10 @@ function openInventory() {
 function openJournal() { P.openJournal(ui, 'quests'); }
 const K = (a: Action) => keyName(cfg.bindings[a]);
 /** The same help, for a game controller. */
+/** What Settings says of a controller, and keeps saying truly while the page is open. */
+const padSays = () => `${pad.active ? 'In use.' : pad.unknown ? 'One is connected, but this browser does not know its layout, so it cannot be used here. If it has an Xbox or XInput mode, try that, or another browser.' : 'Connect one by cable or Bluetooth and press a button on it. It works beside the keyboard, the mouse and your thumbs.'}${touch.active || hasTouch() ? ' Turning speed and aiming help are on the Touch card.' : ''}`;
+function padNews() { const e = document.querySelector('[data-padsays]'); if (!e) return; e.textContent = padSays(); if (pad.active) e.closest('.card')!.querySelector('details')!.open = true; }
+addEventListener('gamepadconnected', () => setTimeout(padNews, 150));
 const padHtml = () => `<div class="controls"><b>Left stick</b><span>Walk; push it all the way to run</span><b>Right stick</b><span>Look; scrolls a panel</span>${[7, 6, 5, 4, 2, 0, 1, 3, 12, 13, 14, 15, 8, 9, 10, 11].map(i => `<b>${PAD[i].name}</b><span>${PAD[i].does}</span>`).join('')}</div><p><small>In a panel, the D-pad or left stick moves the highlight; left and right change a list or a slider.</small></p>`;
 /** The same help, for thumbs. */
 const touchHtml = () => { const L = cfg.touchHand === 'left', a = L ? 'Right' : 'Left', b = L ? 'left' : 'right'; return `<div class="controls"><b>${a} thumb</b><span>Put it down and push: a little to walk slowly, past the ring to run. Push up to the walking figure and let go, and you keep walking</span><b>Swipe</b><span>Look round, anywhere there is no button</span><b>Use</b><span>Talk, take, open: when it lights up, or tap the words beside it</span><b>Attack</b><span>Draw, fire or cast. Keep the thumb down to aim with it</span><b>Weapons</b><span>Slide to one and let go, or tap it and then tap one: ${G.firearm(s) === 'revolver' ? 'revolver' : 'gun'}, Firebolt, Frost, Ward, Mend${s.story.sparkLearned ? ', Spark' : ''}</span><b>Dodge, Jump, Strike, Reload</b><span>Dodge goes the way you are pushing</span><b>Mend</b><span>Shows when you are hurt: one tap heals, and your weapon comes back</span><b>Lock on</b><span>Shows when something is near. Swipe to change target</span><b>Along the top ${b}</b><span>Pause, more, pack, journal, map and Auto Play. Under More: eat, lantern, holster, first or third person</span></div><p class="small">Settings, Touch: left hand, size, aiming help, and moving any button.</p>`; };
@@ -2323,7 +2329,7 @@ function openSlots(mode: 'save' | 'load', onDone?: (loaded: boolean) => void) {
       const btn = mode === 'save' ? `<button class="btn ${m ? '' : 'primary'}" data-slot="${id}">${m ? 'Overwrite' : 'Save here'}</button>` : `<button class="btn primary" data-slot="${id}" ${m ? '' : 'disabled'}>Load</button>`;
       return `<div class="row2"><div><b>${label}</b><br>${desc}</div>${btn}${mode === 'save' && m ? '' : ''}</div>`;
     }).join('');
-    root.innerHTML = `<h2>${mode === 'save' ? 'Save game' : 'Load game'}</h2><p class="sub">${mode === 'save' ? 'Pick a slot. Slots stay until you overwrite them, even if you start a new game.' : 'Go back to any saved point. The game also autosaves every in-game hour, after sleeping and after shifts.'}</p>${rows}<p id="slotmsg" role="status" style="color:var(--muted)"></p><div class="row2"><div><b>To another browser or phone</b><br><small style="color:var(--muted)">Every browser keeps its own saves, and so does an installed game. A file carries them across, and is worth keeping as a copy.</small></div><div><button class="btn" data-out>Save to a file</button> <button class="btn" data-in>Bring in a file</button></div></div><p><button class="btn" data-back>Back</button></p>`;
+    root.innerHTML = `<h2>${mode === 'save' ? 'Save game' : 'Load game'}</h2><p class="sub">${mode === 'save' ? 'Pick a slot. Slots stay until you overwrite them, even if you start a new game.' : 'Go back to any saved point. The game also autosaves every in-game hour, after sleeping, after shifts and when you leave the page.'}</p>${rows}<p id="slotmsg" role="status" style="color:var(--muted)"></p><div class="row2"><div><b>To another browser or phone</b><br><small style="color:var(--muted)">Every browser keeps its own saves, and so does an installed game. A file carries them across, and is worth keeping as a copy.</small></div><div><button class="btn" data-out>Save to a file</button> <button class="btn" data-in>Bring in a file</button></div></div><p><button class="btn" data-back>Back</button></p>`;
     root.querySelector('[data-out]')!.addEventListener('click', () => { void takeOut(saveDesk()).then(m => { const e = root.querySelector('#slotmsg'); if (e) e.textContent = m; }); });
     root.querySelector('[data-in]')!.addEventListener('click', () => { void askFile().then(t => { if (t !== null) bringIn(saveDesk(), t, () => { if (root.isConnected) render(root, close); }); }); });
     root.querySelector('[data-back]')!.addEventListener('click', () => { sfx.ui(); close(); onDone ? onDone(false) : (started && openMenu()); });
@@ -2349,11 +2355,14 @@ const saveDesk = (): SaveDesk => ({
 });
 /** The title once more, from what is saved now (a save was brought in). */
 function titleAgain() { document.querySelector('#intro')?.remove(); intro(); }
+/** The page of the ending that is showing, kept while the saves are looked at. */
+const endingAt = { i: 0 };
 function showGameover() {
-  const fail = s.gameover === 'debt';
+  const fail = s.gameover === 'debt', first = !gameoverShown; gameoverShown = true;
   if (!fail) S.setFlag(s, 'endingShown', s.story.wardsDone ? 2 : 1);
-  fail ? sfx.bad() : sfx.quest();
-  P.openEnding(ui, () => { s.gameover = null; s.story.freePlay = true; gameoverShown = false; G.log(s, 'Life goes on in Millbrook.', 'info'); save(); relock(); }, () => chooseDifficulty(d => { newGame(d); relock(); }, () => { gameoverShown = false; }));
+  if (first) { endingAt.i = 0; fail ? sfx.bad() : sfx.quest(); }
+  // left without an answer (Esc, the saves, how hard a new life is), it is shown again by the next tick: nothing else can be done until it is answered
+  P.openEnding(ui, () => { s.gameover = null; s.story.freePlay = true; gameoverShown = false; G.log(s, 'Life goes on in Millbrook.', 'info'); save(); relock(); }, () => chooseDifficulty(d => { newGame(d); relock(); }, () => { }), () => openSlots('load', () => { }), endingAt);
 }
 /** Pick how hard the body and the Vale are, then start. */
 function chooseDifficulty(start: (d: B.Difficulty) => void, cancel?: () => void) {
@@ -2528,7 +2537,7 @@ function sampleInput(): InputFrame | null {
 /** P1: one authoritative 1/30 s step. The only place gameplay time moves, in play, tests and replays.
  *  Returns false (and changes nothing) while the game is paused: not started, or a menu is open. */
 function stepSim(inp: InputFrame): boolean {
-  if (!started || hud.modalOpen) return false;
+  if (!started || hud.modalOpen || touch.isArranging) return false;
   simTick++;
   if (recorder) recorder.push({ k: inp.k.slice(), yaw: inp.yaw, pitch: inp.pitch, p: inp.p.slice(), ...(inp.m ? { m: [...inp.m] } : {}) });
   keys.clear(); for (const k of inp.k) keys.add(k); // the frame's keys are authoritative (live play samples the same set)
@@ -2549,7 +2558,7 @@ function stepSim(inp: InputFrame): boolean {
   if (simTick % 15 === 0) storyTick();
   if (simTick % 30 === 0 && !s.gameover) feed.tick(s, feedCtx());
   // the game-over screen is a pause the simulation decides, on the tick the game ends (not when a frame happens to notice)
-  if (s.gameover && !gameoverShown && !hud.modalOpen) { gameoverShown = true; d.push('gameover:' + s.gameover); showGameover(); }
+  if (s.gameover && !hud.modalOpen) { if (!gameoverShown) d.push('gameover:' + s.gameover); showGameover(); }
   if (decisionLog && d.length) decisionLog.push({ t: simTick, d });
   touch.ticked();   // after the tick has used its keys: a tap shorter than a tick was seen once, and is let go now
   onTick?.();
@@ -2636,7 +2645,7 @@ function frameAt(ts: number, render: boolean) {
   rnow += dt;
   if (!playback) { applyLook(); followLook(dt); touchFrame(dt); }
   let alpha = 1;
-  if (started && !hud.modalOpen) {
+  if (started && !hud.modalOpen && !touch.isArranging) {
     acc += raw / 1000; let n = 0;
     while (acc >= TICK_S && n < MAX_CATCHUP_TICKS) { const inp = sampleInput(); if (!inp || !stepSim(inp)) break; acc -= TICK_S; n++; }
     if (n === MAX_CATCHUP_TICKS && acc >= TICK_S) acc = 0; // a long frame slows the game rather than jumping it

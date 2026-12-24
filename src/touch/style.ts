@@ -29,8 +29,11 @@ body.tringing #feed,body.tringing #lghint,body.tringing #prompt{visibility:hidde
 .tmid{position:absolute;transform:translate(-50%,-50%);width:72px;text-align:center;font:600 12px/1.15 "Alegreya Sans",system-ui,sans-serif;color:#f6ead0;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:pre-line}
 #touch.ringing>.tpad:not(.t-wheel){opacity:.18}#touch.ringing>.t-wheel .ti,#touch.ringing>.t-wheel .tl{visibility:hidden}
 #touch.botted>.tpad:not(.t-menu):not(.t-auto):not(.t-map):not(.t-journal):not(.t-pack):not(.t-more),#touch.botted .tstick{opacity:.28}
-.tarrange{position:absolute;display:none;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:70vw;padding:12px 16px;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:rgba(20,16,12,.94);border:1px solid #e9b65c;border-radius:10px;color:#f6ead0;font:600 15px system-ui}.arranging .tarrange{display:flex}
-.arranging .tpad{opacity:1!important;border-style:dashed}.arranging .t-menu,.arranging .t-more,.arranging .t-pack,.arranging .t-journal,.arranging .t-map,.arranging .t-auto{opacity:.25!important}.tarrange b{flex-basis:100%;text-align:center}
+/* moving the buttons: the HUD steps aside, the bar stands where no button does (above the stick; upright, under the top row), and a button is always over it, so it can always be taken hold of */
+body.tarranging .hud{visibility:hidden!important}.arranging>.tpad{z-index:2}.arranging .tturn{display:none!important}
+.tarrange{position:absolute;display:none;z-index:1;left:calc(var(--sl,0px) + 10px);top:calc(var(--st,0px) + 10px);width:max-content;max-width:calc(50vw - var(--sl,0px) - 30px);padding:12px 16px;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:rgba(20,16,12,.94);border:1px solid #e9b65c;border-radius:10px;color:#f6ead0;font:600 15px system-ui}.arranging .tarrange{display:flex}
+.arranging .tpad{opacity:1!important;border-style:dashed}.arranging .t-menu,.arranging .t-more,.arranging .t-pack,.arranging .t-journal,.arranging .t-map,.arranging .t-auto{opacity:.25!important;pointer-events:none}.tarrange b{flex-basis:100%;text-align:center}.tarrange .btn{min-height:44px;font-size:15px;padding:9px 14px;margin:0}
+body.lefty .tarrange{left:auto;right:calc(var(--sr,0px) + 10px);max-width:calc(50vw - var(--sr,0px) - 30px)}body.upright .tarrange{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--st,0px) + 62px);max-width:calc(100vw - 24px)}
 .tturn{position:absolute;display:none;left:50%;top:44%;transform:translateX(-50%);padding:9px 14px;border-radius:20px;border:1px solid rgba(232,190,110,.6);background:rgba(20,16,12,.92);color:#f6ead0;font:600 14px system-ui;white-space:nowrap}.tturn.open{display:block}body.upright .tturn{top:auto;bottom:calc(var(--sb,0px) + min(40vh,304px) + 52px)}
 
 /* ───────────── the HUD, for thumbs: status up top, nothing under a hand ───────────── */
@@ -71,13 +74,13 @@ body.touch.upright #buffs{position:static;width:auto;max-width:100%}
 body.touch.upright #prompt{left:var(--ux);bottom:calc(var(--sb,0px) + min(40vh,304px));left:50%;max-width:86vw}body.touch.upright #lghint{left:50%;bottom:calc(var(--sb,0px) + min(40vh,304px) + 54px);max-width:88vw}
 
 /* ───────────── panels, for fingers ───────────── */
-.mx{display:none}
+.mx{display:none}.modal-wrap.must>.mx{display:none!important}   /* an ending is answered, not shut */
 body.touch .modal-wrap{padding:calc(var(--st,0px) + 6px) calc(var(--sr,0px) + 6px) calc(var(--sb,0px) + 6px) calc(var(--sl,0px) + 6px);background:rgba(0,0,0,.62);touch-action:none}
 body.touch .modal{width:min(680px,100%)!important;max-width:100%;max-height:100%;padding:14px 16px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:15px;line-height:1.4}
 body.touch .modal:has(.mapwrap),body.touch .modal:has(.invwrap),body.touch .modal:has(.armoury){width:min(1240px,100%)!important}
 body.touch .modal h2{padding-right:46px;font-size:20px}body.touch .modal .btn,body.touch .modal select{min-height:44px;font-size:15px;padding:9px 14px}body.touch .modal small,body.touch .modal .small,body.touch .modal .dim{font-size:13.5px}
 body.touch .modal select{max-width:52%;background:#2a231a;color:var(--ink);border:1px solid #6a5a40;border-radius:6px}body.touch .modal .row2{gap:12px}
-body.touch .modal input[type=checkbox]{width:24px;height:24px;vertical-align:middle}body.touch .modal .tabs .btn{min-height:44px;padding:8px 12px;font-size:14px}
+body.touch .modal summary{padding:12px 0;min-height:20px}body.touch .modal input[type=checkbox]{width:24px;height:24px;vertical-align:middle}body.touch .modal .tabs .btn{min-height:44px;padding:8px 12px;font-size:14px}
 body.touch .modal > p:last-child{position:static;padding:10px 0 0;background:none}   /* the ✕ is always there, so the last row may scroll with the rest */
 /* a panel with more below says so: a shade at the edge that has more, none at an end */
 body.touch .modal{background:linear-gradient(#1b1712 30%,rgba(27,23,18,0)) center top/100% 36px no-repeat local,linear-gradient(rgba(27,23,18,0),#1b1712 70%) center bottom/100% 36px no-repeat local,linear-gradient(rgba(232,190,110,.28),transparent) center top/100% 10px no-repeat scroll,linear-gradient(transparent,rgba(232,190,110,.28)) center bottom/100% 10px no-repeat scroll,#1b1712}

@@ -79,7 +79,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #warn{top:92px;left:50%;transform:translateX(-50%);font-size:13px;color:#f3c46a;text-shadow:0 1px 2px #000;text-align:center}
 .modal-wrap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .modal{width:min(640px,94vw);max-height:86vh;overflow:auto;background:#1b1712;border:1px solid #5a4a32;border-radius:8px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.modal :is(button,select,input,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal :is(button,select,input,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal summary{cursor:pointer;padding:9px 0;color:var(--accent);font-weight:600}
 .modal h2{margin:0 0 4px;font:700 22px "Cinzel",Georgia,serif;color:var(--accent)}
 .modal .sub{color:var(--muted);margin:0 0 12px}
 .modal p{margin:6px 0}

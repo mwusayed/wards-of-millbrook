@@ -69,7 +69,7 @@ export class TouchLayer {
   settle() {
     const mm = (q: string) => typeof matchMedia === 'function' && matchMedia(q).matches, m = controlsFor(this.h.cfg().touchMode, { coarse: mm('(pointer: coarse)'), fine: mm('(any-pointer: fine)'), points: navigator.maxTouchPoints || 0 }, this.last);
     const was = this.mode; this.mode = m; const c = document.body.classList, cfg = this.h.cfg(); c.toggle('touch', m === 'touch'); c.toggle('lefty', cfg.touchHand === 'left'); c.toggle('nolabels', !cfg.touchLabels); this.root.style.setProperty('--ta', String(cfg.touchAlpha));
-    if (was !== m) { this.letGo(); this.h.changed(m); } this.place();
+    if (was !== m) { this.letGo(); if (m !== 'touch') this.endArranging(); this.h.changed(m); } this.place();
   }
   get active() { return this.mode === 'touch'; }
   // ───────────── placing ─────────────
@@ -133,7 +133,7 @@ export class TouchLayer {
   private stillOn(job: Job & { kind: 'pad' }, e: PointerEvent) { const r = this.root.querySelector(`[data-pad="${job.id}"]`)?.getBoundingClientRect(); return !!r && e.clientX > r.left - 14 && e.clientX < r.right + 14 && e.clientY > r.top - 14 && e.clientY < r.bottom + 14; }
   /** Nothing stays held: a call, another app, a panel, a turn of the phone. */
   letGo() {
-    const pads = this.f.clear(); for (const id of pads) if (id === 'attack' || id === 'jump') this.release(id, false); this.fire.on = false; this.arranging = null; this.said = null; this.closeRing();
+    const pads = this.f.clear(), half = this.arranging; for (const id of pads) if (id === 'attack' || id === 'jump') this.release(id, false); this.fire.on = false; this.arranging = null; this.said = null; this.closeRing(); if (half) this.place();   // a button half way to somewhere goes back
     this.root.querySelectorAll('.down').forEach(q => q.classList.remove('down')); this.base.classList.remove('run', 'keep', 'kept'); this.rest();
   }
   // ───────────── buttons ─────────────
@@ -171,9 +171,13 @@ export class TouchLayer {
   private pick(i: number) { const s = this.v?.slots[i]; this.closeRing(); if (s) this.h.verb(('slot' + s.n) as Verb); }
   private closeRing() { if (!this.ringOpen) return; this.ringOpen = false; this.ringOver = -1; this.root.classList.remove('ringing'), document.body.classList.remove('tringing'); this.ring.innerHTML = ''; }
   // ───────────── moving the buttons ─────────────
-  startArranging() { this.letGo(); this.arrangeOn = true; this.root.classList.add('arranging'); this.painted = ''; }
+  /** The world waits meanwhile (main.ts, stepSim): both thumbs are busy, and none of the buttons does what it says. */
+  startArranging() { this.letGo(); this.arrangeOn = true; this.root.classList.add('arranging'); document.body.classList.add('tarranging'); this.painted = ''; }
   get isArranging() { return this.arrangeOn; }
-  private arrange(what: string) { const cfg = this.h.cfg(), side = this.upright ? 'port' : 'land'; if (what === 'a:reset') { cfg.touchMoved = { ...cfg.touchMoved, [side]: {} }; this.h.keep(); this.place(); } if (what === 'a:done') { this.arrangeOn = false; this.root.classList.remove('arranging'); this.painted = ''; this.h.open('menu'); } }
+  private endArranging() { this.arrangeOn = false; this.root.classList.remove('arranging'); document.body.classList.remove('tarranging'); this.painted = ''; }
+  /** Done, by the button or by Esc. */
+  arranged() { this.letGo(); this.endArranging(); this.h.open('menu'); }
+  private arrange(what: string) { const cfg = this.h.cfg(), side = this.upright ? 'port' : 'land'; if (what === 'a:reset') { cfg.touchMoved = { ...cfg.touchMoved, [side]: {} }; this.h.keep(); this.place(); } if (what === 'a:done') this.arranged(); }
   private putPad(id: string, x: number, y: number) { const t = this.pads.get(id)!, p = t.at; p.x = Math.min(innerWidth - this.safe.r - p.w / 2, Math.max(this.safe.l + p.w / 2, x)); p.y = Math.min(innerHeight - this.safe.b - p.h / 2, Math.max(this.safe.t + p.h / 2, y)); t.el.style.left = p.x - p.w / 2 + 'px'; t.el.style.top = p.y - p.h / 2 + 'px'; }
   private keepPad(id: string) { const cfg = this.h.cfg(), side = this.upright ? 'port' : 'land', p = this.pads.get(id)!.at; cfg.touchMoved = { land: {}, port: {}, ...cfg.touchMoved, [side]: { ...cfg.touchMoved?.[side], [id]: [+(p.x / innerWidth).toFixed(4), +(p.y / innerHeight).toFixed(4)] } }; this.h.keep(); }
   // ───────────── every tick and every frame ─────────────

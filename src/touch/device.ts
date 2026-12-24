@@ -11,6 +11,8 @@ export function fitScreen() {
 }
 /** Started from the Home Screen or an installed icon: there is no browser bar to get rid of. */
 export const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || N().standalone === true; } catch { return false; } };
+/** There is glass to touch, used so far or not. */
+export const hasTouch = () => (navigator.maxTouchPoints || 0) > 0;
 /** An iPhone or iPad (which calls itself a Mac, but has a touch screen). */
 export const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && (navigator.maxTouchPoints || 0) > 1);
 /** Fill the screen, from a tap. With `lying`, ask for the screen to be held sideways too; some browsers refuse one and not the other. */

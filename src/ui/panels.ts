@@ -183,17 +183,18 @@ export function openChair(c: Ctx, done: (what: 'sit' | 'read' | 'meditate' | 'wa
 }
 
 // ---------------- endings ----------------
-export function openEnding(c: Ctx, onContinue: () => void, onNew: () => void) {
-  const s = c.s(), e = S.ending(s);
-  let i = 0;
+/** An ending waits for an answer: it has no ✕, and shut some other way it comes back (main.ts, stepSim) to the page in `at`. */
+export function openEnding(c: Ctx, onContinue: () => void, onNew: () => void, onLoad: () => void = () => {}, at: { i: number } = { i: 0 }) {
+  const s = c.s(), e = S.ending(s); at.i = Math.max(0, Math.min(at.i, e.slides.length - 1));
   const render: Mount = (root, close) => {
-    const sl = e.slides[i], last = i >= e.slides.length - 1;
+    root.parentElement?.classList.add('must'); const i = at.i, sl = e.slides[i], last = i >= e.slides.length - 1;
     root.innerHTML = `<h2>${esc(e.title)}</h2><p class="sub">${e.id === 'debt' ? 'The end of this life.' : e.final ? 'An ending' : 'A chapter closes'} · ${i + 1} of ${e.slides.length}</p>
       <div class="card"><h3>${esc(sl.head)}</h3><p style="font:16px/1.55 Georgia,serif">${esc(sl.text)}</p></div>
       <p>${i > 0 ? '<button class="btn" data-prev>Back</button>' : ''}${!last ? '<button class="btn primary" data-next>Next</button>' : ''}
-      ${last && e.id !== 'debt' ? `<button class="btn primary" data-cont>${e.final ? 'Keep living in Millbrook' : 'Go on: the Vale is not finished with you'}</button>` : ''}${last ? '<button class="btn" data-new>Start a new life</button>' : ''}</p>`;
-    on(root, '[data-prev]', () => { i--; c.sound('ui'); render(root, close); });
-    on(root, '[data-next]', () => { i++; c.sound('ui'); render(root, close); });
+      ${last && e.id !== 'debt' ? `<button class="btn primary" data-cont>${e.final ? 'Keep living in Millbrook' : 'Go on: the Vale is not finished with you'}</button>` : ''}${last ? '<button class="btn" data-loadgame>Load game</button> <button class="btn" data-new>Start a new life</button>' : ''}</p>`;
+    on(root, '[data-prev]', () => { at.i--; c.sound('ui'); render(root, close); });
+    on(root, '[data-next]', () => { at.i++; c.sound('ui'); render(root, close); });
+    on(root, '[data-loadgame]', () => { close(); onLoad(); });
     on(root, '[data-cont]', () => { close(); onContinue(); });
     on(root, '[data-new]', () => { close(); onNew(); });
   };
