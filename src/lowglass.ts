@@ -14,7 +14,7 @@ import { travelPose } from './render/lowglass/presentation';
 import { ForkFx } from './render/lowglass/effects';
 import { BankStrip, type BankView } from './ui/lowglass';
 import { Play } from './lowglass_play';
-import { Fork, TECHS, tech, known, loaned, hasFork, techCost, soundRange, refuse, sounding, pickRing, SOUND, HAUL, type Aim, type Pipe, type Ring, type Seam, type TechId, type Why } from './sim/lowglass/fork';
+import { Fork, TECHS, tech, known, loaned, hasFork, techCost, soundRange, refuse, sounding, pickRing, SOUND, HAUL, type Aim, type Pipe, type Ring, type Seam, type TechId, type Why, rayClear } from './sim/lowglass/fork';
 import { EventLog } from './sim/lowglass/events';
 import { RoomStage, plainView, STAGE, type Builder } from './render/lowglass/room';
 import { nextStep, discClear, type RoomDef, type RoomId, type Box2, type Line } from './sim/lowglass/rooms';
@@ -78,7 +78,7 @@ export class Lowglass {
   private floor: P3 = [0, 0, 0]; private was: Input = { jump: false, move: false }; private lost = false; private pay: () => string | null = () => null; private onRide: ((o: Out) => void) | null = null;
   readonly rooms: Partial<Record<RoomId, RoomEntry>> = {};
   /** How a body gets about in a room, for Auto Play (playcanvas/bridge/autoplay/works.ts). */
-  readonly ways = { nextStep, discClear };
+  readonly ways = { nextStep, discClear, rayClear };
   /** The builder for a room with no look of its own yet (labelled proxy boxes). */
   readonly plain: Builder = d => plainView(d, this.proxy ??= { floor: M(0xb9b4a6), wall: MAT.stone, roof: MAT.stoneDark });
   private proxy: Parameters<typeof plainView>[1] | null = null;

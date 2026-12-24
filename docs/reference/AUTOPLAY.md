@@ -34,6 +34,11 @@ collider present and removed.
 | Self-care | food, water, rest, wounds | `selfcare.ts` |
 | Explore | seeing the Vale and the town | `explore.ts` |
 
+## Stepping aside, in the works (0.11.0)
+`works.ts` never strikes, so it has to be elsewhere when a blow lands. For the two that charge, the ox and the hound, it knows the line: it moves only if it stands in it and nothing solid is
+between, goes across it on the side it is already on, where there is floor and no other machine, and then waits for the charge to pass before walking on. Until 0.11.0 it went left or right by the parity
+of its clock. Measured by `playcanvas/tests/lowglass/oxen.cjs`: eight starting moments, 1 of 8 came through above 60 health on 0.10.1, 8 of 8 now.
+
 ## By hand (0.11.0)
 The strip over the game and its window do by touch or mouse what **]** and **[** do by key (`hand.ts`, `sheet.ts`).
 - **Three states.** Off; playing; and *paused*, when you have the body and it keeps its mode, journey and errand. Touching the stick or a deed button,

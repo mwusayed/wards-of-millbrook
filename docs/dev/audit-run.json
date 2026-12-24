@@ -1,7 +1,7 @@
 {
- "commit": "717ae6e",
- "date": "23 December 2026",
- "sha": "e21e39d9",
+ "commit": "c0789d6",
+ "date": "25 December 2026",
+ "sha": "4d0b0d4c",
  "routes": {
   "Q": "128/128",
   "A": "66/66",
@@ -32,6 +32,12 @@
   "lights": "passed",
   "loader": "11/11",
   "ui": "passed",
-  "headless": "headless suites passed"
+  "headless": "headless suites passed",
+  "touch": "emulated: `fingers` 61/61, `panels` 742/742, `hud` 84/84, `first` 48/48; rules 24",
+  "hand": "emulated: `auto` 52/52; rules 6",
+  "app": "emulated: `app` 30/30; rules 7",
+  "chapter": "emulated: 36/36",
+  "quality": "emulated: 17/17, `merged` 3/3; rules 9",
+  "pad": "simulated: 50/50; rules 11"
  }
 }
