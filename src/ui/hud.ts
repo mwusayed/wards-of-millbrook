@@ -9,7 +9,7 @@ import { feedPlace, hudLayout } from './layout';
 const CSS = `
 :root{--ink:#efe6d2;--muted:#b9ad94;--panel:rgba(20,17,13,.72);--line:rgba(239,230,210,.18);--good:#8fc46a;--warn:#e0b14a;--bad:#e0644a;--mana:#5fa8ff;--stam:#d8c06a;--hp:#d0503c;--load:#9a8a6a;--accent:#e9b65c}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);font:14px/1.4 "Alegreya Sans","Trebuchet MS",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#000;color:var(--ink);font:14px/1.4 "Alegreya Sans","Trebuchet MS",system-ui,sans-serif}
 #game{position:fixed;inset:0;display:block;width:100%;height:100%}
 .hud{position:fixed;pointer-events:none;z-index:5}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;contain:layout paint}

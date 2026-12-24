@@ -6,7 +6,7 @@ export type PadVerb = Action | 'attack';
 export interface PadHost {
   /** in the world, with no panel in the way */ playing(): boolean;
   verb(v: PadVerb): void; hold(a: 'jump' | 'charge', on: boolean): void; look(left: number, up: number): void;
-  menu(): void; back(): void; step(by: 1 | -1): void; lock(): void; mend(): void; speed(): number; fork(): boolean;
+  menu(): void; back(): void; /** press a button in a panel */ press(e: HTMLElement): void; step(by: 1 | -1): void; lock(): void; mend(): void; speed(): number; fork(): boolean;
   /** the first thing done on it since something else was used */ used(): void; /** a hand on the body: a stick pushed, or a button that is a deed and not a page */ deed(): void;
 }
 /** The buttons of a "standard" controller, by the browsers' own numbers. */
@@ -106,5 +106,5 @@ export class GamePad {
     if (e instanceof HTMLInputElement && e.type === 'range') { if (by > 0) e.stepUp(); else e.stepDown(); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); return true; }
     return false;
   }
-  private choose(box: HTMLElement) { const L = this.choices(box); if (!this.lit?.isConnected || !L.includes(this.lit)) { this.light(this.first(box, L)); return; } if (this.lit instanceof HTMLSelectElement) { this.turnValue(this.lit, 1); return; } this.lit.click(); }
+  private choose(box: HTMLElement) { const L = this.choices(box); if (!this.lit?.isConnected || !L.includes(this.lit)) { this.light(this.first(box, L)); return; } if (this.lit instanceof HTMLSelectElement) { this.turnValue(this.lit, 1); return; } this.h.press(this.lit); }
 }

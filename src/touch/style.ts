@@ -78,6 +78,7 @@ body.touch.upright #prompt{left:var(--ux);bottom:calc(var(--sb,0px) + min(40vh,3
 body.touch .modal-wrap{padding:calc(var(--st,0px) + 6px) calc(var(--sr,0px) + 6px) calc(var(--sb,0px) + 6px) calc(var(--sl,0px) + 6px);background:rgba(0,0,0,.62);touch-action:none}
 body.touch .modal{width:min(680px,100%)!important;max-width:100%;max-height:100%;padding:14px 16px;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:15px;line-height:1.4}
 body.touch .modal:has(.mapwrap),body.touch .modal:has(.invwrap),body.touch .modal:has(.armoury){width:min(1240px,100%)!important}
+body.touch :is(.modal,.hud,#apsheet,#apstrip){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* a long press is a thumb resting, not a wish to copy */
 body.touch .modal h2{padding-right:46px;font-size:20px}body.touch .modal .btn,body.touch .modal select{min-height:44px;font-size:15px;padding:9px 14px}body.touch .modal small,body.touch .modal .small,body.touch .modal .dim{font-size:13.5px}
 body.touch .modal select{max-width:52%;background:#2a231a;color:var(--ink);border:1px solid #6a5a40;border-radius:6px}body.touch .modal .row2{gap:12px}
 body.touch .modal summary{padding:12px 0;min-height:20px}body.touch .modal input[type=checkbox]{width:24px;height:24px;vertical-align:middle}body.touch .modal .tabs .btn{min-height:44px;padding:8px 12px;font-size:14px}

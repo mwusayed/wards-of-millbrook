@@ -29,7 +29,7 @@ import { worksMenu, worksTick } from './works';
 declare const __WARDS_LOWGLASS__: boolean | undefined;   // checked here and not through a shared constant: only then does an ordinary build drop the code
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
 import { ago, endTrip, errandDone, hand, keepSession, lastSession, onYou, opts, places, setOpt, setTrip, startErrand, tell, tripStep, type Errand, type Session } from './hand';
-import { mount, paint, show, tickSheet } from './sheet';
+import { mount, paint, show, tickSheet, isOpen } from './sheet';
 
 /** The plan the bot follows: the active mode's. */
 const planner = () => PLANNERS[bot.mode];
@@ -40,6 +40,7 @@ const BUILD = typeof __WARDS_BUILD__ !== 'undefined' ? __WARDS_BUILD__ : null;
 
 function tick(dt: number) {
   const g = W.__game; if (!g || g.touch?.state.arranging) return;   // the touch buttons are being moved: the world waits, and so does this
+  if (bot.on && g.yours?.()) { releaseAll(); return; }                // a panel you opened is yours to read and to shut
   if (!bot.on) { if (hand.paused && hand.fight) untilCalm(g, dt); return; }
   bot.bt += dt;
   flushTaps();                                                       // key-ups of earlier taps that are due
@@ -207,7 +208,7 @@ function clearInFlight() {
   bot.escSide = ''; bot.escMid = 0; bot.escEnd = 0; bot.strafing = false; bot.backing = false; bot.fleeing = false;
 }
 function start() {
-  if (!W.__game) return;
+  if (!W.__game) return; W.__game.handPanel?.();
   releaseInputs(); clearInFlight();
   bot.on = true; bot.task = null; bot.pending = null; bot.path = []; lines.length = 0; bot.cooldown = {}; bot.nextThink = 0; bot.wanderTo = null; bot.lastCollapses = -1; bot.stageSeen = {};
   hand.paused = false; hand.fight = false; hand.why = ''; reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
@@ -220,7 +221,7 @@ function handOver(why: string, fight = false) {
 }
 /** Carry on where it left off: the same mode, journey and errand, and a fresh look at the world. */
 function carryOn(note = '') {
-  if (!hand.paused || !W.__game) { start(); return; } releaseInputs(); clearInFlight(); bot.on = true; bot.nextThink = 0; Object.assign(hand, { paused: false, fight: false, why: '' }); if (note) tell(note); else say('Carrying on'); ui(true, 'Looking around…'); keepSession(true); paint(true);
+  if (!hand.paused || !W.__game) { start(); return; } W.__game.handPanel?.(); releaseInputs(); clearInFlight(); bot.on = true; bot.nextThink = 0; Object.assign(hand, { paused: false, fight: false, why: '' }); if (note) tell(note); else say('Carrying on'); ui(true, 'Looking around…'); keepSession(true); paint(true);
 }
 /** After a fight that was yours: four quiet seconds with no thumb on a control, and it carries on. */
 function untilCalm(g: any, dt: number) {
@@ -291,7 +292,7 @@ W.__autoplay = {
   start, stop, get on() { return bot.on; },
   /** 0.11.0: paused means the player has the body and Auto Play waits with its mode, journey and errand (hand.ts) */
   get paused() { return hand.paused; }, get why() { return hand.why; }, get trip() { return hand.trip && { ...hand.trip }; }, get errandNow() { return hand.errand && { ...hand.errand }; }, get note() { return hand.note; },
-  pause: () => handOver('Paused.'), resume: () => carryOn(), takeOver: () => { if (opts.takes) handOver('You took over.'); }, walkTo, errand, places, sheet: (on = true) => show(on), options: () => ({ ...opts }), option: (k: never, v: never) => setOpt(k, v), get diag() { return diag(); }, build: BUILD, get task() { return bot.task; }, get log() { return [...lines]; }, get memory() { return mem; },
+  pause: () => handOver('Paused.'), resume: () => carryOn(), takeOver: () => { if (opts.takes) handOver('You took over.'); }, walkTo, errand, places, sheet: (on = true) => show(on), get sheetOpen() { return isOpen(); }, options: () => ({ ...opts }), option: (k: never, v: never) => setOpt(k, v), get diag() { return diag(); }, build: BUILD, get task() { return bot.task; }, get log() { return [...lines]; }, get memory() { return mem; },
   /** the active mode; setting it requests a switch (as "[" does), or picks the starting mode while off */
   get mode() { return bot.mode; }, set mode(v: string) { if (isMode(v)) request(v); },
   get requested() { return bot.requested; },

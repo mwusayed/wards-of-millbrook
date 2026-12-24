@@ -23,6 +23,19 @@ export async function enterFull(lying: boolean): Promise<boolean> {
 }
 export async function leaveFull() { try { (screen.orientation as any)?.unlock?.(); } catch { /* it was not held */ } try { if (isFull()) await (D().exitFullscreen?.() ?? D().webkitExitFullscreen?.()); } catch { /* already out */ } }
 
+/** The phone's own Back button, or a swipe in from the edge, which a thumb at the side of the screen makes without meaning to. While you
+ *  play, one step of the browser's history is ours, so Back does here what it does in any other game: it shuts what is in front, or
+ *  pauses. From the pause menu it opened, the next Back leaves. Never on the title, never with a mouse. */
+export class Back {
+  private ours = false;
+  constructor(private h: { /** in the game, by touch */ on(): boolean; /** True: something was shut, and Back should be ready for the next. */ back(): boolean }) {
+    const mark = () => { try { return history.state?.millbrook === 1; } catch { return false; } }; this.ours = mark();   // a page loaded again stands where it stood
+    addEventListener('popstate', () => { if (mark()) { this.ours = true; return; } if (!this.ours) return; this.ours = false; if (!this.h.on()) { history.back(); return; } if (this.h.back()) this.arm(); });
+  }
+  /** Called after a tap: browsers skip a step that nobody's finger asked for. */
+  arm() { if (this.ours || !this.h.on()) return; try { history.pushState({ millbrook: 1 }, ''); this.ours = true; } catch { /* a page inside a page may not */ } }
+}
+
 /** Keeps the screen on while `want()` says so. The browser lets go of it whenever the page is hidden, so it is asked for again on return. */
 export class Awake {
   private held: any = null; private asking = false; /** Why it is not held, for the Settings line. */ why = '';
