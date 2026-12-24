@@ -60,6 +60,7 @@ export interface Settings {
   sfxVolume: number;         // 0..1
   musicVolume: number;       // 0..1
   hudScale: number;          // 0.85 .. 1.3
+  /** How solid the parts of the HUD that are always there look, 0.55 .. 1. Never what a fight or a quest is telling you. */ hudAlpha: number;
   /** v0.8 accessibility (UX A7, A8): scale for head bob, shake and recoil kick (0 = none); run by toggling Shift. */
   camMotion: number; runToggle: boolean; /** The Weight of Rain: a click of Peal rings to the full without holding */ fullPeal: boolean;
   /** Touch controls (src/touch): which controls to show, and how. `auto` follows what you last used. Buttons you moved are kept as a
@@ -73,7 +74,7 @@ export interface Settings {
   /** Text size in panels, and stronger edges round what you must see. */ textSize: number; contrast: boolean;
   bindings: Record<Action, string>;
 }
-export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, dprCap: 1.5, dynRes: false, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, camMotion: 1, runToggle: false,
+export const DEFAULTS: Settings = { fullPeal: false, resScale: 1, dprCap: 1.5, dynRes: false, shadows: 'low', effects: 'high', viewDist: 260, fov: 72, sens: 1, invertY: false, smoothing: 0, fpsCap: 0, showPerf: false, rawMouse: true, mouseFollow: false, volume: 0.7, sfxVolume: 1, musicVolume: 0.6, hudScale: 1, hudAlpha: 1, camMotion: 1, runToggle: false,
   touchMode: 'auto', touchHand: 'right', touchSize: 1, touchAlpha: 0.8, touchLabels: true, touchBuzz: true, touchStick: 'float', touchDead: 0.18, touchRun: 'push', touchSens: 1, touchAimSens: 0.6, touchAssist: 1, touchLock: true, touchHoldFire: true, touchClimb: false, touchMoved: {}, touchFull: true, touchLying: true, awake: 'auto', textSize: 1, contrast: false,
   bindings: { ...DEFAULT_BINDINGS } };
 const KEY = 'wards-of-millbrook-settings';

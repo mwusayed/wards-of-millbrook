@@ -112,7 +112,7 @@ function applySettings(first = false) {
   hud.hint = `${keyName(cfg.bindings.view)} view · ${keyName(cfg.bindings.journal)} journal · ${keyName(cfg.bindings.map)} map · ${keyName(cfg.bindings.inventory)} pack · ${keyName(cfg.bindings.autoWalk)} auto-walk · Esc menu`;
   hud.slotKeys([cfg.bindings.slot1, cfg.bindings.slot2, cfg.bindings.slot3, cfg.bindings.slot4, cfg.bindings.slot5, cfg.bindings.slot6].map(keyName));
   if (cfg.showPerf !== perfShown) { perf.toggle(); perfShown = cfg.showPerf; }
-  document.body.classList.toggle('contrast', cfg.contrast); document.documentElement.style.setProperty('--txt', String(cfg.textSize)); touch.settle();
+  document.body.classList.toggle('contrast', cfg.contrast); document.documentElement.style.setProperty('--txt', String(cfg.textSize)); document.documentElement.style.setProperty('--ha', String(cfg.hudAlpha)); touch.settle();
   resize();
   if (!first) renderer.compile(world.scene, camera);
 }
@@ -1934,6 +1934,7 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>Sound effects</span>${sel('sfxVolume', [['0', 'Off'], ['0.5', '50%'], ['0.75', '75%'], ['1', '100%']])}</div>
       <div class="row2"><span>Music and ambience</span>${sel('musicVolume', [['0', 'Off'], ['0.3', '30%'], ['0.6', '60%'], ['1', '100%']])}</div>
       <div class="row2"><span>HUD size</span>${sel('hudScale', [['0.85', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
+      <div class="row2"><span>How solid the HUD looks</span>${sel('hudAlpha', [['0.55', 'Faint'], ['0.75', 'Light'], ['1', 'Solid']])}</div>
       <div class="row2"><span>Text size in panels</span>${sel('textSize', [['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
       <div class="row2"><span>Keep the screen on${awake.able ? '' : ' (this browser cannot)'}</span>${sel('awake', [['auto', 'While Auto Play plays'], ['play', 'Whenever I play'], ['off', 'Never']])}</div>
       <div class="row2"><span>Clearer edges (solid panels, bright outlines)</span>${sel('contrast', [['false', 'Off'], ['true', 'On']])}</div>
@@ -2518,7 +2519,7 @@ function prewarm() {
   enemies.clearTag('prewarm'); for (const p of [...enemies.projectiles]) world.scene.remove(p.mesh); enemies.projectiles.length = 0; void temps;
   for (const o of hidden) o.visible = false;
 }
-touch.settle(); if (firstTime()) { const n = navigator as any, q = firstGuess({ touch: touch.active, memory: n.deviceMemory, cores: n.hardwareConcurrency }); if (q) { Object.assign(cfg, PRESETS[q].set); saveSettings(cfg); } }
+touch.settle(); if (firstTime()) { const n = navigator as any, q = firstGuess({ touch: touch.active, memory: n.deviceMemory, cores: n.hardwareConcurrency }), still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; if (q) Object.assign(cfg, PRESETS[q].set); if (still) cfg.camMotion = 0; if (q || still) saveSettings(cfg); }
 prewarm();
 intro(); touch.settle();
 

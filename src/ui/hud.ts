@@ -31,6 +31,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);
 #clock .big{font:600 22px "Cinzel",Georgia,serif}
 #clock .row{color:var(--muted);font-size:12.5px}
 #quest .qline{font-size:12.5px;color:var(--muted);margin-top:2px}#quest .qline:before{content:"› ";color:var(--accent)}
+#vitals,#needs,#rightcol,#compass,#weapons,#log,#buffs,#mode,#tquest{opacity:var(--ha,1)}body.contrast{--ha:1}
 #needs{transform-origin:top left;transform:scale(var(--hud,1))}#vitals{transform-origin:bottom left;transform:scale(var(--hud,1))}
 #compass{background:linear-gradient(rgba(12,10,7,.34),rgba(12,10,7,.2) 60%,transparent);top:28px;left:50%;margin-left:-210px;width:420px;height:54px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 #compass .strip{position:absolute;top:0;left:0;height:18px;will-change:transform}
