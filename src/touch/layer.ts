@@ -192,12 +192,12 @@ export class TouchLayer {
     this.set('use', 'use', 'Use', v.prompt ? 'lit' : 'weak'); this.set('wheel', out ? 'fork' : sel?.icon ?? 'wheel', v.gun && !out ? `${v.gun.mag}/${v.gun.spare}` : sel?.sub.split('\n')[0] ?? '', '');
     this.show('reload', !!v.gun && !v.holstered && !out && v.gun.mag < v.gun.max && v.gun.spare > 0); this.set('reload', 'reload', 'Reload', v.gun?.reloading ? 'busy' : v.gun && v.gun.mag === 0 ? 'lit' : '');
     this.show('melee', !v.holstered || v.foes); this.show('heal', v.mend.useful); this.set('heal', 'heal', 'Mend', v.mend.off ? 'weak' : ''); this.show('lock', this.h.cfg().touchLock && !v.holstered && (v.foes || v.locked)); this.set('lock', 'lock', v.locked ? 'Locked' : 'Lock on', v.locked ? 'lit' : '');
-    this.set('auto', v.auto?.on && !v.auto.paused ? 'stop' : 'auto', 'Auto Play', v.auto?.on ? 'lit' : ''); this.show('auto', !!v.auto);
+    this.set('auto', 'auto', 'Auto Play', v.auto?.on ? 'lit going' : v.auto?.paused ? 'lit' : ''); this.show('auto', !!v.auto);
     const d = (id: string, on: boolean, lit = false, name?: string) => { const b = this.drawer.querySelector(`[data-pad="d:${id}"]`) as HTMLElement; b.classList.toggle('gone', !on); b.classList.toggle('lit', lit); if (name) b.querySelector('.tl')!.textContent = name; };
     d('quickEat', true, false, `Eat (${v.loaf})`); d('lantern', v.lantern !== 'none', v.lantern === 'on'); d('holster', true, false, v.holstered ? 'Draw' : 'Holster'); d('forkBank', v.fork !== 'none', out); d('view', true, false, v.view === 'first' ? 'Third person' : 'First person'); d('autoWalk', true, v.walking); d('centre', true); d('run', true, this.h.cfg().touchRun === 'always');
   }
   /** Once a session on a phone held upright: it can be played so, but it is made to lie down. */
-  suggestTurn() { if (this.active && this.upright && Math.min(innerWidth, innerHeight) < 600) this.hint.classList.add('open'); }
+  suggestTurn() { if (this.active && this.upright && Math.min(innerWidth, innerHeight) < 600) { this.hint.classList.add('open'); setTimeout(() => this.hint.classList.remove('open'), 12000); } }
   /** For tests and the diagnostic line. */
   get state() { return { mode: this.mode, fingers: this.f.count, stick: this.f.stickAt(), push: this.push(), ring: this.ringOpen, drawer: this.drawer.classList.contains('open'), arranging: this.arrangeOn, zone: this.zone, safe: this.safe }; }
 }

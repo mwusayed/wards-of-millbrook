@@ -41,7 +41,7 @@ async function phone(b, { size = [844, 390], dpr = 2, save = FIX.free, settings 
     tapOn: async sel => { const r = await ev(s => { const e = [...document.querySelectorAll(s)].filter(q => q.offsetWidth).pop(); if (!e) return null; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, sel); if (!r) throw new Error('nothing to tap: ' + sel); await K.down(9, ...r); await p.waitForTimeout(30); await K.up(9); await p.waitForTimeout(80); },
     close: () => ctx.close(),
   };
-  if (!live) await ev(() => { const g = window.__game; g.sim.setExternalClock(true); window.__ts = 0; g.sim.frameAt(0, false); window.__frames = (n, draw) => { for (let i = 0; i < n; i++) { window.__ts += 1000 / 30; g.sim.frameAt(window.__ts, draw && i === n - 1); if (window.__autoplay?.on) window.__autoplay.tick(1 / 30); } }; if (window.__autoplay) window.__autoplay.fast = true; });
+  if (!live) await ev(() => { const g = window.__game; g.sim.setExternalClock(true); window.__ts = 0; g.sim.frameAt(0, false); window.__frames = (n, draw) => { for (let i = 0; i < n; i++) { window.__ts += 1000 / 30; g.sim.frameAt(window.__ts, draw && i === n - 1); window.__autoplay?.tick(1 / 30); } }; if (window.__autoplay) window.__autoplay.fast = true; });
   if (start) { await K.tapOn('#go'); await p.waitForTimeout(300); await K.ticks(4); }
   return K;
 }

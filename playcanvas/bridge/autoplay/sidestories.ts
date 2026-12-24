@@ -14,6 +14,7 @@ import { evening, upkeep } from './selfcare';
 import { explore } from './explore';
 import { selfcare } from './selfcare';
 import type { Planner, PlanCtx } from './planner';
+import { opts } from './hand';
 
 /** The base side quests of Millbrook and the Vale (their real ids). */
 export const SIDE = ['bakers', 'ring', 'lure', 'coat', 'well', 'herbs', 'cart', 'redink'];
@@ -52,7 +53,7 @@ const night = (h: number, s: any) => (h >= 20 || h < 1) && s.hp >= 85 && rounds(
 /** Talk to whoever this stage wants, with an allowed button. */
 function stageTalk(g: any, id: string, stage: number, label: string): Task | null | string {
   const s = g.s, q = g.S.quest(id), talks = q?.stages[stage]?.talks ?? [];
-  const pol = POLICY[id]?.stage === stage ? POLICY[id] : null;
+  let pol = POLICY[id]?.stage === stage ? POLICY[id] : null; if (pol?.choose && opts.choices === 'ask') pol = { ...pol, choose: null, why: id === 'lure' ? "Fenn's lure: give it back, or keep it" : pol.why };   // 0.11.0: yours, unless you have said otherwise
   if (pol && !pol.choose) return `waiting for you: ${pol.why}`;
   for (const npc of [...new Set(talks.map((t: any) => t.npc))] as string[]) {
     const keys = (g.S.talkChoices(s, npc) as { key: string; label: string }[]).filter(c => c.key.startsWith(`stage:${id}:${stage}:`) && !NEVER.some(r => r.test(c.label)) && (!pol || pol.choose!.test(c.label)) && pressable(g, c.key, c.label));

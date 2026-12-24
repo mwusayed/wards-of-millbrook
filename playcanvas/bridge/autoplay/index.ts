@@ -28,6 +28,8 @@ import { sideReport } from './sidestories';
 import { worksMenu, worksTick } from './works';
 declare const __WARDS_LOWGLASS__: boolean | undefined;   // checked here and not through a shared constant: only then does an ordinary build drop the code
 import { MODES, isMode, modeInfo, nextMode, type ModeId } from './modeinfo';
+import { ago, endTrip, errandDone, hand, keepSession, lastSession, onYou, opts, places, setOpt, setTrip, startErrand, tell, tripStep, type Errand, type Session } from './hand';
+import { mount, paint, show, tickSheet } from './sheet';
 
 /** The plan the bot follows: the active mode's. */
 const planner = () => PLANNERS[bot.mode];
@@ -37,7 +39,7 @@ declare const __WARDS_BUILD__: { commit: string | null; dirty: boolean; game: st
 const BUILD = typeof __WARDS_BUILD__ !== 'undefined' ? __WARDS_BUILD__ : null;
 
 function tick(dt: number) {
-  const g = W.__game; if (!bot.on || !g) return;
+  const g = W.__game; if (!g) return; if (!bot.on) { if (hand.paused && hand.fight) untilCalm(g, dt); return; }
   bot.bt += dt;
   flushTaps();                                                       // key-ups of earlier taps that are due
   const s = g.s, P = g.player;
@@ -59,6 +61,7 @@ function tick(dt: number) {
     else { mem.debtLost++; learn('Lost the house to the debt: pay the instalments earlier'); stop('Game over: ' + s.gameover); }
     return;
   }
+  if (hand.errand && !g.modalOpen() && !g.s.shift) { const d = errandDone(g); if (d) { bot.mode = hand.errand.back; hand.errand = null; handOver(d); return; } }
   if (bot.requested && bot.requested !== bot.mode) trySwitch(g);
   if (!g.modalOpen()) bot.talkClicks = 0;
   // menus are answered every 0.45 s; a ledger shift that a mode switch is waiting on is worked faster, so the switch
@@ -71,8 +74,10 @@ function tick(dt: number) {
   if (a && (!a.cells || performance.now() - (a.at ?? 0) > (a.id === 'mill' || a.id === 'chapel' ? 8000 : 30000))) buildGrid(g, a);
   if (P.action && !P.action.upper) { releaseAll(); return; }     // sleeping, washing, sitting: wait
   if (bot.pending && bot.bt > bot.pendingUntil) { if (bot.pending.menu && !bot.menuSeen) end(bot.pending, 'menu-timeout', 'no menu answered'); bot.pending = null; }
+  // a fight you asked for: the body is yours until nothing is coming
+  if (opts.fights === 'mine' && !bot.driverOn) { const f = onYou(g); if (f.length) { handOver(`${f.length > 1 ? `${f.length} of them are` : `Something is`} on you: this fight is yours.`, true); return; } }
   // falling back out of a dungeon: run for the exit, only turning on what is right on top of us
-  if (fight(g, dt, bot.task?.fightR ?? (g.world.dungeon ? 26 : 22), !!planner().avoidFights)) { ui(true, bot.task?.label ?? 'Fighting'); bot.path = []; return; }
+  if (fight(g, dt, bot.task?.fightR ?? (g.world.dungeon ? 26 : 22), !!planner().avoidFights || !!hand.trip)) { ui(true, bot.task?.label ?? 'Fighting'); bot.path = []; return; }
   if (bot.strafing) { key(bind(g, 'left'), false); key(bind(g, 'right'), false); bot.strafing = false; }
   if (bot.backing) { key(bind(g, 'back'), false); bot.backing = false; }
   if (s.ammo.mag === 0 && canReload(s) && !g.holstered() && g.player.slot === 'carbine' && bot.bt > bot.reloadAt) { tap(bind(g, 'reload')); bot.reloadAt = bot.bt + 3; }
@@ -81,7 +86,8 @@ function tick(dt: number) {
     if (bot.driven && bot.task !== bot.driven) { end(bot.task, 'replaced', 'driver'); bot.task = begin(bot.driven, 'driver'); bot.path = []; }
     if (!bot.driven) { if (bot.task) { end(bot.task, 'cancelled', 'driver'); bot.task = null; } releaseAll(); ui(true, 'Driven by the playtest harness'); return; }
   } else if (!bot.task || bot.bt > bot.nextThink) {
-    const nt = decide(g, planner()); bot.nextThink = bot.bt + 1.5;
+    let nt: ReturnType<typeof decide>; if (hand.trip) { const r = tripStep(g); if (r && 'over' in r) { endTrip(); handOver(r.over); return; } nt = r ?? null; } else nt = decide(g, planner());
+    bot.nextThink = bot.bt + (hand.trip ? 0.6 : 1.5);
     if (nt && (!bot.task || nt.label !== bot.task.label)) { end(bot.task, lastLayer === 'safety' && bot.task?.layer !== 'safety' ? 'preempted' : 'replaced', nt.label); bot.task = begin(nt, lastLayer); bot.path = []; if (!bot.pending) { bot.menuStep = 0; bot.menuSeen = false; } say(nt.label); }
     else if (nt && bot.task) { bot.task.x = nt.x; bot.task.z = nt.z; bot.task.faceX = nt.faceX; bot.task.faceZ = nt.faceZ; bot.task.hold = nt.hold; }
     if (!nt) { end(bot.task, 'dropped', lastLayer); bot.task = null; }
@@ -151,7 +157,7 @@ function tick(dt: number) {
   }
 }
 let last = 0, fast = false;
-function frame(ts: number) { requestAnimationFrame(frame); const dt = Math.min(0.1, last ? (ts - last) / 1000 : 0.016); last = ts; if (!fast) tick(dt); }
+function frame(ts: number) { requestAnimationFrame(frame); const dt = Math.min(0.1, last ? (ts - last) / 1000 : 0.016); last = ts; if (!fast) tick(dt); tickSheet(dt); offer(); }
 // ---------------- modes: requested, then active at the next safe moment ----------------
 /** An action that must finish before a switch: walking out of a ledger shift early costs pay and attention; an item
  *  half-picked from the pack; a reload under way. Each lasts a few seconds at most (D07: audited in the switch tests). */
@@ -203,8 +209,30 @@ function start() {
   if (!W.__game) return;
   releaseInputs(); clearInFlight();
   bot.on = true; bot.task = null; bot.pending = null; bot.path = []; lines.length = 0; bot.cooldown = {}; bot.nextThink = 0; bot.wanderTo = null; bot.lastCollapses = -1; bot.stageSeen = {};
-  reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
-  say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lessons)` : 'Auto play on'); ui(true, 'Looking around…');
+  hand.paused = false; hand.fight = false; hand.why = ''; reloadMem(); mem.sessions++; bot.mode = mem.mode; bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; saveMem();
+  say(mem.sessions > 1 ? `Auto play on (session ${mem.sessions}, ${mem.lessons.length} lessons)` : 'Auto play on'); ui(true, 'Looking around…'); keepSession(true);
+}
+/** The body goes back to the player, and Auto Play waits with its mode, journey and errand. Everything it held is let go now. */
+function handOver(why: string, fight = false) {
+  if (!bot.on) return; const owner = bot.pending ?? bot.task; bot.on = false; releaseInputs(); end(bot.task, 'cancelled', 'handed over'); clearInFlight(); closeOwnTalk(owner);
+  Object.assign(hand, { paused: true, why, fight, calm: 0 }); tell(why); ui(false); keepSession(fight); paint(true); if (fight) { try { navigator.vibrate?.([30, 60, 30]); } catch { /* not here */ } }
+}
+/** Carry on where it left off: the same mode, journey and errand, and a fresh look at the world. */
+function carryOn(note = '') {
+  if (!hand.paused || !W.__game) { start(); return; } releaseInputs(); clearInFlight(); bot.on = true; bot.nextThink = 0; Object.assign(hand, { paused: false, fight: false, why: '' }); if (note) tell(note); else say('Carrying on'); ui(true, 'Looking around…'); keepSession(true); paint(true);
+}
+/** After a fight that was yours: four quiet seconds with no thumb on a control, and it carries on. */
+function untilCalm(g: any, dt: number) {
+  const busy = g.modalOpen() || g.s.gameover || onYou(g, 22).length > 0 || g.touch?.state.fingers > 0 || (g.touch?.held().length ?? 0) > 0; hand.calm = busy ? 0 : hand.calm + dt; if (hand.calm > 4) carryOn('It is quiet again: carrying on.');
+}
+function walkTo(t: { label: string; x: number; z: number; near?: number; npc?: string }): boolean {
+  if (!setTrip(t)) { paint(true); return false; } if (!bot.on) { if (hand.paused) carryOn(); else start(); } setTrip(t); say(`Walking to ${t.label}`); keepSession(true); paint(true); return true;
+}
+function errand(k: Errand['kind']): boolean { hand.trip = null; const e = startErrand(k); if (!e) { paint(true); return false; } if (!bot.on) { if (hand.paused) carryOn(); else start(); e.back = bot.mode; } hand.errand = e; bot.requested = null; bot.mode = k === 'coin' ? 'fortune' : 'selfcare'; bot.task = null; bot.path = []; bot.nextThink = 0; say(e.label); keepSession(true); paint(true); return true; }
+/** A page that was closed or thrown away while Auto Play was playing: once the game is open again, offer to carry on. Never by itself. */
+let offered = false, left: Session | null = lastSession();
+function offer() {
+  if (offered || !W.__game || document.querySelector('#go')) return; offered = true; if (!left || bot.on) return; bot.mode = mem.mode = left.mode; hand.paused = true; hand.why = `Auto Play was playing ${modeInfo(left.mode).name} when this page closed, ${ago(Date.now() - left.at)} ago.`; if (left.trip) setTrip(left.trip); tell(`${hand.why} Carry on?`); hand.noteAt = performance.now() + 8000; left = null; paint(true);
 }
 /** When the player takes over ("]"), a conversation the bot itself opened (a talk task) is closed, so no menu is left
  *  open; any other menu stays for the player to read. (Found in P11: the modes fixture's last stop landed in the bot's
@@ -214,7 +242,7 @@ function closeOwnTalk(owner: { cd?: string } | null) {
   if (owner?.cd?.startsWith('talk:') && g?.modalOpen()) g.closeModal();
 }
 function stop(why = 'Auto play off') {
-  bot.on = false; releaseInputs(); end(bot.task, 'cancelled', why); clearInFlight(); bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; say(why); ui(false);
+  bot.on = false; if (hand.errand) bot.mode = hand.errand.back; Object.assign(hand, { paused: false, fight: false, why: '', trip: null, errand: null }); keepSession(false); releaseInputs(); end(bot.task, 'cancelled', why); clearInFlight(); bot.requested = null; bot.switchWait = ''; bot.switchAfter = ''; say(why); ui(false);
   if (why !== 'Auto play off') stoppedNotice(why);
 }
 // "]" on/off; "[" next mode (Shift+[ previous) while on, a two-second look at the mode while off. Ignored on the title
@@ -235,6 +263,13 @@ addEventListener('keydown', e => {
 }, true);
 // the game lets go of every key when the window loses focus: so does the bot (it presses again when it needs to)
 addEventListener('blur', () => { if (bot.on) releaseInputs(); });
+// Out of sight, the browser stops the page: nothing is played, and it says so on return
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hand.hiddenAt = Date.now(); if (bot.on) { releaseInputs(); keepSession(true); } return; }
+  const gone = hand.hiddenAt ? Date.now() - hand.hiddenAt : 0; hand.hiddenAt = 0; if (!bot.on || gone < 1500) return; last = 0; const note = `Stopped for ${ago(gone)} while the page was out of sight. Nothing happened meanwhile.`; if (opts.back === 'wait') handOver(note); else tell(note);
+});
+setInterval(() => { if (bot.on) keepSession(true); }, 20000);
+mount({ play: () => (hand.paused ? carryOn() : start()), pause: () => handOver('Paused.'), stop: () => stop(), mode: m => { hand.trip = null; if (hand.errand) { bot.mode = hand.errand.back; hand.errand = null; } request(m); keepSession(bot.on); }, walk: t => walkTo(t), errand: k => errand(k), stones: () => { hand.stoneOnce = bot.waitWhy; bot.waitWhy = ''; bot.nextThink = 0; } });
 requestAnimationFrame(frame);
 /** What the bot holds, waits on and has been doing (read-only copies, for tests and the curious). */
 function diag() {
@@ -252,7 +287,10 @@ function diag() {
   };
 }
 W.__autoplay = {
-  start, stop, get on() { return bot.on; }, get diag() { return diag(); }, build: BUILD, get task() { return bot.task; }, get log() { return [...lines]; }, get memory() { return mem; },
+  start, stop, get on() { return bot.on; },
+  /** 0.11.0: paused means the player has the body and Auto Play waits with its mode, journey and errand (hand.ts) */
+  get paused() { return hand.paused; }, get why() { return hand.why; }, get trip() { return hand.trip && { ...hand.trip }; }, get errandNow() { return hand.errand && { ...hand.errand }; }, get note() { return hand.note; },
+  pause: () => handOver('Paused.'), resume: () => carryOn(), takeOver: () => { if (opts.takes) handOver('You took over.'); }, walkTo, errand, places, sheet: (on = true) => show(on), options: () => ({ ...opts }), option: (k: never, v: never) => setOpt(k, v), get diag() { return diag(); }, build: BUILD, get task() { return bot.task; }, get log() { return [...lines]; }, get memory() { return mem; },
   /** the active mode; setting it requests a switch (as "[" does), or picks the starting mode while off */
   get mode() { return bot.mode; }, set mode(v: string) { if (isMode(v)) request(v); },
   get requested() { return bot.requested; },

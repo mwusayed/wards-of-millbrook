@@ -11,6 +11,10 @@ import { say } from './overlay';
 import { click, enemiesNear, folkById, itPos, night, objectives, pressable, resolve, rounds } from './world';
 import { ledgerTask, payTask, prepFor, prepTask, shopping, shopTask, talkTask, useTask } from './actions';
 import type { Decision, PlanCtx, Planner } from './planner';
+import { hand, opts } from './hand';
+/** 0.11.0: who gets a ward-stone cannot be undone, so it is the player's, unless they have said Story may choose (always, or this once). */
+const mayGive = (stone: string) => opts.choices === 'story' || hand.stoneOnce.includes(stone);
+const STONE = /Decide who gets the (Ember|Censer)/;
 
 /** Pick among talk choices: the stage's own subject first; for the ward-stones, the Tower (debt relief) unless
  *  stalls taught otherwise. */
@@ -55,6 +59,7 @@ export function questTask(g: any, o: { id: string; kind: string; stage: number; 
   if (o.id === 'mq4' && /After 20:00/.test(o.text) && !night(h) && h >= 16) { const gp = g.world.places.gate; return prepTask(g, want, label + ' (waiting for 20:00)', { x: gp.x + 1.5, z: gp.z - 5 }); }
   const has = (f: any) => f.present && ready('talk:' + f.def.id) && g.S.talkChoices(s, f.def.id).some((c: any) => (c.key.startsWith(`stage:${o.id}:${o.stage}:`) || c.key === 'offer:' + o.id) && pressable(g, c.key, c.label));
   // who gets a ward-stone: the Tower (debt relief; both there and Aldric voids the debt) unless stalls taught otherwise
+  const st0 = STONE.exec(o.text); if (st0 && !mayGive(st0[1])) return null;   // the rest of the day's work goes on meanwhile
   const stone = /Decide who gets the/.test(o.text), towerFirst = stoneFate() === 'tower';
   const order = stone ? (towerFirst ? ['tolan', 'maren'] : ['maren', 'tolan']) : null;
   const anyTalk = order ? order.map(id => folkById(g, id)).find((f: any) => f && has(f)) : g.folk.find(has);
@@ -155,7 +160,7 @@ export function charterOffer(g: any): { id: string; npc: string; label: string; 
 
 /** The decision it was waiting on is made (or its person has gone home for the night): stop saying so. */
 export function clearSettledWait(g: any, objs: { id: string; stage: number }[]) {
-  if (bot.waitWhy && !objs.some(o => decisionWaiting(g, o)?.label === bot.waitWhy)) bot.waitWhy = '';
+  if (bot.waitWhy && !objs.some(o => decisionWaiting(g, o)?.label === bot.waitWhy || bot.waitWhy.includes((STONE.exec((o as any).text ?? '') ?? [])[1] ?? '\u0000'))) bot.waitWhy = '';
 }
 
 /** What the Story needs from safety: the main quest, whether it is a night stage, the big fight ahead and what to
@@ -164,6 +169,7 @@ function context(g: any): PlanCtx {
   const s = g.s, G = g.GS, h = G.hour(s), day = G.day(s);
   const objs = objectives(g), main = objs.find(o => o.id.startsWith('mq'));
   clearSettledWait(g, objs);
+  for (const o of objs) { const m = STONE.exec(o.text); if (m && !mayGive(m[1])) { const w = `who gets the ${m[1]}: the Tower (Tolan), the Chapel (Maren), or you`; if (bot.waitWhy !== w) { bot.waitWhy = w; say(`Yours to decide: ${w}`); } } }
   const nightStage = !!main && /20:00|after dark|tonight|Hold the South Gate/i.test(main.text);
   const big = main && /Old Mill|mill|Patriarch|Sunken Chapel|Wraith|sluice|South Gate|gate/i.test(main.text + (main.where ?? '')) ? (/[Cc]hapel|Wraith|sluice/.test(main.text) ? 'chapel' : /[Gg]ate/.test(main.text) ? 'gate' : 'mill') : null;
   const want = big ? prepFor(big) : null;
@@ -258,6 +264,7 @@ function plan(g: any, ctx: PlanCtx): Task | null {
 function storyButtons(m: HTMLElement): HTMLElement[] {
   return ([...m.querySelectorAll('[data-story]')] as HTMLElement[]).filter(b => {
     const l = b.textContent ?? '';
+    if (/Give the .* to the/.test(l)) { const w = /Ember|Censer/.exec(l)?.[0] ?? ''; if (!mayGive(w)) return false; }
     if (/Give the .* to the/.test(l)) return stoneFate() === 'tower' ? /Tower/.test(l) : /Chapel/.test(l);
     if (/When do you need me/.test(l)) return false;
     const qid = b.dataset.story!.split(':')[1], q = W.__game.S.quest(qid);

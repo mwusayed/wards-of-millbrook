@@ -1856,16 +1856,7 @@ function openSettings(back?: () => void) {
   const render = (root: HTMLElement, close: () => void) => {
     const sel = (k: keyof Settings, opts: [string, string][]) => `<select data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(cfg[k]) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
     const st = perf.stats();
-    root.innerHTML = `<h2>Settings</h2><p class="sub">Applied immediately and stored in this browser. Current: ${st.fps ? `${st.fps.toFixed(0)} fps, 1% low ${st.low1.toFixed(0)}` : 'open F3 to measure'}.</p>
-      <div class="card settings"><h3>Graphics</h3>
-      <div class="row2"><span>Resolution scale</span>${sel('resScale', [['0.5', '50%'], ['0.67', '67%'], ['0.8', '80%'], ['1', '100%'], ['1.25', '125%']])}</div>
-      <div class="row2"><span>Shadows</span>${sel('shadows', [['off', 'Off (fastest)'], ['low', 'Low · 1024'], ['high', 'High · 2048']])}</div>
-      <div class="row2"><span>Effects and clutter (grass, particles)</span>${sel('effects', [['low', 'Low'], ['high', 'High']])}</div>
-      <div class="row2"><span>View distance</span>${sel('viewDist', [['120', 'Short'], ['200', 'Medium'], ['260', 'Far'], ['400', 'Maximum']])}</div>
-      <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
-      <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30']])}</div>
-      <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
-      <div class="card settings"><h3>Touch</h3>
+    const touchCard = `<div class="card settings"><h3>Touch</h3>
       <div class="row2"><span>Controls shown</span>${sel('touchMode', [['auto', 'What I last used'], ['touch', 'Always touch'], ['mouse', 'Always mouse and keyboard']])}</div>
       <div class="row2"><span>Buttons for</span>${sel('touchHand', [['right', 'the right thumb'], ['left', 'the left thumb']])}</div>
       <div class="row2"><span>Button size</span>${sel('touchSize', [['0.85', 'Small'], ['1', 'Normal'], ['1.15', 'Large'], ['1.3', 'Very large']])}</div>
@@ -1883,8 +1874,17 @@ function openSettings(back?: () => void) {
       <div class="row2"><span>A tick of vibration on each press</span>${sel('touchBuzz', [['true', 'On'], ['false', 'Off']])}</div>
       <div class="row2"><span>Fill the screen when play begins</span>${sel('touchFull', [['true', 'On'], ['false', 'Off']])}</div>
       <div class="row2"><span>Hold the full screen sideways</span>${sel('touchLying', [['true', 'On'], ['false', 'Off: turn as I turn']])}</div>
-      <p><button class="btn" data-arrange ${started ? '' : 'disabled'}>Move the buttons</button>${started ? '' : ' <small>Once you are playing</small>'}</p></div>
-      <div class="card settings"><h3>Mouse</h3>
+      <p><button class="btn" data-arrange ${started ? '' : 'disabled'}>Move the buttons</button>${started ? '' : ' <small>Once you are playing</small>'}</p></div>`;
+    root.innerHTML = `<h2>Settings</h2><p class="sub">Applied immediately and stored in this browser. Current: ${st.fps ? `${st.fps.toFixed(0)} fps, 1% low ${st.low1.toFixed(0)}` : touch.active ? 'turn on the performance overlay below to measure' : 'open F3 to measure'}.</p>${touch.active ? touchCard : ''}
+      <div class="card settings"><h3>Graphics</h3>
+      <div class="row2"><span>Resolution scale</span>${sel('resScale', [['0.5', '50%'], ['0.67', '67%'], ['0.8', '80%'], ['1', '100%'], ['1.25', '125%']])}</div>
+      <div class="row2"><span>Shadows</span>${sel('shadows', [['off', 'Off (fastest)'], ['low', 'Low · 1024'], ['high', 'High · 2048']])}</div>
+      <div class="row2"><span>Effects and clutter (grass, particles)</span>${sel('effects', [['low', 'Low'], ['high', 'High']])}</div>
+      <div class="row2"><span>View distance</span>${sel('viewDist', [['120', 'Short'], ['200', 'Medium'], ['260', 'Far'], ['400', 'Maximum']])}</div>
+      <div class="row2"><span>Field of view</span>${sel('fov', [['60', '60°'], ['72', '72°'], ['80', '80°'], ['90', '90°']])}</div>
+      <div class="row2"><span>Frame cap (steadier frame pacing on slow machines)</span>${sel('fpsCap', [['0', 'Display refresh'], ['60', '60'], ['30', '30']])}</div>
+      <div class="row2"><span>Performance overlay (F3)</span>${sel('showPerf', [['false', 'Off'], ['true', 'On']])}</div></div>
+      ${touch.active ? '' : touchCard}<div class="card settings"><h3>Mouse</h3>
       <div class="row2"><span>Sensitivity</span>${sel('sens', [['0.5', '0.5×'], ['0.75', '0.75×'], ['1', '1×'], ['1.25', '1.25×'], ['1.5', '1.5×'], ['2', '2×']])}</div>
       <div class="row2"><span>Invert look up/down</span>${sel('invertY', [['false', 'No'], ['true', 'Yes']])}</div>
       <div class="row2"><span>Raw mouse input (no OS acceleration)</span>${sel('rawMouse', [['true', 'On'], ['false', 'Off']])}</div>
@@ -2259,11 +2259,12 @@ const controlsHtml = () => touch.active ? touchHtml() : `<div class="controls"><
 function openMenu() {
   if (hud.modalOpen || !started) return;
   openModal(`<h2>Paused</h2><p class="sub">Day ${G.day(s)}, ${G.clock(s)} · ${s.crowns} crowns · ${s.debt > 0 ? 'debt ' + s.debt : 'debt cleared'}</p>
-    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button>${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
+    <p><button class="btn primary" data-close>Resume</button> <button class="btn" data-save>Save game</button> <button class="btn" data-load>Load game</button> <button class="btn" data-new>New game</button> <button class="btn" data-settings>Settings</button>${(window as any).__autoplay ? '<button class="btn" data-auto>Auto Play</button>' : ''}${touch.active && canFull() && !standalone() ? `<button class="btn" data-full>${isFull() ? 'Leave full screen' : 'Full screen'}</button>` : ''}</p>
     <div class="card"><h3>Controls</h3>${controlsHtml()}</div>`, (root, close) => {
     root.querySelector('[data-save]')!.addEventListener('click', () => { close(); openSlots('save'); });
     root.querySelector('[data-load]')!.addEventListener('click', () => { close(); openSlots('load'); });
     root.querySelector('[data-settings]')!.addEventListener('click', () => { close(); openSettings(); });
+    root.querySelector('[data-auto]')?.addEventListener('click', () => { close(); (window as any).__autoplay.sheet(); });
     root.querySelector('[data-full]')?.addEventListener('click', () => { close(); if (isFull()) void leaveFull(); else void enterFull(cfg.touchLying); });
     const nb = root.querySelector('[data-new]') as HTMLButtonElement;
     nb.addEventListener('click', () => { close(); chooseDifficulty(d => { newGame(d); relock(); }, () => openMenu()); });
@@ -2970,6 +2971,8 @@ if (!loopStarted) { loopStarted = true; requestAnimationFrame(frame); }
   GS: G, get now() { return now; }, bossBar, travelBlock, mother, goSeaCave, southInteract, coast, discoverCoast, syncCoastProps,  get coastWading() { return coastWading; }, get wadeK() { return wadeK; }, get fuseRemaining() { return fuseRemaining; }, get slowed() { return now < slowUntil; },
   /** TEST HOOK (labelled, P12): the point townsfolk measure near and far from (null: the player). Lets a fixture make
    *  every resident far while the player fights, to show presentation never reaches combat randomness. */
+  /** Where the tracked quest and the notice you took want you, in the world (a dungeon's door from outside it). */
+  goals: () => { const out: { kind: string; label: string; x: number; z: number }[] = [], tr = S.tracked(s), qp = resolveWhere(tr?.where ?? null), c = s.active; if (qp && tr) out.push({ kind: 'quest', label: tr.title, x: qp.x, z: qp.z }); if (c && !world.dungeon) { const p = c.progress >= c.count ? boardPlace(c) : c.kind !== 'sweep' ? world.places['cairn_' + c.site] : world.sites[c.site]; if (p) out.push({ kind: 'job', label: c.title, x: p.x, z: p.z }); } return out; },
   /** What E would act on now: an object's id, or 'folk:<id>' (read-only; Auto Play checks it before pressing). */
   focus: (): string | null => { const it = nearestInteractable(); if (it) return it.id; const t = nearestFolk(); return t ? 'folk:' + t.def.id : null; },
   /** Playtest pass (trace): seconds each walker passed through walls in view, and where (read-only). */
