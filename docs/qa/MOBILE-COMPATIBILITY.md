@@ -33,9 +33,11 @@ Every panel was opened by touch and checked at each size: nothing off the screen
 
 | Area | Result | Where |
 |---|---|---|
-| Stick, view, attack and dodge with several fingers at once; short taps; ring; drawer; lock-on; quick Mend | 60 of 60 | `fingers.cjs` |
-| A call, another app, a lost window, a panel opening or the phone turning in the middle of a run: everything let go | part of the 60 | `fingers.cjs` |
-| Left hand, fixed stick, moved buttons, a mouse plugged into a tablet | part of the 60 | `fingers.cjs` |
+| **The first day by thumbs alone,** sideways and upright: a new game, eat, drink, wash, ask Tolan, a shift at the ledger, pay the instalment. Nobody is moved and nothing is given | 48 of 48 | `first.cjs` |
+| Nothing on the screen covers anything else, with a boss, a warning, news and every need at once: 14 sizes, both hands | 84 of 84 | `hud.cjs` |
+| Stick, view, attack and dodge with several fingers at once; short taps; ring; drawer; lock-on; quick Mend | 61 of 61 | `fingers.cjs` |
+| A call, another app, a lost window, a panel opening or the phone turning in the middle of a run: everything let go | part of the 61 | `fingers.cjs` |
+| Left hand, fixed stick, moved buttons, a mouse plugged into a tablet | part of the 61 | `fingers.cjs` |
 | Auto Play: taking over, carrying on, journeys, errands, fights, leaving and returning, a page thrown away | 52 of 52 | `auto.cjs` |
 | The Weight of Rain: the fork, its ring, a held Peal, a door, the sketch, saving below ground, Auto Play below ground | 36 of 36 | `chapter.cjs` |
 | Installing, playing without a network, a dropped download, a half-finished upload, changing over, save files, graphics taken away | 30 of 30 | `app.cjs` |

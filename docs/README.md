@@ -30,6 +30,7 @@ AI, navigation, saves or the build updates the pages it touches in the same comm
 - [Requirement matrix](dev/REQUIREMENTS.md): every P, N and Charter id, where it lives, what ran, and what is left.
 - Mobile: [what was researched and why it is built this way](dev/MOBILE-RESEARCH.md), [compatibility](qa/MOBILE-COMPATIBILITY.md),
   [performance](qa/PERFORMANCE.md), and the [audit](qa/AUDIT-0.11.0.md) it started from.
+- [Known issues and what is left](dev/KNOWN-ISSUES.md)
 - [Versions](dev/VERSIONS.md): the public build, the development branch and each tested candidate.
 - [Changelog](CHANGELOG.md) (newest first, with an Unreleased section) and [decision records](ADR.md).
 

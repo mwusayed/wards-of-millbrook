@@ -474,10 +474,13 @@ function applyLook() {
 }
 /** When Esc last closed a panel: the browser may take the mouse back out of the same press, and that is not a call for the menu. */
 let escAt = -1e9;
+/** The game lets the mouse go itself when a panel opens. The browser answers a moment later, perhaps after the panel has shut again. */
+let letGoAt = -1e9;
+function letMouseGo() { if (document.pointerLockElement) { letGoAt = performance.now(); document.exitPointerLock?.(); } }
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
   if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; }
-  if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600) openMenu();
+  if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600 && performance.now() - letGoAt > 600) openMenu();
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; if (touch?.active) camera.fov = player.fovNow = baseFov(); camera.updateProjectionMatrix(); }
@@ -526,7 +529,7 @@ const touch: TouchLayer = new TouchLayer({
   mend: () => quickMend(),
   ledge: () => player.onGround && !busy() && player.pos.distanceToSquared(prevPos) < 0.0009 && mantleTop(world.colliders, player.pos.x, player.pos.z, player.pos.y) > 0,
   wake: () => { sfx.start(); sfx.setVolume(cfg.volume, cfg.sfxVolume); }, takeOver: () => (window as any).__autoplay?.takeOver?.(),
-  changed: m => { hud.byTouch(m === 'touch'); if (m === 'touch' && document.pointerLockElement) document.exitPointerLock?.(); hud.syncButton(false); player.fovNow = baseFov(); resize(); },
+  changed: m => { hud.byTouch(m === 'touch'); if (m === 'touch') letMouseGo(); hud.syncButton(false); player.fovNow = baseFov(); resize(); },
 });
 /** What a deed is called on whatever is in your hands: a button's name by touch, the controller's own, or the key you have bound. */
 function called(a: Press): string {
@@ -1968,7 +1971,7 @@ let introOpen = true;
 const modalClosers: (() => void)[] = [];
 function openModal(html: string, mount?: (root: HTMLElement, close: () => void) => void, onClose?: () => void) {
   lowglass?.lose();
-  document.exitPointerLock?.();
+  letMouseGo();
   let closeFn: () => void = () => {}, over = false;
   hud.modal(html, (root, close) => {
     let done = false;

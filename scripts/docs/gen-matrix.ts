@@ -84,6 +84,23 @@ All twelve are implemented. The Charter is in the public build, 0.9.14. Test res
 |---|---|---|
 ${N.map(([id, what, f]) => `| ${id} | ${what} | [\`narrative/${f}\`](../../narrative/${f}) |`).join('\n')}
 
+## The mobile cycle (0.11.0)
+
+Emulated means Chromium set up as a phone. No real phone has run it ([compatibility](../qa/MOBILE-COMPATIBILITY.md)).
+
+| Phase | What | Where | Tested | Gaps |
+|---|---|---|---|---|
+| 1 | Audit of the real state | [audit](../qa/AUDIT-0.11.0.md) | a document, nothing to run |  |
+| 2 | Research with sources | [research](MOBILE-RESEARCH.md) | a document, nothing to run | Vendir, Pascal's Wager, Blades and heat figures not looked up |
+| 3 | Touch controls, phone and tablet layout | \`src/touch/\`, \`src/ui/hud.ts\` | ${run.p.touch} | A real hand |
+| 4 | Auto Play by hand | \`playcanvas/bridge/autoplay/hand.ts\`, \`sheet.ts\` | ${run.p.hand} | A real screen lock |
+| 5 | Installable game, save files, graphics loss | \`playcanvas/pwa/\`, \`src/sim/savefile.ts\`, \`playcanvas/bridge/lost.ts\` | ${run.p.app} | Installing on a real Android phone and iPhone; it needs an https host |
+| 6 | Gameplay still open | the P, N and Charter tables here | see those tables | P19, P25, owner choices |
+| 7 | The Weight of Rain by touch and by Auto Play | \`playcanvas/tests/mobile/chapter.cjs\` | ${run.p.chapter} | The twelve machines by thumb |
+| 8 | Lighter drawing, six qualities | \`src/render/pace.ts\`, \`src/render/world.ts\` | ${run.p.quality} | **Frame rates on real devices (P19)** |
+| 9 | Regression | [test records](TESTS.md) | see there |  |
+| 10 | Game controllers | \`src/input/pad.ts\` | ${run.p.pad} | A real controller |
+
 ## The ${rows.length} Charter entries
 
 "E" ids are the Ashford dossier (E01–E04, part of N07); there is no separate E pack in any record. *Headless tests* are the

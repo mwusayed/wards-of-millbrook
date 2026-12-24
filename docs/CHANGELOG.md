@@ -18,6 +18,7 @@
 
 **Fixed in the game around it (0.11.0).**
 - **Esc closed a panel without finishing it.** Leaving the town ledger that way left you stuck at the desk, a chest was not saved, and a panel inside a panel would not close.
+- A panel opened and shut in the same instant, as Auto Play can do, could leave you at the pause menu.
 - The last row of buttons in the pack ran under its tiles.
 - The prompt said E even if you had moved Use to another key.
 - The frame monitor (F3) could show no draws, or several frames' worth.

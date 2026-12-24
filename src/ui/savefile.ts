@@ -7,6 +7,8 @@ export async function giveFile(name: string, text: string, share: boolean): Prom
   if (share && file && n.canShare?.({ files: [file] })) try { await n.share({ files: [file], title: 'Wards of Millbrook saves' }); return 'shared'; } catch (e: any) { if (e?.name === 'AbortError') return 'closed'; /* refused: try the ordinary way */ }
   try { const u = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return 'downloaded'; } catch { return 'failed'; }
 }
+/** Inside another page (a preview, a gallery) a file may be refused without a word, so the message cannot promise it. */
+const framed = () => { try { return window.self !== window.top; } catch { return true; } };
 export function askFile(): Promise<string | null> {
   return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json,text/plain'; i.style.display = 'none'; document.body.appendChild(i); const done = (v: string | null) => { i.remove(); res(v); };
     i.addEventListener('change', () => { const f = i.files?.[0]; if (!f || f.size > 2e7) { done(f ? '' : null); return; } f.text().then(done, () => done('')); }); i.addEventListener('cancel', () => done(null)); i.click(); });
@@ -17,7 +19,7 @@ export interface SaveDesk {
 }
 export async function takeOut(d: SaveDesk): Promise<string> {
   const text = packSaves({ auto: d.read('auto'), '1': d.read('1'), '2': d.read('2'), '3': d.read('3') }, d.version, Date.now()), n = Object.keys(JSON.parse(text).slots).length; if (!n) return 'There is nothing saved yet.';
-  const how = await giveFile(saveFileName(new Date()), text, d.share); return how === 'closed' ? 'Nothing was sent.' : how === 'failed' ? 'This browser would not make the file. Try another browser, or the game\'s own page.' : `${n === 1 ? 'Your save is' : `All ${n} saves are`} in the file${how === 'downloaded' ? ' (look in Downloads)' : ''}.`;
+  const how = await giveFile(saveFileName(new Date()), text, d.share); return how === 'closed' ? 'Nothing was sent.' : how === 'failed' ? 'This browser would not make the file. Try another browser, or the game\'s own page.' : `${n === 1 ? 'Your save is' : `All ${n} saves are`} in the file${how === 'downloaded' ? ' (look in Downloads)' : ''}.${how === 'downloaded' && framed() ? ' If nothing arrived, the page around the game does not allow files: open the game on its own page.' : ''}`;
 }
 /** Shows what a file holds and where each save would go. Nothing is written until a button is pressed, and a slot in use asks twice. */
 export function bringIn(d: SaveDesk, text: string, onClose?: () => void) {
