@@ -72,3 +72,11 @@ inside. It opens from disk; its saves are separate from the hosted game's.
 | `Target crashed` in a browser harness | the sandbox's memory limit kills Chromium when two browsers run at once (seen this pass) | run one browser harness at a time |
 | A harness can't find the game | the page didn't finish booting within its timeout (SwiftShader is slow) | rerun; harnesses wait up to 120 s |
 | `tsc` errors only in `playcanvas/` | the bridge has its own config | `npx tsc -p playcanvas/tsconfig.check.json --noEmit` |
+
+## The Windows program
+`BUNDLE=<released game.js> TOOLS=<folder with @electron/packager and @electron/fuses> node desktop/build.mjs <outdir>` makes a folder with
+`Wards of Millbrook.exe` in it, ready to zip. It is the one-file page in a window of its own (Electron 45.8.2): no internet, its own saves in
+`%APPDATA%\Wards of Millbrook`, a Quit button, and a question before unsaved progress is lost. `desktop/make-icon.py` draws the icon.
+- **Tested** by `desktop/test.cjs` on a Linux build of the same files (`node desktop/build.mjs <outdir> linux`), with a window manager and real key presses.
+- **Not tested** on a real Windows computer. Wine 9 starts it, but shows no page for any program made with this Electron, an empty one included.
+- **Not signed,** so Windows SmartScreen warns the first time.

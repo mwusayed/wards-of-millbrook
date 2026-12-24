@@ -26,6 +26,9 @@ loads too (`playcanvas/tests/fixtures.cjs`).
 | Candidate 11 (The Weight of Rain) | `9ac723b`, built clean (`dirty: false`) | 24 Dec | 0.10.0 | job #136158, https://playcanv.as/b/9239605c | published, **not primary** | `playcanvas/audit/evidence/rc11/` (game.js.gz 670,141 B, sha256 `b8e15549…`), [tests](TESTS.md#0100-candidate-24-december-2026) |
 | Candidate 12 (0.10.0 with its title card) | `b8065d4`, built clean (`dirty: false`) | 24 Dec | 0.10.1 | job #136170, https://playcanv.as/b/8cfe3d82 | published, **not primary**; waits for the owner | `playcanvas/audit/evidence/rc12/` (game.js.gz 670,118 B, sha256 `4d3c7126…`), [tests](TESTS.md#0101-candidate-24-december-2026) |
 
+**0.10.1 for Windows (24 Dec 2026).** The same bundle as candidate 12 in a program of its own: `Wards-of-Millbrook-0.10.1-Windows.zip`, 147,235,175 B, sha256
+`8e745e3a…`. Too big for the repo; made by `desktop/build.mjs` ([build](BUILD.md)).
+
 **Candidate 6 notes.** Asset 319178817's file was replaced in place with the 537,517 B bundle (served bytes checked against the
 hash, gzip magic present), with the loader unchanged since `a4fc6aa`. Checked locally before upload: it boots to the title and starts a
 new game with no page errors. Checked on the published build URL (https://playcanv.as/b/c4e4ec3c): it boots to the title, and the running game reports build `1da55cb849c4`, `dirty: false`.

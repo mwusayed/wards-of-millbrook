@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24364f"/><stop offset=".62" stop-color="#1b2230"/><stop offset="1" stop-color="#17130e"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".85"/><stop offset=".45" stop-color="#5fa8ff" stop-opacity=".28"/><stop offset="1" stop-color="#5fa8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf72" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b4553a"/><stop offset=".5" stop-color="#9c4530"/><stop offset=".5" stop-color="#7a3324"/><stop offset="1" stop-color="#692b1f"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c9a4"/><stop offset="1" stop-color="#a8966f"/></linearGradient>
+<clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="50"/></clipPath></defs><g clip-path="url(#tile)"><rect width="256" height="256" fill="url(#sky)"/>
+<circle cx="128" cy="140" r="93" fill="none" stroke="#8fd0ff" stroke-opacity=".5" stroke-width="4"/><circle cx="128" cy="140" r="93" fill="none" stroke="#c9ebff" stroke-width="7" stroke-dasharray="3 45.7" stroke-dashoffset="1.5"/>
+<path d="M0 214 Q70 197 128 200 T256 212 V256 H0 Z" fill="#2c3a22"/><path d="M0 226 Q80 212 140 214 T256 226 V256 H0 Z" fill="#202b19"/>
+<circle cx="128" cy="58" r="62" fill="url(#halo)"/>
+<rect x="167" y="108" width="17" height="40" fill="#8b7a5a"/><rect x="164" y="103" width="23" height="9" fill="#a8966f"/>
+<rect x="74" y="142" width="108" height="72" fill="url(#wall)"/><g stroke="#8f7f5d" stroke-width="2.5" stroke-opacity=".6"><path d="M74 160H97M160 160H182M74 178H92M164 178H182M74 196H97M160 196H182M86 142V160M170 160V178M84 178V196M172 196V214" fill="none"/></g>
+<polygon points="128,92 56,152 66,162 128,111 190,162 200,152" fill="#3a1710"/><polygon points="128,88 54,150 74,150 182,150 202,150" fill="url(#roof)"/><path d="M128 88 L54 150 M128 88 L202 150" stroke="#e0a24a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="128" cy="184" r="52" fill="url(#lamp)"/><path d="M108 214 V180 a20 20 0 0 1 40 0 V214 Z" fill="#4a2c17"/><path d="M113 214 V181 a15 15 0 0 1 30 0 V214 Z" fill="#ffc65c"/><path d="M128 166 V214 M113 190 H143" stroke="#7a4a1e" stroke-width="4"/>
+<polygon points="128,27 110,56.14 124.76,61.1" fill="#e6f6ff"/><polygon points="128,27 124.76,61.1 146,56.14" fill="#a9dcff"/><polygon points="110,56.14 124.76,61.1 128,89" fill="#7cc0f5"/><polygon points="146,56.14 124.76,61.1 128,89" fill="#4a8fd0"/></g><rect x="8" y="8" width="240" height="240" rx="50" fill="none" stroke="#c8963f" stroke-width="7"/><rect x="14" y="14" width="228" height="228" rx="44" fill="none" stroke="#5c421c" stroke-width="2.5"/></svg>
