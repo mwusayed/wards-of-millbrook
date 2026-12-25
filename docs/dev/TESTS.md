@@ -68,6 +68,9 @@ Everything below ran on exactly these bytes. **No real phone, no real controller
 
 The older bots have nobody to answer them, so they run with Auto Play's own option to let Story choose the ward-stones (`playcanvas/tests/serve-route.cjs`).
 
+**Against 0.10.1:** six campaigns on each build, all to the true ending. Mean day 23.7 here and 28.3 there, mean collapses 8.5 and 7.5: no difference that six runs could show
+(`playcanvas/audit/playtest/rc13/campaigns-0.11.0-against-0.10.1.txt`).
+
 **Not covered:** everything in [Known issues](KNOWN-ISSUES.md), first of all a real phone.
 
 ## 0.10.1 candidate (24 December 2026)

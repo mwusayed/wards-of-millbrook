@@ -1,0 +1,7 @@
+Is Auto Play any slower or clumsier in 0.11.0? The same six page seeds on two builds, two pages at a time (25 December 2026).
+The game's own seed differs between the builds, so this compares averages, not runs.
+
+
+0.11.0 (fe1d7ef): 6 runs, all to the true ending; mean day 23.7 (8 to 38), mean collapses 8.5
+0.10.1: 6 runs, all to the true ending; mean day 28.3 (17 to 48), mean collapses 7.5
+No difference that six runs could show.
