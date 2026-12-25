@@ -1,7 +1,7 @@
 {
- "commit": "c0789d6",
+ "commit": "fe1d7ef",
  "date": "25 December 2026",
- "sha": "4d0b0d4c",
+ "sha": "74c33d55",
  "routes": {
   "Q": "128/128",
   "A": "66/66",
@@ -33,11 +33,11 @@
   "loader": "11/11",
   "ui": "passed",
   "headless": "headless suites passed",
-  "touch": "emulated: `fingers` 61/61, `panels` 742/742, `hud` 84/84, `first` 48/48; rules 24",
-  "hand": "emulated: `auto` 52/52; rules 6",
-  "app": "emulated: `app` 30/30; rules 7",
-  "chapter": "emulated: 36/36",
-  "quality": "emulated: 17/17, `merged` 3/3; rules 9",
-  "pad": "simulated: 50/50; rules 11"
+  "touch": "emulated: `fingers` 61, `arrange` 63, `options` 36, `back` 41, `panels` 742, `hud` 84, `first` 48, none failed; rules 24",
+  "hand": "emulated: `auto` 62, `back` 41, none failed; rules 6",
+  "app": "emulated: `app` 30, `framed` 25, none failed; rules 7",
+  "chapter": "emulated: 36, none failed",
+  "quality": "emulated: 17, `merged` 3, none failed; rules 9",
+  "pad": "simulated: 72, none failed; rules 30"
  }
 }

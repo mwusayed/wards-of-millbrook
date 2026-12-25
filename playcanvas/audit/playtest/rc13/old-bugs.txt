@@ -1,0 +1,9 @@
+Two faults that 0.11.0 mends, tried on 0.10.1 and on the 0.11.0 release bytes (25 December 2026, headless Chromium, the page on its own clock).
+
+One panel shut by its own button and another opened in the same breath, then 3.5 s to settle:
+  0.10.1   the mouse stayed held behind the open panel   5 of 5
+  0.11.0   the mouse stayed held behind the open panel   0 of 5
+
+An ending shown (FIXTURE: the story flags set), then Esc, then 3 s of game time:
+  0.10.1   no panel open, the game still over, the clock standing still
+  0.11.0   the ending is shown again, at the same page

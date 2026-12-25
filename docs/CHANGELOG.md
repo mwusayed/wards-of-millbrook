@@ -2,25 +2,30 @@
 
 ## Unreleased (development branch `playcanvas-port`)
 
-**0.11.0 (24 Dec 2026): phones and tablets.** The whole game by touch, and Auto Play on a phone. How to: [Playing on a phone or tablet](player/MOBILE.md).
+**0.11.0 (25 Dec 2026): phones and tablets.** The whole game by touch, and Auto Play on a phone. How to: [Playing on a phone or tablet](player/MOBILE.md).
 - **Touch controls.** A stick that appears under your thumb, a view you swipe, a weapon ring, and buttons that show only when they do something.
-  Left-handed, four sizes, and every button can be moved. Aiming help and lock-on can be turned off.
-- **The screen is laid out for thumbs,** sideways and upright, clear of the notch. Every panel fits, with buttons big enough for a finger. Text size and high contrast are new
-  settings on every device.
+  Left-handed, four sizes, and every button can be moved while the game waits. Aiming help and lock-on can be turned off.
+- **The screen is laid out for thumbs,** sideways and upright, clear of the notch. Every panel fits, with buttons big enough for a finger. Text size, high contrast and how
+  solid the HUD looks are new settings on every device. One set to reduced motion starts with a still camera.
 - **Auto Play in your hand.** A strip shows what it is doing. Touch a control and the body is yours at once; tap Carry on to give it back. New for everyone:
   *Walk me to*, *Look after me*, *Earn the instalment*, and fights handed to you.
+- **You can look while it plays.** The map, journal, pack and pause menu used to shut again the moment you opened them. Now they stay open, the
+  world waits, and Auto Play goes on when you close them. On a computer too.
 - **Auto Play no longer decides who gets the ward-stones,** or answers Fenn's lure, unless you tell it to.
 - **Auto Play keeps its feet in the Brake Hall.** It steps across a charge, not along it, lets the shields do their work, and waits for the ox to pass.
   Before, it could be hurt so badly there that it stopped.
 - **Installable.** An icon of its own, plays without a network, and updates only when you ask. Saves go out to a file and in again.
+- **The phone's Back button** shuts what is in front, or pauses. From the pause menu it leaves, with the game saved.
 - **Leaving is safe.** When a phone hides the game it is saved and paused. If the graphics are taken away it saves, says so and picks up again.
 - **Lighter drawing.** About half the draws for the same picture. Six quality settings, and a resolution that follows the frame rate.
-- **Game controllers,** in play and in every panel, on any device.
+- **Game controllers,** in play and in every panel, on any device. Ones the browser does not recognise are left alone, and Settings says so.
 - **Not yet tried on a real phone.** See the [compatibility report](qa/MOBILE-COMPATIBILITY.md).
 
 **Fixed in the game around it (0.11.0).**
+- **An ending shut with Esc left the game standing still,** with nothing to press. It now waits for your answer, and offers *Load game* beside a new life.
 - **Esc closed a panel without finishing it.** Leaving the town ledger that way left you stuck at the desk, a chest was not saved, and a panel inside a panel would not close.
-- A panel opened and shut in the same instant, as Auto Play can do, could leave you at the pause menu.
+- A panel opened and shut in the same instant, as Auto Play can do, could leave you at the pause menu. One shut as another opened could keep
+  the mouse, so nothing in the second could be clicked.
 - The last row of buttons in the pack ran under its tiles.
 - The prompt said E even if you had moved Use to another key.
 - The frame monitor (F3) could show no draws, or several frames' worth.

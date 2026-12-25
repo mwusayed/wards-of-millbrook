@@ -37,11 +37,15 @@ Every panel was opened by touch and checked at each size: nothing off the screen
 | Nothing on the screen covers anything else, with a boss, a warning, news and every need at once: 14 sizes, both hands | 84 of 84 | `hud.cjs` |
 | Stick, view, attack and dodge with several fingers at once; short taps; ring; drawer; lock-on; quick Mend | 61 of 61 | `fingers.cjs` |
 | A call, another app, a lost window, a panel opening or the phone turning in the middle of a run: everything let go | part of the 61 | `fingers.cjs` |
-| Left hand, fixed stick, moved buttons, a mouse plugged into a tablet | part of the 61 | `fingers.cjs` |
-| Auto Play: taking over, carrying on, journeys, errands, fights, leaving and returning, a page thrown away | 52 of 52 | `auto.cjs` |
+| Left hand, fixed stick, a mouse plugged into a tablet | part of the 61 | `fingers.cjs` |
+| Moving the buttons: the game waits, the button stays where it is put, every button can be taken hold of at 14 sizes with either hand, and there is always a way out | 63 of 63 | `arrange.cjs` |
+| Every choice on the Touch card and every button under *More*, made in the real Settings page, does what it says | 36 of 36 | `options.cjs` |
+| Auto Play: its five aims, taking over, carrying on, journeys, errands, fights, every option, leaving and returning, a page thrown away | 62 of 62 | `auto.cjs` |
 | The Weight of Rain: the fork, its ring, a held Peal, a door, the sketch, saving below ground, Auto Play below ground | 36 of 36 | `chapter.cjs` |
 | Installing, playing without a network, a dropped download, a half-finished upload, changing over, save files, graphics taken away | 30 of 30 | `app.cjs` |
-| A game controller, simulated, in play and in panels | 50 of 50 | `pad.cjs` |
+| The phone's Back button in play, in every kind of panel, on the title and after a reload; no reload by a pull down. Panels opened while Auto Play plays | 41 of 41 | `back.cjs` |
+| The one-file page by itself and inside a locked-down frame, with storage and without | 25 of 25 | `framed.cjs` |
+| A game controller, simulated, in play and in panels; one the browser does not know, left alone | 72 of 72 | `pad.cjs` |
 
 All files are in `playcanvas/tests/mobile/`.
 
@@ -64,4 +68,5 @@ It needs WebGL 2 and about 6 MB of download. An old phone without WebGL 2 gets a
 3. Lock the phone in the middle of a walk, wait a minute, unlock. It should be paused and saved.
 4. iPhone: add it to the Home Screen, play, close it, open it again. Is the save there?
 5. Turn on flight mode and open the icon.
-6. Let Auto Play run for fifteen minutes. Note the heat, the battery used and the frame rate ([how](PERFORMANCE.md#how-to-measure-it-on-your-own-phone)).
+6. Android: swipe in from the side, as for Back. It should pause, not leave. Does a thumb at the edge set it off in a fight?
+7. Let Auto Play run for fifteen minutes. Note the heat, the battery used and the frame rate ([how](PERFORMANCE.md#how-to-measure-it-on-your-own-phone)).

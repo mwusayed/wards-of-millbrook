@@ -1,43 +1,42 @@
-# Wards of Millbrook (working title)
+# Wards of Millbrook
 
-A first/third-person survival life-sim RPG. You live in Millbrook, owe Aldric Voss 300 crowns, and keep your body going while you earn: honest ledger shifts at the Counting House, or contracts in the Whispering Vale with a carbine, a staff and spells.
+A first- and third-person survival life-sim RPG that runs in a browser, on a computer or a phone. You live in Millbrook, owe Aldric Voss
+300 crowns, and keep your body going while you earn: honest shifts at the town ledger, or notices from the board with a revolver, a staff
+and spells. The story of the failing wards leads through four regions, then on into the Charter of the Living and The Weight of Rain.
 
-## Run it
-Requires Node.js 20+.
+This branch is the PlayCanvas version, 0.11.0. The original Three.js build is on `main`.
+
+## Play it
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # static build in dist/ (open with any static server)
-npm run test:sim   # rules tests, no browser needed
+npm install                    # Node 20 or newer
+node playcanvas/build.mjs      # the game, into playcanvas/dist/
+bash playcanvas/serve.sh       # then open http://localhost:5301/playcanvas/local/index.html
 ```
-Browser playthrough test (needs Playwright installed globally): start the dev server, then `node scripts/playtest.cjs http://localhost:5173/ shots`.
+- **One file, no server:** `node playcanvas/standalone.mjs` writes `Millbrook.html`.
+- **For phones, installable:** `node playcanvas/pwa.mjs <folder>`, then put that folder on any https host.
+- **A Windows program:** `desktop/build.mjs`.
+
+Details, the PlayCanvas project and recovery: [build guide](docs/dev/BUILD.md). Published builds: [versions](docs/dev/VERSIONS.md).
 
 ## Controls
-Mouse look (click to capture) · WASD move · Shift run · Space jump · Left click fire/cast · Right click or F melee · 1–4 carbine and spells · R reload · E use/talk · V first/third person · Q eat bread · Tab pack · J journal · Esc menu and save.
+Mouse to look · W A S D to move · E to use and talk · left click to fire or cast · 1 to 6 weapons and spells · Tab pack · J journal · M map ·
+Esc menu and saves · ] Auto Play. Every key can be changed. The full list is in the [player guide](docs/player/GUIDE.md); touch and game
+controllers are in [Playing on a phone or tablet](docs/player/MOBILE.md).
 
 ## Where things live
-- `src/sim/` — all rules, pure TypeScript, tested headlessly. Change balance in `balance.ts`.
-- `src/render/` — Three.js: world, rigged models and animation clips (`rig.ts`), enemies, townsfolk, viewmodel, sound.
-- `src/ui/hud.ts` — HUD and dialogs.
-- `docs/DESIGN.md` — vision, donor map (which old game each system came from), pass plan, rules for every pass.
-- `docs/CHANGELOG.md` — what changed and when.
+| Path | What |
+|---|---|
+| `src/sim/` | every rule, in plain TypeScript with no page around it |
+| `src/render/`, `src/ui/`, `src/touch/`, `src/input/` | the world and its people; the HUD and panels; thumbs; controllers |
+| `playcanvas/` | the PlayCanvas side, Auto Play (`playcanvas/bridge/autoplay/`), the installable game, and the browser tests |
+| `tests/` | the tests that need no browser |
+| `docs/` | [start here](docs/README.md): guides, catalogues, test records, versions, and [what is left](docs/dev/KNOWN-ISSUES.md) |
 
-## How the work is done
-`docs/WORKFLOW.md` is the process (brief → spec → plan → build → verify → evidence → regress → release). Each
-system has a design module in `docs/gdd/` (8 sections ending in acceptance criteria); `docs/TDD.md` has the
-architecture and budgets, `docs/ADR.md` the decisions, `docs/ART_BIBLE.md` the look, `docs/UX_ACCESSIBILITY.md`
-the interface rules, `docs/PROVENANCE.md` what was AI-made, and `docs/qa/evidence/<version>/` the proof.
-
-## Tests (v0.8)
+## Tests
+```bash
+npm run typecheck
+npm run test:sim && npm run test:mobile && npm run test:charter && npm run test:lowglass
+npx tsx scripts/docs/check.ts
 ```
-npm run test:sim                 # 86 rules tests
-npx vite build && npx vite preview --host 127.0.0.1 --port 5198 &
-node scripts/smoke5.cjs http://127.0.0.1:5198/    # v0.8: the Westmarch (39 checks)
-node scripts/smoke4.cjs http://127.0.0.1:5198/    # v0.7: the Eastern Reach and animation
-node scripts/smoke.cjs  http://127.0.0.1:5198/    # progression, town, combat additions
-node scripts/smoke2.cjs http://127.0.0.1:5198/    # chapel, Wraith, gate defence, ending, audit
-node scripts/smoke3.cjs http://127.0.0.1:5198/    # map, door events, bounty, music mood
-node dev/bench8.cjs     http://127.0.0.1:5198/ out.json   # budgets (docs/TDD.md §9)
-node scripts/look8.cjs  http://127.0.0.1:5198/ shots8     # look-around screenshots of the Westmarch
-```
-New keys: C dodge, L lantern, M map, J journal. All keys can be changed in Settings.
+The browser suites and what each covers are in the [test records](docs/dev/TESTS.md). They say plainly what kind of evidence they are: no
+real phone, graphics card or person has been part of any of them yet.

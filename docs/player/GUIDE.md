@@ -88,9 +88,10 @@ The main story ends with Aldric Voss's verdict, which depends on where the two w
 `src/sim/story.ts`): both to the Tower, both to the Chapel, both kept in your staff, or one each. Paying the debt off
 in full also wins the house. Two missed instalments end the game. After the true ending you can **continue** into free
 play, where **The Charter of the Living** begins, and after it **The Weight of Rain** (see the [walkthrough](WALKTHROUGH.md)).
+An ending stays on the screen until you answer it. Its last page can also load a saved game.
 
 ## Saving and loading
-The game autosaves (Continue on the title screen). **Esc → Save game** writes one of three slots; **Load game** (from the
+The game saves by itself (*Continue* on the title screen): every game hour, after a sleep or a shift, and when you leave the page. **Esc → Save game** writes one of three slots; **Load game** (from the
 title or Esc) restores one. *Save to a file* on the same page puts all of them in one file, and *Bring in a file* reads it on another device or browser. Saves stay in your browser's storage under `wards-of-millbrook-save-v1`; the Charter uses
 the same save.
 
@@ -99,5 +100,5 @@ Press **]** to hand the game to Auto Play and **]** again to take it back (it le
 its mode: **Story** (the quest chain; after the ending, the Charter's main line and then The Weight of Rain), **Side Stories**, **Fortune** (coin and
 supplies), **Self-care** (food, water, rest, wounds) and **Explore**. It plays only through the same keys and buttons you
 use, and it never makes a final choice for you: when a story reaches one it walks to the person (or the place), says
-"Waiting for you: …" and waits. Make the choice yourself, then press **]** to hand back. From 0.11.0 the ▷ strip does the same with a mouse or a finger, and can walk you to a place or see to your needs and then stop. How it decides:
+"Waiting for you: …" and waits. Make the choice yourself, then press **]** to hand back. You can open the map, the journal, the pack or the pause menu while it plays: the world waits until you close them. From 0.11.0 the ▷ strip does the same with a mouse or a finger, and can walk you to a place or see to your needs and then stop. How it decides:
 [Auto Play reference](../reference/AUTOPLAY.md).

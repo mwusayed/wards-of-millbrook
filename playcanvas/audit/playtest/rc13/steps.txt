@@ -1,0 +1,72 @@
+PASS closing 53ce525b14a3e82c exit 0, 58 s: 44 passed, 0 failed
+PASS base-101 53ce525b14a3e82c exit 0, 368 s: seed 101 (game seed 99745): TRUE ENDING day 37, collapses 13, missed 0, page errors 0, 6 min
+PASS base-201 53ce525b14a3e82c exit 0, 172 s: seed 201 (game seed 618422): TRUE ENDING day 23, collapses 8, missed 0, page errors 0, 2.7 min
+PASS base-302 53ce525b14a3e82c exit 0, 380 s: seed 302 (game seed 828885): TRUE ENDING day 45, collapses 16, missed 0, page errors 0, 6.2 min
+PASS framed 53ce525b14a3e82c exit 0, 90 s: 25 passed, 0 failed
+PASS back 53ce525b14a3e82c exit 0, 82 s: 41 passed, 0 failed
+PASS bot601 53ce525b14a3e82c exit 0, 744 s: RESULT finished: M12 done
+PASS route-quiet 53ce525b14a3e82c exit 0, 51 s: 1 passed
+PASS route-night 53ce525b14a3e82c exit 0, 56 s: 1 passed
+PASS route-fight 53ce525b14a3e82c exit 0, 51 s: 1 passed
+PASS charter-Q 53ce525b14a3e82c exit 0, 438 s: 128/128 checks passed
+PASS charter-A 53ce525b14a3e82c exit 0, 126 s: 66/66 checks passed
+PASS charter-B 53ce525b14a3e82c exit 0, 112 s: 47/47 checks passed
+PASS charter-C 53ce525b14a3e82c exit 0, 27 s: 7/7 checks passed
+PASS charter-L 53ce525b14a3e82c exit 0, 56 s: 34/34 checks passed
+PASS charter-M 53ce525b14a3e82c exit 0, 80 s: 40/40 checks passed
+PASS charter-Y 53ce525b14a3e82c exit 0, 57 s: 35/35 checks passed
+PASS charter-R 53ce525b14a3e82c exit 0, 83 s: 36/36 checks passed
+PASS charter-F 53ce525b14a3e82c exit 0, 136 s: 44/44 checks passed
+PASS charter-V 53ce525b14a3e82c exit 0, 107 s: 40/40 checks passed
+PASS charter-W 53ce525b14a3e82c exit 0, 91 s: 29/29 checks passed
+PASS charter-E 53ce525b14a3e82c exit 0, 174 s: 37/37 checks passed
+PASS charter-X 53ce525b14a3e82c exit 0, 120 s: 34/34 checks passed
+PASS charter-K 53ce525b14a3e82c exit 0, 171 s: 44/44 checks passed
+PASS auto 53ce525b14a3e82c exit 0, 92 s: 62 passed, 0 failed
+PASS app 53ce525b14a3e82c exit 0, 102 s: 30 passed, 0 failed
+PASS first 53ce525b14a3e82c exit 0, 78 s: 48 passed, 0 failed
+PASS fingers 53ce525b14a3e82c exit 0, 41 s: 61 passed, 0 failed
+PASS arrange 53ce525b14a3e82c exit 0, 190 s: 63 passed, 0 failed
+PASS options 53ce525b14a3e82c exit 0, 57 s: 36 passed, 0 failed
+PASS chapter 53ce525b14a3e82c exit 0, 25 s: 36 passed, 0 failed
+PASS pad 53ce525b14a3e82c exit 0, 38 s: 72 passed, 0 failed
+PASS hud 53ce525b14a3e82c exit 0, 191 s: 84 passed, 0 failed
+PASS quality 53ce525b14a3e82c exit 0, 77 s: 17 passed, 0 failed
+PASS merged 53ce525b14a3e82c exit 0, 22 s: 3 passed
+PASS panels 53ce525b14a3e82c exit 0, 203 s: 742 passed, 0 failed
+PASS saves 53ce525b14a3e82c exit 0, 103 s: 4 passed, 0 failed
+PASS polish 53ce525b14a3e82c exit 0, 69 s: all passed
+PASS ui 53ce525b14a3e82c exit 0, 29 s: all passed
+PASS mousesync 53ce525b14a3e82c exit 0, 185 s: all passed
+PASS control 53ce525b14a3e82c exit 0, 67 s: 11 passed, 0 failed
+PASS modes 53ce525b14a3e82c exit 0, 44 s: 7 passed, 0 failed
+PASS waystone 53ce525b14a3e82c exit 0, 33 s: all passed
+PASS enemy-ai 53ce525b14a3e82c exit 0, 6 s: 6 passed, 0 failed
+PASS enemy-sense 53ce525b14a3e82c exit 0, 131 s: 8 passed, 0 failed
+PASS enemy-nav 53ce525b14a3e82c exit 0, 137 s: all fixtures passed
+PASS life 53ce525b14a3e82c exit 0, 87 s: 11 passed, 0 failed
+PASS habits 53ce525b14a3e82c exit 0, 7 s: PASS habits [{"kind":"hound","hour":11,"maxD":1.02,"rested":1,"lowered":true,"afterHit":{"state":"search","resting":false}},{"kind":"hound","hour":23,
+PASS lights 53ce525b14a3e82c exit 0, 6 s: PASS windowGlow {"evening":{"lit":9,"homes":21,"agrees":true},"night":{"lit":4,"agrees":true}} errors []
+PASS planners 53ce525b14a3e82c exit 0, 316 s: 9 passed, 0 failed
+PASS fixtures 53ce525b14a3e82c exit 0, 50 s: 5 passed, 0 failed
+PASS qol 53ce525b14a3e82c exit 0, 23 s: 5 passed, 0 failed
+PASS urgency 53ce525b14a3e82c exit 0, 5 s: PASS urgency {"warn":"!! You need the privy (privy 6 m NE)","pts":10} errors []
+PASS lg-lifecycle 53ce525b14a3e82c exit 0, 41 s: 8 passed
+PASS lg-travel 53ce525b14a3e82c exit 0, 35 s: 8 passed
+PASS lg-fork 53ce525b14a3e82c exit 0, 63 s: 8 passed
+PASS lg-landing 53ce525b14a3e82c exit 0, 90 s: 7 passed
+PASS lg-plate 53ce525b14a3e82c exit 0, 37 s: 5 passed
+PASS lg-hound 53ce525b14a3e82c exit 0, 61 s: 6 passed
+PASS lg-sockets 53ce525b14a3e82c exit 0, 43 s: 7 passed
+PASS lg-slice 53ce525b14a3e82c exit 0, 92 s: 4 passed
+PASS lg-autoplay 53ce525b14a3e82c exit 0, 58 s: 3 passed
+PASS lg-oxen 53ce525b14a3e82c exit 0, 126 s: 8 passed, 0 failed
+PASS lg-works 53ce525b14a3e82c exit 0, 371 s: 17 passed
+PASS lg-screen 53ce525b14a3e82c exit 0, 319 s: 4 passed
+PASS lg-budget 53ce525b14a3e82c exit 0, 185 s: 3 passed
+PASS lg-absent 53ce525b14a3e82c exit 0, 0 s: 1 passed
+PASS desktop 53ce525b14a3e82c exit 0, 146 s: X connection to :99 broken (explicit kill or server shutdown).
+PASS e244-polish 53ce525b14a3e82c exit 0, 70 s: all passed
+PASS e244-first 53ce525b14a3e82c exit 0, 76 s: 48 passed, 0 failed
+PASS e244-night 53ce525b14a3e82c exit 0, 54 s: 1 passed
+END 11:07 71 passed

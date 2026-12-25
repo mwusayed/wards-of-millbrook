@@ -43,6 +43,8 @@ of its clock. Measured by `playcanvas/tests/lowglass/oxen.cjs`: eight starting m
 The strip over the game and its window do by touch or mouse what **]** and **[** do by key (`hand.ts`, `sheet.ts`).
 - **Three states.** Off; playing; and *paused*, when you have the body and it keeps its mode, journey and errand. Touching the stick or a deed button,
   or pushing a controller's stick, goes from playing to paused at once: every key is let go and a conversation it opened is closed.
+- **Your panels are yours.** A panel opened by a real key, touch or controller, or from a button in one, stays open: the world waits and so does Auto Play (`yours` in
+  `src/main.ts`). It still answers the panels it opens itself, and one that was open when you started it.
 - **Walk me to…** a quest, home or a known place (`walkTo`). It stops there and hands back.
 - **Errands.** *Look after me* plays Self-care until nothing is wanting; *Earn the instalment* plays Fortune until the money is there. Then the earlier mode returns.
 - **Fights: give them to me.** It lets go when a fight starts and carries on after four quiet seconds.

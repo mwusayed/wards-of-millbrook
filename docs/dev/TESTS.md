@@ -16,6 +16,7 @@
 | Quality of life | `npm run test:qol`, `npx tsx tests/urgency.test.ts` | reach, recap, urgency |
 | Regions | `npm run test:regions` | regional homes and residents |
 | The Charter | `npm run test:charter` | all 60 Charter quests, the bot guard and the decision-stage rule |
+| Saves between builds | `OLD=<older game.js> BUNDLE=<game.js> node playcanvas/tests/mobile/saves.cjs` | each opens the other's saves |
 | The Weight of Rain | `npm run test:lowglass` | the chapter's rules; its page tests are listed in [LOWGLASS](LOWGLASS.md) |
 | Phones, by rule | `npm run test:mobile` | the stick, aiming help and lock-on, Auto Play's hand-overs, controllers, save files, qualities |
 | Phones, by page | `node playcanvas/tests/mobile/<name>.cjs` with `BUNDLE=…` | an emulated phone with real touch events: `first` (the first day by thumbs), `fingers`, `panels` and `hud` (14 sizes), `auto`, `chapter`, `pad` (simulated controller), `quality`, `merged`, `same`, `app` (needs `APP=<pwa folder>`) |
@@ -26,6 +27,48 @@
 | Docs | `npx tsx scripts/docs/check.ts` | coverage and staleness of these docs |
 
 **Run one browser harness at a time.** The sandbox's memory limit kills Chromium when two run together.
+
+## 0.11.0 candidate (25 December 2026)
+
+Commit `fe1d7ef`, built clean, `game.js.gz` 712,131 B, sha256 `74c33d55…` (`playcanvas/audit/evidence/rc13/`). Logs: `playcanvas/audit/playtest/rc13/`.
+Everything below ran on exactly these bytes. **No real phone, no real controller, no graphics card and no person** was part of any of it.
+
+| Kind | What | Checks passed; none failed |
+|---|---|---|
+| Rule | Every headless program, both type checks, docs and catalogue | 73 programs, 807 |
+| Emulated phone | A new game to the first instalment by thumbs alone, sideways and upright | `first` 48 |
+| Emulated phone | Fingers, moving the buttons, every option, the phone's Back | `fingers` 61, `arrange` 63, `options` 36, `back` 41 |
+| Emulated phone | Every panel at 14 sizes; the HUD at 14 sizes with either hand | `panels` 742, `hud` 84 |
+| Emulated phone | Auto Play by hand; the chapter by touch | `auto` 62, `chapter` 36 |
+| Emulated phone | Installing, offline, updates, graphics taken away; the one-file page in a locked-down frame; qualities; merging | `app` 30, `framed` 25, `quality` 17, `merged` 3 |
+| Simulated controller | Phone and desk | `pad` 72 |
+| Browser | Leaving panels and endings; 0.10.1 and 0.11.0 open each other's saves with nothing lost | `closing` 44, `saves` 4 |
+| Browser | Windows, mouse, keys, map | `polish` 29, `ui` 12, `mousesync` 27, `control` 11, `modes` 7, `waystone` 6 |
+| Browser | Enemies and people | `enemy-ai` 6, `enemy-sense` 8, `enemy-nav` 12, `life` 11, `habits` 1, `lights` 1, `planners` 9, `fixtures` 5, `qol` 5, `urgency` 1 |
+| Chapter | Its rooms, machines and fights | `lifecycle` 8, `travel` 8, `fork` 8, `landing` 7, `plate` 5, `hound` 6, `sockets` 7, `slice` 4, `autoplay` 3, `oxen` 8, `works` 17, `screen` 4, `budget` 3; left out with `LOWGLASS=0` |
+| Chapter, by key | The quiet, night and fight routes, jobs 3 to 10 | 3 of 3 |
+| Charter | Fourteen routes, teleport-assisted | A 66, B 47, C 7, L 34, M 40, Y 35, R 36, F 44, V 40, W 29, E 37, X 34, K 44, Q 128 |
+| Bot | New game to the true ending, seeds 101, 201, 302 | 3 of 3: days 37, 23, 45; collapses 13, 8, 16; no missed payment, no page error |
+| Bot, assisted at the one-way choices | Charter M01 to M12, seed 601, three saves and reloads | finished: M12 done |
+| Engine 2.24.4, the one PlayCanvas publishes with | `polish`, `first`, the night route | all passed |
+| Desktop program | Its Linux twin, with a window manager and real key presses | 14 |
+
+**What the runs and a second reading caught, and what was done**
+- *Every panel you opened shut at once while Auto Play played,* the pause menu too. Old, and on every device. `back` has the checks.
+- *The phone's Back threw you out of the game.* `back`.
+- *An ending shut with Esc left the game standing still,* and one panel shut as another opened could keep the mouse. Both old. `closing`.
+- *Moving the touch buttons did not stop the world.* `arrange`.
+- *Auto Play waited for ever at a pause menu nobody had opened.* A page too busy to hear at once of its own letting go of the mouse took it for the player's Esc. New in this
+  cycle, on candidate `d9e5165`, and found by the campaign of seed 101. `closing`.
+- *Route Q stopped at the pause menu.* A panel shut before the browser had let the mouse go looked like the player's Esc. 0.10.1 passes the route. `closing`.
+- *Auto Play stopped, badly hurt, in the Brake Hall.* 0.10.1 does it too, from other starting moments. `oxen`.
+- *A look that began on the prompt's words pressed Use* upright, and the browser ate the next tap. `first`, `fingers`.
+- *Sixteen overlaps in the phone HUD.* `hud`.
+- *Two checks of mine raced the browser,* one on a cancelled touch, one on how long a page takes to go. Both wait for the event now.
+
+The older bots have nobody to answer them, so they run with Auto Play's own option to let Story choose the ward-stones (`playcanvas/tests/serve-route.cjs`).
+
+**Not covered:** everything in [Known issues](KNOWN-ISSUES.md), first of all a real phone.
 
 ## 0.10.1 candidate (24 December 2026)
 

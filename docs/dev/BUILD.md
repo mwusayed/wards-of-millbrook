@@ -1,6 +1,6 @@
 # Build guide
 
-*Verified in this pass on Linux with Node 22.23.5 and Playwright 1.63.0 (Chromium). Steps marked **(owner)** need the
+*Verified for 0.11.0 from a fresh clone on Linux with Node 22.23.5; browser suites with Playwright 1.63.0 (Chromium). Steps marked **(owner)** need the
 PlayCanvas account and were not run here.*
 
 ## From a fresh checkout to a playable build
@@ -83,7 +83,7 @@ inside. It opens from disk; its saves are separate from the hosted game's.
 ## The Windows program
 `BUNDLE=<released game.js> TOOLS=<folder with @electron/packager and @electron/fuses> node desktop/build.mjs <outdir>` makes a folder with
 `Wards of Millbrook.exe` in it, ready to zip. It is the one-file page in a window of its own (Electron 45.8.2): no internet, its own saves in
-`%APPDATA%\Wards of Millbrook`, a Quit button, and a question before unsaved progress is lost. `desktop/make-icon.py` draws the icon.
+`%APPDATA%\Wards of Millbrook`, a Quit button, a question before unsaved progress is lost, and save files that go to the Downloads folder. `desktop/make-icon.py` draws the icon.
 - **Tested** by `desktop/test.cjs` on a Linux build of the same files (`node desktop/build.mjs <outdir> linux`), with a window manager and real key presses.
 - **Not tested** on a real Windows computer. Wine 9 starts it, but shows no page for any program made with this Electron, an empty one included.
 - **Not signed,** so Windows SmartScreen warns the first time.

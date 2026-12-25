@@ -27,7 +27,8 @@ means is in the [compatibility report](../qa/MOBILE-COMPATIBILITY.md).
 | Jump, climb a ledge, strike, reload | Their own buttons. Reload shows when the gun wants it |
 | Heal in one tap | **Mend**, shown when you are hurt. Your weapon comes back by itself |
 | Stay on one enemy | **Lock on**, shown when something is near. Swipe to change target |
-| Close a panel | The ✕ in its corner |
+| Close a panel | The ✕ in its corner, or the phone's Back |
+| Pause | ⏸, or Back. From the pause menu, Back leaves the game; it is saved as you go |
 
 Along the top: Auto Play, map, journal, pack, more, pause. Under **More**: eat, lantern, holster, first or third person, level the view,
 always run, and the rain fork once you have it. With the fork out, Attack becomes **Cast** and Weapons becomes its six techniques. Hold Cast for the long
@@ -38,18 +39,20 @@ Tap the **Body** box to see all your needs.
 ## Make it yours (Settings, Touch)
 
 - Buttons for the right or the left thumb, four sizes, how solid they look, names on or off.
-- **Move the buttons:** drag any button where you want it. Upright and sideways are kept apart. *Put them back* undoes it.
+- **Move the buttons:** drag any button where you want it. The game waits while you do. Upright and sideways are kept apart. *Put them back* undoes it.
 - Move stick that appears under the thumb or stays in one place; dead zone; how you run.
 - Turning speed, and a slower one while your thumb is on Attack.
 - Aiming help: off, light or strong. It slows the turn near a target and, on strong, leans further toward it. It never fires for you.
 - Vibration, full screen, and holding the screen sideways.
-- Text size, high contrast, HUD size and Camera motion are on the other cards and work here too.
+- Text size, high contrast, the HUD's size and how solid it looks, and Camera motion are on the *Sound and screen* card. A phone set to reduced
+  motion starts with the camera still.
 
 ## Auto Play on a phone
 
 Tap ▷ at the top. The window says what it is after, what it is doing now, where it is going and how you are.
 
 - **Take over:** touch the stick or any deed button. The body is yours that moment, with nothing held down. The strip then says *Carry on*.
+- **Looking is not taking over.** Open the map, journal, pack or pause menu while it plays: the world waits, and it goes on when you close them.
 - **Walk me to…** a quest, home, or a place you know, and then stops.
 - **Look after me** sees to food, water, sleep and wounds, then hands back. **Earn the instalment** does the same for money.
 - **Fights:** it fights, or it gives each one to you and carries on afterwards.
@@ -63,11 +66,15 @@ Tap ▷ at the top. The window says what it is after, what it is doing now, wher
 
 Connect one by Bluetooth or cable and press a button. It works with the phone, a tablet or a computer: left stick walks and runs, right stick
 looks, right trigger attacks, left trigger locks on, the shoulders change weapon. In a panel the D-pad moves a highlight, the bottom face button
-chooses and the right one closes. The full list is under Settings, *Game controller*, and on the pause menu. Tested with a simulated controller only.
+chooses and the right one closes. The full list is under Settings, *Game controller*, and on the pause menu.
+
+The browser has to know the controller's layout, as it does for the usual Xbox and PlayStation kinds. If it does not, the game leaves the controller
+alone and Settings says so. Tested with a simulated controller only.
 
 ## Your saves
 
 - They stay in this browser on this device. A phone and a computer do not share them.
+- A page that cannot keep saves, such as a locked-down preview, says so on its title and save page. *Save to a file* there takes the game as it stands.
 - **To move one:** Load game, *Save to a file*, send the file to yourself, then *Bring in a file* there. It shows what the file
   holds first, and asks twice before replacing a slot.
 - An iPhone's Home Screen icon keeps its own saves, apart from Safari's. Move them the same way.
