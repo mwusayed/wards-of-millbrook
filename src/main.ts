@@ -475,13 +475,14 @@ function applyLook() {
 }
 /** When Esc last closed a panel: the browser may take the mouse back out of the same press, and that is not a call for the menu. */
 let escAt = -1e9;
-/** The game lets the mouse go itself when a panel opens. The browser answers a moment later, perhaps after the panel has shut again. */
-let letGoAt = -1e9;
-function letMouseGo() { if (document.pointerLockElement) { letGoAt = performance.now(); document.exitPointerLock?.(); } }
+/** The game lets the mouse go itself when a panel opens. The browser answers a moment later, perhaps after the panel has shut again, and on a
+ *  busy machine long after: so it is remembered until the mouse is held again, and not for some number of milliseconds only. */
+let letGoAt = -1e9, weLet = false;
+function letMouseGo() { if (document.pointerLockElement) { letGoAt = performance.now(); weLet = true; document.exitPointerLock?.(); } }
 document.addEventListener('pointerlockchange', () => {
   look.dx = look.dy = 0; look.ignoreUntil = performance.now() + 120;
-  if (document.pointerLockElement === canvas) { sync.ever = true; sync.byHand = false; sync.follow = false; if (hud.modalOpen) letMouseGo(); }   // granted late, after another panel had opened: it would sit behind the panel and nothing could be clicked
-  if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && performance.now() - escAt > 600 && performance.now() - letGoAt > 600) { if (document.hasFocus()) byHand(openMenu); else openMenu(); }
+  if (document.pointerLockElement === canvas) { weLet = false; sync.ever = true; sync.byHand = false; sync.follow = false; if (hud.modalOpen) letMouseGo(); }   // granted late, after another panel had opened: it would sit behind the panel and nothing could be clicked
+  if (started && !touch.active && document.pointerLockElement !== canvas && !hud.modalOpen && !s.gameover && !introOpen && !weLet && performance.now() - escAt > 600 && performance.now() - letGoAt > 600) { byHand(openMenu); setTimeout(() => { if (!document.hasFocus()) yours = false; }, 250); }   // the player's Esc; or another window, and then Auto Play goes on
 });
 addEventListener('resize', resize); addEventListener('resize', () => hud.layout());
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; if (touch?.active) camera.fov = player.fovNow = baseFov(); camera.updateProjectionMatrix(); }
