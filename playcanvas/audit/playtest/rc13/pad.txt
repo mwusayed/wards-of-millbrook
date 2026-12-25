@@ -1,0 +1,73 @@
+ok   phone: the title: the first press lights a choice
+ok   phone: the highlight reaches Continue
+ok   phone: and A begins the game
+ok   phone: half a push walks
+ok   phone: a full push runs
+ok   phone: and letting go stops
+ok   phone: right turns right, up looks up
+ok   phone: a drifting stick does nothing
+ok   phone: the shoulders go through the weapons and back
+ok   phone: A jumps
+ok   phone: and holds nothing after
+ok   phone: D-pad left holsters
+ok   phone: D-pad down opens the pack
+ok   phone: a highlight moves in it
+ok   phone: B closes it, and is not also a dodge
+ok   phone: Menu pauses
+ok   phone: the highlight walks down to a setting
+ok   phone: left and right change it, and it stays lit
+ok   phone: the lit row is on the screen
+ok   phone: B comes all the way out
+ok   phone: a push of the stick takes the body from Auto Play
+ok   phone: View opens the map while Auto Play plays, and it stays
+ok   phone: B shuts it, and Auto Play goes on
+ok   phone: Settings, chosen with A from its pause menu, stays open too
+ok   phone: unplugged in mid-run, you stop
+ok   phone: no error on the page
+ok   desk: the title: the first press lights a choice
+ok   desk: the highlight reaches Continue
+ok   desk: and A begins the game
+ok   desk: half a push walks
+ok   desk: a full push runs
+ok   desk: and letting go stops
+ok   desk: right turns right, up looks up
+ok   desk: a drifting stick does nothing
+ok   desk: the shoulders go through the weapons and back
+ok   desk: A jumps
+ok   desk: and holds nothing after
+ok   desk: D-pad left holsters
+ok   desk: D-pad down opens the pack
+ok   desk: a highlight moves in it
+ok   desk: B closes it, and is not also a dodge
+ok   desk: Menu pauses
+ok   desk: the highlight walks down to a setting
+ok   desk: left and right change it, and it stays lit
+ok   desk: the lit row is on the screen
+ok   desk: B comes all the way out
+ok   desk: a push of the stick takes the body from Auto Play
+ok   desk: View opens the map while Auto Play plays, and it stays
+ok   desk: B shuts it, and Auto Play goes on
+ok   desk: Settings, chosen with A from its pause menu, stays open too
+ok   desk: unplugged in mid-run, you stop
+ok   desk: no error on the page
+ok   D-pad right takes out the rain fork
+ok   the shoulder goes round to Peal
+ok   the trigger held charges it, and let go strikes
+ok   no error on the page
+ok   a desk with no touch screen: pedals at full tilt do nothing
+ok   a desk with no touch screen: Settings says it cannot be used
+ok   a desk with no touch screen: no card of touch buttons
+ok   a desk with no touch screen: turning speed and aiming help are there once
+ok   a desk with no touch screen: the list of its buttons is folded away
+ok   a desk with no touch screen: and a controller plugged in beside them plays
+ok   a desk with no touch screen: its list is open while it is in use, and Settings says so
+ok   a desk with no touch screen: no error on the page
+ok   a phone: pedals at full tilt do nothing
+ok   a phone: Settings says it cannot be used
+ok   a phone: the Touch card comes first
+ok   a phone: turning speed and aiming help are there once
+ok   a phone: the list of its buttons is folded away
+ok   a phone: and a controller plugged in beside them plays
+ok   a phone: its list is open while it is in use, and Settings says so
+ok   a phone: no error on the page
+72 passed, 0 failed

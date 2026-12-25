@@ -1,0 +1,45 @@
+ok   (Esc: at the ledger, half way)
+ok   Esc walks out of the shift: it is over, and you can move
+ok   (Esc: one panel over another)
+ok   Esc closes the top one
+ok   and then the one under it
+ok   Esc out of the chest saves, as Close does
+ok   Esc: no error on the page
+ok   (✕: at the ledger, half way)
+ok   ✕ walks out of the shift: it is over, and you can move
+ok   (✕: one panel over another)
+ok   ✕ closes the top one
+ok   and then the one under it
+ok   ✕ out of the chest saves, as Close does
+ok   ✕: no error on the page
+ok   Esc: (an ending is shown)
+ok   Esc on an ending leaves it where it was
+ok   Esc: its last page offers to go on, to load, or to begin again
+ok   Esc: Load game opens the saves
+ok   Esc: and leaving them comes back to the same page of the ending
+ok   Esc: (how hard a new life is)
+ok   Esc: and leaving that comes back too
+ok   Esc: living on is playing on
+ok   Esc: the debt called: load, or begin again, and nothing else
+ok   Esc: and a saved game loaded from there plays
+ok   Esc: ending: no error on the page
+ok   ✕: (an ending is shown)
+ok   ✕ on an ending leaves it where it was
+ok   ✕: its last page offers to go on, to load, or to begin again
+ok   ✕: Load game opens the saves
+ok   ✕: and leaving them comes back to the same page of the ending
+ok   ✕: (how hard a new life is)
+ok   ✕: and leaving that comes back too
+ok   ✕: living on is playing on
+ok   ✕: the debt called: load, or begin again, and nothing else
+ok   ✕: and a saved game loaded from there plays
+ok   ✕: ending: no error on the page
+ok   a panel opened and shut in one breath leaves you playing, not at the pause menu
+ok   and the mouse steers again
+ok   (a panel open, the mouse free)
+ok   one panel shut and another opened in one breath leaves the mouse free to click it
+ok   but when the browser takes the mouse (Esc), the pause menu opens
+ok   nor when the page was too busy to hear of its own letting go for a second
+ok   Esc while Auto Play plays pauses it, and the menu stays
+ok   mouse: no error on the page
+44 passed, 0 failed

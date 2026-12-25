@@ -1,0 +1,9 @@
+ok   0 ticks later: through, and never below 60 health (lowest 91)
+ok   11 ticks later: through, and never below 60 health (lowest 100)
+ok   23 ticks later: through, and never below 60 health (lowest 100)
+ok   37 ticks later: through, and never below 60 health (lowest 69)
+ok   52 ticks later: through, and never below 60 health (lowest 100)
+ok   71 ticks later: through, and never below 60 health (lowest 100)
+ok   95 ticks later: through, and never below 60 health (lowest 64)
+ok   130 ticks later: through, and never below 60 health (lowest 82)
+8 passed, 0 failed

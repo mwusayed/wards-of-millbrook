@@ -1,0 +1,4 @@
+ok   a new life: none of 3761 merged meshes touched
+ok   after the ending: none of 3761 merged meshes touched
+ok   after the Charter: none of 3761 merged meshes touched
+3 passed

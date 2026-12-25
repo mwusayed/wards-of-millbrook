@@ -1,0 +1,8 @@
+ok   [C] the receipt
+ok   [C] the notice
+ok   [C] Lira registers it
+ok   [C] Lira speaks as the keeper of the book
+ok   [C] kept at home, through Lira
+ok   [C] M01 done; nobody offers Tolan's corrections
+ok   [all] no page errors
+7/7 checks passed

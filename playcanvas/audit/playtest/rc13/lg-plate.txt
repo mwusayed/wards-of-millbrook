@@ -1,0 +1,6 @@
+ok   first person: untouched damage with no plate; perfect returns 16 once; late takes 18; the ward takes the rest; behind and beside pass; one answer each; a dodge spends nothing
+ok   third person: untouched damage with no plate; perfect returns 16 once; late takes 18; the ward takes the rest; behind and beside pass; one answer each; a dodge spends nothing
+ok   a hound's lunge stops on a well-timed plate and the hound is thrown off its stride
+ok   a press up to three ticks early is kept; a menu lets it go
+ok   putting the fork away drops the plate
+5 passed

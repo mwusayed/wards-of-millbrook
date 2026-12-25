@@ -1,0 +1,28 @@
+ok   strict preview: the Sync mouse button is there at the start 
+ok   strict preview: moving the mouse turns the view, no button held 
+ok   strict preview: the button is gone once synced 
+ok   strict preview: the keys walk the character 
+ok   strict preview: held at the right edge, the view keeps turning right -0.18 → -1.58
+ok   strict preview: back in the middle it stops 
+ok   strict preview: in a menu the cursor is free and the view still 
+ok   strict preview: and synced again after it 
+ok   strict preview: no page errors 
+ok   preview: the Sync mouse button is there at the start 
+ok   preview: moving the mouse turns the view, no button held 
+ok   preview: the button is gone once synced 
+ok   preview: the keys walk the character 
+ok   preview: held at the right edge, the view keeps turning right -0.18 → -1.58
+ok   preview: back in the middle it stops 
+ok   preview: in a menu the cursor is free and the view still 
+ok   preview: and synced again after it 
+ok   preview: no page errors 
+ok   normal tab: the mouse is captured 
+ok   normal tab: no button while captured 
+ok   normal tab: the mouse turns the view 
+ok   normal tab: letting go opens the menu 
+ok   normal tab: captured, or the button offers it true null
+ok   normal tab: no page errors 
+ok   no answer: the button is there 
+ok   no answer: the cursor steers anyway 
+ok   setting: follow the cursor, never captured 
+all passed

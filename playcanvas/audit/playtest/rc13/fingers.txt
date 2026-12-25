@@ -1,0 +1,62 @@
+ok   a phone gets touch controls by itself, and no "Sync mouse" button
+ok   and the browser is never asked for the mouse
+ok   pushing the stick up walks forward
+ok   past the ring it runs
+ok   back inside, it walks again
+ok   a light push walks slowly
+ok   lifting the thumb stops you
+ok   the direction is the thumb's own, between the eight of a keyboard
+ok   a swipe left turns you left, about 28° for 80 px
+ok   a swipe up looks up
+ok   three thumbs at once: walking, turning and holding Attack
+ok   lifting one leaves the others at work
+ok   and lifting all leaves nothing held
+ok   a tap on Jump shorter than a tick still jumps
+ok   and does not go on jumping
+ok   Dodge goes the way you are pushing
+ok   Weapons opens the ring
+ok   slide to Firebolt and let go: it is in hand
+ok   a tap leaves the ring open
+ok   and a tap on the gun takes it
+ok   a tap anywhere else closes it and changes nothing
+ok   More opens its drawer
+ok   Holster puts the weapon away
+ok   and the big button says Draw
+ok   Draw draws, and does not fire
+ok   the view changes to third person
+ok   the words beside Use say what it will do, with no key named
+ok   Use drinks at the well
+ok   and so does a tap on the words themselves
+ok   a swipe that starts on the words turns the view, and uses nothing
+ok   push up to the walking figure and let go: you keep walking
+ok   and pulling back ends it
+ok   no error on the page
+ok   (three held)
+ok   a call takes the touch away (touchcancel): everything is let go
+ok   (held)
+ok   the window loses focus: let go
+ok   (held)
+ok   another app comes forward: let go, saved, and the game is paused when you return
+ok   (held)
+ok   a panel opens under your thumbs: let go
+ok   and nothing starts up again when it closes
+ok   (held)
+ok   the phone is turned: let go
+ok   and the buttons are on the turned screen
+ok   no error on the page
+ok   Lock on appears when something is near
+ok   a near miss is turned on to the target (light aiming help)
+ok   holding Attack keeps the gun firing while something is near
+ok   Lock on holds the view on one of them
+ok   and stays on it as it moves
+ok   a flick goes to the next one that side
+ok   and a second tap lets go
+ok   Mend heals with one tap
+ok   and the gun is back in your hand
+ok   no error on the page
+ok   a tablet shows touch controls
+ok   a mouse plugged in and clicked: the desktop controls come back
+ok   and a touch brings the buttons back
+ok   left-handed: the stick is on the right
+ok   a fixed stick pushes from its middle at once
+61 passed, 0 failed

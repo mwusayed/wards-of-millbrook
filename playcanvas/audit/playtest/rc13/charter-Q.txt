@@ -1,0 +1,129 @@
+ok   [Q] the East Gate objects route from the square, the brook head from Brookfield's yard (the mill and the ford lie on open country with no walk grid)
+ok   [Q] M01: the receipt
+ok   [Q] M01: the notice
+ok   [Q] M01: registered
+ok   [Q] M01: kept at home
+ok   [Q] M02: wage entry
+ok   [Q] M02: tool checkout
+ok   [Q] M02: Yara
+ok   [Q] M02: the timeline
+ok   [Q] M02: published
+ok   [Q] Lira offers The Stone That Kept Receipts
+ok   [Q] E outside the mill picks the service stone
+ok   [Q] three impressions; the ward light named by the save's own Ember delivery
+ok   [Q] Lira matches the diagram
+ok   [Q] the hand switch to TEST
+ok   [Q] isolated, the third order is an error, not a chore
+ok   [Q] the Hale household, closed
+ok   [Q] cross-referenced; the original archived
+ok   [Q] Renn offers Where the Water Waits
+ok   [Q] E inside the East Gate picks the diversion board
+ok   [Q] two claims, and the protocol's stamped default against the Varleys
+ok   [Q] the two branches
+ok   [Q] Hobb, in his fields
+ok   [Q] Renn: one low hour
+ok   [Q] the inspection starts at the crossing
+ok   [Q] Lira offers The Measure of a Promise
+ok   [Q] the ford, with the patrol
+ok   [Q] the crossing's own scene, and the same plank
+ok   [Q] the archive: the crew reassigned thirty-one years ago
+ok   [Q] the sluice, step 1
+ok   [Q] the sluice, step 2
+ok   [Q] the sluice, step 3
+ok   [Q] three ordered hand steps, nobody in default, nothing fought
+ok   [Q] isolated; the field ditch
+ok   [Q] Brannic offers The Quiet Auditor
+ok   [Q] E at the back of the Counting House picks the archive drawer
+ok   [Q] the mandate, and its one sixty-year-old correction
+ok   [Q] Aldric, at the Spire
+ok   [Q] Aldric's account follows this save's deliveries
+ok   [Q] the missing crew and the unpaid hour
+ok   [Q] offline; questions transcribed by hand
+ok   [Q] the protocol stone, offline
+ok   [Q] offline: only its own questions, copied by hand
+ok   [Q] Brannic offers Three Kinds of Work
+ok   [Q] the public ledger: Ashford
+ok   [Q] Ashford: read from the public record, marked as no firsthand testimony
+ok   [Q] the public ledger: Fernhollow
+ok   [Q] Fernhollow: read from the public record, marked as no firsthand testimony
+ok   [Q] the public ledger: Gullhaven
+ok   [Q] Gullhaven: read from the public record, marked as no firsthand testimony
+ok   [Q] one assumption per region
+ok   [Q] Brannic says plainly nobody will pretend you were there
+ok   [Q] Lira offers Borrowed Authority
+ok   [Q] the households' trial, one reservation
+ok   [Q] the trial day, missed
+ok   [Q] a missed trial day is moved, nothing left half-done
+ok   [Q] with the households
+ok   [Q] one safety oversight put right: the boundary shut-off tagged
+ok   [Q] the other trial, by its result
+ok   [Q] the crew's trial ran fairly on its own
+ok   [Q] Renn: fast, and the lanterns
+ok   [Q] the comparison, published
+ok   [Q] Brannic offers A Public Accounting
+ok   [Q] E in the square picks the evidence board
+ok   [Q] the three findings
+ok   [Q] Maren speaks first (the households' trial); the regions are read from the record by the clerk; nobody named as a cause
+ok   [Q] Aldric's written objection, read by the chair
+ok   [Q] uncertainty admitted
+ok   [Q] what each policy requires
+ok   [Q] four policies, each with costs, and the safety floor
+ok   [Q] the planning task: accountable roles and a budget
+ok   [Q] anonymised findings
+ok   [Q] Brannic offers The Rules We Can Keep
+ok   [Q] the duties board
+ok   [Q] all four policies with authority, weekly work and cost, before any choice
+ok   [Q] a draft
+ok   [Q] the draft changed
+ok   [Q] the public version read
+ok   [Q] the warning before activation: permanent for this game
+ok   [Q] the Custodial Register, activated
+ok   [Q] a second confirm finds nothing to activate; one policy recorded
+ok   [Q] Lira offers A System Learns to Stop
+ok   [Q] the plan under the Register
+ok   [Q] roles assigned
+ok   [Q] fault: mbx_m_sluice
+ok   [Q] fault: mbx_m_stone
+ok   [Q] fault: mbx_m_protocol
+ok   [Q] containment chosen
+ok   [Q] three plain shades rise at the junction; one put down; a retreat settles them and keeps every fault fixed; all three again on return, then isolated; no debt
+ok   [Q] essential service verified
+ok   [Q] water, gates and the clinic steady
+ok   [Q] Tolan offers The Last Ordinary Morning
+ok   [Q] the morning board
+ok   [Q] the board shows the week under the Register: benefit and cost
+ok   [Q] Sera: a complaint, written, answered
+ok   [Q] the regional follow-up
+ok   [Q] no region writes as a friend: the record says nobody did, fairly
+ok   [Q] at home, the closing choice is offered as a dialog and chosen (a quiet evening)
+ok   [Q] K01 offered by Brannic
+ok   [Q] the work order read
+ok   [Q] K01: fee, materials and the person affected are shown before accepting
+ok   [Q] K01 accepted
+ok   [Q] materials drawn at mbx_notice
+ok   [Q] the repair
+ok   [Q] a public completion record
+ok   [Q] K01: one receipt and one fee, though the board was used twice
+ok   [Q] K03 offered by Fenn
+ok   [Q] K03 taken
+ok   [Q] clue one
+ok   [Q] clue two
+ok   [Q] K03 (tool): nothing to fight, and a kill elsewhere does not close it
+ok   [Q] the remedy the clues support
+ok   [Q] the work route walked
+ok   [Q] K03 reported
+ok   [Q] K03: paid once for the cause found
+ok   [Q] K04 offered
+ok   [Q] the inspection sheet
+ok   [Q] K04: the sheet goes through the Custodial Register (the committed policy)
+ok   [Q] K04 taken
+ok   [Q] check 1
+ok   [Q] check 2
+ok   [Q] K04: filed with the register keeper at the counter
+ok   [Q] the tag hung
+ok   [Q] K04 done; the policy is still the one chosen
+ok   [Q] offline transcription: no later line states what only the supervised read could know
+ok   [Q] M01–M12 done from POST with no optional quest; the debt still cleared, free play on; the Ember, Censer and Old Mill states unchanged; the tag hangs on the sluice
+ok   [Q] after a reload: every saved key and quest is back
+ok   [all] no page errors
+128/128 checks passed

@@ -1,0 +1,7 @@
+ok   first person: watched from the line it works; over the line it flags, crouches, leaps; one blow standing, none dodging; broken, it pays nothing and does not come back
+ok   third person: watched from the line it works; over the line it flags, crouches, leaps; one blow standing, none dodging; broken, it pays nothing and does not come back
+ok   the lever shuts it in: no fight, no second hound after a load, its mark still to be had, and the bars hold you out too
+ok   the bars do not start with you under them, and run back up if you step in
+ok   leaving in the middle of it leaves nothing behind; it starts again at its work, and never follows into the refuge
+ok   no gauge hound stands outside the works
+6 passed

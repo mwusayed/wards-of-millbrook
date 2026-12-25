@@ -1,0 +1,35 @@
+ok   [X] each West object's standing spot can be walked to from Fernhollow's green
+ok   [X] the culvert is read from the far side of its rail; no objective stands in the culvert
+ok   [X] M01: the receipt
+ok   [X] M01: the notice
+ok   [X] M01: registered
+ok   [X] M01: kept at home
+ok   [X] Nettle offers A Road Worn Crooked
+ok   [X] the worn detour, walked
+ok   [X] the detour is about forty paces longer, said plainly
+ok   [X] the culvert, from behind the rail
+ok   [X] Hesk: the map pays for the straight road
+ok   [X] Nettle: round, forty paces
+ok   [X] the detour marked; the wage moved
+ok   [X] Nettle offers The Cart Left Standing
+ok   [X] E by the longhouse picks the cart
+ok   [X] both joints traced, signed and dated
+ok   [X] Dorran, in Millbrook: a bump it was never built for
+ok   [X] released on a half-load limit
+ok   [X] the cart has gone home; the tracing is still on record
+ok   [X] Marra offers What Holds the Bridge
+ok   [X] the first trestle's brands
+ok   [X] the certificate: next inspection blank
+ok   [X] Marra's sandbag demonstration
+ok   [X] Renn: walk it, don't fight on it
+ok   [X] a permit, Marra named
+ok   [X] the inspection needed no fight
+ok   [X] Hesk offers The First Paid Crossing
+ok   [X] Tobin's contract
+ok   [X] Nettle's capped levy
+ok   [X] a capped levy, free crossing first
+ok   [X] the road board, with no crowns
+ok   [X] free crossing first; nothing asked of a penniless player; all four done; no base quest started, finished or failed
+ok   [X] after a reload: every saved key and quest is back
+ok   [all] no page errors
+34/34 checks passed

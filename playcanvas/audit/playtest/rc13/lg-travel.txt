@@ -1,0 +1,9 @@
+ok   first person: a lip is caught and climbed from the right side; looking away, or with a wall behind it, you fall and spend nothing
+ok   first person: the windlass carries you over and back for nothing
+ok   third person: a lip is caught and climbed from the right side; looking away, or with a wall behind it, you fall and spend nothing
+ok   third person: the windlass carries you over and back for nothing
+ok   walking away, a menu or losing the window lets go of the windlass; nothing is spent
+ok   a landing blocked on the way puts you back on the clear end, on your feet
+ok   too winded for the lip: it says so and takes nothing
+ok   a save on the line keeps the last pad, not the middle of the air; a fall on it wakes you at home, free to move
+8 passed

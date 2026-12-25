@@ -1,0 +1,45 @@
+ok   [K] each Coast object's standing spot can be walked to from Gullhaven's street
+ok   [K] M01: the receipt
+ok   [K] M01: the notice
+ok   [K] M01: registered
+ok   [K] M01: kept at home
+ok   [K] Morwenna offers A Warning on a Clear Day
+ok   [K] E on the quay picks the bell post
+ok   [K] the rope chart follows a forty-year-old register
+ok   [K] Bree's departure board
+ok   [K] Morwenna: it means four o'clock
+ok   [K] Trewin: the list is dead
+ok   [K] hourly stroke kept; three strokes and the board for real
+ok   [K] the bell post's board
+ok   [K] every kind of ring has a sign you can see (a ring for a test, a cross for a warning)
+ok   [K] Trewin offers The Keeper's Other Shift
+ok   [K] Bree: dawn and dusk
+ok   [K] E at the cottage picks the locker
+ok   [K] Pasco says yes himself
+ok   [K] a contracted keeper and a consenting backup
+ok   [K] the missed rehearsal
+ok   [K] a missed rehearsal is moved; nothing happened because of it
+ok   [K] the handover rehearsed
+ok   [K] Pasco lights the hand lamp and signs
+ok   [K] Treloar offers The Light Facing Inland
+ok   [K] the light from the quay end, after dark
+ok   [K] the Saltway rise, after dark
+ok   [K] from inland nothing marks the way down
+ok   [K] two layouts
+ok   [K] an inland marker lamp
+ok   [K] an hour at the chandlery for the oil
+ok   [K] the rise, the same dark hour
+ok   [K] the quay end, the same hour
+ok   [K] at the same hour, the inland marker reads as a shape and the sea light still sweeps
+ok   [K] Bree offers When the Bell Is Answered
+ok   [K] a labelled drill
+ok   [K] the harbour response
+ok   [K] the inland response
+ok   [K] Lowdy, shown the board, not named
+ok   [K] drills by appointment; next inspection posted
+ok   [K] the drill repeated
+ok   [K] the drill repeated, inland
+ok   [K] all four done; repeating the drill adds nothing; the marker lamp stands; no base quest started, finished or failed
+ok   [K] after a reload: every saved key, quest and the marker lamp are back
+ok   [all] no page errors
+44/44 checks passed

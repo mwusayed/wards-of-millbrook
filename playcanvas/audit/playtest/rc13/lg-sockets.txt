@@ -1,0 +1,9 @@
+ok   nothing shows before the Charter closes or on the evening it does; the next morning the kitchen knocks
+ok   before the job the bars ring and answer nothing, and the panel gives away nothing you have not seen
+ok   two presses in one tick are one knock; the small bar starts again; a wrong bar drops the pins; all of it in words with the sound off
+ok   the second hint lights the next bar; one, three, two opens the arch for good, at no mana
+ok   empty, 3 and 6 tip and never drop the box; the second hint marks the shoe
+ok   it will not come down on the hound, or on two clicks: held on its way, it runs back up
+     the hound, with the grille up: {"mode":"strike","x":-6.4140599262350015,"z":3.8386463086325664} parcel 0
+ok   docked, saved and loaded twice, it stays docked, answers no lever and pays nothing by itself
+7 passed

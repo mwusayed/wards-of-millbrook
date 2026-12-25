@@ -1,0 +1,15 @@
+640×360: 53 ok, 0 failed so far
+360×640: 106 ok, 0 failed so far
+667×375: 159 ok, 0 failed so far
+375×667: 212 ok, 0 failed so far
+844×390: 265 ok, 0 failed so far
+390×844: 318 ok, 0 failed so far
+915×412: 371 ok, 0 failed so far
+412×915: 424 ok, 0 failed so far
+932×430: 477 ok, 0 failed so far
+430×932: 530 ok, 0 failed so far
+1024×768: 583 ok, 0 failed so far
+768×1024: 636 ok, 0 failed so far
+1180×820: 689 ok, 0 failed so far
+820×1180: 742 ok, 0 failed so far
+742 passed, 0 failed

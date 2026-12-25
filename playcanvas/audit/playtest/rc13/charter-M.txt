@@ -1,0 +1,41 @@
+ok   [M] M01: the receipt
+ok   [M] M01: the notice
+ok   [M] M01: registered
+ok   [M] M01: kept at home
+ok   [M] Maren offers The Quiet Room
+ok   [M] E outside the chapel picks the board
+ok   [M] the old bundled terms are read
+ok   [M] E behind the chapel picks the quiet room door
+ok   [M] the voice asks only for quiet, declines blessings and draughts, and gives no name
+ok   [M] Maren separates the quiet from the care
+ok   [M] the preview changes nothing
+ok   [M] a reversible quiet-room visit, nothing else implied
+ok   [M] Maren offers The Bell and the Bed
+ok   [M] the bell users' notes on the board
+ok   [M] Tomlin passes on his lodgers' notes
+ok   [M] nobody's room is entered: the lodgers speak through Tomlin's board
+ok   [M] a knotted cord
+ok   [M] a sand-glass
+ok   [M] personal reminders; the bell by day only
+ok   [M] Maren offers A Gift with Conditions
+ok   [M] E inside the door picks the donation desk, not the flame
+ok   [M] the condition is read in plain words
+ok   [M] Sera's lawful supply
+ok   [M] a reply left for the donor
+ok   [M] accepting waits for the donor's own answer
+ok   [M] the donor's answer at the desk
+ok   [M] the donor accepts an audit with no names, in their own words
+ok   [M] the box, under a no-names audit
+ok   [M] Maren offers The Door Left Open
+ok   [M] the summary the resident agreed to share
+ok   [M] only the agreed summary is shown
+ok   [M] Yara drafts a plain refusal
+ok   [M] in the rehearsal, the player declines
+ok   [M] the refusal is accepted and the rehearsal counts as done
+ok   [M] an independent reviewer on request
+ok   [M] all four done; four later consequences; the signs, the note by the door and the kept box are out
+ok   [M] the board, later
+ok   [M] the board now carries both signs and the complaints route
+ok   [M] after a reload: every saved key and quest is back
+ok   [all] no page errors
+40/40 checks passed

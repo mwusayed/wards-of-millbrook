@@ -1,0 +1,18 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+ok   0.11.0 opens on its title with a Quit button, and can keep saves
+ok   no internet, no other window, and the page has no access to the computer
+ok   F11 fills the screen (1600x900) and Alt+Enter brings the window back (1600x881)
+ok   Ctrl+W, Ctrl+R, F5 and the like do nothing
+     in play {"day":1,"min":1860,"crowns":40,"auto":8641}
+ok   a new game starts
+ok   Quit in the pause menu asks, and Keep playing keeps playing: Save before you go? It is day 1, 07:00.
+ok   the window's X, Save and quit: it saves and the program ends
+ok   opened again, Continue brings the same game back
+ok   Save to a file writes to Downloads, never over an older file, and Bring in a file reads it: wards-of-millbrook-saves-2026-12-25 (2).json, wards-of-millbrook-saves-2026-12-25.json
+ok   Settings says where the saves are, and asks no browser for anything
+ok   minimising the window saves the game
+ok   a second copy closes itself and leaves the first alone
+ok   Quit without saving quits, and Quit on the title does not ask
+ok   what was not saved is not there, and what was saved is
+14 passed
+X connection to :99 broken (explicit kill or server shutdown).

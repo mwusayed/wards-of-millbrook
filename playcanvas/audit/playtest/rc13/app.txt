@@ -1,0 +1,31 @@
+ok   it opens from a sub-folder, through a network that dropped twice on the way
+ok   the loading page is gone
+ok   and is kept for playing without a network
+ok   the manifest has a name, a start, a full-screen display and icons of the sizes it says
+ok   the browser finds nothing against installing it
+ok   with no network at all it opens again
+ok   and plays, from the save it had
+ok   it can save with no network
+ok   a half-finished upload is refused: the kept version goes on
+ok   the next opening still plays the kept version
+ok   and says a new one is ready, on the title
+ok   it does not change over by itself
+ok   "Save and restart" saves, and opens the new version
+ok   with the game as it was
+ok   only the new version's files are kept
+ok   saves go out to a file named for the day
+ok   the settings card says what is true
+ok   another browser has no saves, and its title offers to bring one in
+ok   a file that is not a save says so
+ok   the saves in the file are shown before anything is written
+ok   one button writes one
+ok   and the title says Continue
+ok   which opens that very game
+ok   while you are playing, the autosave is not offered as a place
+ok   a slot in use asks twice
+ok   and what was there is kept aside
+ok   graphics taken away: told, saved, and the clock stands still
+ok   they come back: the game is there, paused
+ok   and drawn (the picture has a town in it, not one colour)
+ok   no error on any page
+30 passed, 0 failed

@@ -1,0 +1,40 @@
+ok   [E] each East object's standing spot can be walked to from Ashford high street
+ok   [E] M01: the receipt
+ok   [E] M01: the notice
+ok   [E] M01: registered
+ok   [E] M01: kept at home
+ok   [E] Greta offers The Upstream Mark
+ok   [E] E at the leat head picks the new gauge
+ok   [E] the new gauge reads from a new post; alone it settles nothing
+ok   [E] the old mounting, read from the rubbing
+ok   [E] Harl: two buckets, twenty years
+ok   [E] Greta: four tubs, now two
+ok   [E] Lira, in Millbrook: not comparable
+ok   [E] suspended pending a joint measurement
+ok   [E] Tam offers A Channel for Two
+ok   [E] E in the lane picks the grating
+ok   [E] the culvert is silted, seen from public ground
+ok   [E] Corwin: Tuesday, range cold, or the lane
+ok   [E] the sluice shut and tagged
+ok   [E] the long public route
+ok   [E] the culvert after two days
+ok   [E] the same blockage cleared without anybody's yard
+ok   [E] Garrow offers The Share Nobody Drank
+ok   [E] Tam: not a drop
+ok   [E] E at the Hall front picks the allocation board
+ok   [E] the trial posted
+ok   [E] the trial day recorded
+ok   [E] nobody went below a minimum in the trial
+ok   [E] households first
+ok   [E] Lira offers When the Water Returns
+ok   [E] a full cycle read
+ok   [E] Edda agrees, paid
+ok   [E] Tam agrees as backup
+ok   [E] a paid keeper, a backup, an appeal
+ok   [E] the finished board
+ok   [E] all four done and shown; keeper and appeal posted; no base quest started, finished or failed
+[E] over six days, besides the quests: no item changed ; crowns 176 → 176
+[E] base quests that differ: [["eq1",{"stage":0,"state":"active","startDay":10,"doneDay":0},{"stage":1,"state":"active","startDay":10,"doneDay":0}]]
+ok   [E] after a reload: every saved key and quest is back
+ok   [all] no page errors
+37/37 checks passed

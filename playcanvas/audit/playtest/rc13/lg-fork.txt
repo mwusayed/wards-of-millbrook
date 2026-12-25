@@ -1,0 +1,9 @@
+ok   with no fork, B says so and leaves your hand as it was
+ok   Sounding pays once as it lands, finds what is in the open, and teaches nothing the second time
+ok   too little mana, reload and holster do no harm; putting the fork away gives back the same slot, drawn or holstered
+ok   a dodge or a menu while the fork is drawn back lets go; nothing is spent
+ok   first person: Haul takes the ring you aim at, spends once and arrives; off the ring, far from the end or blocked, it says why and is free
+ok   third person: Haul takes the ring you aim at, spends once and arrives; off the ring, far from the end or blocked, it says why and is free
+ok   the borrowed fork sounds the siding and reads the knock out in numbers; away from it, it says no
+ok   a player who already uses B for something keeps it; the fork takes the next free key
+8 passed

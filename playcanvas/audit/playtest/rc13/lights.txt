@@ -1,0 +1,1 @@
+PASS windowGlow {"evening":{"lit":9,"homes":21,"agrees":true},"night":{"lit":4,"agrees":true}} errors []

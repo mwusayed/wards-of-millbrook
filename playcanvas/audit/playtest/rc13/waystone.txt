@@ -1,0 +1,7 @@
+ok   chapel: the first fall wakes you at the waystone, a second one straight after at home, and it ends there {"collapses":2,"woke":["waystone","home"],"dungeon":null,"alive":true}
+ok   chapel: no page errors 
+ok   mill: the first fall wakes you at the waystone, a second one straight after at home, and it ends there {"collapses":2,"woke":["waystone","home"],"dungeon":null,"alive":true}
+ok   mill: no page errors 
+ok   mine: the first fall wakes you at the waystone, a second one straight after at home, and it ends there {"collapses":2,"woke":["waystone","home"],"dungeon":null,"alive":true}
+ok   mine: no page errors 
+all passed

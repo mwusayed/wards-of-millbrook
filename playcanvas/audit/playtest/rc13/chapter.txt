@@ -1,0 +1,37 @@
+ok   844×390: (in the first room)
+ok   844×390: the drawer has the rain fork
+ok   844×390: it comes to hand
+ok   844×390: and the big button says Cast
+ok   844×390: its six techniques are in the ring
+ok   844×390: all on the screen
+ok   844×390: Cast sounds the room, and is paid for
+ok   844×390: the line under the reticle speaks to a thumb
+ok   844×390: Peal is chosen
+ok   844×390: holding the button charges it
+ok   844×390: and letting go strikes
+ok   844×390: the fork goes away again
+ok   844×390: Use goes through a door
+ok   844×390: the map button opens the room's sketch, on the screen
+ok   844×390: leaving the app down here saves the room
+ok   844×390: no error on the page
+ok   390×844: (in the first room)
+ok   390×844: the drawer has the rain fork
+ok   390×844: it comes to hand
+ok   390×844: and the big button says Cast
+ok   390×844: its six techniques are in the ring
+ok   390×844: all on the screen
+ok   390×844: Cast sounds the room, and is paid for
+ok   390×844: the line under the reticle speaks to a thumb
+ok   390×844: Peal is chosen
+ok   390×844: holding the button charges it
+ok   390×844: and letting go strikes
+ok   390×844: the fork goes away again
+ok   390×844: Use goes through a door
+ok   390×844: the map button opens the room's sketch, on the screen
+ok   390×844: leaving the app down here saves the room
+ok   390×844: no error on the page
+ok   Auto Play goes down the mill by itself on a phone
+ok   a thumb takes the body down there too, with nothing held
+ok   and it carries on from there
+ok   no error on the page
+36 passed, 0 failed

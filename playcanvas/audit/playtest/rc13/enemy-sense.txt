@@ -1,0 +1,23 @@
+PASS shotHeard {"shotAt":[100,-84],"firstInvestigate":{"state":"investigate","x":99.64,"z":-108.66,"goal":[100,-84],"tell":"heard","heard":[100,-84]},"states":["investigate"],"ok":true}
+PASS footsteps {"walk":{"distance":5,"states":["idle"],"heard":false,"losEver":false,"path":[[-8.4,0],[-12.2,0],[-16.4,0]],"dbg":[[0,"idle",1,12,false,-4,-5],[1,"idle",1,13,false,-4,-5],[2,"idle",1,13,false,-4,-5],[3,"idle",1,14,false,-4,-5],[4,"idle",2,14,false,-4,-5],[5,"idle",2,15,false,-4,-5],[6,"idle",2,15,false,-4,-5],[7,"idle",2,16,false,-4,-5]]},"run":{"distance":6,"states":["investigate"],"heard":true,"losEver":false,"path":[[-8.7,0],[-15.2,0],[-22.4,0]],"dbg":[[0,"investigate",1,23,false,-4.1,-5.9],[1,"investigate",1,23,false,-4.1,-5.9],[2,"investigate",1,24,false,-4.1,-5.9],[3,"investigate",1,24,f
+PASS behindCover {"sawAt":[19,9],"states":["chase","search","idle"],"last":{"state":"idle","x":9.19,"z":9.01,"goal":null,"tell":null,"heard":null},"nearest":23,"goalOnPlayer":false,"ok":true}
+PASS manyListeners {"near":[true,true,true,true,true,true],"far":[false,false],"passes":190,"ok":true}
+PASS travelBlockedWhileSearched {"msg":"Not with enemies on you.","ok":true}
+PASS reloadMidSearch {"mid":"chase","sameKeys":true,"words":false,"left":0,"ok":true}
+PASS costPerPass {"passes":25,"maxMs":0.1,"meanMs":0.008,"ok":true}
+PASS matchedSense 
+  hound     openSeen 396/396  hideAfterContact 372/12  shotBehindCover 0/384
+  raider    openSeen 522/522  hideAfterContact 450/0  shotBehindCover 432/504
+  shade     openSeen 210/210  hideAfterContact 42/0  shotBehindCover 168/196
+  drowned   openSeen 391/391  hideAfterContact 323/0  shotBehindCover 0/0
+  imp       openSeen 198/198  hideAfterContact 198/180  shotBehindCover 171/198
+  wolf      openSeen 390/390  hideAfterContact 370/360  shotBehindCover 350/350
+  boar      openSeen 408/408  hideAfterContact 384/24  shotBehindCover 336/288
+  bandit    openSeen 135/150  hideAfterContact 75/120  shotBehindCover 105/105
+  hollow    openSeen 440/420  hideAfterContact 340/0  shotBehindCover 0/0
+  wight     openSeen 462/462  hideAfterContact 0/0  shotBehindCover 0/0
+  wisp      openSeen 16/16  hideAfterContact 0/0  shotBehindCover 0/16
+  crab      openSeen 153/153  hideAfterContact 36/0  shotBehindCover 99/171
+  smuggler  openSeen 493/493  hideAfterContact 425/0  shotBehindCover 0/459
+  pistoleer openSeen 162/198  hideAfterContact 126/144  shotBehindCover 0/108
+8 passed, 0 failed

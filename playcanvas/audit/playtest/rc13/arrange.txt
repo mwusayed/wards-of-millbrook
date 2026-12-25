@@ -1,0 +1,64 @@
+ok   sideways: Move the buttons: no panel in the way, a bar with Done
+ok   sideways: the world waits while you do it
+ok   sideways: a button goes where the finger takes it
+ok   sideways: and does nothing on the way
+ok   sideways: it cannot be dragged off the screen
+ok   sideways: interrupted half way, that button goes back
+ok   sideways: Done: the pause menu
+ok   sideways: and nothing was stored up
+ok   sideways: it fires from its new place
+ok   sideways: and not from the old one
+ok   sideways: kept with the settings, for this way of holding it only
+ok   sideways: and there after a reload
+ok   sideways: Put them back does
+ok   sideways: a mouse taken up in the middle ends it
+ok   sideways: (the mouse was taken up)
+ok   sideways: no error on the page
+ok   upright: Move the buttons: no panel in the way, a bar with Done
+ok   upright: the world waits while you do it
+ok   upright: a button goes where the finger takes it
+ok   upright: and does nothing on the way
+ok   upright: it cannot be dragged off the screen
+ok   upright: interrupted half way, that button goes back
+ok   upright: Done: the pause menu
+ok   upright: and nothing was stored up
+ok   upright: it fires from its new place
+ok   upright: and not from the old one
+ok   upright: kept with the settings, for this way of holding it only
+ok   upright: and there after a reload
+ok   upright: Put them back does
+ok   upright: a mouse taken up in the middle ends it
+ok   upright: (the mouse was taken up)
+ok   upright: no error on the page
+ok   640×360, right hand: every button can be taken hold of, and the bar covers none
+ok   640×360, left hand: every button can be taken hold of, and the bar covers none
+ok   360×640, right hand: every button can be taken hold of, and the bar covers none
+ok   360×640, left hand: every button can be taken hold of, and the bar covers none
+ok   667×375, right hand: every button can be taken hold of, and the bar covers none
+ok   667×375, left hand: every button can be taken hold of, and the bar covers none
+ok   375×667, right hand: every button can be taken hold of, and the bar covers none
+ok   375×667, left hand: every button can be taken hold of, and the bar covers none
+ok   844×390, right hand: every button can be taken hold of, and the bar covers none
+ok   844×390, left hand: every button can be taken hold of, and the bar covers none
+ok   390×844, right hand: every button can be taken hold of, and the bar covers none
+ok   390×844, left hand: every button can be taken hold of, and the bar covers none
+ok   915×412, right hand: every button can be taken hold of, and the bar covers none
+ok   915×412, left hand: every button can be taken hold of, and the bar covers none
+ok   412×915, right hand: every button can be taken hold of, and the bar covers none
+ok   412×915, left hand: every button can be taken hold of, and the bar covers none
+ok   932×430, right hand: every button can be taken hold of, and the bar covers none
+ok   932×430, left hand: every button can be taken hold of, and the bar covers none
+ok   430×932, right hand: every button can be taken hold of, and the bar covers none
+ok   430×932, left hand: every button can be taken hold of, and the bar covers none
+ok   1024×768, right hand: every button can be taken hold of, and the bar covers none
+ok   1024×768, left hand: every button can be taken hold of, and the bar covers none
+ok   768×1024, right hand: every button can be taken hold of, and the bar covers none
+ok   768×1024, left hand: every button can be taken hold of, and the bar covers none
+ok   1180×820, right hand: every button can be taken hold of, and the bar covers none
+ok   1180×820, left hand: every button can be taken hold of, and the bar covers none
+ok   820×1180, right hand: every button can be taken hold of, and the bar covers none
+ok   820×1180, left hand: every button can be taken hold of, and the bar covers none
+ok   Auto Play waits while the buttons are moved, and does not think the way is blocked
+ok   and goes on afterwards
+ok   no error on the page
+63 passed, 0 failed

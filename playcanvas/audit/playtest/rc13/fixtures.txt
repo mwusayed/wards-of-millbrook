@@ -1,0 +1,6 @@
+PASS oldSave {"crowns":123,"debt":240,"still":true}
+PASS corruptMemory {"v":2,"sessions":1,"saveReadable":true,"hadSave":true}
+PASS debtDue {"ok":true,"at":11.599999999831198,"log":["Paid 60 crowns toward the debt","The Counting House counter → Leave","Working a ledger shift for Brannic (30 crowns in hand)","Brannic's desk → Take a shift"]}
+PASS dungeonPrep {"ok":true,"at":335.29999999992606,"log":["Fighting a hound","◆ Find the cellar hatch by the ruined mill, south-west in the Vale","Fighting a hound","Pull the lever that lifts the flooded gate"],"rounds":42,"bandages":2,"dungeon":"mill"}
+PASS gate {"ok":true,"at":109.66666666656874,"log":["◆ Hold the South Gate (wave 3 of 3)","Fighting a raider","Late: going to bed","Needs the privy"]}
+5 passed, 0 failed

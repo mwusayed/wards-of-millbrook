@@ -1,0 +1,7 @@
+     Z1  > Z1 lg_lg02:0 > Z1 lg_lg02:1 > Z1 lg_lg02:2 > Z1 lg_lg02:3 > Z1 lg_lg03:0 > Z2 lg_lg03:0 > Z2 lg_lg03:1 > Z2 lg_lg03:2 > Z2 lg_lg03:3 > Z2 lg_lg04:0 > Z1 lg_lg04:0 > Z3 lg_lg04:0 > Z3 lg_lg04:1 > Z3 lg_lg04:2 > Z3 lg_lg04:3 > Z3 lg_lg05:0 > Z4 lg_lg05:0 > Z4 lg_lg05:1 > Z4 lg_lg05:2 > Z4 lg_lg05:3
+     Z4 lg_lg06:0 > Z5 lg_lg06:0 > Z5 lg_lg06:1 > Z5 lg_lg06:2 > Z5 lg_lg06:3 > Z5 lg_lg07:0 > Z6 lg_lg07:0 > Z6 lg_lg07:1 > Z6 lg_lg07:2 > Z6 lg_lg07:3 > Z6 lg_lg08:0 > Z6 lg_lg08:1 > Z6 lg_lg08:2 > Z7 lg_lg08:2 > Z7 lg_lg09:0 > Z7 lg_lg09:1 > Z7 lg_lg09:2 > Z7 lg_lg09:3
+     Z7 lg_lg10:0 > Z6 lg_lg10:0 > Z1 lg_lg10:0 > Z2 lg_lg10:0 > Z2 lg_lg10:1 > Z1 lg_lg10:1 > Z1 lg_lg10:2 > Z0 lg_lg10:2 > Z0 lg_lg10:3 > Z0 
+ok   Auto Play goes from the siding to the ending by hand, strikes nobody, and stops twice, in words, for the two choices that are yours
+ok   from the first knock: cup, rope, fork and the three bars, on foot across the town; taking over leaves no key down
+ok   another mode, or a badly hurt body, is handed back in words
+3 passed

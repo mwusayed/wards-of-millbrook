@@ -1,0 +1,9 @@
+     quiet LG03 (hp 100, mana 90, room Z2, 8:49)
+     quiet LG04 (hp 88, mana 88, room Z3, 9:33)
+     quiet LG05 (hp 92, mana 87, room Z4, 9:51)
+     quiet LG06 (hp 100, mana 85, room Z5, 10:23)
+     quiet LG07 (hp 100, mana 82, room Z6, 11:09)
+     quiet LG08 (hp 100, mana 80, room Z7, 11:40)
+     quiet LG09 (hp 100, mana 77, room Z7, 12:28)
+ok   quiet: Chalk Landing to the kitchen cup on foot, Orchard; {"crowns":248,"foes":{"lg:foe:Z1:H1":2,"lg:foe:Z2:H2":2,"lg:foe:Z2:H1":2,"lg:foe:Z3:H3a":2,"lg:foe:Z3:H3b":2,"lg:foe:Z4:H4":2,"lg:foe:Z4:H1":2,"lg:foe:Z5:H7":2,"lg:foe:Z6:H5":2,"lg:foe:Z6:H1":2,"lg:foe:Z6:H6":2},"falls":0,"minutes":0.8,"hits":1}
+1 passed

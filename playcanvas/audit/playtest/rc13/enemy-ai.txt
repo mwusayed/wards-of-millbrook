@@ -1,0 +1,7 @@
+PASS callOutOfSight {"off":{"aStates":"windup","bStates":["idle"],"firstInv":null,"bLosEver":false},"on":{"aStates":"windup","bStates":["idle","investigate"],"firstInv":{"goal":[0,0],"losBefore":false},"bLosEver":false},"ok":true}
+PASS fearRetreat {"off":{"states":["alert","chase","windup","strike","recover"],"windup":true,"fleeing":false,"retreated":false,"hpGain":0,"home":28.3},"on":{"states":["return","idle"],"windup":false,"fleeing":true,"retreated":true,"hpGain":0,"home":0.1},"ok":true}
+PASS undeadNoFear {"fleeing":false,"state":"strike","ok":true}
+PASS coverBandit {"off":{"tookCover":false,"windups":3,"hiddenWindup":0,"coverPt":null},"on":{"tookCover":true,"windups":2,"hiddenWindup":0,"coverPt":[-4.3,-11.79]},"ok":true}
+PASS killAfterRetreatPaysOnce {"retreated":true,"kills":1,"crownDelta":0,"ok":true}
+PASS packRoles {"ok":true,"maxPress":1,"maxFlank":2,"flankSeen":true,"bad":2,"flankTicks":290,"hurt":15}
+6 passed, 0 failed

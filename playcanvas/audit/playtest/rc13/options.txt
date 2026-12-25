@@ -1,0 +1,37 @@
+ok   How solid the buttons look
+ok   Names under the buttons
+ok   Clearer edges
+ok   How solid the HUD looks: what is always there fades, and never what a fight or a quest is telling you
+ok   and Clearer edges makes it solid whatever was chosen
+ok   Dead zone: a small push is nothing with a large one, and something with a small one
+ok   Run: past the ring, or whenever the stick is at its edge
+ok   Turning speed
+ok   Turning speed while the thumb is on Attack
+ok   Lock-on button: shown, or hidden
+ok   Holding Attack keeps a gun firing, or does not
+ok   Climb a ledge by walking into it, or stay on the ground
+ok   A tick of vibration on each press, or none
+ok   Keep the screen on: never, whenever I play, or while Auto Play plays
+ok   More opens, each button a thumb high and named
+ok   Eat eats a loaf
+ok   and the drawer stays open for another
+ok   a lantern bought puts its button there
+ok   Lantern lights it and puts it out
+ok   Holster and Draw
+ok   View goes over the shoulder and back
+ok   Keep walking walks with no thumb down, and stops
+ok   and a pull on the stick ends it
+ok   Level view levels it
+ok   Always run, and not
+ok   Restore all defaults puts the buttons back too: hand, size and place
+ok   no error on the page
+ok   a phone set to less motion: no bob, shake or kick from the first start
+ok   and your own choice is kept after that
+ok   any other phone: as it always was
+ok   Fill the screen on, hold it sideways on
+ok   and play has begun
+ok   Fill the screen on, hold it sideways off
+ok   and play has begun
+ok   Fill the screen off, hold it sideways on
+ok   and play has begun
+36 passed, 0 failed

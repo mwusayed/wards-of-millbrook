@@ -1,0 +1,45 @@
+ok   [F] each Fenn object's standing spot can be walked to from the square
+ok   [F] M01: the receipt
+ok   [F] M01: the notice
+ok   [F] M01: registered
+ok   [F] M01: kept at home
+ok   [F] Fenn offers The Supper Nobody Counted
+ok   [F] Fenn has his lure back in this save: the slate credits a hare
+ok   [F] E on the west wall picks the crew's slate
+ok   [F] the slate: bread and nails paid, "Fenn: one hare", nothing about who cooked
+ok   [F] Bram: the stew was never written down
+ok   [F] E picks the food crate, not the slate
+ok   [F] the crate: his pot and three strokes; nothing in it is food, and nothing is eaten
+ok   [F] Fenn: the hours, not the hare
+ok   [F] paid work, priced before the fire
+ok   [F] one ration from the next supper, once
+ok   [F] Fenn offers Tracks Around the Trap
+ok   [F] E in the gate yard picks the split crate
+ok   [F] the peg sheared, drag grooves, fox prints round the crate and none under it
+ok   [F] the Watch board: the gate's entry
+ok   [F] the crate split unloading at 19:10, before any night visitor
+ok   [F] the joint shown failing, safely
+ok   [F] the demonstration needs no lifting and nobody under it
+ok   [F] mend the crates; leave the fox alone
+ok   [F] four crowns for the report, and no kill
+ok   [F] Fenn offers A Favor with a Price
+ok   [F] sera agrees to have the request written
+ok   [F] petch agrees to have the request written
+ok   [F] maren agrees to have the request written
+ok   [F] Brannic times them from the work book
+ok   [F] three hours twenty a day, a third of a working day
+ok   [F] the favor rota, with his right to say no
+ok   [F] the contract board shows his rule
+ok   [F] the board says Fenn can say no; the bounty is down
+ok   [F] Fenn offers The Hunt He Declined
+ok   [F] E by his door picks the slate (nobody goes in)
+ok   [F] the riders' letter: the beat across the Drowned Road, nothing about the hurt
+ok   [F] Renn: inside the week; a reserve consents
+ok   [F] asked to choose for him, Fenn declines
+ok   [F] the plans are laid out and Fenn picks
+ok   [F] Fenn puts the hunt off four days, with notice
+ok   [F] the Watch board says who walked the ditch
+ok   [F] all four done and shown once; the slate line, iron-pegged crates and his rule are out; still no kill
+ok   [F] after a reload: every saved key, quest and the new crates are back
+ok   [all] no page errors
+44/44 checks passed

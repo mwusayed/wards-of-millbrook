@@ -1,0 +1,116 @@
+ok   behindSmithy (2s) checks [true,true,true,true,true,true,true]
+     off hound:g57 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":1,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  hound:g0R[routed/clear] hurt 384 cost {"routeMsMax":1.9,"searchesMax":1,"buildMs":[],"grids":1,"searches":3,"searchMsMax":1.8,"expandMax":1944,"slowest":[[1.8,1944,"ok"],[0.5,781,"ok"],[0.2,124,"ok"]]}
+ok   homeRefuge (3s) checks [true,true,true,true,true]
+     off hound:g0RZ831 hound:g0RZ824 hound:g0RZ830 hound:g84 raider:g73 raider:g73 hurt 1692 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":1,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  hound:g0[unreachable/queued] hound:g0[unreachable/queued] hound:g0[queued/unreachable] hound:g0[queued/unreachable] raider:g0[queued/unreachable] raider:g0[queued/unreachable] hurt 0 cost {"routeMsMax":0.6,"searchesMax":1,"buildMs":[12.2,4.3],"grids":3,"searches":556,"searchMsMax":0.2,"expandMax":0,"slowest":[[0.2,0,"no-route"],[0.2,0,"no-route"],[0.1,0,"no-route"]]}
+ok   gateWave (3s) checks [true,true,true,true,true,true]
+     off raider:g52 raider:g0R raider:g0R shade:g5 shade:g1 shade:g0R hound:g54 hound:g46 hurt 986 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":3,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  raider:g0R[routed/clear] raider:g0R[routed/clear] raider:g0R[clear] shade:g0R[clear/queued/routed] shade:g0R[queued/routed] shade:g1R[queued/routed/out-of-area] hound:g0R[queued/routed/clear] hound:g0R[queued/routed/clear] hurt 2438 cost {"routeMsMax":5,"searchesMax":1,"buildMs":[],"grids":3,"searches":64,"searchMsMax":5,"expandMax":5861,"slowest":[[5,2029,"ok"],[3.8,5861,"ok"],[3.1,3330,"ok"]]}
+ok   millGateShut (0s) checks [true,true,true,true,true]
+     off hound:g38 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":3,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  hound:g0[unreachable] hurt 0 cost {"routeMsMax":0.1,"searchesMax":1,"buildMs":[3.7],"grids":1,"searches":21,"searchMsMax":0.1,"expandMax":0,"slowest":[[0.1,0,"no-route"],[0.1,0,"no-route"],[0.1,0,"no-route"]]}
+ok   mineCorridor (1s) checks [true,true,true,true,true]
+     hollow pair {"P":[334,-306],"S":[326.6089637399097,-302.93853254107927],"d":8,"route":16.6}
+     off hollow:g51 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":0,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  hollow:g0R[routed/clear] hurt 420 cost {"routeMsMax":0.4,"searchesMax":1,"buildMs":[3.8],"grids":1,"searches":5,"searchMsMax":0.4,"expandMax":778,"slowest":[[0.4,778,"ok"],[0.2,416,"ok"],[0.1,159,"ok"]]}
+ok   chapelAisle (1s) checks [true,true,true,true,true]
+     drowned pair {"P":[164,-303],"S":[164,-311],"d":8,"route":11}
+     off drowned:g59 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":2,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  drowned:g0R[routed/clear] hurt 391 cost {"routeMsMax":0.2,"searchesMax":1,"buildMs":[2.9],"grids":3,"searches":3,"searchMsMax":0.2,"expandMax":238,"slowest":[[0.2,238,"ok"],[0.1,116,"ok"],[0,70,"ok"]]}
+ok   barrowAnte (1s) checks [true,true,true,true,true]
+     wight pair {"P":[-175.05025253169416,-337.0502525316942],"S":[-175.05025253169416,-323.0502525316942],"d":14,"route":20.2}
+     off wight:g59 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":4,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  wight:g0R[routed] hurt 440 cost {"routeMsMax":1.1,"searchesMax":1,"buildMs":[5.4],"grids":5,"searches":7,"searchMsMax":1.1,"expandMax":707,"slowest":[[1.1,412,"ok"],[0.5,707,"ok"],[0.4,535,"ok"]]}
+ok   coastCove (2s) checks [true,true,true,true,true,true,true,true,true]
+     smuggler pair {"P":[-91.53073372946037,365.6955181300452],"S":[-88.46926627053965,373.08655439013546],"d":8,"route":10.8}
+     off smuggler:g59 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":6,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  smuggler:g0R[routed] hurt 493 cost {"routeMsMax":0.7,"searchesMax":1,"buildMs":[4],"grids":7,"searches":2,"searchMsMax":0.7,"expandMax":458,"slowest":[[0.7,458,"ok"],[0,124,"ok"]]}
+     pistoleer pair {"P":[-91.53073372946037,365.6955181300452],"S":[-88.46926627053965,373.08655439013546],"d":8,"route":10.8}
+     off pistoleer:g0R hurt 144 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":7,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  pistoleer:g0R[routed/clear/queued] hurt 126 cost {"routeMsMax":0.3,"searchesMax":1,"buildMs":[],"grids":7,"searches":21,"searchMsMax":0.3,"expandMax":532,"slowest":[[0.3,532,"ok"],[0.3,194,"ok"],[0.2,148,"ok"]]}
+ok   eastFold (2s) checks [true,true,true,true,true,true,true,true,true]
+     wolf pair {"P":[131,-18],"S":[117,-18],"d":14,"route":27.4}
+     off wolf:g60 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":8,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  wolf:g0R[routed/clear] hurt 380 cost {"routeMsMax":0.7,"searchesMax":1,"buildMs":[],"grids":8,"searches":2,"searchMsMax":0.7,"expandMax":974,"slowest":[[0.7,974,"ok"],[0.3,442,"ok"]]}
+     boar pair {"P":[131,-18],"S":[117,-18],"d":14,"route":27.5}
+     off boar:g60 hurt 0 cost {"routeMsMax":0.1,"searchesMax":0,"buildMs":[],"grids":8,"searches":0,"searchMsMax":0,"expandMax":0,"slowest":[]}
+     on  boar:g0R[routed/clear] hurt 384 cost {"routeMsMax":0.6,"searchesMax":1,"buildMs":[],"grids":8,"searches":3,"searchMsMax":0.6,"expandMax":914,"slowest":[[0.6,914,"ok"],[0.5,776,"ok"],[0.2,151,"ok"]]}
+ok   matched (116s) checks [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]
+     hound     open passive off: dealt 396 hurt 396 kill - sight 0/60s windups 44 shots 0 grind 0 R | on: dealt 396 hurt 396 kill - sight 0/60s windups 44 shots 0 grind 0 R
+     hound     open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0
+     hound     hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 396 hurt 396 kill - sight 0.8/59.2s windups 44 shots 0 grind 0 R
+     hound     hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 1.3 sight 0.8/0.6s windups 0 shots 2 grind 0
+     raider    open passive off: dealt 522 hurt 522 kill - sight 0/60s windups 58 shots 0 grind 0 R | on: dealt 522 hurt 522 kill - sight 0/60s windups 58 shots 0 grind 0 R
+     raider    open fight   off: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0 | on: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0
+     raider    hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 522 hurt 522 kill - sight 1.1/58.9s windups 29 shots 0 grind 0 R
+     raider    hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 2.1 sight 1.1/1.1s windups 0 shots 3 grind 0
+     shade     open passive off: dealt 210 hurt 210 kill - sight 0/60s windups 30 shots 0 grind 1 R | on: dealt 210 hurt 210 kill - sight 0/60s windups 30 shots 0 grind 1 R
+     shade     open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R
+     shade     hard passive off: dealt 56 hurt 56 kill - sight 2.4/13.3s windups 6 shots 0 grind 5 R | on: dealt 210 hurt 210 kill - sight 1.5/56.1s windups 18 shots 0 grind 0 R
+     shade     hard fight   off: dealt 0 hurt 0 kill 15.4 sight 14.9/0.6s windups 0 shots 2 grind 3 R | on: dealt 0 hurt 0 kill 2.5 sight 1.5/1.1s windups 0 shots 3 grind 0 R
+     drowned   open passive off: dealt 391 hurt 391 kill - sight 0/60s windups 31 shots 0 grind 0 R | on: dealt 391 hurt 391 kill - sight 0/60s windups 31 shots 0 grind 0 R
+     drowned   open fight   off: dealt 0 hurt 0 kill 1.5 sight 0/1.6s windups 0 shots 4 grind 0 | on: dealt 0 hurt 0 kill 1.5 sight 0/1.6s windups 0 shots 4 grind 0
+     drowned   hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 391 hurt 391 kill - sight 1.9/58.1s windups 30 shots 0 grind 0 R
+     drowned   hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 3.4 sight 1.9/1.6s windups 0 shots 4 grind 0
+     imp       open passive off: dealt 189 hurt 189 kill - sight 0/56.3s windups 29 shots 0 grind 3 R | on: dealt 198 hurt 198 kill - sight 0/57.8s windups 30 shots 0 grind 0 R
+     imp       open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R
+     imp       hard passive off: dealt 189 hurt 189 kill - sight 2.4/44.6s windups 28 shots 0 grind 0 R | on: dealt 207 hurt 207 kill - sight 0.9/54s windups 30 shots 0 grind 0 R
+     imp       hard fight   off: dealt 0 hurt 0 kill 7.1 sight 6.6/0.6s windups 0 shots 2 grind 3 R | on: dealt 9 hurt 9 kill 1.9 sight 0.9/1.1s windups 1 shots 3 grind 0 R
+     wolf      open passive off: dealt 390 hurt 390 kill - sight 0/60s windups 39 shots 0 grind 0 R | on: dealt 390 hurt 390 kill - sight 0/60s windups 39 shots 0 grind 0 R
+     wolf      open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0
+     wolf      hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 380 hurt 380 kill - sight 1.8/58.2s windups 38 shots 0 grind 0 R
+     wolf      hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 2.3 sight 1.8/0.6s windups 0 shots 2 grind 0
+     boar      open passive off: dealt 408 hurt 408 kill - sight 0/60s windups 23 shots 0 grind 0 R | on: dealt 408 hurt 408 kill - sight 0/60s windups 23 shots 0 grind 0 R
+     boar      open fight   off: dealt 0 hurt 0 kill 2.5 sight 0/2.6s windups 0 shots 6 grind 0 | on: dealt 0 hurt 0 kill 2.5 sight 0/2.6s windups 0 shots 6 grind 0
+     boar      hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 384 hurt 384 kill - sight 2.5/57.5s windups 21 shots 0 grind 0 R
+     boar      hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 5 sight 2.5/2.6s windups 0 shots 6 grind 0
+     bandit    open passive off: dealt 165 hurt 165 kill - sight 0/56.8s windups 14 shots 0 grind 0 R | on: dealt 120 hurt 120 kill - sight 0/39.4s windups 10 shots 0 grind 1 R
+     bandit    open fight   off: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0 R | on: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0 R
+     bandit    hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 6 R | on: dealt 105 hurt 105 kill - sight 0.7/31.7s windups 10 shots 0 grind 1 R
+     bandit    hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 15 R | on: dealt 0 hurt 0 kill 12.5 sight 0.7/0.7s windups 0 shots 3 grind 3 R
+     hollow    open passive off: dealt 440 hurt 440 kill - sight 0/60s windups 22 shots 0 grind 0 R | on: dealt 440 hurt 440 kill - sight 0/60s windups 22 shots 0 grind 0 R
+     hollow    open fight   off: dealt 0 hurt 0 kill 2 sight 0/2.1s windups 0 shots 5 grind 0 | on: dealt 0 hurt 0 kill 2 sight 0/2.1s windups 0 shots 5 grind 0
+     hollow    hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 51 | on: dealt 420 hurt 420 kill - sight 4/56s windups 21 shots 0 grind 0 R
+     hollow    hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 111 | on: dealt 0 hurt 0 kill 6 sight 4/2.1s windups 0 shots 5 grind 0
+     wight     open passive off: dealt 462 hurt 462 kill - sight 0/60s windups 21 shots 0 grind 0 R | on: dealt 462 hurt 462 kill - sight 0/60s windups 21 shots 0 grind 0 R
+     wight     open fight   off: dealt 0 hurt 0 kill 4.8 sight 0/4.9s windups 0 shots 7 grind 0 | on: dealt 0 hurt 0 kill 4.8 sight 0/4.9s windups 0 shots 7 grind 0
+     wight     hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 440 hurt 440 kill - sight 4/56s windups 20 shots 0 grind 0 R
+     wight     hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 8.8 sight 4/4.9s windups 0 shots 7 grind 0 R
+     wisp      open passive off: dealt 16 hurt 16 kill 4.1 sight 0/4.2s windups 1 shots 0 grind 0 R | on: dealt 16 hurt 16 kill 4.1 sight 0/4.2s windups 1 shots 0 grind 0 R
+     wisp      open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0
+     wisp      hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 0 | on: dealt 16 hurt 16 kill 7.1 sight 2.9/3.9s windups 1 shots 0 grind 0 R
+     wisp      hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 1 | on: dealt 0 hurt 0 kill 3.4 sight 2.9/0.6s windups 0 shots 2 grind 0
+     crab      open passive off: dealt 180 hurt 180 kill - sight 0/60s windups 25 shots 0 grind 0 R | on: dealt 180 hurt 180 kill - sight 0/60s windups 25 shots 0 grind 0 R
+     crab      open fight   off: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0 | on: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0
+     crab      hard passive off: dealt 144 hurt 144 kill - sight 4.4/55.6s windups 22 shots 0 grind 1 R | on: dealt 180 hurt 180 kill - sight 1.4/58.6s windups 27 shots 0 grind 0 R
+     crab      hard fight   off: dealt 0 hurt 0 kill 5.9 sight 4.4/1.6s windups 0 shots 4 grind 0 | on: dealt 0 hurt 0 kill 2.4 sight 1.4/1.1s windups 0 shots 3 grind 0
+     smuggler  open passive off: dealt 493 hurt 493 kill - sight 0/60s windups 29 shots 0 grind 0 R | on: dealt 493 hurt 493 kill - sight 0/60s windups 29 shots 0 grind 0 R
+     smuggler  open fight   off: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0 | on: dealt 0 hurt 0 kill 1 sight 0/1.1s windups 0 shots 3 grind 0
+     smuggler  hard passive off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 59 | on: dealt 476 hurt 476 kill - sight 2.8/57.2s windups 58 shots 0 grind 0 R
+     smuggler  hard fight   off: dealt 0 hurt 0 kill - sight -/0s windups 0 shots 0 grind 119 | on: dealt 0 hurt 0 kill 4.3 sight 2.8/1.6s windups 0 shots 4 grind 0
+     pistoleer open passive off: dealt 198 hurt 198 kill - sight 0/60s windups 15 shots 0 grind 0 R | on: dealt 198 hurt 198 kill - sight 0/60s windups 15 shots 0 grind 1 R
+     pistoleer open fight   off: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R | on: dealt 0 hurt 0 kill 0.5 sight 0/0.6s windups 0 shots 2 grind 0 R
+     pistoleer hard passive off: dealt 90 hurt 90 kill - sight 6.1/38.6s windups 8 shots 0 grind 1 R | on: dealt 108 hurt 108 kill - sight 3/48.1s windups 8 shots 0 grind 0 R
+     pistoleer hard fight   off: dealt 0 hurt 0 kill 3.6 sight 3.1/0.6s windups 0 shots 2 grind 0 R | on: dealt 0 hurt 0 kill 3.6 sight 3.1/0.6s windups 0 shots 2 grind 0 R
+     verdict {
+      "hound": "on: 396 dealt behind cover vs 396 in the open (source 0)",
+      "raider": "on: 522 dealt behind cover vs 522 in the open (source 0)",
+      "shade": "on: 210 dealt behind cover vs 210 in the open (source 56)",
+      "drowned": "on: 391 dealt behind cover vs 391 in the open (source 0)",
+      "imp": "on: 207 dealt behind cover vs 198 in the open (source 189)",
+      "wolf": "on: 380 dealt behind cover vs 390 in the open (source 0)",
+      "boar": "on: 384 dealt behind cover vs 408 in the open (source 0)",
+      "bandit": "on: 105 dealt behind cover vs 120 in the open (source 0)",
+      "hollow": "on: 420 dealt behind cover vs 440 in the open (source 0)",
+      "wight": "on: 440 dealt behind cover vs 462 in the open (source 0)",
+      "wisp": "on: 16 dealt behind cover vs 16 in the open (source 0)",
+      "crab": "on: 180 dealt behind cover vs 180 in the open (source 144)",
+      "smuggler": "on: 476 dealt behind cover vs 493 in the open (source 0)",
+      "pistoleer": "on: 108 dealt behind cover vs 198 in the open (source 90)"
+     }
+ok   spread (1s) checks [true,true,true]
+      {"sites":14,"builds":0,"grids":8,"wallMsPer10s":[228,203,219]}
+ok   reloadMidChase (1s) checks [true,true,true,true]
+      {"sameKeys":true,"navWords":false,"left":0,"mid":0,"after":{"kind":"hound","grindMax":0,"stepMax":1.4,"jumps":0,"inside":0,"inZone":0,"crossed":0,"reached":true,"windups":44,"returned":false,"alive":true,"reasons":{"routed":29,"clear":571}}}
+all fixtures passed

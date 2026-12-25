@@ -1,0 +1,32 @@
+ok   title: no arm or gun over the town 
+ok   title: announces the newest chapter and the one before it 
+ok   title 1920x1080: room for the whole of "Millbrook" 420 px, 64
+ok   title 1366x768: room for the whole of "Millbrook" 420 px, 64
+ok   title 1280x720: room for the whole of "Millbrook" 420 px, 64
+ok   title 960x540: room for the whole of "Millbrook" 420 px, 46
+ok   title 800x600: room for the whole of "Millbrook" 420 px, 46
+ok   title 600x900: room for the whole of "Millbrook" 420 px, 44
+ok   hud 1920x1080: nothing covers anything {"bar":[693,1011,1227,1068],"vit":[12,974,322,1068],"log":[1548,878,1908,1068],"h":57,"w":1920}
+ok   hud 1920x1080: hotbar on screen 57
+ok   hud 1366x625: nothing covers anything {"bar":[416,556,950,613],"vit":[12,519,322,613],"log":[994,423,1354,613],"h":57,"w":1366}
+ok   hud 1366x625: hotbar on screen 57
+ok   hud 1272x540: nothing covers anything {"bar":[369,471,903,528],"vit":[12,434,322,528],"log":[900,271,1260,461],"h":57,"w":1272}
+ok   hud 1272x540: hotbar on screen 57
+ok   hud 1100x600: nothing covers anything {"bar":[332,531,866,588],"vit":[12,494,322,588],"log":[728,331,1088,521],"h":57,"w":1100}
+ok   hud 1100x600: hotbar on screen 57
+ok   hud 960x540: nothing covers anything {"bar":[332,471,866,528],"vit":[12,434,322,528],"log":[588,271,948,461],"h":57,"w":960}
+ok   hud 960x540: hotbar on screen 57
+ok   map at 0,14: the town sheet {"sheet":"town","shown":[618,438],"real":[618,438],"dpr":1,"bottom":true,"modal":[18,522]}
+ok   map at 0,14: drawn at its shown size 
+ok   map at 0,60: the local sheet {"sheet":"local","shown":[597,437],"real":[597,437],"dpr":1,"bottom":true,"modal":[19,522]}
+ok   map at 0,60: drawn at its shown size 
+ok   map at 250,14: the reach sheet {"sheet":"reach","shown":[588,438],"real":[588,438],"dpr":1,"bottom":true,"modal":[18,522]}
+ok   map at 250,14: drawn at its shown size 
+ok   smoke at 11:00 in the square {"n":22,"near":3}
+ok   no smoke at 03:00 {"n":0,"near":0}
+ok   menu: debt cleared 
+ok   Counting House counter: cleared, and asks for nothing clerk The Counting House counterTolan keeps Aldric's debt book and the Millbrook Trust's savings ledger side by side.
+      Aldric Voss's debt book
+Debt cleared. The 
+ok   no page errors 
+all passed

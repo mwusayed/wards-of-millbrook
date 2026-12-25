@@ -1,0 +1,49 @@
+ok   844×390: the title: Begin asks how hard
+ok   844×390: a new game, standing at home
+ok   844×390: walked to the hearth, and Use lights up
+ok   844×390: the kitchen opens
+ok   844×390: a tap eats
+ok   844×390: walked to the cistern, and Use lights up
+ok   844×390: fed and watered: the next step
+ok   844×390: to the washroom door
+ok   844×390: walked to the basin, and Use lights up
+ok   844×390: washed: now the debt
+ok   844×390: and out again
+ok   844×390: across the square to Tolan
+ok   844×390: ask about the debt
+ok   844×390: and he answers
+ok   844×390: (there is a desk)
+ok   844×390: walked to the ledger desk, and Use lights up
+ok   844×390: take a shift
+ok   844×390: every entry of the shift is posted
+ok   844×390: paid for it
+ok   844×390: walked to the counter, and Use lights up
+ok   844×390: the counter takes money
+ok   844×390: and the week is paid
+ok   844×390: nothing left held
+ok   844×390: no error on the page
+ok   390×844: the title: Begin asks how hard
+ok   390×844: a new game, standing at home
+ok   390×844: walked to the hearth, and Use lights up
+ok   390×844: the kitchen opens
+ok   390×844: a tap eats
+ok   390×844: walked to the cistern, and Use lights up
+ok   390×844: fed and watered: the next step
+ok   390×844: to the washroom door
+ok   390×844: walked to the basin, and Use lights up
+ok   390×844: washed: now the debt
+ok   390×844: and out again
+ok   390×844: across the square to Tolan
+ok   390×844: ask about the debt
+ok   390×844: and he answers
+ok   390×844: (there is a desk)
+ok   390×844: walked to the ledger desk, and Use lights up
+ok   390×844: take a shift
+ok   390×844: every entry of the shift is posted
+ok   390×844: paid for it
+ok   390×844: walked to the counter, and Use lights up
+ok   390×844: the counter takes money
+ok   390×844: and the week is paid
+ok   390×844: nothing left held
+ok   390×844: no error on the page
+48 passed, 0 failed

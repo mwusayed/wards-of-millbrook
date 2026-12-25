@@ -1,0 +1,37 @@
+ok   [R] M01: the receipt
+ok   [R] M01: the notice
+ok   [R] M01: registered
+ok   [R] M01: kept at home
+ok   [R] Renn offers Names on the Roster
+ok   [R] E inside the gate picks the Watch board
+ok   [R] twelve names against seven who stood shifts; reserves carry no shift
+ok   [R] Vole is asleep at midday (his watch ends at 10:00): not offered
+ok   [R] Vole, on his night watch, names the hours and nobody
+ok   [R] Renn: what can be combined
+ok   [R] the real coverage, posted
+ok   [R] Renn offers The Empty Watch
+ok   [R] E on the lane picks the lamp
+ok   [R] Fenn goes round by the street
+ok   [R] Petch no longer goes to the Spire
+ok   [R] E on the step picks the lookout
+ok   [R] the survey is made from cover with no shot fired
+ok   [R] the lamp restored, use watched
+ok   [R] Renn offers A Gate for Someone Else
+ok   [R] E west of the gate picks the wicket, not Vole or the gauge
+ok   [R] the Watch's sketch of the outer side
+ok   [R] both sides are traced without stepping into the Vale
+ok   [R] Maren on who relies on it
+ok   [R] a request posted on the board
+ok   [R] the request gives a time within the hour, good for two hours
+ok   [R] at the wicket, on time
+ok   [R] a guard lets you through at the given time; RE03 asks for the decision
+ok   [R] a call-in bell, answered within a quarter hour
+ok   [R] Renn offers The Order to Rest
+ok   [R] tomorrow's duties
+ok   [R] what can wait
+ok   [R] a reduced night, posted
+ok   [R] the board, the next late morning, away from the gate at six
+ok   [R] the handover report is there; all four done; orders, a lit lamp and the bell are out
+ok   [R] after a reload: every saved key, quest and the lit lamp are back
+ok   [all] no page errors
+36/36 checks passed

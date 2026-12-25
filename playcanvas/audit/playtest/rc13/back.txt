@@ -1,0 +1,42 @@
+ok   (in play)
+ok   Back in play pauses, and does not throw you out
+ok   (the map is open)
+ok   Back shuts the panel in front
+ok   (Settings, from the pause menu)
+ok   Back shuts Settings
+ok   (Auto Play's page is open)
+ok   Back shuts Auto Play's page
+ok   Back while the buttons are moved is Done
+ok   (paused by Back)
+ok   and Back again leaves, like any other game
+ok   with nothing wrong on the page
+ok   the game was saved as you left
+ok   Settings opened from there still shuts by Back
+ok   on the title Back leaves at once
+ok   after the page is loaded again, too
+ok   (in the full screen, Auto Play on)
+ok   leaving the full screen pauses, and the menu stays
+ok   and the next Back leaves the game
+ok   Back does not dismiss an ending
+ok   with a mouse nothing is added to the history
+ok   a pull down does not load the page again, and a long press selects no text
+ok   Auto Play on: map opens and stays open, and the world waits
+ok   map: and it goes on when you shut it
+ok   Auto Play on: journal opens and stays open, and the world waits
+ok   journal: and it goes on when you shut it
+ok   Auto Play on: pack opens and stays open, and the world waits
+ok   pack: and it goes on when you shut it
+ok   Auto Play on: menu opens and stays open, and the world waits
+ok   menu: and it goes on when you shut it
+ok   Settings from that menu stays open too
+ok   Back pauses it, and the menu stays
+ok   and Resume lets it go on
+ok   a panel nobody opened by hand it still shuts by itself
+ok   no error on the page
+ok   at a desk: M opens the map while it plays, and it stays
+ok   and Esc shuts it, and it goes on
+ok   Esc pauses it
+ok   (Auto Play off, the map open)
+ok   started over an open panel, it was given that too: it shuts it and plays
+ok   at a desk: no error on the page
+41 passed, 0 failed

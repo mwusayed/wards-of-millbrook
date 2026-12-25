@@ -1,0 +1,13 @@
+ok   title 1366x625: all 6 buttons reachable 
+ok   title 1366x625: shows the build's version v0.11.0 · The Weight of Rain · saves stay in this browser
+ok   title 1272x540: all 6 buttons reachable 
+ok   title 1272x540: shows the build's version v0.11.0 · The Weight of Rain · saves stay in this browser
+ok   title 640x360: all 6 buttons reachable 
+ok   title 640x360: shows the build's version v0.11.0 · The Weight of Rain · saves stay in this browser
+ok   debt: cleared Debt cleared
+ok   debt: still owing (FIXTURE), as before Debt to Aldric Voss: 120|60 more due by end of day 49
+ok   face: the person ahead, though another is nearer 
+ok   face: turned round, the other one 
+ok   face: someone behind you, alone, can still be spoken to 
+ok   no page errors 
+all passed

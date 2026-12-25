@@ -1,0 +1,5 @@
+ok   800x600, very large HUD, silent, low effects: 149 prompts and 30 panels fit, every button can be seen, reached with Tab and pressed, and Esc closes them
+ok   960x540, very large HUD, silent, low effects: 149 prompts and 30 panels fit, every button can be seen, reached with Tab and pressed, and Esc closes them
+ok   1366x768, very large HUD, silent, low effects: 149 prompts and 30 panels fit, every button can be seen, reached with Tab and pressed, and Esc closes them
+ok   journal, pack and menu: Tab goes round every control and stays in the panel
+4 passed

@@ -1,0 +1,26 @@
+ok   saver: chosen in Settings, and it is what Settings says
+ok   phone-low: chosen in Settings, and it is what Settings says
+ok   phone-mid: chosen in Settings, and it is what Settings says
+ok   phone-high: chosen in Settings, and it is what Settings says
+ok   laptop: chosen in Settings, and it is what Settings says
+ok   pc: chosen in Settings, and it is what Settings says
+draw calls (first person, day, notched phone 844×390 at three dots a point)
+quality | square | east gate | camp | brookfield | ashford | fernhollow | gullhaven | canvas
+saver | 141 | 199 | 171 | 136 | 108 | 86 | 68 | 675×312
+phone-low | 134 | 192 | 170 | 129 | 110 | 87 | 68 | 844×390
+phone-mid | 242 | 295 | 259 | 213 | 194 | 175 | 149 | 1266×585
+phone-high | 271 | 353 | 313 | 294 | 206 | 183 | 165 | 1688×780
+laptop | 375 | 446 | 399 | 388 | 287 | 247 | 217 | 1266×585
+pc | 375 | 451 | 397 | 393 | 287 | 247 | 249 | 1688×780
+ok   the light phone quality stays under 250 draws everywhere looked at
+ok   and never draws more than a phone's own points
+ok   at the shortest view distance the world still reaches past every fight (fog at 57 m or more; the longest shot in the game is a raider's at 30)
+ok   people, things to use and markers are all still there
+ok   slow frames lower the resolution
+ok   and it comes back when they are quick again
+ok   slow even at the lowest: a lighter quality, kept, and said
+ok   behind an open panel the world is drawn a few times a second, not sixty
+ok   a phone with 3 GB, never seen before, starts at phone-low
+ok   a phone with 8 GB, never seen before, starts at phone-mid
+ok   a desk never seen before keeps the ordinary settings
+17 passed, 0 failed

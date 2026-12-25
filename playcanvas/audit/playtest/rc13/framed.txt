@@ -1,0 +1,26 @@
+ok   by itself: the title says whether saves are kept
+ok   by itself: a new game begins, with the touch controls
+ok   by itself: the stick walks
+ok   by itself: a swipe turns the view
+ok   by itself: the pack opens and shuts
+ok   by itself: Auto Play starts
+ok   by itself: a saved game is there after the page is opened again
+ok   by itself: nothing is fetched from anywhere, and nothing goes wrong
+ok   in a frame: the title says whether saves are kept
+ok   in a frame: a new game begins, with the touch controls
+ok   in a frame: the stick walks
+ok   in a frame: a swipe turns the view
+ok   in a frame: the pack opens and shuts
+ok   in a frame: Auto Play starts
+ok   in a frame: a saved game is there after the page is opened again
+ok   in a frame: nothing is fetched from anywhere, and nothing goes wrong
+ok   in a frame with no storage: the title says whether saves are kept
+ok   in a frame with no storage: a new game begins, with the touch controls
+ok   in a frame with no storage: the stick walks
+ok   in a frame with no storage: a swipe turns the view
+ok   in a frame with no storage: the pack opens and shuts
+ok   in a frame with no storage: Auto Play starts
+ok   in a frame with no storage: the save page says that nothing can be kept here, and offers no slot
+ok   in a frame with no storage: and Save to a file takes the game as it stands
+ok   in a frame with no storage: nothing is fetched from anywhere, and nothing goes wrong
+25 passed, 0 failed

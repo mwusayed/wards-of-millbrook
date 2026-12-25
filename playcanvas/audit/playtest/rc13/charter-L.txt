@@ -1,0 +1,35 @@
+ok   [L] M01: the receipt
+ok   [L] M01: the notice
+ok   [L] M01: registered
+ok   [L] M01: kept at home
+ok   [L] Lira offers Three Measures of a Field
+ok   [L] Fenn: the way people really walk
+ok   [L] E at the dip's edge picks the dip
+ok   [L] the dip is measured from its dry edge with no stamina left
+ok   [L] E by the log picks the log
+ok   [L] both walks noted; L01 asks for Lira
+ok   [L] Lira hears both walks
+ok   [L] the street route as the default
+ok   [L] Lira offers The Patient Instrument
+ok   [L] E at the palisade picks the gauge
+ok   [L] the bench offers a stated 40-minute watch; "Not now" changes nothing; watching moves L02 on
+ok   [L] Dorran's diagram
+ok   [L] a hand check at each change of the watch
+ok   [L] Lira offers A Better Omission
+ok   [L] E by the Spire steps picks the map table
+ok   [L] Maren points to who would be affected
+ok   [L] Maren tells nothing about Cael's household; Cael was not asked before
+ok   [L] Cael says what stays private
+ok   [L] E on the east row picks the drain cover
+ok   [L] coarse service zones only
+ok   [L] Lira offers The Map with Room to Change
+ok   [L] E in the square picks the map board
+ok   [L] the same correction, pinned again
+ok   [L] the board appears with the map; one correction received, the second only acknowledged
+ok   [L] Fenn draws his correction
+ok   [L] a standing box with Lira as reviewer
+ok   [L] the board, the next workday
+ok   [L] next day: the revision is dated and reviewed; all four done; signs, log book and slip out; no household detail anywhere in the log
+ok   [L] after a reload: every saved key, quest and the revision slip are back
+ok   [all] no page errors
+34/34 checks passed

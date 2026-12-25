@@ -1,0 +1,9 @@
+ok   ten alternating entries: one room stands each time, no second copy of anything to use, the same number of walls
+ok   no older dungeon claims the place, and eight seconds of play leave you standing in it
+ok   a blocked target, a missing pad and an unbuilt room are refused by name; the room you are in still works
+ok   walking to the door and pressing E puts you back outside; walls, lamps, things to use and shapes are exactly as before
+ok   a fall while a door closes, or inside a room, wakes you at home with no room left standing
+ok   a save made inside opens on its pad; going back and forth between it and an outdoor save leaves nothing over
+ok   a newer, unknown, pad-less or broken visit opens outside with money and story whole, and keeps the save as it was
+ok   the ordinary build opens the same save outside, with a copy of it kept
+8 passed

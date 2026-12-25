@@ -1,0 +1,8 @@
+ok   before the last evening, and on the day of it, nothing of the chapter is seen or can be used
+ok   hearth, first aid, chair, well, Spire door and mill door each still answer first at their own spot
+ok   each new thing answers at its own spot; the arch is shut and says what holds it
+ok   first person: siding to landing, round every place in it and out again on foot; E pressed twice at the arch goes through once
+ok   third person: siding to landing, round every place in it and out again on foot; E pressed twice at the arch goes through once
+ok   M opens the sketch of the room, named doors and all, inside an 800 by 600 window; Esc closes it
+ok   the Old Mill's own door still goes to the Old Mill
+7 passed

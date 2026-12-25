@@ -1,0 +1,36 @@
+ok   [Y] M01: the receipt
+ok   [Y] M01: the notice
+ok   [Y] M01: registered
+ok   [Y] M01: kept at home
+ok   [Y] Yara, at her herb beds in the morning, offers A Remedy and a Rumor
+ok   [Y] asking Maren for the name
+ok   [Y] the name is refused, plainly
+ok   [Y] Maren gives the nameless timeline
+ok   [Y] E by the cottage picks the workbench, not Yara
+ok   [Y] the batch log shows two damp days for batch three
+ok   [Y] known from guessed
+ok   [Y] a narrow warning
+ok   [Y] Yara offers The Drying Rack
+ok   [Y] E by the cottage picks the rack
+ok   [Y] the log, not today's weather, is the cause
+ok   [Y] Sera on her back shelf
+ok   [Y] a smaller rack, nobody else's space
+ok   [Y] the smaller covered rack
+ok   [Y] Yara offers The Name on the Label
+ok   [Y] the label, privately
+ok   [Y] the label's words are not shown, even here
+ok   [Y] a letters-and-number code
+ok   [Y] Maren reads it
+ok   [Y] a code the owner holds
+ok   [Y] Yara offers What the Garden Cannot Give
+ok   [Y] their own goals, shared with leave
+ok   [Y] Dorran, a fitted stick
+ok   [Y] Maren, a monthly visit
+ok   [Y] comfort first, revisable
+ok   [Y] the chapel board
+ok   [Y] only the approved notice is posted; YA04 done
+ok   [Y] all four done; four later scenes; the slate up and the rack halved under oilcloth
+ok   [Y] the workbench, later
+ok   [Y] after a reload: every saved key, quest and the halved rack are back
+ok   [all] no page errors
+35/35 checks passed

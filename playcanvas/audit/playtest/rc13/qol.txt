@@ -1,0 +1,6 @@
+PASS wellFarSide {"dist":2.95,"radius":1.6,"prompt":"Drink from the well","ok":true}
+PASS hitFromRight {"transform":"rotate(90deg)","deg":90,"ok":true}
+PASS collapseRecap {"recap":"What brought you down: 3 hound bites (−36 health), 07:03, in the East Road.","bitesSeen":3,"hpLost":36,"ok":true}
+PASS autoWalkAndLook {"walked":8.4,"afterStop":0,"yaw":1,"pitch":0.75,"ok":true}
+PASS twoCentreLines {"shown":["QoL line 4","QoL line 3"],"ok":true}
+5 passed, 0 failed

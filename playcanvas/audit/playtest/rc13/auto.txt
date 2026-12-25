@@ -1,0 +1,63 @@
+ok   844×390: the ▶ button opens the sheet, all of it within reach
+ok   844×390: and the game goes on behind it
+ok   844×390: Start starts it
+ok   844×390: the strip says what it is doing, on the screen
+ok   844×390: a thumb on the stick takes the body at once, and everything it held is let go
+ok   844×390: and the same thumb already walks
+ok   844×390: "Carry on" carries on in the same mode
+ok   844×390: Stop leaves nothing held
+ok   844×390: no error on the page
+ok   390×844: the ▶ button opens the sheet, all of it within reach
+ok   390×844: and the game goes on behind it
+ok   390×844: Start starts it
+ok   390×844: the strip says what it is doing, on the screen
+ok   390×844: a thumb on the stick takes the body at once, and everything it held is let go
+ok   390×844: and the same thumb already walks
+ok   390×844: "Carry on" carries on in the same mode
+ok   390×844: Stop leaves nothing held
+ok   390×844: no error on the page
+ok   640×360: the ▶ button opens the sheet, all of it within reach
+ok   640×360: and the game goes on behind it
+ok   640×360: Start starts it
+ok   640×360: the strip says what it is doing, on the screen
+ok   640×360: a thumb on the stick takes the body at once, and everything it held is let go
+ok   640×360: and the same thumb already walks
+ok   640×360: "Carry on" carries on in the same mode
+ok   640×360: Stop leaves nothing held
+ok   640×360: no error on the page
+ok   it offers the quest first, then Millbrook
+ok   "Home" sets off for home
+ok   it walks there and hands the body back
+ok   and says so
+ok   a journey of three hundred metres to the quest, by the East Gate
+ok   "Look after me" sees to you
+ok   and hands you back when you are well
+ok   with the mode you had
+ok   (walking)
+ok   a fight is handed to you the moment it starts
+ok   and it stays yours while they are on you
+ok   not taken back in the first two seconds
+ok   four quiet seconds later it carries on, on the same journey
+ok   who gets a ward-stone is left to you
+ok   and it goes on with the day meanwhile
+ok   the strip asks
+ok   "Let Story choose this one" lets it
+ok   out of sight: everything is let go, and no panel is opened over it
+ok   on return it says how long it was stopped, and that nothing happened
+ok   and carries on, as you chose
+ok   or waits for you, if you chose that
+ok   a page thrown away while it played: it offers to carry on, and does not start by itself
+ok   the save made as the page went is the one you get
+ok   and one tap carries on
+ok   no error on the page
+ok   each of the five things it plays for can be chosen, and shows that it is
+ok   "Earn the instalment" sets out to earn it
+ok   works for it, and hands you the body when the money is there
+ok   with the mode you had
+ok   with no debt there is nothing to earn, and it says so
+ok   told not to give way, a thumb on the stick changes nothing
+ok   the strip can be hidden, and shown
+ok   the ✕ on the strip stops it
+ok   what it may do is kept
+ok   no error on the page
+62 passed, 0 failed

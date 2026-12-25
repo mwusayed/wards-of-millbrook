@@ -1,0 +1,30 @@
+ok   [W] each object's standing spot can be walked to from the square
+ok   [W] M01: the receipt
+ok   [W] M01: the notice
+ok   [W] M01: registered
+ok   [W] M01: kept at home
+ok   [W] Dorran offers The Well's Second Bucket
+ok   [W] E by the well picks the frame post, not the well
+ok   [W] the lift: a heavy bucket and one high hook
+ok   [W] Petch: the swing at the lip
+ok   [W] Yara: her wrist, the high hook
+ok   [W] a small bucket and a low hook
+ok   [W] Tomlin offers The Coat on the Peg
+ok   [W] Vole, on his watch: nobody said
+ok   [W] E in the Tankard picks the hearth peg
+ok   [W] the coat is looked at, not touched
+ok   [W] a peg of its own by the kegs
+ok   [W] the new way, tried
+ok   [W] a small bucket on the low hook; the water is the same and the well is still where you drink
+ok   [W] Petch offers A Place on the Noticeboard
+ok   [W] leave to test the notice
+ok   [W] E behind the board picks the drill notice, not the board
+ok   [W] the official words and the little mark
+ok   [W] Petch: the Watch yard
+ok   [W] Pip, by day: it is the gate
+ok   [W] a short route card
+ok   [W] the new card
+ok   [W] all three done and shown once; Pip credited and claimed by nobody; the base well and the gear unchanged
+ok   [W] after a reload: every saved key, quest and the small bucket are back
+ok   [all] no page errors
+29/29 checks passed

@@ -1,0 +1,41 @@
+ok   [V] each village object's standing spot can be walked to from the square
+ok   [V] M01: the receipt
+ok   [V] M01: the notice
+ok   [V] M01: registered
+ok   [V] M01: kept at home
+ok   [V] Cael offers The Chair at Supper
+ok   [V] E on her step picks the chair
+ok   [V] without her leave the chair tells nothing
+ok   [V] leave given, outside only
+ok   [V] Tomlin: keep it or send it
+ok   [V] the chair turned over
+ok   [V] the old chalk says HEAD OF TABLE
+ok   [V] the table plan
+ok   [V] the chair stays, by her window
+ok   [V] Tomlin offers The Song with a Missing Verse
+ok   [V] Tomlin's verse
+ok   [V] Petch's verse
+ok   [V] E inside the Tankard picks the song sheet
+ok   [V] one joined verse, both credited
+ok   [V] Sera offers A Window for the Rain
+ok   [V] E at her door picks the awning
+ok   [V] the poured pail shows the runoff onto Dorran's corner (no rain needed)
+ok   [V] both routes measured from the corner
+ok   [V] Dorran: brackets, and who cleans
+ok   [V] a shared gutter
+ok   [V] Maren offers The Parcel That Could Wait
+ok   [V] the courier notice
+ok   [V] the manifest, unopened
+ok   [V] the damper first, before six
+ok   [V] the player carries the damper
+ok   [V] missed: rescheduled, not failed
+ok   [V] a new time is offered and the quest is still open
+ok   [V] the damper from the forge
+ok   [V] delivered in time
+ok   [V] the priority corrected
+ok   [V] the board shows the two columns
+ok   [V] urgent safety work and ceremonial errands are told apart
+ok   [V] all four done and shown once; the chair is in, the gutter and the new verse are up; no item or crown changed
+ok   [V] after a reload: every saved key, quest and the gutter are back
+ok   [all] no page errors
+40/40 checks passed

@@ -1,0 +1,5 @@
+ok   after the ending, old, then new, then old: day, coin, debt, pack, gear, quests and choices all the same
+ok   after the ending, new, then old, then new: day, coin, debt, pack, gear, quests and choices all the same
+ok   after the Charter, old, then new, then old: day, coin, debt, pack, gear, quests and choices all the same
+ok   after the Charter, new, then old, then new: day, coin, debt, pack, gear, quests and choices all the same
+4 passed, 0 failed

@@ -1,0 +1,67 @@
+ok   [A] the real post-game save opens with Continue
+ok   [A] each object's standing spot can be walked to from the square (the town's own route finder)
+ok   [A] free play is noted, nothing starts the same day
+ok   [A] M01 starts the next morning
+ok   [A] E by the hearth picks the receipt
+ok   [A] the receipt reads, and M01 moves on
+ok   [A] the receipt is gone from the floor
+ok   [A] E at the board post picks the old notice
+ok   [A] the seal matches, and M01 asks for the clerk
+ok   [A] Tolan registers the receipt
+ok   [A] both custody previews show what happens and change nothing
+ok   [A] a final choice asks to be pressed again before anything is written
+ok   [A] kept at home: acknowledged, and M01 is done
+ok   [A] next morning: the Spire clerk comes for the receipt, the kept copy lies on the counter, and M02 has begun
+ok   [A] Brannic: the wage entry
+ok   [A] Dorran: the tool checkout
+ok   [A] M02 asks about the third hour
+ok   [A] Yara gives times without names
+ok   [A] E at the post pins the shift
+ok   [A] the timeline is up and M02 asks for Brannic
+ok   [A] Brannic publishes the correction
+ok   [A] M02 done, the 24-crown fee paid once, the correction posted
+ok   [A] Tolan offers The Correct Copy
+ok   [A] Brannic shows the original note
+ok   [A] E at the well post picks the winch mark, not the well
+ok   [A] the mark reads and T01 asks to go back to Tolan
+ok   [A] Tolan compares the pages
+ok   [A] Tolan amends it himself
+ok   [A] T01 done, the 11-crown fee paid once
+ok   [A] Tolan offers An Error in Someone's Favor
+ok   [A] the two entries, reconciled
+ok   [A] Sera: the lamp oil
+ok   [A] the Watch claim read earlier on the notice counts at once
+ok   [A] Tolan stages the settlement
+ok   [A] T02 done with no crowns asked, a bandage given
+ok   [A] Bram offers The Six-Crown Loaf
+ok   [A] Brannic finds the bread entry
+ok   [A] E at the stall end picks the shelf, not the stall
+ok   [A] the shelf reads and S01 asks both parties
+ok   [A] Bram's account
+ok   [A] Dorran's account
+ok   [A] Brannic records the barter
+ok   [A] S01 done, a loaf given, the bakers quest as it was
+ok   [A] next morning: four consequences, a scrap on the notice, a checked mark, oil by the stall, a second shelf
+ok   [A] the shelf, looked at again
+ok   [A] the shelf now tells of the second shelf (object consequence)
+ok   [A] Tolan offers A Signature Without a Hand
+ok   [A] there is no button to sign for Petch; only the question to Tolan
+ok   [A] Tolan sees what his signature would say
+ok   [A] Petch names two ways to answer
+ok   [A] Yara agrees to witness
+ok   [A] Petch answers before his witness
+ok   [A] his answer is a refusal, given in his own words
+ok   [A] E at the board's west post picks the work sheet
+ok   [A] the sheet records the refusal as his own answer, and no proxy
+ok   [A] Tolan offers What the Ledger Owes
+ok   [A] E at the Counting House front picks the backlog board
+ok   [A] the three cases are read and T04 asks for a routine
+ok   [A] four a day, in full
+ok   [A] the board, the same day
+ok   [A] the result is not readable until a day of the routine has passed
+ok   [A] the board, the next day
+ok   [A] next day: four cases cleared in full, T04 done, 33 crowns paid once, the desk card out
+ok   [A] debt, stones, ending and every base quest exactly as loaded; fees total 68
+ok   [A] after a reload: every saved expansion key, quest and changed object is back
+ok   [all] no page errors
+66/66 checks passed

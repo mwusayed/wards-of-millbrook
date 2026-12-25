@@ -1,0 +1,48 @@
+ok   [B] M01 started; the receipt waits by the hearth
+ok   [B] without going home, Tolan issues a dated duplicate
+ok   [B] the duplicate counts; the hearth copy is no longer offered
+ok   [B] the old notice
+ok   [B] registered
+ok   [B] a pending final choice is dropped when something else is pressed (press, preview, press: still undecided)
+ok   [B] public custody
+ok   [B] M01 done with public custody
+ok   [B] next morning: the strongbox on the counter and the custody slip on the notice
+ok   [B] wage entry
+ok   [B] tool checkout
+ok   [B] privacy refusal: the player will not ask about anyone's treatment
+ok   [B] the refusal is a valid route: it names the gate log
+ok   [B] Vole is asleep at the barracks in the afternoon: not offered until his night watch
+ok   [B] Vole reads the gate log on his night watch (from 17:30)
+ok   [B] the shift pinned up
+ok   [B] the hour posted, the note sealed
+ok   [B] T01 offered
+ok   [B] the original note
+ok   [B] the winch mark
+ok   [B] back to Tolan
+ok   [B] co-signed
+ok   [B] T02 offered
+ok   [B] reconciled
+ok   [B] Sera
+ok   [B] one approved transfer
+ok   [B] S01 offered
+ok   [B] bread entry
+ok   [B] the shelf
+ok   [B] Bram
+ok   [B] Dorran
+ok   [B] closed with a joint note
+ok   [B] T03 offered
+ok   [B] Tolan challenged
+ok   [B] Petch asked
+ok   [B] the lap board borrowed
+ok   [B] Petch writes his own answer
+ok   [B] the work sheet
+ok   [B] the sheet: declined, in his own hand
+ok   [B] T04 offered
+ok   [B] the backlog board
+ok   [B] short summaries, detail on request
+ok   [B] a zero-crown player finishes every quest so far on the other choices, holding only the fees
+ok   [B] the board after a day of summaries
+ok   [B] T04 done on summaries; 33 crowns; the lap board hangs by the sheet
+ok   [B] next morning: the sealed hour (no scrap), the bell quiet, oil at the stall and the South Gate, the joint note
+ok   [all] no page errors
+47/47 checks passed

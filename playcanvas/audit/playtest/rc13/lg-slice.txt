@@ -1,0 +1,6 @@
+ok   lira: both jobs done, four crowns once, home again
+ok   shelf: both jobs done, four crowns once, home again
+ok   fight: both jobs done, four crowns once, home again
+     Lira at half past ten at night: {"hidden":false,"x":-32.4,"z":23.2}
+ok   night: both jobs done, four crowns once, home again
+4 passed
